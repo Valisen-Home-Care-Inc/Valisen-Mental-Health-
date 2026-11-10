@@ -4,9 +4,9 @@ export const CLINIC_JANE_BOOKING_URL =
   "https://valisenmentalhealth.janeapp.com/";
 /** Clinic-wide range, including the planned lower-priced therapist. */
 export const THERAPY_SESSION_PRICE_MINIMUM = 160;
-export const THERAPY_SESSION_PRICE_MAXIMUM = 180;
+export const THERAPY_SESSION_PRICE_MAXIMUM = 190;
 /** Standard fee for active therapists other than Meryem Ibrahim. */
-export const CURRENT_THERAPIST_SESSION_PRICE = 180;
+export const CURRENT_THERAPIST_SESSION_PRICE = 190;
 export const MERYEM_IBRAHIM_SESSION_PRICE = 160;
 export const THERAPY_SESSION_DURATION_MINUTES = 50;
 export const CONSULTATION_PRICE = 0;
@@ -305,7 +305,7 @@ export const therapists: Therapist[] = [
     seo: {
       title: "Dayong Quan | Mandarin-Speaking Therapist in Ontario",
       description:
-        "Dayong Quan offers therapy in English and Mandarin for anxiety, stress, depression, addiction-related concerns, mindfulness, cultural adjustment, and life transitions. Sessions are $180 per 50 minutes.",
+        "Dayong Quan offers therapy in English and Mandarin for anxiety, stress, depression, addiction-related concerns, mindfulness, cultural adjustment, and life transitions. Sessions are $190 per 50 minutes.",
       keywords: [
         "Mandarin-speaking therapist Ontario",
         "Chinese therapist Ontario",
@@ -446,7 +446,7 @@ export const therapists: Therapist[] = [
     seo: {
       title: "Wilfred Bengnwi | Couples Therapist and Registered Psychotherapist",
       description:
-        "Wilfred Bengnwi, RP, M.A., PhD, provides therapy for couples, relationship repair, emotional infidelity recovery, trauma, attachment injuries, youth and adult mental health. Sessions are $180 per 50 minutes.",
+        "Wilfred Bengnwi, RP, M.A., PhD, provides therapy for couples, relationship repair, emotional infidelity recovery, trauma, attachment injuries, youth and adult mental health. Sessions are $190 per 50 minutes.",
       keywords: [
         "couples therapist Ontario",
         "relationship therapist Ontario",
@@ -759,7 +759,7 @@ export const therapists: Therapist[] = [
     seo: {
       title: "Tim Kahtava | Registered Psychotherapist in Ontario",
       description:
-        "Tim Kahtava is a Registered Psychotherapist in Ontario with over 20 years of experience supporting individuals, couples, and families through CBT, DBT, EMDR, and solution-focused therapy. Sessions are $180 per 50 minutes.",
+        "Tim Kahtava is a Registered Psychotherapist in Ontario with over 20 years of experience supporting individuals, couples, and families through CBT, DBT, EMDR, and solution-focused therapy. Sessions are $190 per 50 minutes.",
       keywords: [
         "Registered Psychotherapist Ontario",
         "CBT therapist Ontario",
@@ -917,7 +917,7 @@ export const therapists: Therapist[] = [
     seo: {
       title: "Ryann Simpson | RSW Therapist in Ontario and Saskatchewan",
       description:
-        "Ryann Simpson, RSW, offers virtual and telephone therapy for individual adults and couples in Ontario and Saskatchewan navigating anxiety, perfectionism, people-pleasing, ADHD, self-esteem, and life transitions. Sessions are $180 per 50 minutes.",
+        "Ryann Simpson, RSW, offers virtual and telephone therapy for individual adults and couples in Ontario and Saskatchewan navigating anxiety, perfectionism, people-pleasing, ADHD, self-esteem, and life transitions. Sessions are $190 per 50 minutes.",
       keywords: [
         "RSW therapist Ontario",
         "RSW therapist Saskatchewan",

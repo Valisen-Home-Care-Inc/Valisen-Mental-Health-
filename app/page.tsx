@@ -27,7 +27,7 @@ import {
 export const metadata: Metadata = {
   title: "Find a Therapist in Ontario | Fees & Free Consultation",
   description:
-    "Compare Valisen therapists, see the $160–$180 per 50-minute fee range upfront, and book a free 20-minute consultation.",
+    "Compare Valisen therapists, see the $160–$190 per 50-minute fee range upfront, and book a free 20-minute consultation.",
   alternates: {
     canonical: "https://valisenmentalhealth.com",
   },
@@ -239,9 +239,9 @@ export default function HomePage() {
               <ul className="mt-6 space-y-3 text-[13px] leading-6 text-ink-secondary">
                 <li className="flex gap-2.5">
                   <Check size={15} className="mt-1 shrink-0 text-teal" aria-hidden="true" />
-                  The clinic-wide fee range is $160–$180 for a 50-minute
+                  The clinic-wide fee range is $160–$190 for a 50-minute
                   session. Meryem&apos;s fee is $160 and each other therapist
-                  currently listed above is $180; confirm the selected service
+                  currently listed above is $190; confirm the selected service
                   in Jane before booking.
                 </li>
                 <li className="flex gap-2.5">

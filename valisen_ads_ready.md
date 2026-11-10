@@ -9,7 +9,7 @@
 ## 1. Website Analysis Summary
 
 ### What the site is
-Valisen Mental Health is an **Ottawa-based virtual therapy practice serving all of Ontario**. Care is delivered by **Registered Psychotherapists (RP and RP Qualifying)** and **Registered Social Workers (RSW/MSW)**. Booking is self-serve through the **Jane** platform or by phone (**613-707-0333**). No referral, no intake forms, no waitlist. Sessions are **$160–$180 per 50 minutes**. A **free 20-minute phone consultation** is the primary lead magnet.
+Valisen Mental Health is an **Ottawa-based virtual therapy practice serving all of Ontario**. Care is delivered by **Registered Psychotherapists (RP and RP Qualifying)** and **Registered Social Workers (RSW/MSW)**. Booking is self-serve through the **Jane** platform or by phone (**613-707-0333**). No referral, no intake forms, no waitlist. Sessions are **$160–$190 per 50 minutes**. A **free 20-minute phone consultation** is the primary lead magnet.
 
 ### Conditions / problems named on-site
 Anxiety (worry, racing thoughts, panic), Depression, Trauma, Grief, Stress & burnout, Self-esteem, Relationship problems, Life transitions, Neurodiversity-affirming care, Veterans' mental health, Youth mental health, Family support, Cultural adjustment, Addiction.
@@ -51,7 +51,7 @@ Anxiety (worry, racing thoughts, panic), Depression, Trauma, Grief, Stress & bur
 1. **No PSHCP / federal public-servant language on-site.** Group C below includes PSHCP keywords because PSHCP genuinely reimburses RP/RSW and Ottawa is federal-employee dense — but **add a PSHCP line to the /insurance page before driving those clicks**, or Quality Score and conversion rate on those terms will suffer.
 2. **No direct billing** — site uses a receipt/reimbursement model only. "Direct billing" searchers will bounce; it's added as a negative.
 3. **They are NOT psychologists** (RP/RSW only). "Psychologist" searches are treated cautiously — see negatives note.
-4. **Therapist fees differ.** Meryem's sessions are $160 per 50 minutes; the other currently listed therapists are $180. Keep the overall advertised range at $160–$180 and use exact fees on therapist-specific ads.
+4. **Therapist fees differ.** Meryem's sessions are $160 per 50 minutes; the other currently listed therapists are $190. Keep the overall advertised range at $160–$190 and use exact fees on therapist-specific ads.
 5. **Couples, family, addiction, and youth ARE offered** (per therapist profiles) — these are deliberately NOT added as negatives. Young-child therapy is not offered, so "child" stays negative.
 
 ---

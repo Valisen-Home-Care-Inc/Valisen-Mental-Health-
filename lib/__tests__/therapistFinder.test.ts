@@ -91,11 +91,11 @@ describe("pricing source of truth", () => {
   it("publishes one exact fee and duration for every therapist", () => {
     const roster = getActiveTherapists();
     expect(getTherapyPriceSummary(roster)).toBe(
-      "Therapy sessions: $160–$180 per 50 minutes",
+      "Therapy sessions: $160–$190 per 50 minutes",
     );
 
     for (const therapist of roster) {
-      const expectedPrice = therapist.slug === "meryem-ibrahim" ? 160 : 180;
+      const expectedPrice = therapist.slug === "meryem-ibrahim" ? 160 : 190;
       expect(therapist.therapySessionPriceMinimum).toBe(expectedPrice);
       expect(therapist.therapySessionPriceMaximum).toBe(expectedPrice);
       expect(therapist.therapySessionDurationMinutes).toBe(50);

@@ -26,7 +26,7 @@ eligibility rules unless they are true and approved.
 
 ## How a payment flows
 
-1. The visitor picks a preset ($20, $50, $80, $180) or a custom amount
+1. The visitor picks a preset ($20, $50, $80, $190) or a custom amount
    ($5–$5,000, whole dollars) and taps **Contribute**.
 2. The browser posts `{ option, dollars, attemptId, attribution }` to
    `/api/donations/checkout`. The server checks same-origin, content type,

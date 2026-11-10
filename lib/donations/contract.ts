@@ -10,7 +10,7 @@ export const DONATION_CURRENCY = "cad" as const;
 export const DONATION_CURRENCY_LABEL = "CAD";
 
 /** The standard Valisen 50-minute session fee, from lib/therapists.ts. */
-export const FULL_SESSION_EQUIVALENT_DOLLARS = 180;
+export const FULL_SESSION_EQUIVALENT_DOLLARS = 190;
 
 export const DONATION_PRESETS = [
   {
@@ -31,7 +31,7 @@ export const DONATION_PRESETS = [
   {
     dollars: FULL_SESSION_EQUIVALENT_DOLLARS,
     label: "Contribute the equivalent of a full session",
-    detail: "Equal to Valisen's standard $180 fee for a 50-minute session.",
+    detail: "Equal to Valisen's standard $190 fee for a 50-minute session.",
   },
 ] as const;
 

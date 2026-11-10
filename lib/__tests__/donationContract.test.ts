@@ -13,7 +13,7 @@ import { CURRENT_THERAPIST_SESSION_PRICE } from "@/lib/therapists";
 
 describe("donation amount contract", () => {
   it("offers the four approved presets", () => {
-    expect(DONATION_PRESETS.map((preset) => preset.dollars)).toEqual([20, 50, 80, 180]);
+    expect(DONATION_PRESETS.map((preset) => preset.dollars)).toEqual([20, 50, 80, 190]);
     expect(DONATION_PRESETS.map((preset) => preset.label)).toEqual([
       "Make a contribution",
       "Help make care affordable",
@@ -28,7 +28,7 @@ describe("donation amount contract", () => {
 
   it("accepts presets and converts dollars to cents itself", () => {
     expect(validateDonationAmount("preset", 50)).toEqual({ ok: true, option: "preset", dollars: 50, cents: 5000 });
-    expect(validateDonationAmount("preset", 180)).toMatchObject({ ok: true, cents: 18000 });
+    expect(validateDonationAmount("preset", 190)).toMatchObject({ ok: true, cents: 19000 });
   });
 
   it("rejects preset requests that are not one of the presets", () => {

@@ -45,7 +45,7 @@ Validation: `npm test`, `npm run lint`, `npm run build`, and
   different way to connect; it does not imply an unconfirmed alternative service.
 - Couples sessions are **$200 CAD per 50 minutes, total for both partners**.
   This fee applies to both featured clinicians on the couples concept. Individual
-  rates remain $160 for Meryem and $180 for the other featured clinicians.
+  rates remain $160 for Meryem and $190 for the other featured clinicians.
 - ADHD service scope is near the opening. OCD copy does not promise ERP or
   unverified specialist training. Trauma copy uses the listed approaches and
   invites questions about Tim's EMDR training and use; no certification is claimed.

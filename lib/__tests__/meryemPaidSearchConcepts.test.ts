@@ -18,8 +18,8 @@ describe("Meryem's Muslim and Arabic ad groups", () => {
   });
   it("keeps approved routes and concepts aligned and applies couples pricing only to couples pages", () => {
     expect(paidSearchConcepts.map((row) => row.slug).sort()).toEqual([...PAID_SEARCH_CONCEPT_SLUGS].sort());
-    expect(conceptSessionFee("muslim-marriage", { fee: 180, duration: 50 })).toEqual({ fee: 200, duration: 50 });
-    expect(conceptSessionFee("muslim-therapy", { fee: 180, duration: 50 })).toEqual({ fee: 180, duration: 50 });
+    expect(conceptSessionFee("muslim-marriage", { fee: 190, duration: 50 })).toEqual({ fee: 200, duration: 50 });
+    expect(conceptSessionFee("muslim-therapy", { fee: 190, duration: 50 })).toEqual({ fee: 190, duration: 50 });
   });
   it("maps all 30 supplied exact keywords to their appropriate intent", () => {
     const rows = mapping.filter((row) => ["03 - Muslim & Islamic Therapy", "04 - Arabic Therapy"].includes(row.adGroup));

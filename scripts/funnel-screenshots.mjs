@@ -91,7 +91,7 @@ try {
       );
       return {
         h1,
-        hasPrice: bodyText.includes("$180") && bodyText.includes("50 minutes"),
+        hasPrice: bodyText.includes("$190") && bodyText.includes("50 minutes"),
         hasFinder: Boolean(document.getElementById("therapist-finder")),
         hasRatingClaim:
           bodyText.includes("Trusted by Ontario residents") ||

@@ -153,7 +153,7 @@ try {
       );
       return {
         hasFreeConsultation: text.includes("Free 20-minute consultation"),
-        hasPaidRange: text.includes("$160–$180 per 50 minutes"),
+        hasPaidRange: text.includes("$160–$190 per 50 minutes"),
         janeUrl: janeLink?.getAttribute("href") || "",
         hasSensitiveQuery:
           (janeLink?.getAttribute("href") || "").includes("?") ||
