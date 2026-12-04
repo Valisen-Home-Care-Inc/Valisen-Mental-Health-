@@ -19,6 +19,11 @@ const nextConfig = {
     root: __dirname,
   },
   async headers() {
+    const privateDocumentHeaders = [
+      { key: "Referrer-Policy", value: "no-referrer" },
+      { key: "Cache-Control", value: "private, no-store" },
+      { key: "Content-Security-Policy", value: adminLoginCsp },
+    ];
     return [
       // Next applies every matching rule in order. Put the baseline first so
       // the tighter route policies below remain authoritative.
@@ -67,6 +72,13 @@ const nextConfig = {
             value: adminLoginCsp,
           },
         ],
+      },
+      ...["/ohip-therapy", "/consultation", "/quiz", "/welcome/:path*", "/ads-preview/:path*", "/thank-you/:path*"].map(source => ({ source, headers: privateDocumentHeaders })),
+      ...["/ads-preview/:path*", "/thank-you/:path*", "/welcome/:path*", "/donate/thank-you", "/booking/:path*"].map(source => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex, noarchive" }] })),
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: ".*\\.netlify\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, noarchive" }],
       },
       {
         source: "/welcome/:path+",

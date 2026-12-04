@@ -97,7 +97,7 @@ describe("checkpoint marketing privacy boundary", () => {
     expect(shouldLoadSiteAnalytics("/admin/checkpoints")).toBe(false);
     expect(shouldLoadSiteAnalytics("/consultation", true)).toBe(false);
     expect(shouldLoadSiteAnalytics("/therapists", true)).toBe(false);
-    expect(shouldLoadSiteAnalytics("/consultation", false)).toBe(true);
+    expect(shouldLoadSiteAnalytics("/consultation", false)).toBe(false);
   });
 
   it("keeps private-route headers later than the baseline and limits Turnstile to login", () => {

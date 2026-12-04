@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { formatTherapySession, getActiveTherapists } from "@/lib/therapists";
+import { getReferralTherapists } from "@/lib/referrals";
+import { registerUrls } from "@/lib/clinic";
+import { formatTherapySession } from "@/lib/therapists";
 import styles from "../../referrals.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
 function clinician(slug: string) {
-  return getActiveTherapists().find(t => t.slug === slug);
+  return getReferralTherapists().find(t => t.slug === slug);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -36,7 +38,7 @@ export default async function ReferralTherapistPage({ params }: Props) {
             <p className={styles.eyebrow}>Healthcare referral · Clinician profile</p>
             <h1>{t.name}</h1>
             <p className={styles.profileCredential}>{t.credentials}</p>
-            {t.registration && <p className={styles.hint}>{t.registration.college} registration #{t.registration.number}</p>}
+            {t.registration && <p className={styles.hint}><a className={styles.textLink} href={registerUrls[t.registration.college]}>{t.registration.college} public register</a> · #{t.registration.number}</p>}
             <p className={styles.lead}>{t.cardStatement}</p>
             <div className={styles.availability}><span aria-hidden="true" />{t.acceptingNewClients ? "Accepting new clients" : "Contact for availability"}</div>
             <p className={styles.hint}>Appointment times are confirmed during referral coordination.</p>

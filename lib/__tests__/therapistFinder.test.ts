@@ -48,7 +48,7 @@ describe("lightweight therapist finder", () => {
     expect(recommendations[0].therapist.slug).toBe("meryem-ibrahim");
     expect(recommendations[0].therapist.languages).toEqual(["English", "Arabic"]);
     expect(recommendations[0].therapist.consultationBookingUrl).toBe(
-      "https://valisenmentalhealth.janeapp.com/#/staff_member/9",
+      "https://valisenmentalhealth.janeapp.com/",
     );
   });
 
@@ -81,7 +81,7 @@ describe("lightweight therapist finder", () => {
     );
 
     expect(matching.map(({ slug }) => slug).sort()).toEqual(
-      ["meryem-ibrahim", "tim-kahtava", "wilfred-bengnwi"].sort(),
+      ["meryem-ibrahim", "tim-kahtava"].sort(),
     );
     expect([...matching, ...other]).toHaveLength(roster.length);
   });
@@ -132,7 +132,6 @@ describe("verified therapist languages", () => {
       ),
     ).toEqual({
       "ryann-simpson": ["English"],
-      "wilfred-bengnwi": ["English", "French"],
       "meryem-ibrahim": ["English", "Arabic"],
       "tim-kahtava": ["English"],
       "dayong-quan": ["English", "Mandarin"],

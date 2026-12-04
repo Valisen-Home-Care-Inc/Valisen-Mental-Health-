@@ -1,3 +1,4 @@
+import { hasVerifiedTherapistBooking } from "@/lib/therapistBooking";
 /**
  * Valisen therapist matching engine — deterministic and explainable.
  *
@@ -38,7 +39,6 @@ import {
   type Therapist,
 } from "@/lib/therapists";
 import {
-  hasVerifiedTherapistBooking,
   isVerifiedValisenJaneUrl,
 } from "@/lib/therapistBooking";
 
@@ -75,7 +75,6 @@ export const MAX_REASONS = 4;
  */
 export const MATCHING_TIE_BREAK_ORDER = [
   "ryann-simpson",
-  "wilfred-bengnwi",
   "meryem-ibrahim",
   "tim-kahtava",
   "dayong-quan",
@@ -271,7 +270,7 @@ export function matchTherapist(
 
   // 1. Hard eligibility filters.
   const baseline = roster.filter(
-    (t) => t.acceptingNewClients && hasVerifiedTherapistBooking(t.slug),
+    (t) => t.acceptingNewClients && !t.comingSoon && hasVerifiedTherapistBooking(t.slug) && (!prefs.language || offersLanguage(t, prefs.language)),
   );
   if (baseline.length === 0) {
     return { status: "no-clear-match", reason: "no-eligible-therapist" };

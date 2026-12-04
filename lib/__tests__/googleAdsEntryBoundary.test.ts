@@ -552,7 +552,7 @@ describe("same-domain Google Ads entry boundary", () => {
     expect(shouldLoadSiteAnalytics("/thank-you")).toBe(false);
     expect(shouldLoadSiteAnalytics("/ads-preview")).toBe(false);
     expect(shouldLoadSiteAnalytics("/ads-preview/mandarin")).toBe(false);
-    expect(shouldLoadSiteAnalytics("/welcome")).toBe(true);
+    expect(shouldLoadSiteAnalytics("/welcome")).toBe(false);
   });
 
   it("bootstraps the fragment before child analytics effects", () => {

@@ -25,6 +25,7 @@ export default async function DonateOpenGraphImage() {
           fontFamily: "sans-serif",
         }}
       >
+        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders the embedded data URL directly. */}
         <img src={logoSrc} width={274} height={95} alt="" />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 64, fontWeight: 800, lineHeight: 1.06, letterSpacing: -1 }}>

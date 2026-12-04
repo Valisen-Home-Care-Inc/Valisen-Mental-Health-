@@ -1,13 +1,8 @@
-import SpecialtyPage from "@/components/SpecialtyPage";
-import { getSpecialty } from "@/lib/specialties";
+import ClinicServicePage, { serviceMetadata } from "@/components/ClinicServicePage";
+import { getClinicService } from "@/lib/clinicServices";
 
-const specialty = getSpecialty("trauma-therapy-ottawa")!;
-
-export const metadata = {
-  title: specialty.title,
-  description: specialty.metaDescription,
-};
-
+const service = getClinicService("trauma-therapy-ottawa")!;
+export const metadata = serviceMetadata(service);
 export default function Page() {
-  return <SpecialtyPage specialty={specialty} />;
+  return <ClinicServicePage service={service}/>;
 }

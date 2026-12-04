@@ -36,7 +36,7 @@ export default function CTASection({
         {subtext ? (
           <p
             className={`mx-auto mt-4 max-w-[520px] text-[15px] leading-[1.6] ${
-              dark ? "text-canvas/80" : "text-ink-secondary"
+              dark ? "text-canvas" : "text-ink-secondary"
             }`}
           >
             {subtext}

@@ -1,3 +1,5 @@
+import { getAcceptingTherapists } from "@/lib/therapists";
+import type { ConsultationTherapist } from "@/lib/consultationSchedules";
 import {
   CLINIC_JANE_BOOKING_URL,
   getTherapistConsultationUrl,
@@ -11,27 +13,12 @@ export const CONSULTATION_CTA_LABEL = "Book a Free Consultation";
 export const INTAKE_NOTE =
   "Send a consultation request and our team will coordinate the next step with you. Returning clients can still book directly through Jane.";
 
-export const SPECIFIC_THERAPIST_VALUES = [
-  "ryann-simpson",
-  "wilfred-bengnwi",
-  "meryem-ibrahim",
-  "tim-kahtava",
-  "dayong-quan",
-] as const;
-
-export type SpecificTherapistSlug = (typeof SPECIFIC_THERAPIST_VALUES)[number];
+export type SpecificTherapistSlug = ConsultationTherapist;
 export type PreferredTherapistValue = "flexible" | SpecificTherapistSlug;
-
+const roster = getAcceptingTherapists();
+export const SPECIFIC_THERAPIST_VALUES = roster.map(t => t.slug as SpecificTherapistSlug);
 const PREFERRED_THERAPIST_VALUES = ["flexible", ...SPECIFIC_THERAPIST_VALUES] as const;
-
-const PREFERRED_THERAPIST_LABELS = {
-  flexible: "Flexible / No preference",
-  "ryann-simpson": "Ryann Simpson",
-  "wilfred-bengnwi": "Wilfred Bengnwi",
-  "meryem-ibrahim": "Meryem Ibrahim",
-  "tim-kahtava": "Tim Kahtava",
-  "dayong-quan": "Dayong Quan",
-} satisfies Record<PreferredTherapistValue, string>;
+const PREFERRED_THERAPIST_LABELS: Record<string, string> = { flexible: "Flexible / No preference", ...Object.fromEntries(roster.map(t => [t.slug, t.name])) };
 
 export const PREFERRED_THERAPIST_OPTIONS: Array<{
   value: PreferredTherapistValue;

@@ -9,6 +9,7 @@ type PageProps = {
   }>;
 };
 
+export const dynamicParams = false;
 export function generateStaticParams() {
   return therapists.map((therapist) => ({
     slug: therapist.slug,
@@ -37,6 +38,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: therapist.seo.description,
       url: `https://valisenmentalhealth.com/therapists/${therapist.slug}`,
       type: "profile",
+      images: [therapist.photo || "/valisen-logo.png"],
       siteName: "Valisen Mental Health",
     },
   };

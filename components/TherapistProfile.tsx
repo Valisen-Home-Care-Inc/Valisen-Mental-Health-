@@ -1,3 +1,6 @@
+import { Breadcrumbs, StructuredData } from "./ClinicArticle";
+import { clinic, registerUrls } from "@/lib/clinic";
+import { getClinicianServices } from "@/lib/clinicServices";
 import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
@@ -33,11 +36,17 @@ export default function TherapistProfile({ therapist }: { therapist: Therapist }
   return (
     <main className="bg-canvas pb-20 md:pb-0">
       <NavBar />
+      <div className="container-v pt-5"><Breadcrumbs items={[{label:"Therapists", href:"/therapists"},{label:therapist.name,href:therapist.profileUrl}]}/></div>
+      <StructuredData value={{"@context":"https://schema.org","@type":"Person",name:therapist.name,jobTitle:therapist.credentialSummary,image:clinic.url+therapist.photo,url:clinic.url+therapist.profileUrl,worksFor:{"@id":clinic.url+"/#organization"},knowsLanguage:therapist.languages}}/>
       <Hero therapist={therapist} intakeHref={intakeHref} />
       <HumanIntroduction therapist={therapist} />
       {therapist.languageSection ? <LanguageSection therapist={therapist} /> : null}
       <AreasOfSupport therapist={therapist} />
       <TherapyStyle therapist={therapist} />
+      <section className="container-v clinic-copy py-8"><h2>Registration and services</h2>
+        {therapist.registration && <p>{therapist.registration.college} registration {therapist.registration.number}. <a href={registerUrls[therapist.registration.college]}>Check the public register</a>.</p>}
+        <ul>{getClinicianServices(therapist).map(s=><li key={s.path}><a href={s.path}>{s.title}</a></li>)}</ul>
+      </section>
       <CredentialsAndLogistics therapist={therapist} intakeHref={therapist.comingSoon ? undefined : intakeHref} />
       {therapist.comingSoon ? (
         <CTASection

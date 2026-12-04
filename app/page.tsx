@@ -8,7 +8,8 @@ import {
   Search,
   ShieldCheck,
 } from "lucide-react";
-import FAQ from "@/components/FAQ";
+import { clinic, fees, insurance } from "@/lib/clinic";
+import FAQ, { homeFaqs } from "@/components/FAQ";
 import Footer from "@/components/Footer";
 import FunnelPageAnalytics from "@/components/FunnelPageAnalytics";
 import HeroSection from "@/components/HeroSection";
@@ -27,9 +28,9 @@ import {
 export const metadata: Metadata = {
   title: "Find a Therapist in Ontario | Fees & Free Consultation",
   description:
-    "Compare Valisen therapists, see the $160–$190 per 50-minute fee range upfront, and book a free 20-minute consultation.",
+    `Find a regulated virtual therapist in Ontario. Compare fees, explore eligible ${insurance.directBilling.join(", ")} direct billing and request a free ${fees.consultMinutes}-minute consultation.`,
   alternates: {
-    canonical: "https://valisenmentalhealth.com",
+    canonical: clinic.url,
   },
 };
 
@@ -40,32 +41,9 @@ const languages = getVerifiedLanguages(activeTherapists);
 const FAQ_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "How much does therapy cost?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: `${getTherapyPriceSummary(activeTherapists)}. The current fee range and duration are shown on every therapist card.`,
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is the 20-minute consultation free?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. The initial 20-minute phone consultation is free and separate from a paid therapy session.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Will my insurance reimburse therapy?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Official receipts are provided for insurance reimbursement. Coverage depends on your plan and your therapist’s professional designation.",
-      },
-    },
-  ],
+  mainEntity: homeFaqs.map(({ question, answer }) => ({
+    "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
 };
 
 export default function HomePage() {
@@ -125,7 +103,7 @@ export default function HomePage() {
                 id="team-heading"
                 className="mt-3 font-serif text-[36px] font-medium leading-[1.08] text-ink md:text-[50px]"
               >
-                A focused team, with the essentials visible.
+                Meet our therapists
               </h2>
               <p className="mt-4 text-[15px] leading-7 text-ink-secondary">
                 Compare current availability, populations, areas of practice,
@@ -137,7 +115,7 @@ export default function HomePage() {
               href="/therapists"
               className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-teal no-underline"
             >
-              Open full comparison tools
+              Find and compare therapists
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
@@ -157,26 +135,23 @@ export default function HomePage() {
               id="process-heading"
               className="mt-3 font-serif text-[36px] font-medium leading-tight text-ink md:text-[48px]"
             >
-              A clearer path from uncertainty to a conversation.
+              How to get started
             </h2>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             <ProcessCard
-              number="01"
               icon={<Search size={20} aria-hidden="true" />}
               title="Tell us what matters"
               body="Compare the team or share your therapist preference with us."
             />
             <ProcessCard
-              number="02"
               icon={<MessageCircle size={20} aria-hidden="true" />}
-              title="Choose a free consultation"
-              body="Share your availability and therapist preference so our team can coordinate the consultation."
+              title="Request a free consultation"
+              body="Send a request online any time. Our intake team confirms the appointment with you."
             />
             <ProcessCard
-              number="03"
               icon={<ClipboardCheck size={20} aria-hidden="true" />}
-              title="Decide after the conversation"
+              title="Decide whether to begin therapy"
               body="Use the consultation to ask about fit, approach, fees, and scheduling before choosing what comes next."
             />
           </div>
@@ -216,7 +191,7 @@ export default function HomePage() {
 
             <div className="rounded-[24px] border border-teal/15 bg-white p-6 shadow-[0_12px_40px_rgba(25,58,56,0.07)] md:p-8">
               <p className="text-[13px] font-semibold text-teal-dark">
-                Paid therapy sessions
+                Individual psychotherapy
               </p>
               <p className="mt-2 font-serif text-[28px] font-medium text-ink">
                 {getTherapyPriceSummary(activeTherapists)}
@@ -239,15 +214,11 @@ export default function HomePage() {
               <ul className="mt-6 space-y-3 text-[13px] leading-6 text-ink-secondary">
                 <li className="flex gap-2.5">
                   <Check size={15} className="mt-1 shrink-0 text-teal" aria-hidden="true" />
-                  The clinic-wide fee range is $160–$190 for a 50-minute
-                  session. Meryem&apos;s fee is $160 and each other therapist
-                  currently listed above is $190; confirm the selected service
-                  in Jane before booking.
+                  Individual appointments are {fees.minutes} minutes. Couples therapy is ${fees.couples}. Confirm the clinician, appointment type and fee in Jane before booking.
                 </li>
                 <li className="flex gap-2.5">
                   <Check size={15} className="mt-1 shrink-0 text-teal" aria-hidden="true" />
-                  Payment arrangements are confirmed by the therapist or clinic;
-                  this site does not claim direct insurance billing.
+                  {insurance.directBilling.join(", ")} direct billing is available for eligible clinicians, services and benefit plans.
                 </li>
                 <li className="flex gap-2.5">
                   <Check size={15} className="mt-1 shrink-0 text-teal" aria-hidden="true" />
@@ -277,7 +248,7 @@ export default function HomePage() {
               id="insurance-heading"
               className="mt-3 font-serif text-[36px] font-medium leading-tight text-ink md:text-[48px]"
             >
-              A receipt is not a promise of coverage.
+              Using your extended health benefits
             </h2>
             <p className="mt-5 max-w-[760px] text-[15px] leading-7 text-ink-secondary">
               Official receipts are provided for insurance reimbursement.
@@ -291,19 +262,34 @@ export default function HomePage() {
               href="/insurance"
               className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-teal no-underline"
             >
-              Read the reimbursement guide
+              See insurance and fees
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
 
+      <section className="bg-white py-16 md:py-24" aria-labelledby="access-heading">
+        <div className="container-v max-w-[860px]">
+          <h2 id="access-heading" className="font-serif text-4xl text-ink">Making an appointment work for you</h2>
+          <p className="mt-5 leading-7 text-ink-secondary">{clinic.privateWaitlist || !acceptingTherapists.length ? "Ask intake about current private appointment availability." : "We are accepting new private psychotherapy clients without a general clinic waitlist."} Evening and weekend options depend on your clinician’s schedule. All appointments are virtual, and our current clinicians offer therapy in {new Intl.ListFormat("en-CA", { type: "conjunction" }).format(languages)}.</p>
+          <p className="mt-4 leading-7 text-ink-secondary">You can refer yourself for private therapy and request help choosing a therapist. Healthcare professionals can use our referral portal for secure referral options, current clinician credentials and coordination.</p>
+          <p className="mt-5"><Link className="font-semibold text-teal underline" href="/referrals">Referral options for healthcare providers</Link></p>
+        </div>
+      </section>
+      <section className="bg-teal-xlight py-16 md:py-20" aria-labelledby="ohip-heading">
+        <div className="container-v max-w-[860px]">
+          <h2 id="ohip-heading" className="font-serif text-4xl text-ink">Upcoming physician psychotherapy under OHIP</h2>
+          <p className="my-5 leading-7 text-ink-secondary">Private psychotherapy with an RP or RSW has a session fee. Our planned physician-delivered service may be insured for eligible Ontario patients when medically necessary and clinically suitable. Private appointments are optional. Joining the waitlist does not guarantee coverage, acceptance or an appointment.</p>
+          <Link href="/ohip-therapy#waitlist" className="btn-outline">Join the OHIP Therapy Waitlist</Link>
+        </div>
+      </section>
       <FAQ />
 
       <section className="bg-[#123F40] py-20 text-white md:py-24">
         <div className="container-v text-center">
           <h2 className="mx-auto max-w-[760px] font-serif text-[38px] font-medium leading-tight md:text-[54px]">
-            Ready to meet a therapist—or still deciding?
+            Ready to meet a therapist?
           </h2>
           <p className="mx-auto mt-4 max-w-[620px] text-[15px] leading-7 text-white/70">
             Request a free consultation, or compare every therapist’s areas,
@@ -330,7 +316,7 @@ export default function HomePage() {
               Compare Therapists &amp; Fees
             </TrackedLink>
           </div>
-          <p className="mt-5 text-[11px] text-white/45">
+          <p className="mt-5 text-[11px] text-white/75">
             Consultation requests are coordinated and confirmed by the Valisen team.
           </p>
         </div>
@@ -367,12 +353,10 @@ function TrustFact({
 }
 
 function ProcessCard({
-  number,
   icon,
   title,
   body,
 }: {
-  number: string;
   icon: React.ReactNode;
   title: string;
   body: string;
@@ -382,9 +366,6 @@ function ProcessCard({
       <div className="flex items-center justify-between">
         <span className="grid h-10 w-10 place-items-center rounded-xl bg-teal-xlight text-teal-dark">
           {icon}
-        </span>
-        <span className="font-serif text-[28px] text-teal/25" aria-hidden="true">
-          {number}
         </span>
       </div>
       <h3 className="mt-6 text-[18px] font-semibold text-ink">{title}</h3>

@@ -1,10 +1,11 @@
+import { clinic } from "@/lib/clinic";
 import Link from "next/link";
 import CrisisNote from "./CrisisNote";
 import Logo from "./Logo";
 
 const COL_SERVICES = [
-  { href: "/services", label: "Individual therapy" },
-  { href: "/services", label: "Couples therapy" },
+  { href: "/services/individual-therapy", label: "Individual therapy" },
+  { href: "/services/couples-therapy", label: "Couples therapy" },
   { href: "/anxiety-therapy-ottawa", label: "Anxiety Therapy" },
   { href: "/depression-therapy-ottawa", label: "Depression Therapy" },
   { href: "/trauma-therapy-ottawa", label: "Trauma Therapy" },
@@ -16,6 +17,9 @@ const COL_SERVICES = [
 ];
 
 const COL_COMPANY = [
+  { href: "/ohip-therapy", label: "OHIP therapy waitlist" },
+  { href: clinic.jane, label: "Returning clients · Jane booking" },
+  { href: "/faq", label: "Frequently asked questions" },
   { href: "/referrals", label: "For Healthcare Providers" },
   { href: "/about", label: "About Valisen" },
   { href: "/therapists", label: "Our Therapists" },
@@ -47,36 +51,36 @@ export default function Footer({ tone = "default" }: { tone?: "default" | "brand
           <FooterCol heading="Legal" links={COL_LEGAL} />
 
           <div>
-            <h4 className="mb-4 text-vxs uppercase tracking-[1.2px] text-white/40">
+            <h4 className="mb-4 text-vxs uppercase tracking-[1.2px] text-white/60">
               Contact
             </h4>
             <ul className="space-y-2 text-[13px] text-white/70">
               <li>
-                <a href="tel:613-707-0333" className="no-underline hover:text-teal-light">
-                  613-707-0333
+                <a href={clinic.phoneHref} className="no-underline hover:text-teal-light">
+                  {clinic.phone}
                 </a>
               </li>
               <li>
-                <a href="mailto:info@valisenmentalhealth.com" className="no-underline hover:text-teal-light">
-                  info@valisenmentalhealth.com
+                <a href={"mailto:" + clinic.email} className="no-underline hover:text-teal-light">
+                  {clinic.email}
                 </a>
               </li>
-              <li className="text-white/40">Ottawa, Ontario</li>
+              <li className="text-white/60">Ottawa, Ontario</li>
             </ul>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 md:flex-row md:items-center">
           <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-6">
-            <span className="text-[12px] text-white/30">
+            <span className="text-[12px] text-white/60">
               &copy; 2026 Valisen Mental Health. All rights reserved.
             </span>
             <div className="flex items-center gap-4">
-              <Link href="/privacy-policy" className="text-[12px] text-white/40 hover:text-white/70 no-underline">
+              <Link href="/privacy-policy" className="text-[12px] text-white/60 hover:text-white/70 no-underline">
                 Privacy Policy
               </Link>
               <span className="text-white/20" aria-hidden="true">|</span>
-              <Link href="/terms" className="text-[12px] text-white/40 hover:text-white/70 no-underline">
+              <Link href="/terms" className="text-[12px] text-white/60 hover:text-white/70 no-underline">
                 Terms of Service
               </Link>
             </div>
@@ -97,7 +101,7 @@ function FooterCol({
 }) {
   return (
     <div>
-      <h4 className="mb-4 text-vxs uppercase tracking-[1.2px] text-white/40">{heading}</h4>
+      <h4 className="mb-4 text-vxs uppercase tracking-[1.2px] text-white/60">{heading}</h4>
       <ul className="space-y-2 text-[13px] text-white/70">
         {links.map((link) => (
           <li key={link.label}>

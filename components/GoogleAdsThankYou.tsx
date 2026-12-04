@@ -12,7 +12,6 @@ import {
   consumeWelcomeThankYou,
   type WelcomeThankYouHandoff,
 } from "@/components/paid-search/thankYouHandoff";
-import { stageGoogleAdsClickAttributionForConversion } from "@/lib/campaignAttribution";
 import {
   captureGoogleAdsJourneyFromUrl,
   clearGoogleAdsConversionReceipt,
@@ -20,7 +19,6 @@ import {
   getGoogleAdsJourneyToken,
 } from "@/lib/googleAdsJourney";
 import {
-  emitGoogleAdsConversionOnce,
   flushGoogleAdsEvents,
   hasConfirmedGoogleAdsThankYou,
   markGoogleAdsThankYouConfirmed,
@@ -71,29 +69,7 @@ export default function GoogleAdsThankYou() {
       conversionApplied = true;
       backgroundRetryEnabled = false;
       clearGoogleAdsConversionReceipt();
-      const clearStagedClickAttribution =
-        stageGoogleAdsClickAttributionForConversion();
-      let fallbackTimer: number | undefined;
-      const clearStaged = () => {
-        window.removeEventListener(
-          "valisen:google-ads-tags-initialized",
-          clearStaged,
-        );
-        if (fallbackTimer !== undefined) window.clearTimeout(fallbackTimer);
-        clearStagedClickAttribution();
-      };
-      window.addEventListener(
-        "valisen:google-ads-tags-initialized",
-        clearStaged,
-        { once: true },
-      );
-      // Slow or blocked tag requests must not leave click IDs visible forever.
-      fallbackTimer = window.setTimeout(clearStaged, 60_000);
-      if (!markGoogleAdsThankYouConfirmed(conversionId)) {
-        clearStaged();
-        return;
-      }
-      emitGoogleAdsConversionOnce();
+      markGoogleAdsThankYouConfirmed(conversionId);
       void flushGoogleAdsEvents();
     };
 

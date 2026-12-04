@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { clinic } from "@/lib/clinic";
 import Logo from "@/components/Logo";
 import styles from "./referrals.module.css";
 
@@ -22,7 +23,7 @@ export default function ReferralLayout({ children }: { children: React.ReactNode
           <Link href="/referrals#referral-therapists">Our therapists</Link>
           <Link href="/referrals/privacy-policy">Privacy Policy</Link>
           <Link href="/referrals#referral-contact">Contact our team</Link>
-          <a href="tel:613-707-0333">613-707-0333</a>
+          <a href={clinic.phoneHref}>{clinic.phone}</a>
         </nav>
         <p>Valisen is an outpatient psychotherapy service, not an emergency or crisis service.</p>
       </div>

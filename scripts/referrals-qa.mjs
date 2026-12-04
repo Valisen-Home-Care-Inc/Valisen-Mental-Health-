@@ -3,7 +3,8 @@ import fs from "node:fs/promises";
 import assert from "node:assert/strict";
 
 const base = process.env.SITE_URL || "http://127.0.0.1:3000";
-const directory = "artifacts/referrals";
+const directory = process.env.REFERRAL_QA_OUTPUT || "artifacts/referrals";
+assert.ok(["127.0.0.1", "localhost"].includes(new URL(base).hostname), "Use an isolated local QA server.");
 await fs.mkdir(directory, { recursive: true });
 const browser = await puppeteer.launch({ headless: true });
 const page = await browser.newPage();
@@ -26,7 +27,7 @@ try {
     await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Overflow at ${width}`);
     assert.equal(await page.$$eval("h1", items => items.length), 1);
-    assert.equal(await page.$$eval("[data-referral-event='therapist_profile_clicked_from_referrals']", items => items.length), 5);
+    assert.equal(await page.$$eval("[data-referral-event='therapist_profile_clicked_from_referrals']", items => items.length), 4);
     assert.equal(await page.$$eval("script[src*='googletagmanager']", items => items.length), 0);
     assert.equal(await page.$$eval("img", items => items.every(image => image.complete && image.naturalWidth > 0)), true);
     assert.equal(await page.$eval('nav[aria-label="Healthcare referrals"]', nav => nav.getBoundingClientRect().width <= innerWidth), true);
@@ -42,9 +43,8 @@ try {
   if (formEnabled) {
     await page.$eval('form[aria-label="Healthcare provider referral"]', form => form.requestSubmit());
     await page.waitForSelector("[aria-invalid='true']");
-    const sample = { providerName: "Synthetic Provider", providerRole: "Nurse", organization: "QA Clinic", providerPhone: "6135550101", providerEmail: "qa-provider@example.invalid", patientName: "Synthetic Patient", patientPhone: "6135550102" };
+    const sample = { providerName: "Synthetic Provider", providerRole: "Nurse", organization: "QA Clinic", providerPhone: "6135550101", patientName: "Synthetic Patient", patientPhone: "6135550102" };
     for (const [name, value] of Object.entries(sample)) await page.type(`#ref-${name}`, value);
-    await page.select("#ref-reason", "Anxiety");
     await page.click("#ref-consent");
     const hasVerificationWidget = Boolean(await page.$('[aria-label="Automated spam protection"]'));
     await page.$eval('form[aria-label="Healthcare provider referral"]', form => form.requestSubmit());
@@ -67,6 +67,7 @@ try {
   await page.$eval("details summary", el => el.click());
   assert.equal(await page.$eval("details", el => el.open), true);
   await new Promise(resolve => setTimeout(resolve, 1000));
+  assert.equal(analytics.length, 0, "No funnel measurement on provider forms");
   const payloads = analytics.join("\n");
   for (const forbidden of ["Synthetic Patient", "qa-provider", "6135550102", "Anxiety", "patientName", "reason"]) assert.equal(payloads.includes(forbidden), false, `PHI in analytics: ${forbidden}`);
   assert.deepEqual(errors, []);

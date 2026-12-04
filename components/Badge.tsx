@@ -7,7 +7,7 @@ const variantClasses: Record<BadgeVariant, string> = {
   language: "border-black/10 bg-white text-ink",
   session: "border-black/10 bg-canvas text-ink-secondary",
   status: "border-green-200 bg-green-50 text-green-700",
-  accent: "border-accent/20 bg-accent-light text-accent",
+  accent: "border-accent/20 bg-accent-light text-[#903e24]",
   quiet: "border-black/10 bg-white/70 text-ink-secondary",
 };
 

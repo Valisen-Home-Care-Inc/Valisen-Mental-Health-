@@ -14,22 +14,20 @@ describe("clinic weekly schedules", () => {
     expect(getAvailableTimeSlotsForDate("2026-09-21", ["tim-kahtava"]).map((s) => s.time)).toEqual(["6:30 PM", "6:50 PM", "7:10 PM"]);
     expect(getAvailableTimeSlotsForDate("2026-09-20", ["meryem-ibrahim"])).toHaveLength(33);
     expect(getAvailableTimeSlotsForDate("2026-09-20", ["dayong-quan"])).toEqual([]);
-    expect(getAvailableTimeSlotsForDate("2026-09-18", ["wilfred-bengnwi"])).toHaveLength(12);
-    expect(getAvailableTimeSlotsForDate("2026-09-17", ["wilfred-bengnwi"])).toHaveLength(9);
     const calendar = getConsultationCalendarMonth(2026, 8, new Date(2026, 8, 14), ["meryem-ibrahim"]);
     expect(calendar.find((day) => day.date === "2026-09-20")?.selectable).toBe(true);
     expect(calendar.find((day) => day.date === "2026-09-21")?.selectable).toBe(false);
-    expect(eligibleConsultationTherapists("2026-09-21", "6:00 PM", consultationPoolForConcept("couples")!)).toEqual(["ryann-simpson", "wilfred-bengnwi"]);
+    expect(eligibleConsultationTherapists("2026-09-21", "6:00 PM", consultationPoolForConcept("couples")!)).toEqual(["ryann-simpson"]);
     expect(eligibleConsultationTherapists("2026-09-17", "6:00 PM", consultationPoolForConcept("ocd")!)).toEqual(["ryann-simpson"]);
     expect(therapistShifts("ryann-simpson", 5)).toEqual([]);
   });
   it("features Ryann for equal fits and the confirmed couples/OCD leads, while preserving language qualifications", () => {
     for (const slug of ["anxiety", "social-anxiety", "online-therapy", "free-consultation", "adhd", "perfectionism", "couples", "ocd"]) expect(conceptTherapists(getPaidSearchConcept(slug)!)[0].slug).toBe("ryann-simpson");
-    expect(consultationPoolForConcept("couples")).toEqual(["ryann-simpson", "wilfred-bengnwi"]);
+    expect(consultationPoolForConcept("couples")).toEqual(["ryann-simpson"]);
     expect(consultationPoolForConcept("mandarin")).toEqual(["dayong-quan"]);
     expect(consultationPoolForConcept("arabic")).toEqual(["meryem-ibrahim"]);
     expect(consultationPoolForConcept("cbt")).not.toContain("ryann-simpson");
-    expect(consultationPoolForConcept("ocd")).toEqual(["ryann-simpson", "meryem-ibrahim", "wilfred-bengnwi", "dayong-quan"]);
+    expect(consultationPoolForConcept("ocd")).toEqual(["ryann-simpson"]);
     expect(consultationPoolForConcept("invalid")).toBeNull();
   });
 });

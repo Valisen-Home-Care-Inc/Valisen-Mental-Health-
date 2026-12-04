@@ -9,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import DirectoryFilters, { matchesPreferences, type Preferences } from "./DirectoryFilters";
 import TrackedLink from "@/components/TrackedLink";
 import { trackFunnelEvent } from "@/lib/analytics";
 import { getConsultationRequestUrl } from "@/lib/intake";
@@ -29,23 +30,16 @@ const activeTherapists = getActiveTherapists();
 
 export default function TherapistDirectoryExperience() {
   const [concern, setConcern] = useState<FinderConcernId>("unsure");
+  const [preferences, setPreferences] = useState<Preferences>({});
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
   const [comparisonOpen, setComparisonOpen] = useState(false);
   const [activeCardSlug, setActiveCardSlug] = useState<string | null>(null);
 
   const orderedTherapists = useMemo(() => {
-    const matching = activeTherapists.filter((therapist) =>
-      therapistMatchesConcern(therapist, concern),
-    );
-    const others = activeTherapists.filter(
-      (therapist) => !therapistMatchesConcern(therapist, concern),
-    );
-    return [...matching, ...others];
-  }, [concern]);
+    return activeTherapists.filter(person => therapistMatchesConcern(person, concern) && matchesPreferences(person, preferences));
+  }, [concern, preferences]);
 
-  const matchingCount = activeTherapists.filter((therapist) =>
-    therapistMatchesConcern(therapist, concern),
-  ).length;
+
 
   const comparison = compareSlugs.flatMap((slug) => {
     const therapist = activeTherapists.find((item) => item.slug === slug);
@@ -76,7 +70,7 @@ export default function TherapistDirectoryExperience() {
     );
     cards.forEach((card) => observer.observe(card));
     return () => observer.disconnect();
-  }, []);
+  }, [orderedTherapists]);
 
   function chooseConcern(id: FinderConcernId) {
     setConcern(id);
@@ -118,7 +112,7 @@ export default function TherapistDirectoryExperience() {
     );
   }
 
-  const activeCard = activeTherapists.find(
+  const activeCard = orderedTherapists.find(
     (therapist) => therapist.slug === activeCardSlug,
   );
   const mobileAction = getDirectoryMobileAction(activeCard);
@@ -139,11 +133,10 @@ export default function TherapistDirectoryExperience() {
               id="concern-heading"
               className="mt-3 font-serif text-[34px] font-medium leading-tight text-ink md:text-[44px]"
             >
-              Reorder the team around your needs.
+              Find clinicians for the support you want.
             </h2>
             <p className="mt-4 text-[15px] leading-7 text-ink-secondary">
-              This simply brings relevant experience forward. It does not
-              diagnose you, hide other therapists, or claim clinical certainty.
+              Choose a concern or browse all options.
             </p>
           </div>
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -166,6 +159,8 @@ export default function TherapistDirectoryExperience() {
               </button>
             ))}
           </div>
+          <DirectoryFilters people={activeTherapists} selected={preferences} onChange={setPreferences}/>
+          <button type="button" className="min-h-11 underline" onClick={()=>{setPreferences({});setConcern("unsure");}}>Clear filters</button>
         </div>
       </section>
 
@@ -186,11 +181,7 @@ export default function TherapistDirectoryExperience() {
               >
                 Price, availability, and fit—before a profile click.
               </h2>
-              <p className="mt-4 text-[14px] leading-7 text-ink-secondary">
-                {concern === "unsure"
-                  ? "All current therapists are shown."
-                  : `${matchingCount} therapist${matchingCount === 1 ? "" : "s"} with relevant listed experience appear first. The rest of the team remains available below.`}
-              </p>
+              <p role="status" className="mt-4">{orderedTherapists.length} {orderedTherapists.length === 1 ? "clinician matches" : "clinicians match"} your filters.</p>
             </div>
             {compareSlugs.length > 0 ? (
               <button
@@ -206,23 +197,11 @@ export default function TherapistDirectoryExperience() {
           </div>
 
           <div className="mt-10 grid gap-6 xl:grid-cols-2">
-            {orderedTherapists.map((therapist, index) => {
-              const relevant = therapistMatchesConcern(therapist, concern);
-              const firstNonMatch =
-                concern !== "unsure" &&
-                !relevant &&
-                (index === 0 ||
-                  therapistMatchesConcern(orderedTherapists[index - 1], concern));
-              return (
-                <div key={therapist.slug}>
-                  {firstNonMatch ? (
-                    <p className="mb-4 mt-4 border-t border-hairline pt-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink-hint md:col-span-2">
-                      Other therapists you can still consider
-                    </p>
-                  ) : null}
-                  <DirectoryCard
+            {orderedTherapists.length === 0 && <p>Try clearing a filter or <a className="underline" href="/consultation">ask intake to help you choose</a>.</p>}
+            {orderedTherapists.map(therapist => (
+                  <DirectoryCard key={therapist.slug}
                     therapist={therapist}
-                    relevant={relevant}
+                    relevant={concern !== "unsure"}
                     compareSelected={compareSlugs.includes(therapist.slug)}
                     compareDisabled={
                       compareSlugs.length >= 3 &&
@@ -230,9 +209,7 @@ export default function TherapistDirectoryExperience() {
                     }
                     onToggleCompare={() => toggleCompare(therapist.slug)}
                   />
-                </div>
-              );
-            })}
+            ))}
           </div>
 
           {compareSlugs.length > 0 ? (

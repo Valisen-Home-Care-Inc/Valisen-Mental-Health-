@@ -1,14 +1,12 @@
+import { clinicMetadata } from "@/components/ClinicArticle";
+import { clinic } from "@/lib/clinic";
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import BookingNote from "@/components/BookingNote";
 import { MATCHING_CTA_LABEL, MATCHING_FORM_URL } from "@/lib/intake";
 
-export const metadata = {
-  title: "About - Valisen Mental Health",
-  description:
-    "Valisen Mental Health is an Ottawa therapy clinic offering virtual sessions with Registered Psychotherapists and Registered Social Workers.",
-};
+export const metadata = clinicMetadata("/about", "About Valisen Mental Health", "Meet the Ottawa-based team coordinating virtual psychotherapy, clinical supervision and provider referrals for people across Ontario.");
 
 const VALUES = [
   {
@@ -144,6 +142,11 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="container-v clinic-copy max-w-4xl py-10"><h2>Clinical coordination and editorial policy</h2>
+        <p>Valisen coordinates virtual care from Ottawa across Ontario. Our team handles private intake and provider referrals, and Tim Kahtava provides clinical supervision. Clinicians are responsible for assessing fit, discussing treatment options and obtaining informed consent before care begins.</p>
+        <p>Valisen prepares service descriptions using the clinician roster and public clinical or regulatory sources. We identify a clinical reviewer when a clinician has approved the specific content. Send corrections or questions about published information to <a href={"mailto:" + clinic.email}>{clinic.email}</a>. Keep clinical details out of ordinary email.</p>
+        <p><Link href="/referrals">Provider resources</Link> · <Link href="/ohip-therapy">Upcoming physician psychotherapy</Link>{clinic.psychologyTodayUrl ? <> · <a href={clinic.psychologyTodayUrl}>Psychology Today profile</a></> : null}</p>
+      </section>
       <Footer />
     </main>
   );

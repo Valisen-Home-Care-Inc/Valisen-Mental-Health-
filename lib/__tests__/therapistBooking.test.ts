@@ -19,20 +19,12 @@ const EXPECTED_DESTINATIONS = [
     janeStaffId: "8",
   },
   {
-    slug: "wilfred-bengnwi",
-    name: "Wilfred Bengnwi",
-    url: "https://valisenmentalhealth.janeapp.com/#/staff_member/6",
-    profileUrl: "/therapists/wilfred-bengnwi",
-    usesClinicFallback: false,
-    janeStaffId: "6",
-  },
-  {
     slug: "meryem-ibrahim",
     name: "Meryem Ibrahim",
-    url: "https://valisenmentalhealth.janeapp.com/#/staff_member/9",
+    url: "https://valisenmentalhealth.janeapp.com/",
     profileUrl: "/therapists/meryem-ibrahim",
-    usesClinicFallback: false,
-    janeStaffId: "9",
+    usesClinicFallback: true,
+    janeStaffId: undefined,
   },
   {
     slug: "tim-kahtava",
@@ -53,10 +45,9 @@ const EXPECTED_DESTINATIONS = [
 ] as const;
 
 describe("central therapist booking configuration", () => {
-  it("keeps Meryem third in the active public roster", () => {
+  it("keeps Meryem second in the active public roster", () => {
     expect(therapists.map(({ slug }) => slug)).toEqual([
       "ryann-simpson",
-      "wilfred-bengnwi",
       "meryem-ibrahim",
       "tim-kahtava",
       "dayong-quan",
@@ -94,7 +85,7 @@ describe("central therapist booking configuration", () => {
     }
   });
 
-  it("uses a therapist-specific Jane staff link for every therapist", () => {
+  it("uses a therapist-specific Jane staff link for clinicians present in public Jane booking", () => {
     expect(CLINIC_JANE_BOOKING_URL).toBe(
       "https://valisenmentalhealth.janeapp.com/",
     );
@@ -107,8 +98,6 @@ describe("central therapist booking configuration", () => {
 
     for (const slug of [
       "ryann-simpson",
-      "wilfred-bengnwi",
-      "meryem-ibrahim",
       "tim-kahtava",
       "dayong-quan",
     ]) {

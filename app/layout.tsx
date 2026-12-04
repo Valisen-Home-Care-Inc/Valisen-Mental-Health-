@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import localFont from "next/font/local";
+import { clinic } from "@/lib/clinic";
 import GoogleAdsJourneyBoundary from "@/components/GoogleAdsJourneyBoundary";
 import { GOOGLE_ADS_HOMEPAGE_ENTRY_BOOTSTRAP } from "@/lib/googleAdsHomepageEntry";
 import SiteAnalyticsBoundary from "@/components/SiteAnalyticsBoundary";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
+const playfair = localFont({src:"./fonts/playfair.woff2",weight:"400 900",variable:"--font-serif",display:"swap"});
+const inter = localFont({src:"./fonts/inter.woff2",weight:"100 900",variable:"--font-sans",display:"swap"});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://valisenmentalhealth.com"),
@@ -59,17 +51,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_CA",
-    url: "https://valisenmentalhealth.com",
     siteName: "Valisen Mental Health",
     title: "Valisen Mental Health — Ottawa Therapy Clinic",
     description:
       "Book with a Registered Psychotherapist in Ottawa. Virtual therapy across Ontario.",
     images: [
       {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Valisen Mental Health — Ottawa Therapy Clinic",
+        url: "/valisen-logo.png",
+        alt: "Valisen Mental Health",
       },
     ],
   },
@@ -78,10 +67,7 @@ export const metadata: Metadata = {
     title: "Valisen Mental Health — Ottawa Therapy Clinic",
     description:
       "Book with a Registered Psychotherapist in Ottawa. Virtual therapy across Ontario.",
-    images: ["/og-image.jpg"],
-  },
-  alternates: {
-    canonical: "https://valisenmentalhealth.com",
+    images: ["/valisen-logo.png"],
   },
 };
 
@@ -89,7 +75,7 @@ const SCHEMA = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": "MedicalOrganization",
       "@id": "https://valisenmentalhealth.com/#organization",
       name: "Valisen Mental Health",
       url: "https://valisenmentalhealth.com",
@@ -98,13 +84,11 @@ const SCHEMA = {
         "@id": "https://valisenmentalhealth.com/#logo",
         url: "https://valisenmentalhealth.com/valisen-logo.png",
         contentUrl: "https://valisenmentalhealth.com/valisen-logo.png",
-        width: 512,
-        height: 512,
         caption: "Valisen Mental Health",
       },
       image: "https://valisenmentalhealth.com/valisen-logo.png",
-      telephone: "613-707-0333",
-      email: "info@valisenmentalhealth.com",
+      telephone: clinic.phone,
+      email: clinic.email,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Ottawa",
@@ -126,7 +110,6 @@ const SCHEMA = {
       ],
       description:
         "Valisen Mental Health is an Ottawa therapy clinic offering virtual sessions with Registered Psychotherapists and Registered Social Workers across Ontario.",
-      priceRange: "$$",
     },
   ],
 };

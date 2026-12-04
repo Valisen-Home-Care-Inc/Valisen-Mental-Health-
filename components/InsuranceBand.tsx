@@ -1,20 +1,14 @@
-const PROVIDERS = ["Manulife", "Sun Life", "Canada Life", "Green Shield", "Equitable"];
+import Link from "next/link";
+import { insurance } from "@/lib/clinic";
 
-export default function InsuranceBand({
-  label = "MAY BE COVERED BY MANY EXTENDED HEALTH PLANS",
-}: {
-  label?: string;
-}) {
+export default function InsuranceBand({ label = "Insurance and reimbursement" }: { label?: string }) {
   return (
-    <div className="border-y-[0.5px] border-hairline-light bg-canvas">
-      <div className="container-v flex flex-col items-start justify-between gap-5 py-9 md:flex-row md:items-center">
-        <span className="text-vxs uppercase tracking-[1.5px] text-ink-secondary">{label}</span>
-        <div className="flex flex-wrap gap-x-7 gap-y-2 text-[13px] font-medium tracking-[0.08em] text-ink-secondary">
-          {PROVIDERS.map((provider) => (
-            <span key={provider}>{provider}</span>
-          ))}
-        </div>
+    <aside aria-label="Insurance and reimbursement" className="border-y border-hairline-light bg-canvas">
+      <div className="container-v py-9">
+        <h2 className="font-semibold text-teal-dark">{label}</h2>
+        <p className="mt-2 text-sm leading-6 text-ink-secondary">Direct billing is available for eligible {insurance.directBilling.join(", ")} services and plans. Other plans may reimburse eligible visits when you submit your receipt.</p>
+        <Link href="/insurance" className="mt-2 inline-block text-sm font-semibold text-teal underline">Check fees and insurance eligibility</Link>
       </div>
-    </div>
+    </aside>
   );
 }

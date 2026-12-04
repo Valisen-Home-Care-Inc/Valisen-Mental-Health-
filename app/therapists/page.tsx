@@ -24,7 +24,7 @@ import {
 export const metadata: Metadata = {
   title: "Compare Ontario Therapists, Availability & Fees",
   description:
-    "Compare Valisen therapists by areas of practice, language, approach, availability, and the current fee range. Book a free 20-minute consultation through the selected therapist’s Jane page.",
+    "Compare Valisen therapists by areas of practice, language, approach, availability, and the current fee range. Book a free 20-minute consultation with a selected clinician or with help from intake.",
   alternates: {
     canonical: "https://valisenmentalhealth.com/therapists",
   },

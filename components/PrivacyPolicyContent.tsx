@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const EFFECTIVE_DATE = "July 26, 2026";
-const LAST_UPDATED = "August 23, 2026";
+const LAST_UPDATED = "December 4, 2026";
 
 export default function PrivacyPolicyContent({ homeHref = "/" }: { homeHref?: string }) {
   return (
@@ -17,13 +17,16 @@ export default function PrivacyPolicyContent({ homeHref = "/" }: { homeHref?: st
 
           <div className="prose-valisen mt-10 space-y-10 text-[15px] leading-[1.75] text-ink-secondary">
 
+            <Section title="Upcoming physician psychotherapy waitlist">
+              <p>If you choose to join, Valisen uses your name, selected contact detail, location and answers about your health card and referring provider to coordinate the upcoming service. The clinic stores your consent and its date in a restricted intake queue. Authorized coordinators use that queue to contact you and track follow-up. Call 613-707-0333 to correct your details or withdraw. Keep health card numbers and medical records out of the form.</p>
+            </Section>
             <Section title="1. Who We Are">
               <p>
                 Valisen Mental Health (&ldquo;Valisen&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;,
                 or &ldquo;us&rdquo;) is a therapy clinic based in Ottawa, Ontario, Canada,
                 operating at{" "}
                 <Link href={homeHref} className="text-teal hover:underline">
-                  valisenmentalhealth.ca
+                  valisenmentalhealth.com
                 </Link>
                 . Our Registered Psychotherapists and Registered Social Workers provide virtual therapy services directly to clients across Ontario.
               </p>
@@ -273,9 +276,9 @@ export default function PrivacyPolicyContent({ homeHref = "/" }: { homeHref?: st
             </Section>
 
             <Section title="Healthcare Provider Referrals">
-              <p>With patient authorization, referring professionals may submit provider and patient contact information, a general referral reason, language and therapist preferences, and brief coordination notes. Valisen uses these details to review the referral, contact the patient and coordinate care. A versioned authorization statement and submission time are recorded.</p>
-              <p>New provider referrals are delivered by email to info@valisenmentalhealth.com for authorized clinic staff to review and coordinate patient contact. They are not saved in the website CRM or referral database, or sent to advertising services, analytics or marketing reporting exports. Email providers process and retain the referral email as part of delivering and maintaining the clinic mailbox. We also send the referring provider a separate acknowledgement containing a reference number and general next steps, without patient details. Please do not submit health card numbers or detailed clinical records through this form. Referral submission does not authorize clinical updates to the referring provider; any such disclosure requires separate authorization where applicable.</p>
-              <p>Provider referral records follow the administrative intake retention policy described above. Contact our Privacy Officer with access, correction or consent questions. The referral page records only non-sensitive interaction events, such as opening the page or completing submission; form contents are excluded.</p>
+              <p>With patient authorization, referring professionals may submit provider identification and contact information, the patient’s name and preferred contact method, and language and clinician preferences. Valisen uses these details to coordinate care. We retain the authorization statement, version and submission time.</p>
+              <p>New online referrals are stored in a restricted clinic database. Authorized referral staff review them there. An administrative alert contains no patient or provider details. A referring professional receives a reference on screen. Please share clinical records only through a secure clinical channel confirmed with our team. Updates to the referring provider require separate authorization.</p>
+              <p>Provider referral records follow the administrative intake retention policy described above. Contact our Privacy Officer with access, correction or consent questions.</p>
             </Section>
 
             <Section title="9. Cookies and Website Analytics">

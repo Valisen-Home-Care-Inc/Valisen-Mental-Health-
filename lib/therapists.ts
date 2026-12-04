@@ -1,16 +1,17 @@
+import { clinic, fees } from "@/lib/clinic";
 import type { Dimension } from "@/lib/quiz";
 
 export const CLINIC_JANE_BOOKING_URL =
-  "https://valisenmentalhealth.janeapp.com/";
+  clinic.jane;
 /** Clinic-wide range, including the planned lower-priced therapist. */
-export const THERAPY_SESSION_PRICE_MINIMUM = 160;
-export const THERAPY_SESSION_PRICE_MAXIMUM = 190;
+export const THERAPY_SESSION_PRICE_MINIMUM = fees.qualifying;
+export const THERAPY_SESSION_PRICE_MAXIMUM = fees.individual;
 /** Standard fee for active therapists other than Meryem Ibrahim. */
-export const CURRENT_THERAPIST_SESSION_PRICE = 190;
-export const MERYEM_IBRAHIM_SESSION_PRICE = 160;
-export const THERAPY_SESSION_DURATION_MINUTES = 50;
+export const CURRENT_THERAPIST_SESSION_PRICE = fees.individual;
+export const MERYEM_IBRAHIM_SESSION_PRICE = fees.qualifying;
+export const THERAPY_SESSION_DURATION_MINUTES = fees.minutes;
 export const CONSULTATION_PRICE = 0;
-export const CONSULTATION_DURATION_MINUTES = 20;
+export const CONSULTATION_DURATION_MINUTES = fees.consultMinutes;
 export const THERAPY_PRICE_RANGE = `$${THERAPY_SESSION_PRICE_MINIMUM}–$${THERAPY_SESSION_PRICE_MAXIMUM} per ${THERAPY_SESSION_DURATION_MINUTES} minutes`;
 export const SESSION_RATE = `$${CURRENT_THERAPIST_SESSION_PRICE} per ${THERAPY_SESSION_DURATION_MINUTES} minutes`;
 export const MERYEM_IBRAHIM_SESSION_RATE = `$${MERYEM_IBRAHIM_SESSION_PRICE} per ${THERAPY_SESSION_DURATION_MINUTES} minutes`;
@@ -79,6 +80,11 @@ export type Therapist = {
   consultationBookingUrl: string;
   usesClinicBookingFallback: boolean;
   janeStaffId?: string;
+  /** Confirmed private therapy hours. Null means ask intake. */
+  eveningAvailability?: boolean;
+  weekendAvailability?: boolean;
+  referralEligible?: boolean;
+  sunLifeEligible?: boolean;
   consultationPrice: number;
   consultationDurationMinutes: number;
   consultationFormat: "Phone";
@@ -141,28 +147,28 @@ function standardLogistics(
     { label: "Session Fee", value: sessionRate },
     {
       label: "Free Consultation",
-      value: "Book directly through Jane or call Valisen if you need help choosing a therapist",
+      value: "Request a consultation online or call Valisen for help choosing a therapist",
     },
     { label: "Session Format", value: sessionFormat },
     { label: "Session Length", value: "50 minutes" },
     { label: "Availability", value: "Accepting new clients" },
     { label: "Receipts", value: "Receipts provided for insurance reimbursement where applicable" },
-    { label: "Next Step", value: "Use the button below to book through Jane." },
+    { label: "Next Step", value: "Use the consultation request below. Returning clients can use Jane." },
     { label: "Province Eligibility", value: provinceEligibility },
   ];
 }
 
 const THERAPIST_DISPLAY_ORDER = [
   "ryann-simpson",
-  "wilfred-bengnwi",
   "meryem-ibrahim",
   "tim-kahtava",
   "dayong-quan",
 ];
 
-export const therapists: Therapist[] = [
+const roster: Therapist[] = [
   {
     slug: "dayong-quan",
+    referralEligible: true,
     name: "Dayong Quan",
     registration: { college: "CRPO", number: "13374" },
     credentials: "Registered Psychotherapist, MACP",
@@ -305,7 +311,7 @@ export const therapists: Therapist[] = [
     seo: {
       title: "Dayong Quan | Mandarin-Speaking Therapist in Ontario",
       description:
-        "Dayong Quan offers therapy in English and Mandarin for anxiety, stress, depression, addiction-related concerns, mindfulness, cultural adjustment, and life transitions. Sessions are $190 per 50 minutes.",
+        "Dayong Quan offers therapy in English and Mandarin for anxiety, stress, depression, addiction-related concerns, mindfulness, cultural adjustment, and life transitions.",
       keywords: [
         "Mandarin-speaking therapist Ontario",
         "Chinese therapist Ontario",
@@ -316,148 +322,8 @@ export const therapists: Therapist[] = [
     },
   },
   {
-    slug: "wilfred-bengnwi",
-    name: "Wilfred Bengnwi",
-    registration: { college: "CRPO", number: "14462" },
-    photo: "/wilfred-bengnwi.png",
-    credentials: "RP, M.A., PhD",
-    credentialSummary: "Registered Psychotherapist",
-    initials: "WB",
-    availability: "Accepting new clients",
-    acceptingNewClients: true,
-    profileUrl: "/therapists/wilfred-bengnwi",
-    consultationBookingUrl:
-      "https://valisenmentalhealth.janeapp.com/#/staff_member/6",
-    usesClinicBookingFallback: false,
-    janeStaffId: "6",
-    consultationPrice: CONSULTATION_PRICE,
-    consultationDurationMinutes: CONSULTATION_DURATION_MINUTES,
-    consultationFormat: "Phone",
-    therapySessionPriceMinimum: CURRENT_THERAPIST_SESSION_PRICE,
-    therapySessionPriceMaximum: CURRENT_THERAPIST_SESSION_PRICE,
-    therapySessionDurationMinutes: THERAPY_SESSION_DURATION_MINUTES,
-    formats: ["Virtual"],
-    jurisdictions: ["Ontario"],
-    populationsServed: ["Individuals", "Couples", "Families"],
-    approachStyles: ["Practical / structured", "Reflective / exploratory"],
-    matching: {
-      gender: "man",
-      concernTags: [
-        "couples-therapy",
-        "relationship-challenges",
-        "trauma",
-        "anxiety",
-        "addiction",
-      ],
-      dimensions: ["relationships", "worry"],
-      populations: ["adults-18-plus", "couples"],
-      lastVerifiedAt: "2026-07-16",
-    },
-    rate: SESSION_RATE,
-    primaryConcerns: "Couples, Relationship Repair, Trauma, and Attachment Injuries",
-    headline:
-      "Couples, Relationship Repair, Trauma-Informed Therapy, and Attachment-Based Support",
-    cardStatement:
-      "Wilfred works with individuals, couples, and families navigating relationship distress, attachment injuries, emotional infidelity, trauma, addiction-related concerns, and major life transitions.",
-    specialties: [
-      "Couples therapy",
-      "Relationship challenges",
-      "Emotional infidelity recovery",
-      "Attachment injuries",
-      "Trauma",
-      "Anxiety",
-      "Youth and adult mental health",
-      "Addiction and substance use",
-    ],
-    languages: ["English", "French"],
-    sessionTypes: ["Virtual therapy", "Ontario"],
-    featuredHero: {
-      badge: "Couples and relationship therapy",
-      headline: "Therapy for Couples, Relationship Repair, and Trauma",
-      description:
-        "Support for couples and individuals navigating relationship distress, emotional infidelity, attachment injuries, trauma, and major life transitions.",
-      ctaLabel: "View Wilfred's profile",
-    },
-    intro: [
-      "Relationship difficulties can affect every part of life, especially when trust, communication, emotional safety, or past injuries remain unresolved.",
-      "Wilfred works with individuals and couples seeking support with relational repair, trauma, emotional regulation, and attachment-based concerns.",
-      "His background includes clinical leadership, supervision, addiction and mental health recovery, and therapy with individuals, couples, families, and groups.",
-    ],
-    areasOfSupport: [
-      {
-        title: "Couples Therapy",
-        description:
-          "Support for couples working through communication breakdowns, recurring conflict, trust concerns, and disconnection.",
-      },
-      {
-        title: "Relationship Challenges",
-        description:
-          "Therapy for relational patterns, emotional distance, repair conversations, and healthier ways of relating.",
-      },
-      {
-        title: "Emotional Infidelity Recovery",
-        description:
-          "Structured support for couples and individuals working through betrayal, secrecy, repair, and rebuilding trust.",
-      },
-      {
-        title: "Attachment Injuries",
-        description:
-          "Support for unresolved emotional wounds that affect closeness, safety, communication, and conflict.",
-      },
-      {
-        title: "Trauma",
-        description:
-          "Trauma-informed therapy for painful experiences, emotional regulation, and the relational impact of past injuries.",
-      },
-      {
-        title: "Youth and Adult Mental Health",
-        description:
-          "Support for anxiety, emotional distress, family stress, crisis concerns, and major life transitions.",
-      },
-      {
-        title: "Addiction and Substance Use",
-        description:
-          "Therapy informed by experience in addiction and mental health recovery settings.",
-      },
-      {
-        title: "Family Therapy",
-        description:
-          "Support for family communication, repair, boundaries, and shared stressors.",
-      },
-    ],
-    therapyStyle: {
-      summary: "Relational, structured, attachment-informed, and repair-focused.",
-      paragraphs: [
-        "Wilfred's approach is relational, structured, and attachment-informed. He focuses on helping clients understand emotional patterns, repair trust, strengthen communication, and build healthier ways of relating.",
-        "His work often helps clients slow down conflict cycles, identify what is happening underneath the surface, and create more workable conversations.",
-      ],
-      tags: ["Attachment-informed", "Trauma-informed", "Couples therapy", "Family therapy"],
-    },
-    credentialsList: [
-      { label: "Registration", value: "Registered Psychotherapist" },
-      { label: "Practice Status", value: "Qualified Independent Practitioner" },
-      { label: "Clinical Experience", value: "5+ years of clinical experience; 4+ years specializing in couples therapy" },
-      { label: "Leadership Experience", value: "Former Assistant Clinical Director and former Clinical Director in mental health and addiction recovery settings" },
-      { label: "Degree", value: "Master of Arts in Spiritual Care and Psychotherapy, Wilfrid Laurier University" },
-      { label: "Doctoral Degree", value: "PhD in Public Administration" },
-      { label: "Undergraduate Degree", value: "Bachelor of Science Honours in Molecular Medicine" },
-    ],
-    logistics: standardLogistics(),
-    seo: {
-      title: "Wilfred Bengnwi | Couples Therapist and Registered Psychotherapist",
-      description:
-        "Wilfred Bengnwi, RP, M.A., PhD, provides therapy for couples, relationship repair, emotional infidelity recovery, trauma, attachment injuries, youth and adult mental health. Sessions are $190 per 50 minutes.",
-      keywords: [
-        "couples therapist Ontario",
-        "relationship therapist Ontario",
-        "emotional infidelity recovery therapy",
-        "attachment injuries therapy",
-        "registered psychotherapist Ontario",
-      ],
-    },
-  },
-  {
     slug: "meryem-ibrahim",
+    referralEligible: true,
     name: "Meryem Ibrahim",
     registration: { college: "CRPO", number: "21069" },
     credentials: "Registered Psychotherapist (Qualifying)",
@@ -468,10 +334,8 @@ export const therapists: Therapist[] = [
     availability: "Accepting new clients",
     acceptingNewClients: true,
     profileUrl: "/therapists/meryem-ibrahim",
-    consultationBookingUrl:
-      "https://valisenmentalhealth.janeapp.com/#/staff_member/9",
-    usesClinicBookingFallback: false,
-    janeStaffId: "9",
+    consultationBookingUrl: CLINIC_JANE_BOOKING_URL,
+    usesClinicBookingFallback: true,
     consultationPrice: CONSULTATION_PRICE,
     consultationDurationMinutes: CONSULTATION_DURATION_MINUTES,
     consultationFormat: "Phone",
@@ -487,6 +351,7 @@ export const therapists: Therapist[] = [
       concernTags: [
         "anxiety",
         "depression",
+        "couples-therapy",
         "trauma",
         "stress-burnout",
         "grief",
@@ -495,7 +360,7 @@ export const therapists: Therapist[] = [
         "cultural-adjustment",
       ],
       dimensions: ["worry", "mood", "stress", "relationships"],
-      populations: ["adults-18-plus"],
+      populations: ["adults-18-plus", "couples"],
       lastVerifiedAt: "2026-07-29",
     },
     rate: MERYEM_IBRAHIM_SESSION_RATE,
@@ -613,7 +478,7 @@ export const therapists: Therapist[] = [
       title:
         "Meryem Ibrahim | Arabic-Speaking RP (Qualifying) in Ontario",
       description:
-        "Meryem Ibrahim is a Registered Psychotherapist (Qualifying) offering therapy in English and Arabic for anxiety, depression, trauma, stress, grief, relationship challenges, and life transitions. Sessions are $160 per 50 minutes.",
+        "Meryem Ibrahim is a Registered Psychotherapist (Qualifying) offering therapy in English and Arabic for anxiety, depression, trauma, stress, grief, relationship challenges, and life transitions.",
       keywords: [
         "Arabic-speaking therapist Ontario",
         "Arabic therapy Ontario",
@@ -626,6 +491,7 @@ export const therapists: Therapist[] = [
   },
   {
     slug: "tim-kahtava",
+    referralEligible: true,
     name: "Tim Kahtava",
     registration: { college: "CRPO", number: "005895" },
     credentials: "Registered Psychotherapist",
@@ -669,7 +535,7 @@ export const therapists: Therapist[] = [
     rate: SESSION_RATE,
     primaryConcerns: "Anxiety, Depression, Trauma, Couples, and Family Support",
     headline:
-      "Experienced Therapy for Individuals, Couples, and Families Using Practical CBT, DBT, EMDR, and Solution-Focused Strategies",
+      "Experienced Therapy for Individuals, Couples, and Families Using Practical CBT, DBT, EMDR-informed strategies, and Solution-Focused Strategies",
     cardStatement:
       "Tim is a Registered Psychotherapist with over 20 years of experience supporting individuals, couples, and families. His approach is practical, collaborative, and focused on helping clients build emotional resilience and workable coping strategies.",
     specialties: [
@@ -741,36 +607,38 @@ export const therapists: Therapist[] = [
     therapyStyle: {
       summary: "Approachable, practical, collaborative, and skills-focused.",
       paragraphs: [
-        "Tim's style is approachable, practical, and collaborative. He draws from CBT, DBT, EMDR, and solution-focused approaches to help clients develop strategies they can use beyond the therapy room.",
+        "Tim's style is approachable, practical, and collaborative. He draws from CBT, DBT, EMDR-informed strategies, and solution-focused approaches to help clients develop strategies they can use beyond the therapy room.",
         "Sessions are goal-aware without feeling rigid, with attention to both immediate coping and longer-term change.",
       ],
-      tags: ["CBT", "DBT", "EMDR", "Solution-focused therapy"],
+      tags: ["CBT", "DBT", "EMDR-informed", "Solution-focused therapy"],
     },
     credentialsList: [
       { label: "Registration", value: "Registered Psychotherapist in Ontario" },
+      { label: "Clinical role", value: "Clinical supervisor" },
       { label: "Experience", value: "20+ years supporting individuals, couples, and families" },
       { label: "Clinical Background", value: "Private psychotherapy experience from 2020 to present" },
       { label: "Prior Role", value: "Former director and therapist with Northshore Counselling Centre, 1997 to 2020" },
       { label: "Training", value: "CBT Practitioner course certificate, 2023" },
-      { label: "Approaches", value: "CBT, DBT, EMDR, and solution-focused therapy" },
+      { label: "Approaches", value: "CBT, DBT, EMDR-informed strategies, and solution-focused therapy" },
       { label: "Education", value: "Master of Divinity; BA in Psychology" },
     ],
     logistics: standardLogistics(),
     seo: {
       title: "Tim Kahtava | Registered Psychotherapist in Ontario",
       description:
-        "Tim Kahtava is a Registered Psychotherapist in Ontario with over 20 years of experience supporting individuals, couples, and families through CBT, DBT, EMDR, and solution-focused therapy. Sessions are $190 per 50 minutes.",
+        "Tim Kahtava is a Registered Psychotherapist in Ontario with over 20 years of experience supporting individuals, couples, and families through CBT, DBT, EMDR-informed strategies, and solution-focused therapy.",
       keywords: [
         "Registered Psychotherapist Ontario",
         "CBT therapist Ontario",
         "DBT therapist Ontario",
-        "EMDR therapist Ontario",
+        "trauma support Ontario",
         "virtual therapy Ontario",
       ],
     },
   },
   {
     slug: "ryann-simpson",
+    referralEligible: true,
     name: "Ryann Simpson",
     registration: { college: "OCSWSSW", number: "846418" },
     credentials: "Registered Social Worker (RSW)",
@@ -792,7 +660,7 @@ export const therapists: Therapist[] = [
     therapySessionPriceMaximum: CURRENT_THERAPIST_SESSION_PRICE,
     therapySessionDurationMinutes: THERAPY_SESSION_DURATION_MINUTES,
     formats: ["Virtual", "Telephone"],
-    jurisdictions: ["Ontario", "Saskatchewan"],
+    jurisdictions: ["Ontario"],
     populationsServed: ["Individual adults (18+)", "Couples"],
     approachStyles: ["Practical / structured", "Reflective / exploratory"],
     matching: {
@@ -816,7 +684,7 @@ export const therapists: Therapist[] = [
     headline:
       "Virtual and Telephone Therapy for Anxiety, Perfectionism, People-Pleasing, ADHD, and Self-Esteem",
     cardStatement:
-      "Ryann is a Registered Social Worker offering virtual and telephone therapy to individual adults and couples in Ontario and Saskatchewan. She works with clients navigating anxiety, OCD, relationship challenges, people-pleasing, perfectionism, ADHD, self-esteem concerns, and major life transitions, with a focus on real insight, practical tools, and understanding the patterns that shape you.",
+      "Ryann is a Registered Social Worker offering virtual and telephone therapy to individual adults and couples in Ontario. She works with clients navigating anxiety, OCD, relationship challenges, people-pleasing, perfectionism, ADHD, self-esteem concerns, and major life transitions, with a focus on real insight, practical tools, and understanding the patterns that shape you.",
     specialties: [
       "Anxiety",
       "OCD",
@@ -829,16 +697,16 @@ export const therapists: Therapist[] = [
       "Stress and burnout",
     ],
     languages: ["English"],
-    sessionTypes: ["Virtual therapy", "Telephone therapy", "Ontario and Saskatchewan"],
+    sessionTypes: ["Virtual therapy", "Telephone therapy", "Ontario"],
     featuredHero: {
       badge: "Anxiety, ADHD and perfectionism",
       headline: "Therapy for Anxiety, Perfectionism, People-Pleasing, and ADHD",
       description:
-        "Virtual and telephone therapy in Ontario and Saskatchewan for individual adults and couples navigating anxiety, perfectionism, people-pleasing, ADHD, self-esteem, and major life transitions.",
+        "Virtual and telephone therapy in Ontario for individual adults and couples navigating anxiety, perfectionism, people-pleasing, ADHD, self-esteem, and major life transitions.",
       ctaLabel: "View Ryann's profile",
     },
     intro: [
-      "Ryann Simpson is a Registered Social Worker (RSW) who offers virtual and telephone therapy to individual adults (18+) and couples in Ontario and Saskatchewan. She's drawn to exploring how we process, what shapes us, and the behavioural patterns that quietly run the show — approaching each client with curiosity and a genuine desire to understand what resonates for them.",
+      "Ryann Simpson is a Registered Social Worker (RSW) who offers virtual and telephone therapy to individual adults (18+) and couples in Ontario. She's drawn to exploring how we process, what shapes us, and the behavioural patterns that quietly run the show — approaching each client with curiosity and a genuine desire to understand what resonates for them.",
       "Ryann believes therapy should offer more than a good listener — it should provide real insight, tools, and strategies you can actually use. Many of the clients she works with want a connection that feels right, and to leave sessions with something tangible: understanding why a pattern keeps repeating, or a clear next step toward where they want to be.",
       "She often works with people who describe themselves as self-aware, intuitive, intellectual, and emotionally attuned — people who may seem to have things together on the outside while struggling internally with anxiety, overwhelm, and self-criticism, and who want to understand what's really shaping their habits, decisions, and relationships.",
     ],
@@ -911,16 +779,15 @@ export const therapists: Therapist[] = [
       { label: "Client Population", value: "Individual adults (18+) and couples" },
     ],
     logistics: standardLogistics(
-      "Virtual and telephone therapy available across Ontario and Saskatchewan",
-      "Ontario and Saskatchewan residents",
+      "Virtual and telephone therapy available across Ontario",
+      "Ontario residents",
     ),
     seo: {
-      title: "Ryann Simpson | RSW Therapist in Ontario and Saskatchewan",
+      title: "Ryann Simpson | RSW Therapist in Ontario",
       description:
-        "Ryann Simpson, RSW, offers virtual and telephone therapy for individual adults and couples in Ontario and Saskatchewan navigating anxiety, perfectionism, people-pleasing, ADHD, self-esteem, and life transitions. Sessions are $190 per 50 minutes.",
+        "Ryann Simpson, RSW, offers virtual and telephone therapy for individual adults and couples in Ontario navigating anxiety, perfectionism, people-pleasing, ADHD, self-esteem, and life transitions.",
       keywords: [
         "RSW therapist Ontario",
-        "RSW therapist Saskatchewan",
         "ADHD therapist Ontario",
         "perfectionism therapy Ontario",
         "people pleasing therapy Ontario",
@@ -931,7 +798,7 @@ export const therapists: Therapist[] = [
   },
 ];
 
-therapists.sort(
+export const therapists = roster.filter(person => !person.comingSoon).sort(
   (a, b) =>
     THERAPIST_DISPLAY_ORDER.indexOf(a.slug) - THERAPIST_DISPLAY_ORDER.indexOf(b.slug),
 );

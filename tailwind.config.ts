@@ -9,7 +9,7 @@ const config: Config = {
     extend: {
       colors: {
         teal: {
-          DEFAULT: "#2A7F7F",
+          DEFAULT: "#246E6E",
           dark: "#1E6B6B",
           light: "#B5D4D4",
           xlight: "#DCEAE4",
@@ -23,7 +23,7 @@ const config: Config = {
         ink: {
           DEFAULT: "#2C2C2C",
           secondary: "#5F5E5A",
-          hint: "#888780",
+          hint: "#62645d",
         },
         border: "rgba(0,0,0,0.08)",
         "border-light": "rgba(0,0,0,0.06)",

@@ -105,6 +105,7 @@ export default function GoogleAdsJourneyBoundary() {
   useEffect(() => {
     // Review visits must not create campaign sessions or conversion signals.
     if (pathname === "/ads-preview" || pathname.startsWith("/ads-preview/")) return;
+    if (/^\/(ohip-therapy|referrals)(\/|$)/.test(pathname)) return;
     captureGoogleAdsJourneyFromUrl();
     if (
       !isGoogleAdsJourneyActive() ||

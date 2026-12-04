@@ -1,3 +1,4 @@
+import { clinic } from "./clinic";
 /**
  * Tracked booking links, one per flyer area: /booking/bh is Beacon Hill,
  * /booking/ka is Kanata, and so on.
@@ -9,7 +10,7 @@
  * "Booking" tab shows a section for it automatically.
  */
 
-export const JANE_BOOKING_URL = "https://valisenmentalhealth.janeapp.com/";
+export const JANE_BOOKING_URL = clinic.jane;
 
 /** Admin navigation label for the booking scan tab. */
 export const BOOKING_NAV_LABEL = "Booking";

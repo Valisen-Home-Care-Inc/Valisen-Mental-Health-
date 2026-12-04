@@ -52,7 +52,7 @@
 .sectionHeading > p { max-width: 310px; font-size: 13px; }
 .benefits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
 .benefits article { border-top: 1px solid #bfcabe; padding-top: 17px; }
-.number { display: block; color: #557867; font-size: 11px; margin-bottom: 15px; }
+.number { display: block; color: #476754; font-size: 11px; margin-bottom: 15px; }
 .benefits p { font-size: 13px; margin-top: 12px; }
 .clinicians { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .clinician { border: 1px solid #dce1d9; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; background: #fff; }

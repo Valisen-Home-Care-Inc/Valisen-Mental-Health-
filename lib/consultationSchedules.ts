@@ -1,11 +1,9 @@
 /** Permanent weekly consultation shifts supplied by the clinic, Toronto time.
  * Sunday=0. End times are exclusive: the full 20-minute call must fit.
- * Wilfred's Thursday/Friday hours were explicitly confirmed for online booking.
  */
 export const CONSULTATION_MINUTES = 20;
 export const WEEKLY_CONSULTATION_SHIFTS = {
   "ryann-simpson": { 1: [[1020, 1200]], 2: [[1020, 1200]], 3: [[1020, 1140]], 4: [[960, 1140]] },
-  "wilfred-bengnwi": { 1: [[900, 1200]], 2: [[540, 1080]], 3: [[540, 780]], 4: [[540, 720]], 5: [[540, 780]] },
   "meryem-ibrahim": { 0: [[540, 1200]], 2: [[540, 1080]] },
   "tim-kahtava": { 1: [[1110, 1170]], 2: [[600, 720]], 3: [[915, 975]], 6: [[795, 855]] },
   "dayong-quan": { 1: [[540, 1020]], 5: [[540, 1020]] },

@@ -1,24 +1,5 @@
-export default function CrisisNote({
-  className = "",
-  dark = false,
-}: {
-  className?: string;
-  dark?: boolean;
-}) {
-  return (
-    <p
-      className={`text-[12px] leading-[1.6] ${dark ? "text-white/70" : "text-ink-secondary"} ${className}`}
-    >
-      If you are in crisis, please call{" "}
-      <strong className={dark ? "text-white/90" : "text-ink"}>988</strong> or the Ottawa crisis
-      line at{" "}
-      <a
-        href="tel:613-722-6914"
-        className={`underline-offset-2 hover:underline ${dark ? "text-white/90" : "text-ink"}`}
-      >
-        613-722-6914
-      </a>
-      .
-    </p>
-  );
+export default function CrisisNote({className="",dark=false}:{className?:string;dark?:boolean}) {
+  return <p className={`text-sm leading-relaxed ${dark?"text-white/85":"text-ink-secondary"} ${className}`}>
+    Valisen does not provide emergency care. For immediate danger, <a href="tel:911" className="underline">call 911</a>. For suicide crisis support in Canada, <a href="tel:988?oai_link_source=model_response_hotline" className="underline">call 988</a> or <a href="sms:988?oai_link_source=model_response_hotline" className="underline">text 988</a>.
+  </p>;
 }

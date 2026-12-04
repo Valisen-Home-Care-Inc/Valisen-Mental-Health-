@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, Check, Phone, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { clinic, fees, insurance } from "@/lib/clinic";
 import TrackedLink from "@/components/TrackedLink";
 import { MATCHING_FORM_URL } from "@/lib/intake";
 import {
@@ -38,29 +40,10 @@ export default function HeroSection() {
           </div>
 
           <h1 className="mt-4 font-serif text-[39px] font-medium leading-[1.02] tracking-[-1.3px] text-ink sm:mt-6 sm:text-[55px] lg:mt-7 lg:text-[66px] lg:tracking-[-1.6px]">
-            <span className="lg:hidden">
-              Find the therapist who feels right—
-              <em className="font-normal italic text-teal-dark">
-                without the endless search.
-              </em>
-            </span>
-            <span className="hidden lg:inline">
-              Finding the right therapist shouldn&apos;t feel like{" "}
-              <em className="font-normal italic text-teal-dark">
-                another problem to solve.
-              </em>
-            </span>
+            Virtual therapy in Ontario, <em className="font-normal italic text-teal-dark">with fewer barriers.</em>
           </h1>
           <p className="mt-4 max-w-[630px] text-[15px] leading-6 text-ink-secondary sm:text-[16px] lg:mt-6 lg:text-[17px] lg:leading-[1.75]">
-            <span className="lg:hidden">
-              Start with what&apos;s been hard. We&apos;ll narrow the team, show
-              fees upfront, and take you straight to a free consultation.
-            </span>
-            <span className="hidden lg:inline">
-              Start with what has been feeling difficult. We&apos;ll narrow the
-              options, show you the price upfront, and help you book a free
-              20-minute consultation with a regulated therapist.
-            </span>
+            Meet with a regulated clinician from our Ottawa-based team wherever you are in Ontario. Choose your therapist or ask our intake team for help finding a fit.
           </p>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-8">
@@ -71,7 +54,7 @@ export default function HeroSection() {
               placement="hero_primary"
               className="btn-primary min-h-[50px] w-full justify-center px-6 sm:w-auto lg:min-h-[52px] lg:px-7"
             >
-              Book Free Consultation
+              Book a Free Consultation
               <ArrowRight size={17} className="ml-2" aria-hidden="true" />
             </TrackedLink>
             <TrackedLink
@@ -81,7 +64,7 @@ export default function HeroSection() {
               placement="hero_secondary"
               className="btn-outline hidden min-h-[52px] justify-center border-black/25 bg-white/50 px-7 lg:inline-flex"
             >
-              Compare Therapists &amp; Fees
+              Find Your Therapist
             </TrackedLink>
           </div>
 
@@ -92,9 +75,11 @@ export default function HeroSection() {
             placement="hero_secondary"
             className="mt-2 inline-flex min-h-10 items-center text-[12.5px] font-semibold text-teal no-underline lg:hidden"
           >
-            View All Therapists &amp; Fees
+            Find Your Therapist
             <ArrowRight size={14} className="ml-1.5" aria-hidden="true" />
           </TrackedLink>
+
+          <p className="mt-3 text-sm"><Link href="/ohip-therapy" className="font-semibold text-teal underline underline-offset-4">Upcoming OHIP physician psychotherapy</Link></p>
 
           <div className="mt-4 grid grid-cols-3 divide-x divide-black/10 rounded-2xl border border-black/10 bg-white/65 px-2 py-3 text-center shadow-sm backdrop-blur lg:hidden">
             <div className="px-1">
@@ -109,7 +94,7 @@ export default function HeroSection() {
               <p className="text-[9px] uppercase tracking-[0.08em] text-ink-hint">
                 Sessions
               </p>
-              <p className="mt-1 text-[11px] font-bold text-ink">$160–$190</p>
+              <p className="mt-1 text-[11px] font-bold text-ink">${fees.qualifying}–${fees.individual}</p>
             </div>
             <div className="px-1">
               <p className="text-[9px] uppercase tracking-[0.08em] text-ink-hint">
@@ -124,7 +109,7 @@ export default function HeroSection() {
               `Free ${CONSULTATION_DURATION_MINUTES}-minute consultation`,
               getTherapyPriceSummary(activeTherapists),
               "Virtual across Ontario",
-              "Receipts provided for possible insurance reimbursement",
+              `Direct billing for eligible ${insurance.directBilling.join(", ")} plans`,
             ].map((fact) => (
               <li key={fact} className="flex items-start gap-2.5">
                 <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-teal-xlight text-teal-dark">
@@ -136,7 +121,7 @@ export default function HeroSection() {
           </ul>
 
           <TrackedLink
-            href="tel:613-707-0333"
+            href={clinic.phoneHref}
             event="hero_phone_clicked"
             secondaryEvent="phone_clicked"
             page="homepage"
@@ -144,7 +129,7 @@ export default function HeroSection() {
             className="mt-2 inline-flex min-h-10 items-center gap-2 text-[12px] font-semibold text-ink no-underline hover:text-teal lg:mt-6 lg:min-h-11 lg:text-[13px]"
           >
             <Phone size={15} className="text-teal" aria-hidden="true" />
-            Prefer to talk? Call 613-707-0333
+            Call intake at {clinic.phone}
           </TrackedLink>
         </div>
 

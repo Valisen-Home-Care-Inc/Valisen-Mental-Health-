@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --color-teal: #2A7F7F;
+  --color-teal: #246E6E;
   --color-teal-dark: #1E6B6B;
   --color-teal-light: #B5D4D4;
   --color-teal-xlight: #DCEAE4;
@@ -12,7 +12,7 @@
   --color-canvas: #F7F4EF;
   --color-ink: #2C2C2C;
   --color-ink-secondary: #5F5E5A;
-  --color-ink-hint: #888780;
+  --color-ink-hint: #62645d;
   --color-border: rgba(0, 0, 0, 0.08);
   --color-border-light: rgba(0, 0, 0, 0.06);
 }
@@ -46,7 +46,7 @@ body {
   }
   .btn-primary {
     @apply btn text-white hover:-translate-y-px active:translate-y-0;
-    background: linear-gradient(135deg, #2A7F7F 0%, #185252 100%);
+    background: linear-gradient(135deg, #246E6E 0%, #185252 100%);
     box-shadow: 0 2px 14px rgba(42, 127, 127, 0.30);
   }
   .btn-primary:hover {
@@ -345,3 +345,16 @@ textarea:focus {
     animation-play-state: paused;
   }
 }
+
+/* Shared content and intake controls inherit the clinic theme. */
+.clinic-copy { line-height: 1.7; color: #233733; }
+.clinic-copy section + section, .clinic-copy section { margin-block: 2rem; scroll-margin-top: 7rem; }
+.clinic-copy h2 { font: 500 clamp(1.5rem,3vw,2rem)/1.2 var(--font-serif), Georgia, serif; margin-bottom: .75rem; }
+.clinic-copy p, .clinic-copy li, .clinic-copy details { margin-block: .65rem; }
+.clinic-copy a:not(.btn-primary), .clinic-copy summary { color: #175956; text-decoration: underline; text-underline-offset: .16em; }
+.clinic-copy summary { cursor: pointer; padding: .5rem 0; }
+.clinic-form { max-width: 40rem; display: grid; gap: 1.15rem; }
+.clinic-form label { display: block; font-weight: 500; }
+.clinic-form input:not([type=checkbox]), .clinic-form select, .directory-filter { width:100%; background:white; color:#24352e; border:1px solid #667770; border-radius: .5rem; min-height: 44px; padding:.5rem; }
+:focus-visible { outline: 3px solid #00726b; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }

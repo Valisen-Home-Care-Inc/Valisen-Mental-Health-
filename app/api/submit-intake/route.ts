@@ -92,7 +92,6 @@ const THERAPY_TYPES = new Set([
 ]);
 const THERAPIST_EMAILS: Record<SpecificTherapistSlug, string | undefined> = {
   "ryann-simpson": process.env.RYANN_SIMPSON_EMAIL,
-  "wilfred-bengnwi": process.env.WILFRED_BENGNWI_EMAIL,
   "meryem-ibrahim": process.env.MERYEM_IBRAHIM_EMAIL,
   "tim-kahtava": process.env.TIM_KAHTAVA_EMAIL,
   "dayong-quan": process.env.DAYONG_QUAN_EMAIL,

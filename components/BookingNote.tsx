@@ -8,7 +8,7 @@ export default function BookingNote({
   dark?: boolean;
 }) {
   return (
-    <p className={`text-[11.5px] leading-[1.55] ${dark ? "text-canvas/60" : "text-ink-hint"} ${className}`}>
+    <p className={`text-[11.5px] leading-[1.55] ${dark ? "text-canvas" : "text-ink-hint"} ${className}`}>
       {INTAKE_NOTE}
     </p>
   );

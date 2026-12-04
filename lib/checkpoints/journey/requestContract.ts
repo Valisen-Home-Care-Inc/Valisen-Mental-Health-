@@ -1,3 +1,4 @@
+import { getVerifiedLanguages } from "@/lib/therapists";
 import { isCheckpointCode } from "@/lib/checkpoints/config";
 import { isUuid } from "@/lib/checkpoints/eventContract";
 import { checkpointClinicians } from "./clinicians";
@@ -20,7 +21,7 @@ export function parseCheckpointCallRequest(input: unknown, now = Date.now()): { 
   const person = clinicians.find(p => p.slug === v.preferredTherapist);
   if ((!person && v.preferredTherapist !== "team-help") || !["individual","couples"].includes(String(v.requestedService)) || (v.requestedService === "couples" && person && !person.couples)) return { error: "Please choose an available therapist for this service." };
   const language = v.consultationLanguage;
-  if (typeof language !== "string" || !["English","French","Arabic","Mandarin"].includes(language) || (person && !person.languages.includes(language))) return { error: "Please choose a consultation language offered by your selected therapist." };
+  if (typeof language !== "string" || !getVerifiedLanguages().includes(language) || (person && !person.languages.includes(language))) return { error: "Please choose a consultation language offered by your selected therapist." };
   if (typeof v.turnstileToken !== "string" || !v.turnstileToken || v.turnstileToken.length > 2048) return { error: "Please complete the security check and try again." };
   return { value: { checkpointCode: v.checkpointCode, sessionId: v.sessionId, clientSubmissionId: v.clientSubmissionId, firstName: v.firstName.trim(), phone: formatReferralPhone(v.contact,v.contact.length).formatted, therapist: person?.slug || "team-help", therapistName: person?.name || "Our team will help select a therapist", language, service: v.requestedService as "individual" | "couples", token: v.turnstileToken } };
 }

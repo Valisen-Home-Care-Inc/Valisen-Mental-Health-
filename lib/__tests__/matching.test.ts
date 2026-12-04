@@ -110,7 +110,7 @@ describe("extractPreferences", () => {
     const mandarin = matchTherapist(outcome, { ...NO_PREFS, concerns: ["anxiety"], language: "mandarin" });
     expect(mandarin).toMatchObject({ status: "match", therapistSlug: "dayong-quan" });
     const french = matchTherapist(outcome, { ...NO_PREFS, concerns: ["anxiety"], language: "french" });
-    expect(french).toMatchObject({ status: "match", therapistSlug: "wilfred-bengnwi" });
+    expect(french).toEqual({ status: "no-clear-match", reason: "no-eligible-therapist" });
   });
 
   it("ignores a leftover eligibility answer (question was removed)", () => {
@@ -141,7 +141,6 @@ describe("matchTherapist — real roster", () => {
   it("breaks ties by the explicit stable order, independent of display roster order", () => {
     expect(MATCHING_TIE_BREAK_ORDER).toEqual([
       "ryann-simpson",
-      "wilfred-bengnwi",
       "meryem-ibrahim",
       "tim-kahtava",
       "dayong-quan",
@@ -212,18 +211,14 @@ describe("matchTherapist — real roster", () => {
       expectedUrl: "https://valisenmentalhealth.janeapp.com/#/staff_member/7",
     },
     {
-      therapistSlug: "wilfred-bengnwi",
-      concerns: ["addiction", "couples-therapy"],
-      expectedUrl: "https://valisenmentalhealth.janeapp.com/#/staff_member/6",
-    },
-    {
       therapistSlug: "meryem-ibrahim",
       concerns: ["grief"],
-      expectedUrl: "https://valisenmentalhealth.janeapp.com/#/staff_member/9",
+      expectedUrl: "https://valisenmentalhealth.janeapp.com/",
     },
     {
       therapistSlug: "tim-kahtava",
-      concerns: ["grief", "couples-therapy"],
+      concerns: ["grief", "couples-therapy", "trauma"],
+      genderPreference: "man" as const,
       expectedUrl: "https://valisenmentalhealth.janeapp.com/#/staff_member/5",
     },
     {
@@ -233,11 +228,12 @@ describe("matchTherapist — real roster", () => {
     },
   ] as const)(
     "can match $therapistSlug and maps it to its exact centralized booking destination",
-    ({ therapistSlug, concerns, expectedUrl }) => {
+    ({ therapistSlug, concerns, expectedUrl, ...preferences }) => {
       const outcome = scoreQuiz(calmAnswers());
       const result = matchTherapist(outcome, {
         ...NO_PREFS,
         concerns: [...concerns],
+        ...preferences,
       });
 
       expect(result).toMatchObject({ status: "match", therapistSlug });

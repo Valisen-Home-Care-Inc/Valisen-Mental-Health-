@@ -153,6 +153,7 @@ export default function TurnstileWidget({
         id={`turnstile-${reactId.replace(/:/g, "")}`}
         ref={containerRef}
         className={`${reserveSpace ? "min-h-[65px] " : ""}w-full overflow-hidden rounded-xl`}
+        role="group"
         aria-label={messages?.label ?? "Automated spam protection"}
       />
       {challengeError ? (

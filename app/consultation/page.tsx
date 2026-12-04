@@ -937,7 +937,7 @@ export default function ConsultationPage() {
                           </select>
                         </Field>
                         <Field id="additional-info" label="Anything else you'd like us to know? (optional)">
-                          <textarea id="additional-info" data-google-ads-field-id="additional-info" rows={3} maxLength={1500} value={data.additionalInfo} onChange={(event) => set("additionalInfo", event.target.value)} className={inputClass} placeholder="Share only what feels useful for coordinating your consultation." />
+                          <textarea id="additional-info" data-google-ads-field-id="additional-info" rows={3} maxLength={1500} value={data.additionalInfo} onChange={(event) => set("additionalInfo", event.target.value)} className={inputClass} placeholder="Share scheduling or accessibility needs only. Keep clinical details private." />
                         </Field>
                         <div data-error={errors.consent ? true : undefined} className="border border-black/10 bg-canvas p-4 sm:p-5">
                           <label className="flex cursor-pointer items-start gap-3">
