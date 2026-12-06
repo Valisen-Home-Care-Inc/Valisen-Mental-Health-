@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CrisisNote from "./CrisisNote";
 import Logo from "./Logo";
+import { CLINIC_CONTACT } from "@/lib/siteConfig";
 
 const COL_SERVICES = [
   { href: "/services", label: "Individual therapy" },
@@ -16,11 +17,14 @@ const COL_SERVICES = [
 ];
 
 const COL_COMPANY = [
+  { href: "/therapists", label: "Our Therapists" },
+  { href: "/insurance", label: "Insurance & Direct Billing" },
+  { href: "/ohip-psychotherapy", label: "OHIP Psychotherapy Waitlist" },
   { href: "/referrals", label: "For Healthcare Providers" },
   { href: "/about", label: "About Valisen" },
-  { href: "/therapists", label: "Our Therapists" },
-  { href: "/insurance", label: "Insurance" },
+  { href: "/faq", label: "FAQ" },
   { href: "/resources", label: "Resources" },
+  { href: "/contact", label: "Contact" },
 ];
 
 const COL_LEGAL = [
@@ -36,9 +40,9 @@ export default function Footer({ tone = "default" }: { tone?: "default" | "brand
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.25fr_1fr_0.75fr_0.75fr_1fr]">
           <div>
             <Logo dark />
-            <p className="mt-4 max-w-[300px] text-[13px] leading-[1.6] text-white/50">
-              Ottawa therapy clinic. Registered Psychotherapists and Registered
-              Social Workers delivering virtual care across Ontario.
+            <p className="mt-4 max-w-[300px] text-[13px] leading-[1.6] text-white/65">
+              Ottawa psychotherapy clinic offering secure virtual care across
+              Ontario, with evening and weekend appointments.
             </p>
           </div>
 
@@ -47,36 +51,37 @@ export default function Footer({ tone = "default" }: { tone?: "default" | "brand
           <FooterCol heading="Legal" links={COL_LEGAL} />
 
           <div>
-            <h4 className="mb-4 text-vxs uppercase tracking-[1.2px] text-white/40">
+            <h2 className="mb-4 text-vxs font-normal uppercase tracking-[1.2px] text-white/60">
               Contact
-            </h4>
-            <ul className="space-y-2 text-[13px] text-white/70">
+            </h2>
+            <ul className="space-y-1 text-[13px] text-white/70 md:space-y-2">
               <li>
-                <a href="tel:613-707-0333" className="no-underline hover:text-teal-light">
-                  613-707-0333
+                <a href={CLINIC_CONTACT.phoneHref} className="no-underline hover:text-teal-light">
+                  Phone {CLINIC_CONTACT.phoneDisplay}
                 </a>
               </li>
+              <li>Fax {CLINIC_CONTACT.faxDisplay}</li>
               <li>
                 <a href="mailto:info@valisenmentalhealth.com" className="no-underline hover:text-teal-light">
                   info@valisenmentalhealth.com
                 </a>
               </li>
-              <li className="text-white/40">Ottawa, Ontario</li>
+              <li className="text-white/60">Ottawa, Ontario</li>
             </ul>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 md:flex-row md:items-center">
           <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-6">
-            <span className="text-[12px] text-white/30">
-              &copy; 2026 Valisen Mental Health. All rights reserved.
+            <span className="text-[12px] text-white/55">
+              &copy; {new Date().getFullYear()} Valisen Mental Health. All rights reserved.
             </span>
             <div className="flex items-center gap-4">
-              <Link href="/privacy-policy" className="text-[12px] text-white/40 hover:text-white/70 no-underline">
+              <Link href="/privacy-policy" className="text-[12px] text-white/60 hover:text-white/80 no-underline">
                 Privacy Policy
               </Link>
               <span className="text-white/20" aria-hidden="true">|</span>
-              <Link href="/terms" className="text-[12px] text-white/40 hover:text-white/70 no-underline">
+              <Link href="/terms" className="text-[12px] text-white/60 hover:text-white/80 no-underline">
                 Terms of Service
               </Link>
             </div>
@@ -97,11 +102,11 @@ function FooterCol({
 }) {
   return (
     <div>
-      <h4 className="mb-4 text-vxs uppercase tracking-[1.2px] text-white/40">{heading}</h4>
-      <ul className="space-y-2 text-[13px] text-white/70">
+      <h2 className="mb-4 text-vxs font-normal uppercase tracking-[1.2px] text-white/60">{heading}</h2>
+      <ul className="space-y-1 text-[13px] text-white/70 md:space-y-2">
         {links.map((link) => (
           <li key={link.label}>
-            {link.href === "/referrals" ? <a href={link.href} className="no-underline hover:text-teal-light">{link.label}</a> : <Link href={link.href} className="no-underline hover:text-teal-light">{link.label}</Link>}
+            {link.href === "/referrals" ? <a href={link.href} className="inline-flex min-h-8 items-center no-underline hover:text-teal-light md:min-h-0">{link.label}</a> : <Link href={link.href} className="inline-flex min-h-8 items-center no-underline hover:text-teal-light md:min-h-0">{link.label}</Link>}
           </li>
         ))}
       </ul>

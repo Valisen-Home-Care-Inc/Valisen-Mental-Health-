@@ -345,3 +345,24 @@ textarea:focus {
     animation-play-state: paused;
   }
 }
+
+/* ── Subtle entrance for hero content (respects reduced motion) ── */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal-up {
+  animation: reveal-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.reveal-up + .reveal-up {
+  animation-delay: 0.08s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up { animation: none; }
+}
+
+/* Visible keyboard focus everywhere (WCAG 2.4.7 / 2.4.11). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #1E6B6B;
+  outline-offset: 2px;
+}

@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 export default function GetMatchedPage() {
-  redirect("/consultation");
+  permanentRedirect("/consultation");
 }

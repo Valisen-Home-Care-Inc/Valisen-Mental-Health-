@@ -278,6 +278,12 @@ export default function PrivacyPolicyContent({ homeHref = "/" }: { homeHref?: st
               <p>Provider referral records follow the administrative intake retention policy described above. Contact our Privacy Officer with access, correction or consent questions. The referral page records only non-sensitive interaction events, such as opening the page or completing submission; form contents are excluded.</p>
             </Section>
 
+            <Section title="OHIP Physician Psychotherapy Waitlist">
+              <p>People joining the OHIP physician psychotherapy waitlist provide their name, email address, phone number, preferred contact method and physician referral status. We do not collect health card numbers, symptoms or medical history through the waitlist. Valisen uses this information only to administer the waitlist, coordinate the physician referral and contact the person about appointments for this service.</p>
+              <p>Joining the waitlist includes consent for Valisen to contact the person about its private, fee-based psychotherapy services, which are not covered by OHIP. People can unsubscribe from those messages at any time; unsubscribing does not affect their place on the waitlist, referral or access to OHIP-insured services. Each consent decision is recorded with its wording version and time.</p>
+              <p>Waitlist contact details are encrypted before storage, are visible only to authorized clinic staff, and are never sent to analytics, advertising or session-recording services or included in email notifications. Registrants receive a private link to unsubscribe from private-service messages or leave the waitlist; leaving deletes their contact details from the waitlist record. Requests can also be made to our Privacy Officer.</p>
+            </Section>
+
             <Section title="9. Cookies and Website Analytics">
               <p>
                 Our website uses cookies and similar technologies to improve user experience and

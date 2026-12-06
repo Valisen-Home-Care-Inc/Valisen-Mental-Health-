@@ -18,8 +18,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = `Review ${therapist.name}’s credentials, languages and areas of support for a healthcare referral to Valisen Mental Health.`;
   return {
     title: { absolute: title }, description,
-    alternates: { canonical: `/referrals/therapists/${slug}` },
+    // Provider-facing duplicate of /therapists/[slug]; only the public profile is indexed.
+    alternates: { canonical: `https://valisenmentalhealth.com/referrals/therapists/${slug}` },
     openGraph: { title, description, url: `/referrals/therapists/${slug}` },
+    robots: { index: false, follow: true },
   };
 }
 

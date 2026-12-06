@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Mental Health FAQ | Am I Depressed? Do I Have Anxiety? | Valisen Mental Health Ottawa",
+  title: { absolute: "Mental Health FAQ | Therapy Questions Answered | Valisen Ottawa" },
   description:
     "Honest answers to the most common mental health questions — including signs of depression and anxiety, how to find the right therapist, insurance coverage in Ontario, and what to expect from therapy.",
   keywords: [
@@ -23,10 +23,10 @@ export const metadata: Metadata = {
     description:
       "Clear, professionally written answers to the most common questions about therapy, mental health signs, insurance, and getting started.",
     type: "website",
-    url: "https://valisenmentalhealth.ca/faq",
+    url: "https://valisenmentalhealth.com/faq",
   },
   alternates: {
-    canonical: "https://valisenmentalhealth.ca/faq",
+    canonical: "https://valisenmentalhealth.com/faq",
   },
 };
 

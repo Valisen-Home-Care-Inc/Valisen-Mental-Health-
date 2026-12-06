@@ -2,6 +2,8 @@
 import { announceConsultationBooked } from "@/lib/useConsultationAvailability";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import PrivatePayAcknowledgement from "@/components/PrivatePayAcknowledgement";
+import { PRIVATE_PAY_ACKNOWLEDGEMENT_ERROR, privatePayAcknowledgementFields } from "@/lib/privatePayAcknowledgement";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, LoaderCircle, Phone } from "lucide-react";
 import styles from "./ResultsReveal.module.css";
@@ -44,6 +46,7 @@ export default function QuizConsultationBooking({ submissionToken, firstName, em
   const [requestLabel, setRequestLabel] = useState("");
   useEffect(() => { onLockChange?.(locked); }, [locked, onLockChange]);
   const [error, setError] = useState<string | null>(null);
+  const [privatePayAck, setPrivatePayAck] = useState(false);
   const [booked, setBooked] = useState<{ reference: string; label: string; therapistName?: string } | null>(null);
   const [started] = useState(() => Date.now());
   const submissionId = useRef<string | null>(null);
@@ -117,6 +120,10 @@ export default function QuizConsultationBooking({ submissionToken, firstName, em
   function bookNow() {
     if (inFlight.current || booked) return;
     onInteraction("booking_clicked");
+    if (!request.current && !privatePayAck) {
+      setError(PRIVATE_PAY_ACKNOWLEDGEMENT_ERROR);
+      return;
+    }
     if (!request.current && selection?.kind !== "specific") {
       setError("Please choose a day and time first.");
       return;
@@ -131,6 +138,7 @@ export default function QuizConsultationBooking({ submissionToken, firstName, em
         quizSubmissionToken: submissionToken, source: "quiz_result",
         consultationDate: selection.date, consultationTime: selection.time, days: CONSULTATION_DAYS, timeOfDay: selection.availability,
         consent: true, consentLanguage: QUIZ_BOOKING_CONSENT_TEXT, consentVersion: QUIZ_BOOKING_CONSENT_VERSION, website: "",
+        ...privatePayAcknowledgementFields(),
       };
     }
     setLocked(true);
@@ -205,6 +213,14 @@ export default function QuizConsultationBooking({ submissionToken, firstName, em
         <button type="button" className={styles.bookButton} onClick={bookNow} disabled={!ready || sending}>
           {sending ? <><LoaderCircle size={18} className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> Booking…</> : <>Book now <ArrowRight size={18} aria-hidden="true" /></>}
         </button>
+        <PrivatePayAcknowledgement
+          checked={privatePayAck}
+          disabled={locked}
+          onChange={(value) => { setPrivatePayAck(value); if (value) setError(null); }}
+          className={styles.bookAck}
+          inputClassName={styles.bookAckInput}
+          showOhipLink={false}
+        />
         <p className={styles.bookConsent}>By tapping “Book now”, you confirm: {QUIZ_BOOKING_CONSENT_TEXT}</p>
       </div>
       {error ? <p role="alert" className={styles.bookError}>{error}</p> : null}

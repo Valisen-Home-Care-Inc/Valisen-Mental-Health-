@@ -34,8 +34,6 @@ type LandingFaq = { question: string; answer: string };
 const THERAPIST_FIT_STATEMENTS: Record<string, string> = {
   "ryann-simpson":
     "Practical support for anxiety, ADHD, self-esteem, and major life transitions.",
-  "wilfred-bengnwi":
-    "Support for adults and couples navigating relationship strain, trauma, and attachment injuries.",
   "meryem-ibrahim":
     "Compassionate, culturally responsive support for anxiety, trauma, grief, and life changes.",
   "dayong-quan":

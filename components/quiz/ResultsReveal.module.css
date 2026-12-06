@@ -148,6 +148,8 @@
 .bookButton:hover:not(:disabled) { background: var(--mint); }
 .bookButton:disabled { background: #3A4A78; color: #C9D3EA; cursor: not-allowed; }
 .bookConsent { color: #AEB9D6; font-size: 12px; line-height: 1.55; }
+.bookAck { display: flex; gap: 10px; align-items: flex-start; color: #DCE3F2; font-size: 12.5px; line-height: 1.55; cursor: pointer; }
+.bookAckInput { width: 18px; height: 18px; margin-top: 1px; flex-shrink: 0; accent-color: #8FD1C9; }
 .bookError { padding: 10px 12px; border-radius: 12px; background: #FFE3DE; color: #7A2416; font-size: 14px; line-height: 1.5; }
 .booked { display: grid; gap: 10px; padding: 24px 20px; border: 2px solid var(--aqua); border-radius: 26px; background: var(--ice); color: var(--navy); text-align: center; }
 .booked > svg { margin: 0 auto; color: var(--teal); }
@@ -210,6 +212,7 @@
   .booking { padding: 30px; }
   .bookBar { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 18px 22px; }
   .bookConsent { grid-column: 1 / -1; }
+  .bookAck { grid-column: 1 / -1; }
   .saveBand { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 26px 30px; }
   .saveActions { flex-wrap: nowrap; }
   .saveButton, .whatsappButton { flex: 0 0 auto; }

@@ -24,9 +24,6 @@ export function buildClinicianReassurance(person: Therapist, ownerConfirmedCoupl
     if (!text) continue;
     if (person.slug === "tim-kahtava") {
       text = person.credentialsList.find(item => item.label === "Experience")?.value || text;
-    } else if (person.slug === "wilfred-bengnwi") {
-      const experience = person.credentialsList.find(item => item.label === "Clinical Experience")?.value;
-      text = (tag === "couples-therapy" ? experience?.split(";").map(item => item.trim()).find(item => item.includes("specializing in couples therapy")) : experience?.split(";")[0].trim()) || text;
     } else if (person.slug === "ryann-simpson") {
       if (tag === "anxiety") text = "Focuses on anxiety & overthinking";
       if (tag === "couples-therapy") text = "Couples & communication support";

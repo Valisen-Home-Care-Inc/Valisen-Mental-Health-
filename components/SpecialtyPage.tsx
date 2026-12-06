@@ -5,7 +5,10 @@ import Footer from "./Footer";
 import InsuranceBand from "./InsuranceBand";
 import NavBar from "./NavBar";
 import { MATCHING_CTA_LABEL, MATCHING_FORM_URL } from "@/lib/intake";
-import type { SpecialtyPageData } from "@/lib/specialties";
+import { SPECIALTIES, type SpecialtyPageData } from "@/lib/specialties";
+import CareAccess from "./home/CareAccess";
+import { breadcrumbSchema, jsonLd } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/siteConfig";
 
 const EXPECTATIONS = [
   {
@@ -29,7 +32,7 @@ const FAQS = [
   {
     question: "How much does therapy cost?",
     answer:
-      "Session costs vary by therapist. Many extended health plans may cover your sessions in full or in part. Check your plan for eligible provider types and annual limits.",
+      "Sessions are $160–$190 for 50 minutes, depending on the therapist, and the first 20-minute consultation is free. Many extended health plans may cover sessions in full or in part. Check your plan for eligible provider types and annual limits.",
   },
   {
     question: "How do I book a session?",
@@ -41,19 +44,74 @@ const FAQS = [
     answer:
       "No. You can self-refer to a Registered Psychotherapist or Registered Social Worker in Ontario. No doctor referral required.",
   },
+  {
+    question: "Is this covered by OHIP or insurance?",
+    answer:
+      "Therapy with our Registered Psychotherapists and Registered Social Worker is private and not covered by OHIP. Many extended health plans include it, and Valisen offers direct billing with Sun Life for eligible services. If you are looking for OHIP-covered physician psychotherapy, you can join our separate waitlist.",
+  },
 ];
 
 export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageData }) {
+  const pageSchema = {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    name: specialty.title,
+    description: specialty.metaDescription,
+    url: absoluteUrl(`/${specialty.slug}`),
+    inLanguage: "en-CA",
+    about: { "@type": "MedicalTherapy", name: specialty.topic },
+    publisher: { "@id": `${absoluteUrl("/")}/#organization` },
+  };
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+  const related = SPECIALTIES.filter((item) => item.slug !== specialty.slug);
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(pageSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: specialty.title.split(" | ")[0], path: `/${specialty.slug}` },
+          ])),
+        }}
+      />
       <NavBar />
       <Hero specialty={specialty} />
       <WhatItIs specialty={specialty} />
       <HowValisenHelps topic={specialty.topic} />
       <WhatToExpect />
+      <CareAccess />
       <DarkCta />
-      <InsuranceBand label="MANY EXTENDED HEALTH PLANS MAY COVER YOUR SESSIONS" />
+      <InsuranceBand />
       <FAQ />
+      <nav aria-labelledby="related-services-heading" className="border-t border-hairline bg-canvas py-14">
+        <div className="container-v">
+          <h2 id="related-services-heading" className="font-serif text-[26px] font-medium text-ink">
+            Other ways we can help
+          </h2>
+          <ul className="mt-6 grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((item) => (
+              <li key={item.slug}>
+                <Link href={`/${item.slug}`} className="flex min-h-11 items-center gap-2 border-b border-hairline text-[14.5px] text-ink no-underline hover:text-teal">
+                  {item.title.split(" | ")[0]}
+                  <ArrowRight size={14} className="ml-auto text-teal" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
       <Footer />
     </main>
   );

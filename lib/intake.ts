@@ -13,7 +13,6 @@ export const INTAKE_NOTE =
 
 export const SPECIFIC_THERAPIST_VALUES = [
   "ryann-simpson",
-  "wilfred-bengnwi",
   "meryem-ibrahim",
   "tim-kahtava",
   "dayong-quan",
@@ -27,7 +26,6 @@ const PREFERRED_THERAPIST_VALUES = ["flexible", ...SPECIFIC_THERAPIST_VALUES] as
 const PREFERRED_THERAPIST_LABELS = {
   flexible: "Flexible / No preference",
   "ryann-simpson": "Ryann Simpson",
-  "wilfred-bengnwi": "Wilfred Bengnwi",
   "meryem-ibrahim": "Meryem Ibrahim",
   "tim-kahtava": "Tim Kahtava",
   "dayong-quan": "Dayong Quan",

@@ -16,7 +16,7 @@ import { withLegacyJourneyMetrics } from "@/lib/checkpoints/journey/report";
 
 const sessionId=randomUUID(),clientSubmissionId=randomUUID();
 function payload() {
-  return { ...callRequestPayload({ firstName:"Alex",phone:"(613) 555-0123",message:"",consent:true },"VMH-25",checkpointClinicians().find(p=>p.slug==="meryem-ibrahim"),"Arabic","couples"),sessionId,clientSubmissionId,formStartedAt:Date.now()-5_000,turnstileToken:"test-token" };
+  return { ...callRequestPayload({ firstName:"Alex",phone:"(613) 555-0123",message:"",consent:true,privatePayAcknowledged:true },"VMH-25",checkpointClinicians().find(p=>p.slug==="meryem-ibrahim"),"Arabic","couples"),sessionId,clientSubmissionId,formStartedAt:Date.now()-5_000,turnstileToken:"test-token" };
 }
 function request(value: unknown, origin="https://valisenmentalhealth.com") { return new NextRequest("https://valisenmentalhealth.com/api/checkpoint-journey/request", { method:"POST",headers:{ "Content-Type":"application/json",Origin:origin },body:JSON.stringify(value) }); }
 beforeEach(()=>{

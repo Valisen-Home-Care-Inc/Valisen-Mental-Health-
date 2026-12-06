@@ -33,7 +33,6 @@ export const paidSearchLandingPage: PaidSearchLandingPageConfig = {
     "Start online therapy with a regulated Ontario therapist. Support is available for anxiety, depression, relationships, stress, trauma, grief, and more, beginning with a free consultation.",
   therapistPriority: [
     "ryann-simpson",
-    "wilfred-bengnwi",
     "meryem-ibrahim",
     "dayong-quan",
     "tim-kahtava",

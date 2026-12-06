@@ -6,9 +6,12 @@ import {
   ClipboardCheck,
   MessageCircle,
   Search,
-  ShieldCheck,
+  Stethoscope,
 } from "lucide-react";
 import FAQ from "@/components/FAQ";
+import CareAccess from "@/components/home/CareAccess";
+import HealthcareCommunity from "@/components/HealthcareCommunity";
+import InsuranceDirectBilling from "@/components/InsuranceDirectBilling";
 import Footer from "@/components/Footer";
 import FunnelPageAnalytics from "@/components/FunnelPageAnalytics";
 import HeroSection from "@/components/HeroSection";
@@ -62,7 +65,7 @@ const FAQ_SCHEMA = {
       name: "Will my insurance reimburse therapy?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Official receipts are provided for insurance reimbursement. Coverage depends on your plan and your therapist’s professional designation.",
+        text: "Valisen offers direct billing with Sun Life for eligible private psychotherapy services, and provides official receipts for other extended health plans. Coverage depends on your plan, your therapist’s professional designation and your insurer’s requirements. Private psychotherapy is not covered by OHIP.",
       },
     },
   ],
@@ -128,16 +131,16 @@ export default function HomePage() {
                 A focused team, with the essentials visible.
               </h2>
               <p className="mt-4 text-[15px] leading-7 text-ink-secondary">
-                Compare current availability, populations, areas of practice,
-                language, format, and exact session cost without opening each
-                profile first.
+                Availability, areas of practice, languages, format and session
+                fees for every clinician, side by side, before you open a
+                single profile.
               </p>
             </div>
             <Link
               href="/therapists"
               className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-teal no-underline"
             >
-              Open full comparison tools
+              Filter and compare the team
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
@@ -147,7 +150,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white py-20 md:py-28" aria-labelledby="process-heading">
+      <CareAccess tone="white" />
+
+      <section className="border-t border-hairline bg-canvas py-20 md:py-28" aria-labelledby="process-heading">
         <div className="container-v">
           <div className="max-w-[660px]">
             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
@@ -246,13 +251,14 @@ export default function HomePage() {
                 </li>
                 <li className="flex gap-2.5">
                   <Check size={15} className="mt-1 shrink-0 text-teal" aria-hidden="true" />
-                  Payment arrangements are confirmed by the therapist or clinic;
-                  this site does not claim direct insurance billing.
+                  Direct billing with Sun Life is available for eligible
+                  services; you pay any amount your plan doesn&apos;t cover.
                 </li>
                 <li className="flex gap-2.5">
                   <Check size={15} className="mt-1 shrink-0 text-teal" aria-hidden="true" />
-                  Official receipts list the treating professional’s designation
-                  (RP or RSW) for possible reimbursement.
+                  Private psychotherapy is not covered by OHIP. Official
+                  receipts list the treating professional’s designation (RP or
+                  RSW) for other insurers.
                 </li>
               </ul>
             </div>
@@ -260,43 +266,29 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section
-        id="insurance"
-        className="scroll-mt-24 bg-canvas py-20 md:py-28"
-        aria-labelledby="insurance-heading"
-      >
-        <div className="container-v grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-          <div className="grid h-20 w-20 place-items-center rounded-[22px] bg-teal-xlight text-teal-dark shadow-sm lg:mx-auto lg:h-28 lg:w-28">
-            <ShieldCheck size={42} aria-hidden="true" />
-          </div>
-          <div>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
-              Insurance reimbursement
+      <InsuranceDirectBilling />
+
+      <section className="border-y border-hairline bg-canvas py-10" aria-label="OHIP-covered psychotherapy">
+        <div className="container-v flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div className="flex gap-4">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-teal-xlight text-teal-dark">
+              <Stethoscope size={20} aria-hidden="true" />
             </span>
-            <h2
-              id="insurance-heading"
-              className="mt-3 font-serif text-[36px] font-medium leading-tight text-ink md:text-[48px]"
-            >
-              A receipt is not a promise of coverage.
-            </h2>
-            <p className="mt-5 max-w-[760px] text-[15px] leading-7 text-ink-secondary">
-              Official receipts are provided for insurance reimbursement.
-              Coverage depends on your plan and your therapist’s professional
-              designation. Before booking a paid session, ask your insurer
-              whether your plan covers services from a Registered
-              Psychotherapist (RP) or Registered Social Worker (RSW), and check
-              any annual or per-session limits.
-            </p>
-            <Link
-              href="/insurance"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-teal no-underline"
-            >
-              Read the reimbursement guide
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+            <div>
+              <p className="text-[16px] font-semibold text-ink">Looking for OHIP-covered psychotherapy?</p>
+              <p className="mt-1 max-w-[640px] text-[14px] leading-6 text-ink-secondary">
+                Valisen is preparing to offer physician-provided psychotherapy. Join the waitlist and learn how referrals work.
+              </p>
+            </div>
           </div>
+          <Link href="/ohip-psychotherapy" className="btn-outline min-h-12 shrink-0 gap-2 px-6 text-[14px] no-underline">
+            OHIP psychotherapy waitlist
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </div>
       </section>
+
+      <HealthcareCommunity />
 
       <FAQ />
 
@@ -378,7 +370,7 @@ function ProcessCard({
   body: string;
 }) {
   return (
-    <article className="rounded-[22px] border border-hairline bg-canvas p-6">
+    <article className="rounded-[22px] border border-hairline bg-white p-6">
       <div className="flex items-center justify-between">
         <span className="grid h-10 w-10 place-items-center rounded-xl bg-teal-xlight text-teal-dark">
           {icon}

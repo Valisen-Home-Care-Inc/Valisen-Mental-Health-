@@ -19,6 +19,8 @@ import {
   type ReactNode,
 } from "react";
 import WebsiteConsultationCalendar from "@/components/WebsiteConsultationCalendar";
+import PrivatePayAcknowledgement from "@/components/PrivatePayAcknowledgement";
+import { PRIVATE_PAY_ACKNOWLEDGEMENT_ERROR, privatePayAcknowledgementFields } from "@/lib/privatePayAcknowledgement";
 import CrisisNote from "@/components/CrisisNote";
 import Footer from "@/components/Footer";
 import NavBar from "@/components/NavBar";
@@ -92,6 +94,7 @@ type ConsultationFormData = {
   preferredTherapist: string;
   additionalInfo: string;
   consent: boolean;
+  privatePayAck: boolean;
   website: string;
 };
 
@@ -105,6 +108,7 @@ const INITIAL: ConsultationFormData = {
   preferredTherapist: "",
   additionalInfo: "",
   consent: false,
+  privatePayAck: false,
   website: "",
 };
 
@@ -555,6 +559,7 @@ export default function ConsultationPage() {
     }
     if (!data.therapyType) next.therapyType = "Please select a therapy type.";
     if (!data.consent) next.consent = "Please provide consent so we can coordinate with you.";
+    if (!data.privatePayAck) next.privatePayAck = PRIVATE_PAY_ACKNOWLEDGEMENT_ERROR;
     return next;
   }
 
@@ -624,6 +629,7 @@ export default function ConsultationPage() {
           preferredTherapist: data.preferredTherapist || "flexible",
           notes: data.additionalInfo.trim() || undefined, days: CONSULTATION_DAYS, timeOfDay: "flexible",
           consent: data.consent, consentLanguage: CONSENT_TEXT, consentVersion: CONSENT_VERSION, source,
+          ...privatePayAcknowledgementFields(),
           quizSubmissionToken: quizSubmissionTokenRef.current ?? undefined,
           funnelSessionId: funnelSessionIdRef.current ?? undefined,
           googleAdsSessionId: googleAdsSessionIdRef.current ?? undefined,
@@ -947,6 +953,14 @@ export default function ConsultationPage() {
                             </span>
                           </label>
                           {errors.consent ? <p role="alert" className="ml-8 mt-2 text-[12px] text-red-700">{errors.consent}</p> : null}
+                        </div>
+                        <div data-error={errors.privatePayAck ? true : undefined} className="border border-black/10 bg-canvas p-4 sm:p-5">
+                          <PrivatePayAcknowledgement
+                            checked={data.privatePayAck}
+                            onChange={(value) => set("privatePayAck", value)}
+                            className="flex cursor-pointer items-start gap-3 text-[12.5px] leading-[1.65] text-ink-secondary"
+                          />
+                          {errors.privatePayAck ? <p role="alert" className="ml-8 mt-2 text-[12px] text-red-700">{errors.privatePayAck}</p> : null}
                         </div>
 
                         </fieldset>

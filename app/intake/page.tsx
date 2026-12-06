@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import { getConsultationRequestUrl } from "@/lib/intake";
 
 export const metadata = {
@@ -15,5 +15,5 @@ export default async function IntakePage({
   const therapist = Array.isArray(resolvedSearchParams?.therapist)
     ? resolvedSearchParams?.therapist[0]
     : resolvedSearchParams?.therapist;
-  redirect(getConsultationRequestUrl(therapist, "legacy_intake"));
+  permanentRedirect(getConsultationRequestUrl(therapist, "legacy_intake"));
 }

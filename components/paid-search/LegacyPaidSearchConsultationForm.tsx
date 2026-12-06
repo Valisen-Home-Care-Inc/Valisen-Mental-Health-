@@ -1,6 +1,8 @@
 "use client";
 
 import { formatPhoneDigits } from "@/lib/phoneFormatting";
+import PrivatePayAcknowledgement from "@/components/PrivatePayAcknowledgement";
+import { PRIVATE_PAY_ACKNOWLEDGEMENT_ERROR, privatePayAcknowledgementFields } from "@/lib/privatePayAcknowledgement";
 import { announceConsultationBooked } from "@/lib/useConsultationAvailability";
 
 import Link from "next/link";
@@ -64,6 +66,7 @@ type FormData = {
   slot: ConsultationSlotSelection | null;
   notes: string;
   consent: boolean;
+  privatePayAck: boolean;
   website: string;
 };
 
@@ -76,6 +79,7 @@ const INITIAL: FormData = {
   slot: null,
   notes: "",
   consent: false,
+  privatePayAck: false,
   website: "",
 };
 
@@ -248,6 +252,7 @@ export default function PaidSearchConsultationForm({
       next.phone = "Please enter a valid phone number.";
     }
     if (!data.consent) next.consent = "Please provide consent so our team can contact you.";
+    if (!data.privatePayAck) next.privatePayAck = PRIVATE_PAY_ACKNOWLEDGEMENT_ERROR;
     return next;
   }
 
@@ -361,6 +366,7 @@ export default function PaidSearchConsultationForm({
           consent: data.consent,
           consentLanguage: CONSENT_TEXT,
           consentVersion: CONSENT_VERSION,
+          ...privatePayAcknowledgementFields(),
           source: googleAdsJourneyRef.current ? "google_ads" : "paid_search_landing",
           funnelSessionId: funnelSessionIdRef.current ?? undefined,
           googleAdsSessionId: googleAdsSessionIdRef.current ?? undefined,
@@ -549,6 +555,14 @@ export default function PaidSearchConsultationForm({
               </span>
             </label>
             {errors.consent ? <p role="alert" className="ml-8 mt-2 text-[11.5px] text-red-700">{errors.consent}</p> : null}
+          </div>
+          <div data-error={errors.privatePayAck ? true : undefined} className="mt-3 rounded-[14px] border border-black/10 bg-canvas p-3">
+            <PrivatePayAcknowledgement
+              checked={data.privatePayAck}
+              onChange={(value) => update("privatePayAck", value)}
+              className="flex cursor-pointer items-start gap-3 text-[11.5px] leading-[1.6] text-ink-secondary"
+            />
+            {errors.privatePayAck ? <p role="alert" className="ml-8 mt-2 text-[11.5px] text-red-700">{errors.privatePayAck}</p> : null}
           </div>
 
           <button type="button" onClick={handleContinueToCalendar} className="btn-primary mt-2.5 min-h-[48px] w-full px-5 text-[14.5px]">

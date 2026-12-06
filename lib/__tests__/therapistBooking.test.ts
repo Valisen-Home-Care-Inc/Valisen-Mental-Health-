@@ -19,14 +19,6 @@ const EXPECTED_DESTINATIONS = [
     janeStaffId: "8",
   },
   {
-    slug: "wilfred-bengnwi",
-    name: "Wilfred Bengnwi",
-    url: "https://valisenmentalhealth.janeapp.com/#/staff_member/6",
-    profileUrl: "/therapists/wilfred-bengnwi",
-    usesClinicFallback: false,
-    janeStaffId: "6",
-  },
-  {
     slug: "meryem-ibrahim",
     name: "Meryem Ibrahim",
     url: "https://valisenmentalhealth.janeapp.com/#/staff_member/9",
@@ -56,7 +48,6 @@ describe("central therapist booking configuration", () => {
   it("keeps Meryem third in the active public roster", () => {
     expect(therapists.map(({ slug }) => slug)).toEqual([
       "ryann-simpson",
-      "wilfred-bengnwi",
       "meryem-ibrahim",
       "tim-kahtava",
       "dayong-quan",
@@ -107,7 +98,6 @@ describe("central therapist booking configuration", () => {
 
     for (const slug of [
       "ryann-simpson",
-      "wilfred-bengnwi",
       "meryem-ibrahim",
       "tim-kahtava",
       "dayong-quan",

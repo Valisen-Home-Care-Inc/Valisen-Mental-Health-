@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CONSULTATION_DAYS, confirmedConsultationReferenceFromResponse } from "@/lib/consultation";
+import { privatePayAcknowledgementFields } from "@/lib/privatePayAcknowledgement";
 import { LANDING_BOOKING_CONSENT, LANDING_BOOKING_CONSENT_VERSION, type LandingLocale } from "@/lib/paidSearchLocale";
 import { activeGoogleAdsSessionId, getGoogleAdsJourneyToken, googleAdsThankYouUrl, isGoogleAdsJourneyActive, stageGoogleAdsInternalNavigation } from "@/lib/googleAdsJourney";
 import { flushGoogleAdsEvents, getGoogleAdsCampaignAttribution, recordGoogleAdsEvent, startGoogleAdsTracking } from "@/lib/googleAdsTracking";
@@ -14,7 +15,7 @@ import { trackFunnelEvent } from "@/lib/analytics";
 export type NamedBookingDetails = {
   conceptSlug?: string; therapistSlug?: string; locale: LandingLocale; language?: string;
   date?: string; time?: string; availability?: string; stage?: "contact" | "booking";
-  firstName: string; lastName?: string; email: string; phone: string; consent: boolean; website: string; notes?: string;
+  firstName: string; lastName?: string; email: string; phone: string; consent: boolean; privatePayAcknowledged?: boolean; website: string; notes?: string;
 };
 
 /** Retries retain the same identity and appointment, including after a lost response. */
@@ -69,6 +70,7 @@ export function useNamedConsultationBooking(onLock: (locked: boolean) => void, o
         reason: details.conceptSlug && isCouplesConcept(details.conceptSlug) ? "Couples Therapy" : "Not Sure",
         days: CONSULTATION_DAYS, timeOfDay: details.availability || "flexible",
         consent: details.consent,
+        ...(details.privatePayAcknowledged ? privatePayAcknowledgementFields() : {}),
         consentLanguage: details.conceptSlug ? LANDING_BOOKING_CONSENT[details.locale] : "I consent to Valisen Mental Health using the name, email address, and phone number I have provided to contact me regarding my consultation request and to coordinate a consultation within my preferred availability.",
         consentVersion: details.conceptSlug ? LANDING_BOOKING_CONSENT_VERSION : "consultation-coordination-v1",
         source: ads ? "google_ads" : "paid_search_landing", website: details.website,

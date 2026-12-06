@@ -9,21 +9,18 @@ import { MATCHING_FORM_URL } from "@/lib/intake";
 
 
 const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
   { href: "/therapists", label: "Therapists" },
+  { href: "/services", label: "Services" },
   { href: "/insurance", label: "Insurance" },
+  { href: "/ohip-psychotherapy", label: "OHIP Psychotherapy" },
+  { href: "/referrals", label: "For Providers" },
   { href: "/about", label: "About" },
-  { href: "/resources", label: "Resources" },
-  { href: "/referrals", label: "Referrals" },
 ];
 
 const FAQ_CATEGORIES = [
-  { label: "Mental Health Signs", href: "/faq" },
-  { label: "Finding a Therapist", href: "/faq" },
-  { label: "Insurance and Fees", href: "/faq" },
-  { label: "The Therapy Process", href: "/faq" },
-  { label: "About Valisen", href: "/faq" },
+  { label: "Frequently asked questions", href: "/faq" },
+  { label: "Mental health articles", href: "/resources" },
+  { label: "Contact us", href: "/contact" },
 ];
 
 export default function NavBar({
@@ -40,7 +37,7 @@ export default function NavBar({
       <div className="mx-auto flex max-w-container items-center justify-between px-5 py-3 md:px-8 md:py-[18px]">
         <Logo />
 
-        <ul className="hidden items-center gap-5 text-[14px] text-ink xl:flex">
+        <ul className="hidden items-center gap-[18px] text-[14px] text-ink xl:flex">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               {link.href === "/referrals" ? <a href={link.href} className="text-inherit no-underline hover:text-teal">{link.label}</a> : <Link href={link.href} className="text-inherit no-underline hover:text-teal">{link.label}</Link>}
@@ -53,8 +50,8 @@ export default function NavBar({
               href="/faq"
               className="flex items-center gap-1 text-inherit no-underline hover:text-teal"
             >
-              FAQ
-              <ChevronDown size={13} className="transition-transform duration-150 group-hover:rotate-180" />
+              Resources
+              <ChevronDown aria-hidden="true" size={13} className="transition-transform duration-150 group-hover:rotate-180" />
             </Link>
             {/* Dropdown panel */}
             <div className="pointer-events-none absolute right-0 top-full pt-3 opacity-0 transition-opacity duration-150 group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100">
@@ -68,14 +65,6 @@ export default function NavBar({
                     {cat.label}
                   </Link>
                 ))}
-                <div className="border-t border-black/8">
-                  <Link
-                    href="/faq"
-                    className="flex items-center justify-between px-4 py-2.5 text-[13px] font-medium text-teal no-underline hover:bg-teal/5"
-                  >
-                    Browse all FAQs <span aria-hidden="true">&rarr;</span>
-                  </Link>
-                </div>
               </div>
             </div>
           </li>
@@ -132,9 +121,10 @@ export default function NavBar({
               <button
                 type="button"
                 className="flex w-full items-center justify-between py-2 text-left text-ink"
+                aria-expanded={faqOpen}
                 onClick={() => setFaqOpen((v) => !v)}
               >
-                FAQ
+                Resources
                 <ChevronDown
                   size={15}
                   className={`transition-transform duration-150 ${faqOpen ? "rotate-180" : ""}`}
@@ -153,15 +143,6 @@ export default function NavBar({
                       </Link>
                     </li>
                   ))}
-                  <li>
-                    <Link
-                      href="/faq"
-                      className="block py-1.5 text-[14px] font-medium text-teal no-underline"
-                      onClick={() => { setOpen(false); setFaqOpen(false); }}
-                    >
-                      Browse all FAQs →
-                    </Link>
-                  </li>
                 </ul>
               )}
             </li>
