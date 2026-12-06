@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { hasPrivatePayAcknowledgement, PRIVATE_PAY_ACKNOWLEDGEMENT, PRIVATE_PAY_ACKNOWLEDGEMENT_ERROR, PRIVATE_PAY_ACKNOWLEDGEMENT_VERSION } from "@/lib/privatePayAcknowledgement";
 import { NextRequest, NextResponse } from "next/server";
 import { google } from "googleapis";
 import nodemailer from "nodemailer";
@@ -92,7 +93,6 @@ const THERAPY_TYPES = new Set([
 ]);
 const THERAPIST_EMAILS: Record<SpecificTherapistSlug, string | undefined> = {
   "ryann-simpson": process.env.RYANN_SIMPSON_EMAIL,
-  "wilfred-bengnwi": process.env.WILFRED_BENGNWI_EMAIL,
   "meryem-ibrahim": process.env.MERYEM_IBRAHIM_EMAIL,
   "tim-kahtava": process.env.TIM_KAHTAVA_EMAIL,
   "dayong-quan": process.env.DAYONG_QUAN_EMAIL,
@@ -151,6 +151,8 @@ const ALLOWED_KEYS = new Set([
   "consent",
   "consentLanguage",
   "consentVersion",
+  "privatePayAcknowledged",
+  "privatePayAcknowledgementVersion",
   "source",
   "quizSubmissionToken",
   "funnelSessionId",
@@ -185,6 +187,7 @@ type IntakePayload = {
   consent: true;
   consentLanguage: string;
   consentVersion: string;
+  privatePayAcknowledgementVersion: string;
   source?: string;
   quizSubmissionToken?: string;
   funnelSessionId?: string;
@@ -409,6 +412,9 @@ function parsePayload(body: unknown): { payload?: IntakePayload; error?: string 
   ) {
     return { error: "Please provide the consultation coordination consent." };
   }
+  if (!hasPrivatePayAcknowledgement(input)) {
+    return { error: PRIVATE_PAY_ACKNOWLEDGEMENT_ERROR };
+  }
   if (
     typeof input.formStartedAt !== "number" ||
     !Number.isFinite(input.formStartedAt) ||
@@ -443,6 +449,7 @@ function parsePayload(body: unknown): { payload?: IntakePayload; error?: string 
       consent: true,
       consentLanguage: consentText,
       consentVersion,
+      privatePayAcknowledgementVersion: PRIVATE_PAY_ACKNOWLEDGEMENT_VERSION,
       landingLocale: landingConcept ? landingLocale : undefined,
       consultationLanguage,
       source: source || "direct",
@@ -1086,6 +1093,11 @@ CONSULTATION COORDINATION CONSENT
 Recorded: Yes
 Version: ${payload.consentVersion}
 Language: ${payload.consentLanguage}
+
+PRIVATE PSYCHOTHERAPY FEE ACKNOWLEDGEMENT (NOT OHIP)
+Recorded: Yes
+Version: ${payload.privatePayAcknowledgementVersion}
+Language: ${PRIVATE_PAY_ACKNOWLEDGEMENT}
 
 ${payload.bookedSlot ? "OFFICIAL CONSULTATION BOOKING: This date and time is confirmed, and capacity has been reserved in the shared website calendar. Add the 20-minute call to the clinic's operational calendar using the internal coverage note above. Other eligible therapists may still be available at the same time." : "This is a consultation request, not a confirmed appointment. Please coordinate and confirm directly with the client."}`;
 

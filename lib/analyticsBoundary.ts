@@ -12,6 +12,8 @@ export function shouldLoadSiteAnalytics(
   return !(
     pathname === "/referrals" ||
     pathname.startsWith("/referrals/") ||
+    pathname === "/ohip-psychotherapy" ||
+    pathname.startsWith("/ohip-psychotherapy/") ||
     hasActiveCheckpointSession ||
     isFocusedLandingPath(pathname) ||
     pathname === "/ads-preview" ||
@@ -30,7 +32,8 @@ export function isSensitiveGoogleAdsMarketingPath(pathname: string): boolean {
     pathname.length > 1 && pathname.endsWith("/")
       ? pathname.slice(0, -1)
       : pathname;
-  return isFocusedLandingPath(normalized) || normalized.startsWith("/referrals/") || [
+  return isFocusedLandingPath(normalized) || normalized.startsWith("/referrals/") || normalized.startsWith("/ohip-psychotherapy/") || [
+    "/ohip-psychotherapy",
     "/referrals",
     "/consultation",
     "/book-consultation",

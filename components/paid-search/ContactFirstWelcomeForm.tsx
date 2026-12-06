@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import PrivatePayAcknowledgement from "@/components/PrivatePayAcknowledgement";
 import { CheckCircle2, Clock3, ShieldCheck } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import TurnstileWidget from "@/components/TurnstileWidget";
@@ -12,7 +13,7 @@ import { recordGoogleAdsEvent } from "@/lib/googleAdsTracking";
 import { trackFunnelEvent } from "@/lib/analytics";
 
 export default function ContactFirstWelcomeForm({ instanceId }: { instanceId: string }) {
-  const [contact, setContact] = useState({ fullName: "", email: "", phone: "", notes: "", consent: false, website: "" });
+  const [contact, setContact] = useState({ fullName: "", email: "", phone: "", notes: "", consent: false, privatePayAcknowledged: false, website: "" });
   const [step, setStep] = useState<"contact" | "received" | "calendar" | "complete">("contact");
   const [slot, setSlot] = useState<ConsultationSlotSelection | null>(null);
   const [error, setError] = useState("");
@@ -32,12 +33,12 @@ export default function ContactFirstWelcomeForm({ instanceId }: { instanceId: st
   function phoneChange(input: HTMLInputElement, value: string, caret: number) {
     const result = formatReferralPhone(value, caret); phoneCaret.current = { input, caret: result.caret }; update("phone", result.formatted);
   }
-  const details = { locale: "en" as const, firstName: contact.fullName, email: contact.email, phone: contact.phone, consent: contact.consent, website: contact.website, notes: contact.notes };
+  const details = { locale: "en" as const, firstName: contact.fullName, email: contact.email, phone: contact.phone, consent: contact.consent, privatePayAcknowledged: contact.privatePayAcknowledged, website: contact.website, notes: contact.notes };
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setError("");
-    if (!event.currentTarget.checkValidity() || !contact.fullName.trim() || !isValidConsultationPhone(contact.phone) || !contact.consent) {
+    if (!event.currentTarget.checkValidity() || !contact.fullName.trim() || !isValidConsultationPhone(contact.phone) || !contact.consent || !contact.privatePayAcknowledged) {
       recordGoogleAdsEvent("consultation_validation_failed", { formStep: 1, targetType:"form_field", targetId:!contact.fullName.trim() ? "full-name" : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email) ? "email" : !isValidConsultationPhone(contact.phone) ? "phone" : "consent" });
-      setError("Please enter your name, a valid email and phone number, and provide your consent."); event.currentTarget.querySelector<HTMLElement>(":invalid")?.focus(); return;
+      setError("Please enter your name, a valid email and phone number, confirm both checkboxes."); event.currentTarget.querySelector<HTMLElement>(":invalid")?.focus(); return;
     }
     await live.submit({ ...details, stage: "contact" });
   }
@@ -57,6 +58,7 @@ export default function ContactFirstWelcomeForm({ instanceId }: { instanceId: st
         <label className={field}>Email address *<input id={`${instanceId}-email`} name="email" data-google-ads-field-id="email" type="email" autoComplete="email" required maxLength={254} value={contact.email} onChange={(e) => update("email", e.target.value)} className={inputClass} placeholder="you@example.com" /></label>
         <label className={field}>Anything else you’d like us to know? (optional)<textarea id={`${instanceId}-additional-info`} data-google-ads-field-id="additional-info" rows={2} maxLength={1500} value={contact.notes} onChange={(e) => update("notes", e.target.value)} className={inputClass} /></label>
         <label className="flex gap-2 rounded-[14px] bg-canvas p-3 text-[11.5px] text-ink-secondary"><input type="checkbox" required data-google-ads-field-id="consent" checked={contact.consent} onChange={(e) => update("consent", e.target.checked)} className="h-5 w-5 accent-teal" /><span>I consent to Valisen contacting me about this consultation request. See our <Link href="/privacy-policy" target="_blank" className="text-teal underline">Privacy Policy</Link>.</span></label>
+        <PrivatePayAcknowledgement checked={contact.privatePayAcknowledged} onChange={(value) => update("privatePayAcknowledged", value)} className="flex gap-2 rounded-[14px] bg-canvas p-3 text-[11.5px] text-ink-secondary" inputClassName="h-5 w-5 shrink-0 accent-teal" />
         <div hidden aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" value={contact.website} onChange={(e) => update("website", e.target.value)} /></div>
       </fieldset>
       <button type="submit" data-google-ads-control-id="contact-submit" disabled={Boolean(live.busy)} className="btn-primary mt-3 min-h-[48px] w-full">{live.busy ? live.busy === "verifying" ? "Verifying…" : "Sending your request…" : "Request My Free Consultation"}</button><p className="mt-2 text-center text-[11px] text-ink-hint">No cost · No commitment · Choose a time afterward</p>

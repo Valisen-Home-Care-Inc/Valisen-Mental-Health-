@@ -1,53 +1,20 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import BookingNote from "@/components/BookingNote";
 import { MATCHING_CTA_LABEL, MATCHING_FORM_URL } from "@/lib/intake";
+import InsuranceDirectBilling from "@/components/InsuranceDirectBilling";
+import { jsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Insurance Coverage for Therapy in Ottawa",
+export const metadata: Metadata = pageMetadata({
+  path: "/insurance",
+  title: "Insurance & Sun Life Direct Billing for Therapy | Valisen Ottawa",
   description:
-    "Find out if your extended health plan covers therapy at Valisen Mental Health Ottawa. We work with Manulife, Sun Life, Canada Life, Green Shield, Equitable and more.",
-  alternates: {
-    canonical: "https://valisenmentalhealth.com/insurance",
-  },
-};
-
-const PROVIDERS = [
-  {
-    name: "Manulife",
-    logo: "/logos/manulife.png",
-    logoWidth: 110,
-    desc: "Most Manulife group benefit plans include mental health coverage for Registered Psychotherapists and Registered Social Workers.",
-  },
-  {
-    name: "Sun Life",
-    logo: "/logos/sunlife.jpg",
-    logoWidth: 100,
-    desc: "Sun Life group plans typically include paramedical benefits covering Registered Psychotherapists and Social Workers.",
-  },
-  {
-    name: "Canada Life",
-    logo: "/logos/canada-life.png",
-    logoWidth: 120,
-    desc: "Canada Life group benefit plans often include mental health coverage for Registered Psychotherapists and Social Workers.",
-  },
-  {
-    name: "Green Shield",
-    logo: "/logos/greenshield.png",
-    logoWidth: 130,
-    desc: "Green Shield plans commonly include coverage for Registered Psychotherapists under their paramedical benefits.",
-  },
-  {
-    name: "Equitable Life",
-    logo: "/logos/equitable.png",
-    logoWidth: 70,
-    desc: "Equitable Life group plans may include coverage for Registered Psychotherapists and Social Workers.",
-  },
-];
+    "Valisen offers Sun Life direct billing for eligible private psychotherapy and official receipts for other extended health plans. Learn how coverage, limits and OHIP apply.",
+  absoluteTitle: true,
+});
 
 const STEPS = [
   {
@@ -62,12 +29,20 @@ const STEPS = [
   },
   {
     n: "03",
-    title: "Claim your receipt",
-    body: "After each session you'll receive a detailed receipt. Submit it to your provider for reimbursement — a process that typically takes just a few business days.",
+    title: "Direct billing or a receipt",
+    body: "With an eligible Sun Life plan, we can bill your insurer directly. For other insurers, you'll receive a detailed receipt after each session to submit for reimbursement.",
   },
 ];
 
 const FAQS = [
+  {
+    q: "Do you direct bill insurance?",
+    a: "Yes. Valisen offers direct billing with Sun Life for eligible private psychotherapy services. Eligibility and coverage depend on your plan, the treating clinician and Sun Life's requirements, and you are responsible for any amount not covered. For other insurers, we provide official receipts you can submit yourself.",
+  },
+  {
+    q: "Is therapy at Valisen covered by OHIP?",
+    a: "No. Psychotherapy with our Registered Psychotherapists and Registered Social Worker is a private service that OHIP does not cover. OHIP can cover psychotherapy provided by a physician; Valisen is preparing that service and you can join its waitlist on our OHIP psychotherapy page.",
+  },
   {
     q: "Do I need a doctor's referral to claim therapy on insurance?",
     a: "No. In Ontario, you can self-refer to a Registered Psychotherapist or Registered Social Worker. No doctor's note or referral is required in most cases.",
@@ -78,7 +53,7 @@ const FAQS = [
   },
   {
     q: "What if my plan doesn't fully cover sessions?",
-    a: "Some clients are responsible for the portion not reimbursed by their plan. We provide clear fee information before your first session so there are no surprises.",
+    a: "You are responsible for any portion your plan does not cover, including amounts above annual or per-session limits. We provide clear fee information before your first session so there are no surprises.",
   },
   {
     q: "How do I submit my receipt to insurance?",
@@ -109,7 +84,7 @@ export default function InsurancePage() {
     <main>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(INSURANCE_SCHEMA) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(INSURANCE_SCHEMA) }}
       />
       <NavBar />
 
@@ -125,15 +100,15 @@ export default function InsurancePage() {
         />
         <div className="container-v relative z-10 py-24 md:py-32">
           <div className="max-w-[760px]">
-            <span className="badge-outline-teal mb-6">INSURANCE COVERAGE</span>
+            <span className="badge-outline-teal mb-6">INSURANCE &amp; DIRECT BILLING</span>
             <h1 className="mb-6 font-serif text-[42px] font-medium leading-[1.05] tracking-[-1.5px] text-ink md:text-v3xl">
-              Your extended health plan may{" "}
-              <span className="italic text-teal">cover therapy</span> at Valisen
+              Using your benefits for{" "}
+              <span className="italic text-teal">therapy at Valisen</span>
             </h1>
             <p className="max-w-[620px] text-vbase leading-[1.7] text-ink-secondary">
-              Registered Psychotherapists and Registered Social Workers are covered under most
-              extended health benefit plans in Ontario. We help you understand your coverage and
-              provide the receipts you need to claim.
+              Many extended health plans in Ontario include services from Registered Psychotherapists and
+              Registered Social Workers. We offer direct billing with Sun Life for eligible services and
+              official receipts for other insurers. Private psychotherapy is not covered by OHIP.
             </p>
             <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <Link
@@ -151,40 +126,17 @@ export default function InsurancePage() {
         </div>
       </section>
 
-      {/* Providers */}
-      <section className="bg-white py-24 md:py-32">
-        <div className="container-v">
-          <div className="mb-14">
-            <span className="badge-outline-teal mb-5">COMMONLY ACCEPTED PLANS</span>
-            <h2 className="font-serif text-[34px] font-medium leading-[1.1] tracking-[-1px] text-ink md:text-v2xl">
-              Plans that may cover your sessions
-            </h2>
-            <p className="mt-4 max-w-[560px] text-[15px] leading-[1.6] text-ink-secondary">
-              These are the most common extended health providers our clients use. Always check
-              your individual plan for exact coverage details.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {PROVIDERS.map((provider) => (
-              <article
-                key={provider.name}
-                className="card-lift rounded-card border-[0.5px] border-hairline bg-[#FAFAF8] p-7"
-              >
-                <div className="mb-5 flex h-12 items-center">
-                  <Image
-                    src={provider.logo}
-                    alt={provider.name}
-                    width={provider.logoWidth}
-                    height={40}
-                    className="h-9 w-auto object-contain"
-                    unoptimized
-                  />
-                </div>
-                <h3 className="mb-2 font-serif text-vlg font-medium text-ink">{provider.name}</h3>
-                <p className="text-[13.5px] leading-[1.65] text-ink-secondary">{provider.desc}</p>
-              </article>
-            ))}
-          </div>
+      <InsuranceDirectBilling id="direct-billing" showGuideLink={false} />
+
+      <section className="border-y border-hairline bg-canvas py-12">
+        <div className="container-v grid gap-4 md:grid-cols-[0.6fr_1.4fr] md:items-start">
+          <h2 className="font-serif text-[26px] font-medium leading-tight text-ink">Other extended health plans</h2>
+          <p className="text-[15px] leading-7 text-ink-secondary">
+            If your benefits are with another insurer, Valisen provides an official receipt after each session listing
+            the treating clinician&apos;s designation (RP or RSW) so you can submit a claim yourself. Before booking,
+            check which provider types your plan covers, any annual or per-session maximums, and whether a physician
+            referral is required.
+          </p>
         </div>
       </section>
 

@@ -3,6 +3,10 @@ import { Playfair_Display, Inter } from "next/font/google";
 import GoogleAdsJourneyBoundary from "@/components/GoogleAdsJourneyBoundary";
 import { GOOGLE_ADS_HOMEPAGE_ENTRY_BOOTSTRAP } from "@/lib/googleAdsHomepageEntry";
 import SiteAnalyticsBoundary from "@/components/SiteAnalyticsBoundary";
+import { ReferralsReturnMarker } from "@/components/ReferralsReturn";
+import { CLINIC_CONTACT, SITE_NAME, SITE_URL } from "@/lib/siteConfig";
+import { getVerifiedLanguages } from "@/lib/therapists";
+import { jsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -59,7 +63,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_CA",
-    url: "https://valisenmentalhealth.com",
     siteName: "Valisen Mental Health",
     title: "Valisen Mental Health — Ottawa Therapy Clinic",
     description:
@@ -80,53 +83,63 @@ export const metadata: Metadata = {
       "Book with a Registered Psychotherapist in Ottawa. Virtual therapy across Ontario.",
     images: ["/og-image.jpg"],
   },
-  alternates: {
-    canonical: "https://valisenmentalhealth.com",
-  },
+  // Canonicals are set per page (lib/seo.ts). A root-level canonical would be
+  // inherited by every page without its own and point them all at "/".
 };
 
 const SCHEMA = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://valisenmentalhealth.com/#organization",
-      name: "Valisen Mental Health",
-      url: "https://valisenmentalhealth.com",
+      "@type": "MedicalClinic",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
       logo: {
         "@type": "ImageObject",
-        "@id": "https://valisenmentalhealth.com/#logo",
-        url: "https://valisenmentalhealth.com/valisen-logo.png",
-        contentUrl: "https://valisenmentalhealth.com/valisen-logo.png",
+        "@id": `${SITE_URL}/#logo`,
+        url: `${SITE_URL}/valisen-logo.png`,
+        contentUrl: `${SITE_URL}/valisen-logo.png`,
         width: 512,
         height: 512,
-        caption: "Valisen Mental Health",
+        caption: SITE_NAME,
       },
-      image: "https://valisenmentalhealth.com/valisen-logo.png",
-      telephone: "613-707-0333",
-      email: "info@valisenmentalhealth.com",
+      image: `${SITE_URL}/valisen-logo.png`,
+      telephone: `+1-${CLINIC_CONTACT.phoneDisplay}`,
+      faxNumber: CLINIC_CONTACT.faxE164,
+      email: CLINIC_CONTACT.email,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Ottawa",
-        addressRegion: "ON",
-        addressCountry: "CA",
+        addressLocality: CLINIC_CONTACT.locality,
+        addressRegion: CLINIC_CONTACT.region,
+        addressCountry: CLINIC_CONTACT.country,
       },
       areaServed: [
         { "@type": "City", name: "Ottawa" },
-        { "@type": "State", name: "Ontario" },
+        { "@type": "AdministrativeArea", name: "Ontario" },
       ],
       availableService: [
-        { "@type": "MedicalTherapy", name: "Individual Therapy" },
-        { "@type": "MedicalTherapy", name: "Couples Therapy" },
-        { "@type": "MedicalTherapy", name: "Anxiety Therapy" },
-        { "@type": "MedicalTherapy", name: "Trauma Therapy" },
-        { "@type": "MedicalTherapy", name: "Depression Therapy" },
-        { "@type": "MedicalTherapy", name: "Grief Counselling" },
-        { "@type": "MedicalTherapy", name: "Virtual Therapy Ontario" },
+        { "@type": "MedicalTherapy", name: "Individual psychotherapy" },
+        { "@type": "MedicalTherapy", name: "Couples therapy" },
+        { "@type": "MedicalTherapy", name: "Anxiety therapy" },
+        { "@type": "MedicalTherapy", name: "Depression therapy" },
+        { "@type": "MedicalTherapy", name: "Trauma therapy" },
+        { "@type": "MedicalTherapy", name: "Grief counselling" },
+        { "@type": "MedicalTherapy", name: "Virtual psychotherapy in Ontario" },
       ],
+      knowsLanguage: getVerifiedLanguages(),
       description:
-        "Valisen Mental Health is an Ottawa therapy clinic offering virtual sessions with Registered Psychotherapists and Registered Social Workers across Ontario.",
+        "Valisen Mental Health is an Ottawa psychotherapy clinic offering secure virtual sessions with Registered Psychotherapists and a Registered Social Worker across Ontario.",
       priceRange: "$$",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      alternateName: "Valisen",
+      inLanguage: "en-CA",
+      publisher: { "@id": `${SITE_URL}/#organization` },
     },
   ],
 };
@@ -178,12 +191,13 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(SCHEMA) }}
         />
       </head>
       <body>
         <GoogleAdsJourneyBoundary />
         <SiteAnalyticsBoundary />
+        <ReferralsReturnMarker />
         {children}
       </body>
     </html>

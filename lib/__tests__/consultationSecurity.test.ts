@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { PRIVATE_PAY_ACKNOWLEDGEMENT_VERSION } from "@/lib/privatePayAcknowledgement";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const persistCheckpointConsultation = vi.hoisted(() => vi.fn());
@@ -95,6 +96,8 @@ function payload(overrides: Record<string, unknown> = {}) {
     consent: true,
     consentLanguage,
     consentVersion: "consultation-coordination-v1",
+    privatePayAcknowledged: true,
+    privatePayAcknowledgementVersion: PRIVATE_PAY_ACKNOWLEDGEMENT_VERSION,
     source: "website",
     website: "",
     turnstileToken: "test-token",
@@ -223,7 +226,6 @@ describe("consultation submission boundary", () => {
   });
   it.each([
     ["ryann-simpson", "2026-09-08", "5:00 PM", "Ryann Simpson"],
-    ["wilfred-bengnwi", "2026-09-08", "9:00 AM", "Wilfred Bengnwi"],
     ["meryem-ibrahim", "2026-09-08", "9:20 AM", "Meryem Ibrahim"],
     ["tim-kahtava", "2026-09-08", "10:00 AM", "Tim Kahtava"],
     ["dayong-quan", "2026-09-11", "9:00 AM", "Dayong Quan"],
@@ -256,16 +258,16 @@ describe("consultation submission boundary", () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date("2026-09-07T15:00:00Z"));
     const contact = payload({ formVariant: "website", bookingStage: "contact", lastName: "", preferredTherapist: "flexible", timeOfDay: "flexible" });
     const saved = await (await POST(request(contact))).json();
-    flowMocks.claimConsultationSlot.mockResolvedValue({ accepted: true, capacityTherapistId: "wilfred-bengnwi" });
+    flowMocks.claimConsultationSlot.mockResolvedValue({ accepted: true, capacityTherapistId: "meryem-ibrahim" });
     const booking = { ...contact, clientSubmissionId: "booking-" + saved.referenceId.slice(3), bookingStage: "booking", continuationToken: saved.continuationToken, consultationDate: "2026-09-08", consultationTime: "9:20 AM" };
     const response = await POST(request(booking)); expect(response.status).toBe(200);
-    expect((await response.json()).bookedTherapistSlug).toBe("wilfred-bengnwi");
-    expect(flowMocks.claimConsultationSlot).toHaveBeenCalledWith(expect.objectContaining({ pool: ["ryann-simpson", "wilfred-bengnwi", "meryem-ibrahim", "tim-kahtava", "dayong-quan"] }));
-    expect(flowMocks.upsertConsultationLead).toHaveBeenLastCalledWith(expect.objectContaining({ previousContactReference: saved.referenceId, preferredTherapist: "Wilfred Bengnwi" }));
-    expect(flowMocks.sendMail.mock.calls.findLast(([mail]) => mail.to === "alex@example.com")?.[0].text).toContain("Wilfred Bengnwi");
+    expect((await response.json()).bookedTherapistSlug).toBe("meryem-ibrahim");
+    expect(flowMocks.claimConsultationSlot).toHaveBeenCalledWith(expect.objectContaining({ pool: ["ryann-simpson", "meryem-ibrahim", "tim-kahtava", "dayong-quan"] }));
+    expect(flowMocks.upsertConsultationLead).toHaveBeenLastCalledWith(expect.objectContaining({ previousContactReference: saved.referenceId, preferredTherapist: "Meryem Ibrahim" }));
+    expect(flowMocks.sendMail.mock.calls.findLast(([mail]) => mail.to === "alex@example.com")?.[0].text).toContain("Meryem Ibrahim");
     const mailCount = flowMocks.sendMail.mock.calls.length;
     const replay = await POST(request(booking)); expect(replay.status).toBe(200);
-    expect((await replay.json()).bookedTherapistSlug).toBe("wilfred-bengnwi");
+    expect((await replay.json()).bookedTherapistSlug).toBe("meryem-ibrahim");
     expect(flowMocks.sendMail).toHaveBeenCalledTimes(mailCount);
   });
 
@@ -308,7 +310,7 @@ describe("consultation submission boundary", () => {
     expect(flowMocks.upsertConsultationLead).toHaveBeenCalledWith(expect.objectContaining({ preferredTherapist: "Meryem Ibrahim" }));
   });
   it.each(["muslim-therapy", "female-muslim-therapist", "muslim-marriage"])("rejects a different therapist on %s before booking", async (landingConcept) => {
-    const response = await POST(request(landingBooking({ landingConcept, preferredTherapist: "wilfred-bengnwi" })));
+    const response = await POST(request(landingBooking({ landingConcept, preferredTherapist: "dayong-quan" })));
     expect(response.status).toBe(400);
     expect(flowMocks.claimConsultationSlot).not.toHaveBeenCalled();
   });
@@ -331,7 +333,7 @@ describe("consultation submission boundary", () => {
     flowMocks.claimConsultationSlot.mockResolvedValueOnce({ accepted: true, capacityTherapistId: "meryem-ibrahim" });
     expect((await POST(request(input))).status).toBe(200);
     flowMocks.claimConsultationSlot.mockResolvedValueOnce({ accepted: false, reason: "identifier_in_use" });
-    const retry = { ...input, landingConcept: "ocd", landingLocale: "en", preferredTherapist: "wilfred-bengnwi", consultationLanguage: "English", consentLanguage: LANDING_BOOKING_CONSENT.en };
+    const retry = { ...input, landingConcept: "ocd", landingLocale: "en", preferredTherapist: "meryem-ibrahim", consultationLanguage: "English", consentLanguage: LANDING_BOOKING_CONSENT.en };
     expect((await POST(request(retry))).status).toBe(409);
     expect(flowMocks.sendMail).toHaveBeenCalledTimes(2);
   });
@@ -388,7 +390,6 @@ describe("consultation submission boundary", () => {
 
   it.each([
     ["ryann-simpson", "2026-09-08", "5:00 PM"],
-    ["wilfred-bengnwi", "2026-09-08", "9:00 AM"],
     ["meryem-ibrahim", "2026-09-08", "9:20 AM"],
     ["tim-kahtava", "2026-09-08", "10:00 AM"],
     ["dayong-quan", "2026-09-11", "9:00 AM"],
@@ -413,7 +414,7 @@ describe("consultation submission boundary", () => {
     expect((await POST(request(chosen))).status).toBe(200);
     expect(flowMocks.upsertConsultationLead).toHaveBeenLastCalledWith(expect.objectContaining({ preferredTherapist: "Meryem Ibrahim" }));
 
-    const other = quizBooking({ preferredTherapist: "wilfred-bengnwi", clientSubmissionId: "quiz-calendar-other-choice-0001", consultationTime: "9:20 AM" });
+    const other = quizBooking({ preferredTherapist: "dayong-quan", clientSubmissionId: "quiz-calendar-other-choice-0001", consultationTime: "9:20 AM" });
     flowMocks.findBySubmissionTokenHash.mockResolvedValue(savedLead);
     expect((await POST(request(other))).status).toBe(400);
     expect(flowMocks.upsertConsultationLead).toHaveBeenCalledTimes(1);
@@ -678,6 +679,23 @@ describe("consultation submission boundary", () => {
     expect(flowMocks.upsertConsultationLead).not.toHaveBeenCalled();
     expect(flowMocks.sendMail).not.toHaveBeenCalled();
   });
+  it("rejects a private consultation request without the not-covered-by-OHIP acknowledgement", async () => {
+    for (const change of [{ privatePayAcknowledged: false }, { privatePayAcknowledged: undefined }, { privatePayAcknowledgementVersion: "stale-version" }]) {
+      const response = await POST(request(payload(change)));
+      expect(response.status).toBe(400);
+      expect((await response.json()).error).toMatch(/not covered by OHIP/);
+    }
+    expect(flowMocks.upsertConsultationLead).not.toHaveBeenCalled();
+    expect(flowMocks.sendMail).not.toHaveBeenCalled();
+  });
+
+  it("records the private-fee acknowledgement in the clinic notification", async () => {
+    expect((await POST(request(payload()))).status).toBe(200);
+    const clinic = flowMocks.sendMail.mock.calls.find(([mail]) => mail.to === "info@valisenmentalhealth.com")?.[0];
+    expect(clinic?.text).toContain("PRIVATE PSYCHOTHERAPY FEE ACKNOWLEDGEMENT (NOT OHIP)");
+    expect(clinic?.text).toContain(PRIVATE_PAY_ACKNOWLEDGEMENT_VERSION);
+  });
+
   it("allows a single name on the main website consultation form", async () => {
     const response = await POST(request(payload({ lastName: "" })));
     expect(response.status).toBe(200);

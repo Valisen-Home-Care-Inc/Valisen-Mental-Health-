@@ -1,19 +1,18 @@
-const PROVIDERS = ["Manulife", "Sun Life", "Canada Life", "Green Shield", "Equitable"];
+import Link from "next/link";
+import { directBillingProviderNames } from "@/lib/insuranceProviders";
 
-export default function InsuranceBand({
-  label = "MAY BE COVERED BY MANY EXTENDED HEALTH PLANS",
-}: {
-  label?: string;
-}) {
+/** Slim insurance note: confirmed direct billing only, no unconfirmed insurers. */
+export default function InsuranceBand() {
   return (
     <div className="border-y-[0.5px] border-hairline-light bg-canvas">
-      <div className="container-v flex flex-col items-start justify-between gap-5 py-9 md:flex-row md:items-center">
-        <span className="text-vxs uppercase tracking-[1.5px] text-ink-secondary">{label}</span>
-        <div className="flex flex-wrap gap-x-7 gap-y-2 text-[13px] font-medium tracking-[0.08em] text-ink-secondary">
-          {PROVIDERS.map((provider) => (
-            <span key={provider}>{provider}</span>
-          ))}
-        </div>
+      <div className="container-v flex flex-col items-start justify-between gap-3 py-8 md:flex-row md:items-center">
+        <p className="text-[14px] text-ink">
+          <span className="font-semibold">Direct billing with {directBillingProviderNames()}</span>
+          <span className="text-ink-secondary"> for eligible private psychotherapy. Official receipts for other extended health plans.</span>
+        </p>
+        <Link href="/insurance" className="inline-flex min-h-11 items-center text-[13px] font-semibold text-teal-dark no-underline hover:underline">
+          Coverage details →
+        </Link>
       </div>
     </div>
   );

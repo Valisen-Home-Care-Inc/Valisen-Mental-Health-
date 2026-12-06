@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 export default function BookConsultationPage() {
-  redirect("/consultation?source=legacy_booking");
+  permanentRedirect("/consultation?source=legacy_booking");
 }

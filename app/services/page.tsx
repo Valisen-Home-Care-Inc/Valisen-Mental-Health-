@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 import {
   Activity,
   Brain,
@@ -15,11 +16,13 @@ import InsuranceBand from "@/components/InsuranceBand";
 import ServiceCard from "@/components/ServiceCard";
 import { MATCHING_CTA_LABEL, MATCHING_FORM_URL } from "@/lib/intake";
 
-export const metadata = {
-  title: "Services - Valisen Mental Health",
+export const metadata = pageMetadata({
+  path: "/services",
+  title: "Therapy Services in Ottawa & Ontario | Valisen Mental Health",
   description:
-    "Valisen connects Ontario residents with Registered Psychotherapists and Registered Social Workers for individual and couples therapy.",
-};
+    "Individual and couples psychotherapy for anxiety, depression, trauma, grief, stress and more. Virtual sessions across Ontario, evening and weekend times, and Sun Life direct billing.",
+  absoluteTitle: true,
+});
 
 const SERVICES = [
   {
@@ -202,7 +205,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <InsuranceBand label="MAY BE COVERED BY MANY EXTENDED HEALTH PLANS" />
+      <InsuranceBand />
 
       <section className="bg-canvas py-16 md:py-20">
         <div className="container-v rounded-card bg-teal-dark px-8 py-12 text-center md:px-16 md:py-16">

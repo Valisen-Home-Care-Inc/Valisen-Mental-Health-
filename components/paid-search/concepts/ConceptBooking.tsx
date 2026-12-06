@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import PrivatePayAcknowledgement from "@/components/PrivatePayAcknowledgement";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Phone } from "lucide-react";
 import { CONSULTATION_BOOKING_WINDOW_DAYS, getAvailableTimeSlotsForDate, getConsultationCalendarMonth, isValidConsultationPhone } from "@/lib/consultation";
 import { torontoCalendarToday } from "@/lib/quizConsultation";
@@ -32,7 +33,7 @@ export default function ConceptBooking({ conceptSlug, clinicians, selectedSlug, 
   const [step, setStep] = useState<"time" | "details" | "received" | "later" | "complete">(contactFirst ? "details" : "time");
   const previousStep = useRef(step);
   const [error, setError] = useState("");
-  const [contact, setContact] = useState({ firstName: "", email: "", phone: "", consent: false });
+  const [contact, setContact] = useState({ firstName: "", email: "", phone: "", consent: false, privatePayAcknowledged: false });
   // Page language and consultation language are independent choices.
   const [consultationLanguage, setConsultationLanguage] = useState(conceptSlug === "arabic" ? "Arabic" : conceptSlug === "mandarin" ? "Mandarin" : "English");
   const language = person.languages.includes(consultationLanguage) ? consultationLanguage : person.languages[0];
@@ -102,7 +103,7 @@ export default function ConceptBooking({ conceptSlug, clinicians, selectedSlug, 
   }
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!event.currentTarget.checkValidity() || !contact.firstName.trim() || !isValidConsultationPhone(contact.phone) || !contact.consent) {
+    if (!event.currentTarget.checkValidity() || !contact.firstName.trim() || !isValidConsultationPhone(contact.phone) || !contact.consent || !contact.privatePayAcknowledged) {
       if (!preview) recordGoogleAdsEvent("consultation_validation_failed", { formStep: 1, targetType:"form_field", targetId:!contact.firstName.trim() ? "full-name" : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email) ? "email" : !isValidConsultationPhone(contact.phone) ? "phone" : "consent" });
       setError("Please complete the required fields with a valid email and phone number, and provide your consent.");
       event.currentTarget.querySelector<HTMLElement>(":invalid")?.focus(); return;
@@ -187,6 +188,7 @@ export default function ConceptBooking({ conceptSlug, clinicians, selectedSlug, 
             updatePhone(input, input.value.slice(0, start) + pasted + input.value.slice(end), start + pasted.length);
           }} /></label>
         <label className={styles.consent}><input type="checkbox" data-google-ads-field-id="consent" disabled={live.locked} required checked={contact.consent} onChange={(event) => { markStarted(); setContact((current) => ({ ...current, consent: event.target.checked })); }} /><span>{LANDING_BOOKING_CONSENT[locale]} <a href="#privacy-information">{t("Privacy information")}</a></span></label>
+        <PrivatePayAcknowledgement locale={locale} checked={contact.privatePayAcknowledged} disabled={live.locked} onChange={(value) => { markStarted(); setContact((current) => ({ ...current, privatePayAcknowledged: value })); }} className={styles.consent} inputClassName="" />
         {!preview ? <><div hidden aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} /></label></div></> : null}
         <button type="submit" data-google-ads-control-id="contact-submit" disabled={Boolean(live.busy)} className={styles.primaryButton}>{live.busy ? t(live.busy === "verifying" ? "Verifying…" : "Saving your request…") : contactFirst ? t("Request my free consultation") : t("Book a free call with {name}", { name: personName.split(" ")[0] })}<ArrowRight size={17} /></button>
         {preview ? <p className={styles.underButton}>{t("Preview only. Nothing is sent or saved.")}</p> : null}

@@ -123,8 +123,8 @@ export default function HeroSection() {
             {[
               `Free ${CONSULTATION_DURATION_MINUTES}-minute consultation`,
               getTherapyPriceSummary(activeTherapists),
-              "Virtual across Ontario",
-              "Receipts provided for possible insurance reimbursement",
+              "Virtual across Ontario · evenings and weekends",
+              "Direct billing with Sun Life for eligible services",
             ].map((fact) => (
               <li key={fact} className="flex items-start gap-2.5">
                 <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-teal-xlight text-teal-dark">

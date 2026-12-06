@@ -1,7 +1,13 @@
 import type { MetadataRoute } from "next";
-import { therapists } from "@/lib/therapists";
+import { getActiveTherapists } from "@/lib/therapists";
 
-const BASE_URL = "https://valisenmentalhealth.com";
+import { SITE_URL as BASE_URL } from "@/lib/siteConfig";
+
+/**
+ * Last substantive content update. A fixed date is a more trustworthy lastmod
+ * signal than the request time, which changed on every crawl.
+ */
+const CONTENT_UPDATED = new Date("2026-12-05T00:00:00Z");
 
 const SPECIALTY_SLUGS = [
   "anxiety-therapy-ottawa",
@@ -43,99 +49,40 @@ const FAQ_SLUGS = [
   "therapist-credentials",
 ];
 
+type Entry = [path: string, changeFrequency: "weekly" | "monthly" | "yearly", priority: number];
+
+const STATIC_PAGES: Entry[] = [
+  ["/", "weekly", 1.0],
+  ["/services", "monthly", 0.9],
+  ["/therapists", "monthly", 0.9],
+  ["/ohip-psychotherapy", "monthly", 0.85],
+  ["/referrals", "monthly", 0.85],
+  ["/insurance", "monthly", 0.85],
+  ["/consultation", "monthly", 0.8],
+  ["/about", "monthly", 0.8],
+  ["/contact", "monthly", 0.8],
+  ["/faq", "monthly", 0.8],
+  ["/resources", "monthly", 0.75],
+  ["/resources/five-signs-of-perfectionism", "yearly", 0.7],
+  ["/donate", "monthly", 0.6],
+  ["/privacy-policy", "yearly", 0.3],
+  ["/terms", "yearly", 0.3],
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const entry = ([path, changeFrequency, priority]: Entry) => ({
+    url: path === "/" ? BASE_URL : `${BASE_URL}${path}`,
+    lastModified: CONTENT_UPDATED,
+    changeFrequency,
+    priority,
+  });
 
   return [
-    {
-      url: `${BASE_URL}/referrals`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: BASE_URL,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${BASE_URL}/services`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/donate`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/about`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/therapists`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: `${BASE_URL}/insurance`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: `${BASE_URL}/faq`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${BASE_URL}/resources`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.82,
-    },
-    {
-      url: `${BASE_URL}/resources/five-signs-of-perfectionism`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.78,
-    },
-    {
-      url: `${BASE_URL}/privacy-policy`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${BASE_URL}/terms`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    ...SPECIALTY_SLUGS.map((slug) => ({
-      url: `${BASE_URL}/${slug}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
-    })),
-    ...FAQ_SLUGS.map((slug) => ({
-      url: `${BASE_URL}/faq/${slug}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.75,
-    })),
-    ...therapists.map((therapist) => ({
-      url: `${BASE_URL}/therapists/${therapist.slug}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: therapist.slug === "sarah-chen" ? 0.88 : 0.8,
-    })),
+    ...STATIC_PAGES.map(entry),
+    ...SPECIALTY_SLUGS.map((slug) => entry([`/${slug}`, "monthly", 0.9])),
+    ...FAQ_SLUGS.map((slug) => entry([`/faq/${slug}`, "monthly", 0.7])),
+    ...getActiveTherapists().map((therapist) =>
+      entry([`/therapists/${therapist.slug}`, "monthly", 0.8]),
+    ),
   ];
 }

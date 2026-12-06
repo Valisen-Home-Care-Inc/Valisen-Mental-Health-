@@ -59,7 +59,6 @@ export const TRACKED_PUBLIC_PATHS = [
   "/therapists/meryem-ibrahim",
   "/therapists/ryann-simpson",
   "/therapists/tim-kahtava",
-  "/therapists/wilfred-bengnwi",
   "/therapists/profile",
   "/trauma-therapy-ottawa",
 ] as const;

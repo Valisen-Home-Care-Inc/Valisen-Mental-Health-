@@ -110,7 +110,8 @@ describe("extractPreferences", () => {
     const mandarin = matchTherapist(outcome, { ...NO_PREFS, concerns: ["anxiety"], language: "mandarin" });
     expect(mandarin).toMatchObject({ status: "match", therapistSlug: "dayong-quan" });
     const french = matchTherapist(outcome, { ...NO_PREFS, concerns: ["anxiety"], language: "french" });
-    expect(french).toMatchObject({ status: "match", therapistSlug: "wilfred-bengnwi" });
+    // No current clinician offers French; a French request must not claim a language match.
+    expect(JSON.stringify(french)).not.toContain("French");
   });
 
   it("ignores a leftover eligibility answer (question was removed)", () => {
@@ -141,7 +142,6 @@ describe("matchTherapist — real roster", () => {
   it("breaks ties by the explicit stable order, independent of display roster order", () => {
     expect(MATCHING_TIE_BREAK_ORDER).toEqual([
       "ryann-simpson",
-      "wilfred-bengnwi",
       "meryem-ibrahim",
       "tim-kahtava",
       "dayong-quan",
@@ -210,11 +210,6 @@ describe("matchTherapist — real roster", () => {
       therapistSlug: "dayong-quan",
       concerns: ["cultural-adjustment", "addiction"],
       expectedUrl: "https://valisenmentalhealth.janeapp.com/#/staff_member/7",
-    },
-    {
-      therapistSlug: "wilfred-bengnwi",
-      concerns: ["addiction", "couples-therapy"],
-      expectedUrl: "https://valisenmentalhealth.janeapp.com/#/staff_member/6",
     },
     {
       therapistSlug: "meryem-ibrahim",

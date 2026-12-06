@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { PRIVATE_PAY_ACKNOWLEDGEMENT, PRIVATE_PAY_ACKNOWLEDGEMENT_ERROR } from "@/lib/privatePayAcknowledgement";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Brain, Check, ChevronDown, CircleCheck, Compass, Heart, Leaf, LockKeyhole, MessageCircle, ShieldCheck, Sparkles, Sun, Waves } from "lucide-react";
 import { buildJourneyReflection, CONVERSION_VERSION, EMPTY_JOURNEY, callRequestPayload, questionCount, questionFor, recommendClinicians, updateJourney, validateContact, type JourneyAnswers, type JourneyClinician, type JourneyContactDraft } from "@/lib/checkpoints/journey/conversionModel";
@@ -15,7 +16,7 @@ import styles from "./MentalBatteryJourney.module.css";
 
 type Panel = "request" | "people" | "privacy" | "terms" | "crisis" | null;
 const PANEL_TITLES = { request: "Your free first conversation", people: "Someone you could talk with", privacy: "Your reflection stays yours", terms: "About this check-in", crisis: "Support right now" };
-const EMPTY_CONTACT: JourneyContactDraft = { firstName: "", phone: "", message: "", consent: false };
+const EMPTY_CONTACT: JourneyContactDraft = { firstName: "", phone: "", message: "", consent: false, privatePayAcknowledged: false };
 
 function GlassBattery({ bars = 3 }: { bars?: number }) {
   return <div className={styles.battery} role="img" aria-label={`Mental battery illustration: ${bars} of 4 segments. A metaphor, not a clinical score.`} style={{ "--charge": `${bars * 25}%` } as CSSProperties}><div><span className={styles.charge} /></div></div>;
@@ -41,6 +42,7 @@ function RequestForm({ person, draft, onChange, onSubmit, pending, failure, lang
   const onToken = useCallback((value: string | null) => { setToken(value); if (value) setVerificationError(false); }, []);
   useEffect(() => { if (failure) { setToken(null); setResetKey(value => value + 1); } }, [failure]);
   const form = useRef<HTMLFormElement>(null);
+  const [ackError, setAckError] = useState(false);
   function update(field: keyof JourneyContactDraft, value: string | boolean) {
     onStart(); onChange({ ...draft, [field]: value });
     setErrors(current => ({ ...current, [field === "phone" ? "contact" : field]: undefined }));
@@ -48,6 +50,8 @@ function RequestForm({ person, draft, onChange, onSubmit, pending, failure, lang
   function submit(event: FormEvent) {
     event.preventDefault(); if (pending) return;
     const next = validateContact(draft); setErrors(next);
+    setAckError(!draft.privatePayAcknowledged);
+    if (!Object.keys(next).length && !draft.privatePayAcknowledged) { void track("form_validation_failed"); form.current?.querySelector<HTMLInputElement>('[name="privatePayAcknowledged"]')?.focus(); return; }
     if (Object.keys(next).length) { void track("form_validation_failed"); form.current?.querySelector<HTMLInputElement>(`[name="${next.firstName ? "firstName" : next.contact ? "phone" : "consent"}"]`)?.focus(); return; }
     if (!token) { setVerificationError(true); return; }
     onSubmit(token);
@@ -70,6 +74,8 @@ function RequestForm({ person, draft, onChange, onSubmit, pending, failure, lang
         {person && person.languages.length > 1 ? <div className={styles.field}><label htmlFor="journey-call-language">Language for your consultation</label><select id="journey-call-language" name="language" value={language} onChange={event => onLanguage(event.target.value)}>{person.languages.map(value => <option key={value}>{value}</option>)}</select></div> : null}
         <label className={styles.consent}><input type="checkbox" name="consent" checked={draft.consent} required aria-invalid={Boolean(errors.consent)} aria-describedby={errors.consent ? "journey-consent-error" : undefined} onChange={event => update("consent", event.target.checked)} /><span>I agree that Valisen Mental Health may contact me about this free consultation request and help arrange a therapist and time.</span></label>
         {errors.consent ? <p className={styles.fieldError} id="journey-consent-error">{errors.consent}</p> : null}
+        <label className={styles.consent}><input type="checkbox" name="privatePayAcknowledged" checked={Boolean(draft.privatePayAcknowledged)} required aria-invalid={ackError} aria-describedby={ackError ? "journey-ack-error" : undefined} onChange={event => { update("privatePayAcknowledged", event.target.checked); if (event.target.checked) setAckError(false); }} /><span>{PRIVATE_PAY_ACKNOWLEDGEMENT}</span></label>
+        {ackError ? <p className={styles.fieldError} id="journey-ack-error">{PRIVATE_PAY_ACKNOWLEDGEMENT_ERROR}</p> : null}
       </fieldset>
       {Object.keys(errors).some(key => errors[key as keyof ContactErrors]) ? <p role="alert" className={styles.srOnly}>Please check the highlighted fields.</p> : null}
       <TurnstileWidget action="checkpoint_call" onToken={onToken} resetKey={resetKey} />

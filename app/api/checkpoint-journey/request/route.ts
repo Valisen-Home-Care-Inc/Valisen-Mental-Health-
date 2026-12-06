@@ -47,7 +47,7 @@ export async function POST(request: NextRequest) {
     return fail("Your request is saved, but we couldn’t notify the clinic yet. Please try again with the same details.",503);
   }
   // The clinic notification is authoritative. The optional clinician copy follows the existing intake convention.
-  const therapistEnv: Record<string,string> = { "ryann-simpson":"RYANN_SIMPSON_EMAIL","wilfred-bengnwi":"WILFRED_BENGNWI_EMAIL","meryem-ibrahim":"MERYEM_IBRAHIM_EMAIL","tim-kahtava":"TIM_KAHTAVA_EMAIL","dayong-quan":"DAYONG_QUAN_EMAIL" };
+  const therapistEnv: Record<string,string> = { "ryann-simpson":"RYANN_SIMPSON_EMAIL","meryem-ibrahim":"MERYEM_IBRAHIM_EMAIL","tim-kahtava":"TIM_KAHTAVA_EMAIL","dayong-quan":"DAYONG_QUAN_EMAIL" };
   const therapistEmail = process.env[therapistEnv[payload.therapist] || ""];
   if (therapistEmail) await transport.sendMail({ from: `"Valisen Mental Health" <${process.env.GMAIL_USER}>`,to: therapistEmail,...email,messageId: `<checkpoint-call-therapist-${payload.clientSubmissionId}@valisenmentalhealth.com>` }).catch(() => console.warn("checkpoint-call: optional therapist copy unavailable"));
   await completeConsultationNotificationClaim(saved.leadId,referenceId,claim.claimToken,"sent").catch(() => console.warn("checkpoint-call: notification completion marker delayed"));

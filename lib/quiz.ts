@@ -632,7 +632,7 @@ export const RESULTS: Record<ResultKey, ResultContent> = {
     ],
     reframe:
       "Relationship patterns can shift, often faster than people expect once someone helps you see them clearly.",
-    therapistSlugs: ["ryann-simpson", "wilfred-bengnwi", "meryem-ibrahim", "tim-kahtava"],
+    therapistSlugs: ["ryann-simpson", "meryem-ibrahim", "tim-kahtava"],
     servicePath: "/relationship-counselling-ottawa",
     serviceLabel: "Explore relationship counselling",
   },
@@ -657,7 +657,6 @@ export const RESULTS: Record<ResultKey, ResultContent> = {
       "When everything feels knotted together, having someone help you find the first thread to pull is the whole point of therapy.",
     therapistSlugs: [
       "ryann-simpson",
-      "wilfred-bengnwi",
       "meryem-ibrahim",
       "tim-kahtava",
       "dayong-quan",

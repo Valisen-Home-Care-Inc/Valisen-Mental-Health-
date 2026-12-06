@@ -9,6 +9,7 @@ import {
   CalendarCheck,
   ClipboardList,
   HandHeart,
+  ListChecks,
   LogOut,
   Megaphone,
   QrCode,
@@ -60,6 +61,12 @@ const NAVIGATION = [
     label: "Contributions",
     icon: HandHeart,
     active: (pathname: string) => pathname.startsWith("/admin/checkpoints/donations"),
+  },
+  {
+    href: "/admin/checkpoints/ohip-waitlist",
+    label: "OHIP waitlist",
+    icon: ListChecks,
+    active: (pathname: string) => pathname.startsWith("/admin/checkpoints/ohip-waitlist"),
   },
 ] as const;
 

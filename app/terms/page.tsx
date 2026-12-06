@@ -113,8 +113,11 @@ export default function TermsPage() {
                 communicated before your first session.
               </p>
               <p>
-                We provide receipts suitable for insurance reimbursement purposes. Valisen does not
-                provide direct billing to insurers; clients submit receipts directly to their provider.
+                Valisen offers direct billing with Sun Life for eligible private psychotherapy services.
+                Eligibility and coverage depend on your plan, the treating clinician and the insurer&apos;s
+                requirements, and you remain responsible for any amount not covered. For other insurers, we
+                provide receipts suitable for reimbursement that you submit directly to your provider.
+                Private psychotherapy is not covered by OHIP.
               </p>
               <p>
                 Fees are subject to change. You will be notified of any changes with reasonable

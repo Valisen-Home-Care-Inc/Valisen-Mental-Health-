@@ -358,143 +358,72 @@ function DirectoryCard({
       data-directory-card={
         page === "therapist_directory" ? therapist.slug : undefined
       }
-      className={`h-full overflow-hidden rounded-[24px] border bg-white shadow-[0_8px_30px_rgba(25,58,56,0.06)] ${
+      className={`relative h-full overflow-hidden rounded-[22px] border bg-white shadow-[0_1px_2px_rgba(16,57,58,0.04),0_14px_34px_rgba(16,57,58,0.06)] transition-shadow duration-300 hover:shadow-[0_1px_2px_rgba(16,57,58,0.05),0_20px_44px_rgba(16,57,58,0.10)] ${
         page === "homepage"
           ? "w-full shrink-0 snap-start md:w-auto"
           : ""
-      } ${
-        relevant ? "border-teal/25" : "border-hairline"
-      }`}
+      } ${relevant ? "border-black/[0.08]" : "border-hairline opacity-80"}`}
     >
-      <div className="grid h-full lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[230px_minmax(0,1fr)]">
-        <div className="relative h-full overflow-hidden bg-[#10393A] lg:grid lg:min-h-full lg:grid-rows-[auto_auto_1fr]">
-          <div className="relative z-10 flex min-h-[54px] items-center justify-between gap-3 border-b border-white/10 px-4 text-white lg:hidden">
-            <p className="flex items-center gap-2 text-[11px] font-semibold">
-              <span
-                className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_0_4px_rgba(52,211,153,0.14)]"
-                aria-hidden="true"
-              />
-              {therapist.availability}
-            </p>
-            <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.14em] text-white/70">
-              Live
-            </span>
-          </div>
-
-          <div className="relative z-10 hidden items-center justify-between gap-3 border-b border-white/10 px-4 py-4 text-white lg:flex">
-            <div>
-              <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-teal-light">
-                Current status
-              </p>
-              <p className="mt-1.5 flex items-center gap-2 text-[11.5px] font-semibold">
-                <span
-                  className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_0_4px_rgba(52,211,153,0.14)]"
-                  aria-hidden="true"
-                />
-                {therapist.availability}
-              </p>
-            </div>
-            <span className="rounded-full border border-white/15 bg-white/10 px-2 py-1 text-[8px] font-bold uppercase tracking-[0.14em] text-white/70">
-              Live
-            </span>
-          </div>
-
-          <div className="relative mx-auto mb-3 aspect-[41/50] w-[min(64vw,220px)] overflow-hidden rounded-[18px] bg-[#E8EFEA] lg:mx-3 lg:mb-3 lg:mt-3 lg:w-auto">
+      <div className="grid h-full sm:grid-cols-[200px_minmax(0,1fr)] lg:grid-cols-[230px_minmax(0,1fr)]">
+        <div className="flex flex-col bg-[#EDF1EE] p-3 sm:justify-center">
+          {/* Same frame ratio and top anchoring as before: no extra zoom or crop. */}
+          <div className="relative mx-auto aspect-[41/50] w-[min(64vw,220px)] overflow-hidden rounded-[16px] bg-[#DCE5E0] sm:w-full">
             {therapist.photo ? (
               <Image
                 src={therapist.photo}
-                alt=""
+                alt={`${therapist.name}, ${therapist.credentialSummary}`}
                 fill
-                aria-hidden="true"
-                className="scale-110 object-cover object-center opacity-[0.18] blur-xl saturate-75"
-                sizes="(max-width: 767px) 86vw, 280px"
+                className="object-cover object-top"
+                style={therapist.photoPosition ? { objectPosition: therapist.photoPosition } : undefined}
+                sizes="(max-width: 639px) 220px, 230px"
               />
-            ) : null}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[linear-gradient(180deg,rgba(232,239,234,0.36),rgba(232,239,234,0.06)_35%,rgba(16,57,58,0.10))]"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(30,107,107,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(30,107,107,0.08)_1px,transparent_1px)] [background-size:18px_18px]"
-            />
-            {therapist.photo ? (
-              <div className="absolute inset-0">
-                <Image
-                  src={therapist.photo}
-                  alt={`${therapist.name}, ${therapist.credentialSummary}`}
-                  fill
-                  className="object-cover object-top drop-shadow-[0_14px_22px_rgba(11,41,41,0.14)]"
-                  sizes="(max-width: 767px) 220px, (max-width: 1279px) 260px, 210px"
-                />
-              </div>
-            ) : null}
-          </div>
-
-          <div className="relative z-10 hidden flex-col border-t border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.06))] px-4 py-4 text-white lg:flex">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-teal-light">
-              First conversation
-            </p>
-            <div className="mt-2 flex items-start gap-2.5">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-white/10 text-teal-light">
-                <CalendarDays size={14} aria-hidden="true" />
+            ) : (
+              <span className="absolute inset-0 grid place-items-center font-serif text-[34px] text-teal-dark" aria-hidden="true">
+                {therapist.initials}
               </span>
-              <div>
-                <p className="text-[12px] font-semibold">
-                  Free {therapist.consultationDurationMinutes}-minute consultation
-                </p>
-                <p className="mt-1 text-[10px] leading-4 text-white/58">
-                  Phone · Valisen coordinates the time with you
-                </p>
-              </div>
-            </div>
-            <div className="mt-auto flex items-center gap-2 border-t border-white/10 pt-3 text-[8.5px] font-semibold uppercase tracking-[0.12em] text-white/45">
-              <Check size={11} className="text-teal-light" aria-hidden="true" />
-              Private · No obligation
-            </div>
+            )}
           </div>
+          <p className="mt-3 flex items-center justify-center gap-2 px-1 text-[12px] font-semibold text-teal-dark sm:justify-start">
+            <span
+              className={`h-2 w-2 shrink-0 rounded-full ${therapist.acceptingNewClients ? "bg-emerald-500" : "bg-ink-hint"}`}
+              aria-hidden="true"
+            />
+            {therapist.availability}
+          </p>
         </div>
 
-        <div className="flex h-full min-w-0 flex-col p-4 sm:p-5 md:p-6">
-          <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-teal md:text-[11px]">
+        <div className="flex h-full min-w-0 flex-col p-5 md:p-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-teal">
             {therapist.credentials}
           </p>
-          <h3 className="mt-1 font-serif text-[25px] font-medium leading-tight text-ink md:mt-1.5 md:text-[27px]">
+          <h3 className="mt-1.5 font-serif text-[26px] font-medium leading-tight text-ink md:text-[28px]">
             {therapist.name}
           </h3>
-          <p className="mt-1.5 text-[12.5px] leading-5 text-ink-secondary md:mt-2 md:text-[13px] md:leading-6">
+          <p className="mt-1.5 text-[13px] leading-6 text-ink-secondary">
             {therapist.populationsServed.join(" · ")}
           </p>
-          <div className="mt-3 flex flex-wrap gap-1.5 md:mt-4">
-            {therapist.specialties.slice(0, 5).map((specialty, index) => (
-              <span
-                key={specialty}
-                className={`rounded-full bg-teal-xlight/70 px-2.5 py-1 text-[10.5px] font-medium text-teal-dark md:text-[11px] ${
-                  index >= 3 ? "hidden sm:inline-flex" : ""
-                }`}
-              >
-                {specialty}
-              </span>
-            ))}
-          </div>
-          <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 border-y border-hairline py-3.5 text-[11.5px] md:mt-5 md:gap-x-4 md:py-4 md:text-[12px]">
+          <p className="mt-4 text-[13.5px] leading-6 text-ink">
+            <span className="mr-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-hint">Focus</span>
+            {therapist.specialties.slice(0, 5).join(" · ")}
+          </p>
+          <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3.5 border-y border-hairline py-4 text-[12px]">
             <CardFact label="Languages" value={therapist.languages.join(" · ")} />
             <CardFact
-              label="Format & jurisdiction"
+              label="Format"
               value={`${therapist.formats.join(" · ")} · ${therapist.jurisdictions.join(" · ")}`}
             />
             <CardFact
-              label="Paid therapy session"
+              label="Therapy session"
               value={formatTherapySession(therapist)}
             />
             <CardFact
-              label="Consultation"
-              value={formatConsultation(therapist)}
+              label="First step"
+              value={`${formatConsultation(therapist)} · phone`}
             />
           </dl>
 
           {onToggleCompare ? (
-            <label className="mt-3 flex min-h-10 cursor-pointer items-center gap-3 text-[12px] font-semibold text-ink-secondary md:mt-4 md:min-h-11 md:text-[12.5px]">
+            <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 text-[12.5px] font-semibold text-ink-secondary md:mt-4">
               <input
                 type="checkbox"
                 checked={compareSelected}
@@ -508,18 +437,17 @@ function DirectoryCard({
             </label>
           ) : null}
 
-          <div className="mt-4 grid gap-2.5 sm:grid-cols-2 md:mt-5 lg:mt-auto lg:pt-5">
+          <div className={`mt-5 grid gap-2.5 sm:grid-cols-2 lg:mt-auto lg:pt-5 ${page === "homepage" ? "xl:grid-cols-1" : ""}`}>
             {therapist.acceptingNewClients ? (
               <TrackedLink
                 href={getConsultationRequestUrl(therapist.slug, "therapist_card")}
                 event="consultation_request_clicked"
                 page={page}
                 placement="therapist_card"
-                className="btn-primary min-h-12 justify-center px-4 text-[13px]"
+                className="btn-primary min-h-12 justify-center px-4 text-[13.5px]"
               >
                 <CalendarDays size={15} className="mr-2" aria-hidden="true" />
                 Book Free Consultation
-                <ArrowRight size={13} className="ml-2" aria-hidden="true" />
               </TrackedLink>
             ) : (
               <span className="inline-flex min-h-12 items-center justify-center rounded-full bg-black/5 px-4 text-[13px] font-semibold text-ink-secondary">
@@ -531,14 +459,12 @@ function DirectoryCard({
               event="therapist_profile_clicked"
               page={page}
               placement="therapist_card"
-              className="btn-outline min-h-12 justify-center px-4 text-[13px]"
+              className="btn-outline min-h-12 justify-center px-4 text-[13.5px]"
             >
               View Full Profile
+              <span className="sr-only"> for {therapist.name}</span>
             </TrackedLink>
           </div>
-          <p className="mt-2.5 hidden text-[10.5px] text-ink-hint sm:block md:mt-3">
-            Send a request and Valisen will coordinate the consultation with you.
-          </p>
         </div>
       </div>
     </article>
@@ -547,7 +473,7 @@ function DirectoryCard({
 
 function CardFact({ label, value }: { label: string; value: string }) {
   return (
-    <div>
+    <div className="min-w-0">
       <dt className="text-ink-hint">{label}</dt>
       <dd className="mt-0.5 font-semibold leading-5 text-ink">{value}</dd>
     </div>

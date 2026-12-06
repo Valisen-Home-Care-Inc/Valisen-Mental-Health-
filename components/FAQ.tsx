@@ -18,7 +18,7 @@ const FAQS = [
   {
     question: "Will my insurance reimburse therapy?",
     answer:
-      "Official receipts are provided for insurance reimbursement. Coverage depends on your plan and your therapist’s professional designation. Confirm that your plan covers a Registered Psychotherapist (RP) or Registered Social Worker (RSW), as applicable.",
+      "Valisen offers direct billing with Sun Life for eligible services and official receipts for other insurers. Private psychotherapy is not covered by OHIP. Coverage depends on your plan and your therapist’s professional designation. Confirm that your plan covers a Registered Psychotherapist (RP) or Registered Social Worker (RSW), as applicable.",
   },
   {
     question: "How do I choose a therapist?",
