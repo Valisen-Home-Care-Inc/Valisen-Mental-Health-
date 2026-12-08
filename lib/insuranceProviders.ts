@@ -24,7 +24,7 @@ export const DIRECT_BILLING_PROVIDERS: readonly DirectBillingProvider[] = [
 export const DIRECT_BILLING_CONDITIONS = [
   "Eligibility and coverage depend on your individual plan, the treating clinician’s designation and the insurer’s requirements.",
   "You remain responsible for any amount your insurer does not cover, including amounts above plan maximums.",
-  "Direct billing is not available for every plan or service. For other insurers, Valisen provides official receipts you can submit for reimbursement.",
+  "Direct billing is not available for every plan or service.",
 ] as const;
 
 export function directBillingProviderNames(): string {

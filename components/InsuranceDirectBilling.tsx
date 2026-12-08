@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, ReceiptText } from "lucide-react";
 import { DIRECT_BILLING_CONDITIONS, DIRECT_BILLING_PROVIDERS, directBillingProviderNames } from "@/lib/insuranceProviders";
 
 const STEPS = [
@@ -49,6 +49,21 @@ export default function InsuranceDirectBilling({
                   </span>
                 </span>
               ))}
+            </div>
+            <div className="mt-5 flex gap-3.5 rounded-2xl border border-teal/20 bg-white/80 p-4 sm:p-5">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-teal-xlight text-teal-dark">
+                <ReceiptText size={19} aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[15px] font-semibold leading-6 text-ink">
+                  Don&apos;t see your insurer? Don&apos;t worry.
+                </p>
+                <p className="mt-1 text-[13.5px] leading-6 text-ink-secondary">
+                  You can still use your benefits. After each session, Valisen gives you an official receipt
+                  listing your therapist&apos;s designation (RP or RSW), ready to submit to Manulife, Canada Life,
+                  Green Shield, Blue Cross or any other extended health insurer for reimbursement.
+                </p>
+              </div>
             </div>
             <ul className="mt-7 space-y-3">
               {DIRECT_BILLING_CONDITIONS.map((condition) => (
