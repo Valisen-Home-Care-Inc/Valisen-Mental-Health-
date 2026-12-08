@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { OHIP_REQUIRED_CONSENT, OHIP_WAITLIST_ACTION, validateOhipWaitlist } from "@/lib/ohipWaitlist";
 import { hasJsonContentType, isSameOriginRequest, readBoundedJson } from "@/lib/server/httpRequestSecurity";
+import { sendOhipWaitlistAlert } from "@/lib/server/ohipWaitlistAlert";
 import { ohipWaitlistReadiness, registerOnWaitlist } from "@/lib/server/ohipWaitlistStore";
 import { isRateLimited } from "@/lib/server/rateLimit";
 import { verifyTurnstile } from "@/lib/server/turnstile";
@@ -63,6 +64,14 @@ export async function POST(request: NextRequest) {
 
   try {
     const result = await registerOnWaitlist(validation.data, input.submissionId, readiness.mode);
+    if (!result.replay && readiness.mode === "supabase") {
+      // Content-free staff alert, sent after the response.
+      try {
+        after(() => sendOhipWaitlistAlert());
+      } catch {
+        void sendOhipWaitlistAlert();
+      }
+    }
     return respond({ ok: true, withdrawalToken: result.withdrawalToken || null, replay: result.replay });
   } catch {
     // Never log the submission: it contains personal information.
