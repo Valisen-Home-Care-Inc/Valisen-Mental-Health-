@@ -36,6 +36,18 @@ export const REFERRAL_STATUSES = [
   { value: "no_physician", label: "I do not currently have a family physician" },
 ] as const;
 
+/** Staff workflow stages (admin only; never shown to registrants). */
+export const WAITLIST_STAGES = [
+  { value: "new", label: "New" },
+  { value: "contacted", label: "Contacted" },
+  { value: "referral_received", label: "Referral received" },
+  { value: "booked", label: "Appointment booked" },
+  { value: "closed", label: "Closed" },
+] as const;
+export type WaitlistStage = (typeof WAITLIST_STAGES)[number]["value"];
+export const isWaitlistStage = (value: unknown): value is WaitlistStage =>
+  WAITLIST_STAGES.some((stage) => stage.value === value);
+
 export type ContactMethod = (typeof CONTACT_METHODS)[number]["value"];
 export type ReferralStatus = (typeof REFERRAL_STATUSES)[number]["value"];
 

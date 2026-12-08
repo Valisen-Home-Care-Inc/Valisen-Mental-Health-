@@ -367,7 +367,7 @@ textarea:focus {
   outline-offset: 2px;
 }
 
-/* ── Services marquee (pauses on hover and via its button) ── */
+/* ── Services marquee (continuous; static under reduced motion) ── */
 @keyframes marquee-scroll {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
@@ -376,13 +376,8 @@ textarea:focus {
   animation: marquee-scroll 60s linear infinite;
   will-change: transform;
 }
-.marquee-track:hover,
-.marquee[data-paused] .marquee-track {
-  animation-play-state: paused;
-}
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
-  .marquee-toggle { display: none; }
 }
 
 /* ── Scroll reveal (see components/ScrollReveal.tsx) ── */

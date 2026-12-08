@@ -1,8 +1,3 @@
-"use client";
-
-import { Pause, Play } from "lucide-react";
-import { useState } from "react";
-
 /**
  * Every item is verified against the current therapist profiles in
  * lib/therapists.ts or the clinic's confirmed access details. Do not add a
@@ -37,19 +32,16 @@ function Sparkle() {
 }
 
 /**
- * Slow, continuous right-to-left band. Pauses on hover, has a pause control
- * (WCAG 2.2.2) and stops entirely for people who prefer reduced motion.
+ * Slow, continuous right-to-left band (clinic decision: no pause control or
+ * hover pause). It stops entirely for people who prefer reduced motion.
  * Screen readers get the list once; the duplicate copy is hidden.
  */
 export default function ServicesMarquee() {
-  const [paused, setPaused] = useState(false);
-
   return (
     <section
       data-marquee
       aria-label="What we help with"
-      className="marquee group relative overflow-hidden bg-[#123F40] text-white"
-      data-paused={paused ? "true" : undefined}
+      className="marquee relative overflow-hidden bg-[#123F40] text-white"
     >
       <div className="marquee-track flex w-max py-3.5 md:py-[18px]">
         {[0, 1].map((copy) => (
@@ -72,17 +64,7 @@ export default function ServicesMarquee() {
       </div>
 
       <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#123F40] to-transparent md:w-24" />
-      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#123F40] via-[#123F40]/90 to-transparent md:w-32" />
-
-      <button
-        type="button"
-        onClick={() => setPaused((value) => !value)}
-        aria-pressed={paused}
-        aria-label={paused ? "Play the scrolling list of services" : "Pause the scrolling list of services"}
-        className="marquee-toggle absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-white/10 text-white/85 transition hover:bg-white/20 hover:text-white md:right-4"
-      >
-        {paused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
-      </button>
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#123F40] to-transparent md:w-24" />
     </section>
   );
 }

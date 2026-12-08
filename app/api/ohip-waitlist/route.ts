@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { NextRequest, NextResponse, after } from "next/server";
 import { OHIP_REQUIRED_CONSENT, OHIP_WAITLIST_ACTION, validateOhipWaitlist } from "@/lib/ohipWaitlist";
 import { hasJsonContentType, isSameOriginRequest, readBoundedJson } from "@/lib/server/httpRequestSecurity";
-import { sendOhipWaitlistAlert } from "@/lib/server/ohipWaitlistAlert";
+import { sendOhipWaitlistAlert, sendOhipWaitlistConfirmation } from "@/lib/server/ohipWaitlistAlert";
 import { ohipWaitlistReadiness, registerOnWaitlist } from "@/lib/server/ohipWaitlistStore";
 import { isRateLimited } from "@/lib/server/rateLimit";
 import { verifyTurnstile } from "@/lib/server/turnstile";
@@ -65,11 +65,17 @@ export async function POST(request: NextRequest) {
   try {
     const result = await registerOnWaitlist(validation.data, input.submissionId, readiness.mode);
     if (!result.replay && readiness.mode === "supabase") {
-      // Content-free staff alert, sent after the response.
+      // Content-free staff alert + the registrant's own confirmation, sent after the response.
+      const confirmation = {
+        to: validation.data.email,
+        withdrawalToken: result.withdrawalToken,
+        contactMethod: validation.data.contactMethod,
+      };
+      const notify = () => Promise.all([sendOhipWaitlistAlert(), sendOhipWaitlistConfirmation(confirmation)]);
       try {
-        after(() => sendOhipWaitlistAlert());
+        after(notify);
       } catch {
-        void sendOhipWaitlistAlert();
+        void notify();
       }
     }
     return respond({ ok: true, withdrawalToken: result.withdrawalToken || null, replay: result.replay });
