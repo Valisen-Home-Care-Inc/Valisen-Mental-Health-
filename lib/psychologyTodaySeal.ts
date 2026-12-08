@@ -4,12 +4,13 @@
  * Psychology Today does not publish the seal as a static image. Each verified
  * member gets an embed that loads the artwork (an SVG) for their own profile
  * from the endpoint below, and the endpoint answers 404 for any profile that is
- * not verified. We call the same endpoint on the server, so the page needs no
- * third-party script and the seal disappears on its own if verification lapses.
+ * not verified. We call the same endpoint on the server, so pages need no
+ * third-party script and a seal disappears on its own if verification lapses.
  *
- * Set PSYCHOLOGY_TODAY_PROFILE_ID to the number in the clinic's Psychology Today
- * profile URL. Optionally set PSYCHOLOGY_TODAY_SEAL_BADGE to the seal style the
- * member dashboard's embed code names in `data-badge`.
+ * Valisen has no group listing: each therapist has their own profile, set as
+ * `psychologyTodayProfileId` in lib/therapists.ts. PSYCHOLOGY_TODAY_SEAL_BADGE
+ * optionally picks the seal style (the `data-badge` value in Psychology
+ * Today's embed code).
  */
 
 const SEAL_ENDPOINT = "https://www.psychologytoday.com/api/verified-seal/seals";
@@ -80,8 +81,11 @@ export function parseSealResponse(body: string, profileId: string): PsychologyTo
   };
 }
 
-export async function getPsychologyTodaySeal(): Promise<PsychologyTodaySeal | null> {
-  const profileId = positiveInteger(process.env.PSYCHOLOGY_TODAY_PROFILE_ID);
+/** The seal for one Psychology Today profile, or null if it is not verified. */
+export async function getPsychologyTodaySeal(
+  rawProfileId: string | undefined,
+): Promise<PsychologyTodaySeal | null> {
+  const profileId = positiveInteger(rawProfileId);
   if (!profileId) return null;
   const badge = positiveInteger(process.env.PSYCHOLOGY_TODAY_SEAL_BADGE) ?? DEFAULT_BADGE;
 
@@ -98,4 +102,19 @@ export async function getPsychologyTodaySeal(): Promise<PsychologyTodaySeal | nu
   } catch {
     return null;
   }
+}
+
+/**
+ * A seal that stands for the whole team: returned only when every listed
+ * therapist has a Psychology Today profile that is currently verified, so a
+ * homepage claim about "our therapists" is never broader than the facts.
+ */
+export async function getTeamPsychologyTodaySeal(
+  team: ReadonlyArray<{ psychologyTodayProfileId?: string }>,
+): Promise<PsychologyTodaySeal | null> {
+  if (team.length === 0) return null;
+  const seals = await Promise.all(
+    team.map((member) => getPsychologyTodaySeal(member.psychologyTodayProfileId)),
+  );
+  return seals.every(Boolean) ? seals[0] : null;
 }

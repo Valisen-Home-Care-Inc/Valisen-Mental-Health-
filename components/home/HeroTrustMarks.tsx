@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
-import { getPsychologyTodaySeal } from "@/lib/psychologyTodaySeal";
+import { getTeamPsychologyTodaySeal } from "@/lib/psychologyTodaySeal";
+import { getActiveTherapists } from "@/lib/therapists";
 
 /**
  * Credibility row under the hero CTAs: the official Psychology Today seal
- * (only when the clinic's profile is verified) and direct billing.
+ * (only when every listed therapist's own profile is verified; Valisen has no
+ * group listing) and direct billing.
  */
 export default async function HeroTrustMarks() {
-  const seal = await getPsychologyTodaySeal();
+  const seal = await getTeamPsychologyTodaySeal(getActiveTherapists());
 
   return (
     <div
@@ -16,11 +18,9 @@ export default async function HeroTrustMarks() {
     >
       {seal ? (
         <>
-          <a
-            href={seal.profileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 rounded-lg transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          <Link
+            href="/therapists"
+            className="grid shrink-0 justify-items-center gap-1 rounded-lg text-center no-underline transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             {/* The seal is a data: URI SVG from Psychology Today; next/image adds nothing here. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -28,10 +28,13 @@ export default async function HeroTrustMarks() {
               src={seal.src}
               width={seal.width}
               height={seal.height}
-              alt="Verified by Psychology Today (opens our profile in a new tab)"
-              className="h-11 w-auto lg:h-12"
+              alt="Verified by Psychology Today"
+              className="h-10 w-auto lg:h-11"
             />
-          </a>
+            <span className="w-0 min-w-full text-[10.5px] font-medium leading-[13px] text-ink-secondary">
+              Every therapist verified
+            </span>
+          </Link>
           <span aria-hidden="true" className="h-9 w-px bg-black/10" />
         </>
       ) : null}

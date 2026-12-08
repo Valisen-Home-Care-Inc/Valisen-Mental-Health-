@@ -79,6 +79,12 @@ export type Therapist = {
   consultationBookingUrl: string;
   usesClinicBookingFallback: boolean;
   janeStaffId?: string;
+  /**
+   * The number in this therapist's own Psychology Today profile URL. When set,
+   * their profile page shows Psychology Today's official verified seal (only
+   * while Psychology Today reports the profile as verified).
+   */
+  psychologyTodayProfileId?: string;
   consultationPrice: number;
   consultationDurationMinutes: number;
   consultationFormat: "Phone";
