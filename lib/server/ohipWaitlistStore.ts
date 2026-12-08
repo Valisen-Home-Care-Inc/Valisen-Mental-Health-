@@ -10,10 +10,12 @@ import {
 import {
   OHIP_REQUIRED_CONSENT,
   PRIVATE_OPTIONS_CONSENT_KEY,
+  isWaitlistStage,
   type OhipWaitlistFields,
+  type WaitlistStage,
   type WithdrawScope,
 } from "@/lib/ohipWaitlist";
-import { callSupabaseRpc, isCheckpointDatabaseConfigured } from "@/lib/server/supabaseServer";
+import { SupabaseServerError, callSupabaseRpc, isCheckpointDatabaseConfigured } from "@/lib/server/supabaseServer";
 
 /**
  * OHIP waitlist storage.
@@ -72,7 +74,7 @@ function derivedKey(purpose: "encryption" | "email-index"): Buffer {
 }
 
 export class WaitlistStoreError extends Error {
-  constructor(public readonly code: "not_configured" | "unavailable" | "not_found") {
+  constructor(public readonly code: "not_configured" | "unavailable" | "not_found" | "not_migrated") {
     super(code);
     this.name = "WaitlistStoreError";
   }
@@ -122,6 +124,10 @@ export type StoredRegistration = {
   private_options_contact: boolean;
   withdrawal_token_hash: string;
   withdrawn_at: string | null;
+  /** Added by migration 20261208000000; absent on rows read before it is applied. */
+  stage?: string | null;
+  is_test?: boolean | null;
+  updated_at?: string | null;
   consent_events: Array<ConsentEvent & { recorded_at: string }>;
 };
 
@@ -277,6 +283,8 @@ export type WaitlistAdminRow = {
   referralStatus: string;
   privateOptionsContact: boolean;
   possibleDuplicate: boolean;
+  stage: WaitlistStage;
+  isTest: boolean;
 };
 
 /** Staff-only read. Decryption happens server-side for authenticated admins. */
@@ -292,7 +300,9 @@ export async function listWaitlistForAdmin(mode: WaitlistMode): Promise<Waitlist
     }
   }
   const seen = new Map<string, number>();
-  for (const row of rows) if (row.email_index) seen.set(row.email_index, (seen.get(row.email_index) ?? 0) + 1);
+  for (const row of rows) {
+    if (row.email_index && !row.is_test) seen.set(row.email_index, (seen.get(row.email_index) ?? 0) + 1);
+  }
   const read = (value: string | null, row: StoredRegistration, field: string) => {
     if (!value) return "—";
     try {
@@ -313,6 +323,94 @@ export async function listWaitlistForAdmin(mode: WaitlistMode): Promise<Waitlist
       contactMethod: row.contact_method,
       referralStatus: row.referral_status,
       privateOptionsContact: row.private_options_contact,
-      possibleDuplicate: Boolean(row.email_index && (seen.get(row.email_index) ?? 0) > 1),
+      possibleDuplicate: Boolean(!row.is_test && row.email_index && (seen.get(row.email_index) ?? 0) > 1),
+      stage: isWaitlistStage(row.stage) ? row.stage : "new",
+      isTest: row.is_test === true,
     }));
+}
+
+/* ── Staff actions (authenticated admin API only) ────────────────────── */
+
+/** PostgREST answers 404 when an RPC does not exist yet (migration not applied). */
+function rpcError(error: unknown): WaitlistStoreError {
+  return new WaitlistStoreError(
+    error instanceof SupabaseServerError && error.upstreamStatus === 404 ? "not_migrated" : "unavailable",
+  );
+}
+
+export async function updateWaitlistEntry(
+  id: string,
+  change: { stage?: WaitlistStage; isTest?: boolean },
+  mode: WaitlistMode,
+): Promise<"updated" | "not_found"> {
+  if (mode === "memory") {
+    const row = memory().registrations.get(id);
+    if (!row) return "not_found";
+    if (change.stage) row.stage = change.stage;
+    if (typeof change.isTest === "boolean") row.is_test = change.isTest;
+    row.updated_at = new Date().toISOString();
+    return "updated";
+  }
+  try {
+    const result = await callSupabaseRpc<{ status: "updated" | "not_found" }>("ohip_waitlist_admin_update", {
+      p_id: id,
+      p_stage: change.stage ?? null,
+      p_is_test: typeof change.isTest === "boolean" ? change.isTest : null,
+    });
+    return result?.status === "updated" ? "updated" : "not_found";
+  } catch (error) {
+    throw rpcError(error);
+  }
+}
+
+/** Staff removal on the person's request: identifiers deleted, consent withdrawal logged. */
+export async function removeWaitlistEntry(id: string, mode: WaitlistMode): Promise<"removed" | "not_found"> {
+  const events: ConsentEvent[] = [PRIVATE_OPTIONS_CONSENT_KEY, OHIP_REQUIRED_CONSENT.key].map((key) => ({
+    consent_key: key,
+    decision: "withdrawn",
+    wording_version: OHIP_REQUIRED_CONSENT.version,
+    wording_sha256: sha256Hex(OHIP_REQUIRED_CONSENT.text),
+  }));
+  if (mode === "memory") {
+    const row = memory().registrations.get(id);
+    if (!row || row.status !== "active") return "not_found";
+    const now = new Date().toISOString();
+    row.consent_events.push(...events.map((event) => ({ ...event, recorded_at: now })));
+    Object.assign(row, {
+      status: "withdrawn",
+      withdrawn_at: now,
+      updated_at: now,
+      private_options_contact: false,
+      full_name_enc: null,
+      email_enc: null,
+      phone_enc: null,
+      email_index: null,
+    });
+    return "removed";
+  }
+  try {
+    const result = await callSupabaseRpc<{ status: "removed" | "not_found" }>("ohip_waitlist_admin_remove", {
+      p_id: id,
+      p_consent_events: events,
+    });
+    return result?.status === "removed" ? "removed" : "not_found";
+  } catch (error) {
+    throw rpcError(error);
+  }
+}
+
+/** Permanently deletes an entry, only when it is labelled as a test. */
+export async function deleteTestWaitlistEntry(id: string, mode: WaitlistMode): Promise<"deleted" | "not_found"> {
+  if (mode === "memory") {
+    const registrations = memory().registrations;
+    if (!registrations.get(id)?.is_test) return "not_found";
+    registrations.delete(id);
+    return "deleted";
+  }
+  try {
+    const result = await callSupabaseRpc<{ status: "deleted" | "not_found" }>("ohip_waitlist_admin_delete_test", { p_id: id });
+    return result?.status === "deleted" ? "deleted" : "not_found";
+  } catch (error) {
+    throw rpcError(error);
+  }
 }

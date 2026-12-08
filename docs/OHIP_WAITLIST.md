@@ -29,6 +29,15 @@ the items below before enabling.
 7. Then set `OHIP_WAITLIST_ENABLED=true` and redeploy. Submit one synthetic registration, confirm it in the
    staff view, then withdraw it.
 
+## Staff workflow (admin page)
+
+`/admin/checkpoints/ohip-waitlist` lets staff set each person's stage (New, Contacted, Referral received,
+Appointment booked, Closed), label sign-ups as tests (excluded from the waitlist and counts), remove a person on
+request (identifiers deleted, consent withdrawal logged) and permanently delete entries labelled as tests.
+This needs the second migration, `supabase/migrations/20261208000000_ohip_waitlist_admin.sql`, applied by hand in
+the Supabase SQL editor. Until it is applied, the list still loads and edits show a "needs the database update"
+message.
+
 ## What is collected
 
 Full name, email, phone, preferred contact method, physician-referral status, Ontario-residency
@@ -41,7 +50,9 @@ private psychotherapy (clinic decision, 2026-12-05; see the legal note below). N
   database's own at-rest encryption. Email duplicate detection uses an HMAC blind index.
 - Same-origin check, JSON-only, 6 KB body cap, honeypot, Cloudflare Turnstile, per-IP rate limit
   (5 per 10 minutes), strict server-side validation.
-- No personal data in logs, URLs, analytics, ad tags or email. The page is excluded from site analytics and
+- No personal data in logs, URLs, analytics or ad tags. The staff alert email to info@ carries only the time and an
+  admin link. The registrant gets a confirmation at their own address with next steps and their private manage link
+  (no name, phone or referral status). The page is excluded from site analytics and
   Google Ads tags and served with a strict CSP and `no-referrer`.
 - Consent ledger: every grant, decline and withdrawal is stored with the wording version and a SHA-256 of
   the exact wording. Private-service messages can be unsubscribed from separately at any time

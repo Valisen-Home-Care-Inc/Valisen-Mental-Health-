@@ -139,10 +139,10 @@ export default function OhipWaitlistForm({ privateConsultationHref = null }: { p
         </div>
         {withdrawHref ? (
           <div className="mt-6 border-t border-hairline pt-5 text-[13.5px] leading-6 text-ink-secondary">
-            <p className="font-semibold text-ink">Save this private link</p>
+            <p className="font-semibold text-ink">Your private link</p>
             <p className="mt-1">
-              Use it any time to unsubscribe from messages about private therapy or to leave the waitlist. For your privacy we
-              don’t email it; bookmark it or keep this page.
+              Use it any time to unsubscribe from messages about private therapy or to leave the waitlist. We’ve also sent it
+              to your email with your confirmation. If it doesn’t arrive in a few minutes, check your spam folder.
             </p>
             <a href={withdrawHref} className="mt-2 inline-block break-all font-semibold text-teal underline underline-offset-4">
               Manage or withdraw my registration
