@@ -366,3 +366,68 @@ textarea:focus {
   outline: 2px solid #1E6B6B;
   outline-offset: 2px;
 }
+
+/* ── Services marquee (pauses on hover and via its button) ── */
+@keyframes marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  animation: marquee-scroll 60s linear infinite;
+  will-change: transform;
+}
+.marquee-track:hover,
+.marquee[data-paused] .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .marquee-toggle { display: none; }
+}
+
+/* ── Scroll reveal (see components/ScrollReveal.tsx) ── */
+@keyframes scroll-reveal {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  to { opacity: 1; transform: none; }
+}
+[data-reveal-pending] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+[data-reveal-in] {
+  animation: scroll-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+[data-reveal-in][data-reveal-delay="1"] { animation-delay: 0.1s; }
+[data-reveal-in][data-reveal-delay="2"] { animation-delay: 0.2s; }
+[data-reveal-in][data-reveal-delay="3"] { animation-delay: 0.3s; }
+
+/* ── Hero entrances: photos rise in, avatars settle, "available" dot breathes ── */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.hero-rise {
+  animation: hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes avatar-in {
+  from { opacity: 0; transform: translate3d(-8px, 0, 0) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+.avatar-in {
+  animation: avatar-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes live-dot {
+  0% { box-shadow: 0 0 0 0 rgba(47, 158, 107, 0.45); }
+  70% { box-shadow: 0 0 0 7px rgba(47, 158, 107, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(47, 158, 107, 0); }
+}
+.live-dot {
+  animation: live-dot 2.4s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal-pending] { opacity: 1; transform: none; }
+  [data-reveal-in], .hero-rise, .avatar-in, .live-dot { animation: none; }
+}
+@media print {
+  [data-reveal-pending] { opacity: 1; transform: none; }
+}

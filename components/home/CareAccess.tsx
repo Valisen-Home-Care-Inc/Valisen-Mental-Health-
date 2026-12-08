@@ -22,7 +22,7 @@ export default function CareAccess({ tone = "light" }: { tone?: "light" | "white
       aria-labelledby="care-access-heading"
     >
       <div className="container-v grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div>
+        <div data-reveal>
           <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal">Access to care</p>
           <h2 id="care-access-heading" className="mt-3 font-serif text-[34px] font-medium leading-[1.1] text-ink md:text-[46px]">
             Care that fits around your life.
@@ -35,7 +35,7 @@ export default function CareAccess({ tone = "light" }: { tone?: "light" | "white
             {CLINICAL_HOURS_NOTE}
           </p>
         </div>
-        <dl className="grid gap-x-10 sm:grid-cols-2">
+        <dl data-reveal data-reveal-delay="1" className="grid gap-x-10 sm:grid-cols-2">
           {CARE_ACCESS_ITEMS.map((item) => {
             const Icon = ICONS[item.id] ?? Clock3;
             return (

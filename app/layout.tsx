@@ -4,6 +4,7 @@ import GoogleAdsJourneyBoundary from "@/components/GoogleAdsJourneyBoundary";
 import { GOOGLE_ADS_HOMEPAGE_ENTRY_BOOTSTRAP } from "@/lib/googleAdsHomepageEntry";
 import SiteAnalyticsBoundary from "@/components/SiteAnalyticsBoundary";
 import { ReferralsReturnMarker } from "@/components/ReferralsReturn";
+import ScrollReveal from "@/components/ScrollReveal";
 import { CLINIC_CONTACT, SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 import { getVerifiedLanguages } from "@/lib/therapists";
 import { jsonLd } from "@/lib/seo";
@@ -198,6 +199,7 @@ export default function RootLayout({
         <GoogleAdsJourneyBoundary />
         <SiteAnalyticsBoundary />
         <ReferralsReturnMarker />
+        <ScrollReveal />
         {children}
       </body>
     </html>

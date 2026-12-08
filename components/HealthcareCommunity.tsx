@@ -14,7 +14,7 @@ export default function HealthcareCommunity() {
         className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:radial-gradient(circle_at_1px_1px,#fff_1px,transparent_0)] [background-size:22px_22px]"
       />
       <div className="container-v relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-        <div>
+        <div data-reveal>
           <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal-light">The physician’s choice in Ottawa</p>
           <h2 id="community-heading" className="mt-3 max-w-[640px] font-serif text-[38px] font-medium leading-[1.05] md:text-[56px]">
             Trusted by physicians across Ottawa.
@@ -32,7 +32,7 @@ export default function HealthcareCommunity() {
             <ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>
-        <ul className="divide-y divide-white/10 border-y border-white/10">
+        <ul data-reveal data-reveal-delay="1" className="divide-y divide-white/10 border-y border-white/10">
           <Item icon={<Stethoscope size={19} aria-hidden="true" />} title="Chosen by referring physicians" body="Family doctors and specialists across Ottawa refer their patients to Valisen." />
           <Item icon={<FileInput size={19} aria-hidden="true" />} title="Secure OceanMD eReferral" body="Referring clinicians can send referrals electronically." />
           <Item icon={<Printer size={19} aria-hidden="true" />} title={`Fax referrals: ${CLINIC_CONTACT.faxDisplay}`} body="Referrals are also accepted by fax." />

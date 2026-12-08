@@ -15,6 +15,7 @@ import InsuranceDirectBilling from "@/components/InsuranceDirectBilling";
 import Footer from "@/components/Footer";
 import FunnelPageAnalytics from "@/components/FunnelPageAnalytics";
 import HeroSection from "@/components/HeroSection";
+import ServicesMarquee from "@/components/home/ServicesMarquee";
 import NavBar from "@/components/NavBar";
 import { TherapistPreviewGrid } from "@/components/TherapistDirectoryExperience";
 import TrackedLink from "@/components/TrackedLink";
@@ -85,6 +86,7 @@ export default function HomePage() {
       />
       <NavBar />
       <HeroSection />
+      <ServicesMarquee />
 
       <section
         aria-label="Valisen at a glance"
@@ -119,7 +121,7 @@ export default function HomePage() {
         aria-labelledby="team-heading"
       >
         <div className="container-v">
-          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div data-reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div className="max-w-[720px]">
               <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
                 Compare therapists &amp; fees
@@ -144,7 +146,7 @@ export default function HomePage() {
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
-          <div className="mt-10">
+          <div data-reveal data-reveal-delay="1" className="mt-10">
             <TherapistPreviewGrid />
           </div>
         </div>
@@ -154,7 +156,7 @@ export default function HomePage() {
 
       <section className="border-t border-hairline bg-canvas py-20 md:py-28" aria-labelledby="process-heading">
         <div className="container-v">
-          <div className="max-w-[660px]">
+          <div data-reveal className="max-w-[660px]">
             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
               How it works
             </span>
@@ -195,7 +197,7 @@ export default function HomePage() {
       >
         <div className="container-v">
           <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-            <div>
+            <div data-reveal>
               <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
                 Transparent pricing
               </span>
@@ -219,7 +221,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="rounded-[24px] border border-teal/15 bg-white p-6 shadow-[0_12px_40px_rgba(25,58,56,0.07)] md:p-8">
+            <div data-reveal data-reveal-delay="1" className="rounded-[24px] border border-teal/15 bg-white p-6 shadow-[0_12px_40px_rgba(25,58,56,0.07)] md:p-8">
               <p className="text-[13px] font-semibold text-teal-dark">
                 Paid therapy sessions
               </p>
@@ -269,7 +271,7 @@ export default function HomePage() {
       <InsuranceDirectBilling />
 
       <section className="border-y border-hairline bg-canvas py-10" aria-label="OHIP-covered psychotherapy">
-        <div className="container-v flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+        <div data-reveal className="container-v flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div className="flex gap-4">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-teal-xlight text-teal-dark">
               <Stethoscope size={20} aria-hidden="true" />
@@ -293,7 +295,7 @@ export default function HomePage() {
       <FAQ />
 
       <section className="bg-[#123F40] py-20 text-white md:py-24">
-        <div className="container-v text-center">
+        <div data-reveal className="container-v text-center">
           <h2 className="mx-auto max-w-[760px] font-serif text-[38px] font-medium leading-tight md:text-[54px]">
             Ready to meet a therapist—or still deciding?
           </h2>
@@ -370,7 +372,11 @@ function ProcessCard({
   body: string;
 }) {
   return (
-    <article className="rounded-[22px] border border-hairline bg-white p-6">
+    <article
+      data-reveal
+      data-reveal-delay={String(Number(number) - 1)}
+      className="rounded-[22px] border border-hairline bg-white p-6"
+    >
       <div className="flex items-center justify-between">
         <span className="grid h-10 w-10 place-items-center rounded-xl bg-teal-xlight text-teal-dark">
           {icon}
