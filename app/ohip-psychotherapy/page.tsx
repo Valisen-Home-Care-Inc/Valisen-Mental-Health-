@@ -4,7 +4,9 @@ import CrisisNote from "@/components/CrisisNote";
 import Footer from "@/components/Footer";
 import NavBar from "@/components/NavBar";
 import OhipWaitlistForm from "@/components/ohip/OhipWaitlistForm";
+import PrivateWhileYouWait, { privateTherapyAvailability } from "@/components/ohip/PrivateWhileYouWait";
 import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
+import { MATCHING_FORM_URL } from "@/lib/intake";
 import { CLINIC_CONTACT, OHIP_PATHWAY_PATH } from "@/lib/siteConfig";
 import { THERAPY_PRICE_RANGE } from "@/lib/therapists";
 
@@ -209,9 +211,9 @@ export default function OhipPsychotherapyPage() {
             ))}
           </div>
           <p className="mt-4 text-[13px] leading-6 text-ink-hint">
-            Private psychotherapy is not covered by OHIP and is a separate service from this waitlist.{" "}
-            <Link href="/therapists" className="text-teal-dark underline underline-offset-2">Meet our private therapy team</Link>.
+            Private psychotherapy is not covered by OHIP and is a separate service from this waitlist.
           </p>
+          <PrivateWhileYouWait />
         </div>
       </section>
 
@@ -289,7 +291,7 @@ export default function OhipPsychotherapyPage() {
               </p>
             </div>
           </div>
-          <OhipWaitlistForm />
+          <OhipWaitlistForm privateConsultationHref={privateTherapyAvailability().accepting.length > 0 ? MATCHING_FORM_URL : null} />
         </div>
       </section>
 

@@ -27,7 +27,7 @@ export default function InsuranceDirectBilling({
   return (
     <section id={id} className="scroll-mt-24 bg-white py-16 md:py-24" aria-labelledby={`${id}-heading`}>
       <div className="container-v">
-        <div className="grid overflow-hidden rounded-[28px] border border-black/[0.07] bg-[#F4F1EA] lg:grid-cols-[1.05fr_0.95fr]">
+        <div data-reveal className="grid overflow-hidden rounded-[28px] border border-black/[0.07] bg-[#F4F1EA] lg:grid-cols-[1.05fr_0.95fr]">
           <div className="p-7 sm:p-10 lg:p-12">
             <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal-dark">Insurance &amp; direct billing</p>
             <Heading id={`${id}-heading`} className="mt-3 font-serif text-[34px] font-medium leading-[1.08] text-ink md:text-[46px]">

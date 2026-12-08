@@ -23,7 +23,8 @@ type TextKey = "fullName" | "email" | "phone";
 const inputClass =
   "mt-1.5 block min-h-12 w-full rounded-xl border border-black/15 bg-white px-4 text-[15px] text-ink shadow-sm transition placeholder:text-ink-hint focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/25 aria-[invalid=true]:border-[#B4412B]";
 
-export default function OhipWaitlistForm() {
+/** `privateConsultationHref` is set only while private therapy has no waitlist. */
+export default function OhipWaitlistForm({ privateConsultationHref = null }: { privateConsultationHref?: string | null }) {
   const [availability, setAvailability] = useState<Availability>("checking");
   const [fields, setFields] = useState<OhipWaitlistFields>(EMPTY_OHIP_WAITLIST);
   const [errors, setErrors] = useState<OhipWaitlistErrors>({});
@@ -146,6 +147,17 @@ export default function OhipWaitlistForm() {
             <a href={withdrawHref} className="mt-2 inline-block break-all font-semibold text-teal underline underline-offset-4">
               Manage or withdraw my registration
             </a>
+          </div>
+        ) : null}
+        {privateConsultationHref ? (
+          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-teal/20 bg-teal-xlight/50 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[14px] leading-6 text-ink">
+              <span className="font-semibold">Prefer not to wait?</span> There’s no waitlist for private therapy right now.
+              It’s a separate, fee-based service and won’t affect your place here.
+            </p>
+            <Link href={privateConsultationHref} className="btn-outline min-h-11 shrink-0 px-5 text-[13.5px] no-underline">
+              Book a free consultation
+            </Link>
           </div>
         ) : null}
       </div>

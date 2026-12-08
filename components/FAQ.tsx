@@ -46,7 +46,7 @@ export default function FAQ() {
   return (
     <section className="bg-white py-20 md:py-28" aria-labelledby="faq-heading">
       <div className="container-v max-w-[860px]">
-        <div className="mb-9">
+        <div data-reveal className="mb-9">
           <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
             Focused FAQ
           </span>
@@ -57,7 +57,7 @@ export default function FAQ() {
             The practical questions, answered first.
           </h2>
         </div>
-        <div className="divide-y divide-hairline border-y border-hairline">
+        <div data-reveal data-reveal-delay="1" className="divide-y divide-hairline border-y border-hairline">
           {FAQS.map((faq, index) => (
             <details key={faq.question} className="group py-2" open={index === 0}>
               <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-5 py-3 text-left [&::-webkit-details-marker]:hidden">

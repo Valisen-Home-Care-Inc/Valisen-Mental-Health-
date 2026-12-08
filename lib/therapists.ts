@@ -97,6 +97,8 @@ export type Therapist = {
   languages: string[];
   sessionTypes: string[];
   photo?: string;
+  /** Small face-centred square crop for circular avatars (derived from `photo`). */
+  avatar?: string;
   photoPosition?: string;
   carouselPhotoPosition?: string;
   featureLabel?: string;
@@ -168,6 +170,7 @@ export const therapists: Therapist[] = [
     credentialSummary: "Registered Psychotherapist",
     initials: "DQ",
     photo: "/dayong-quan.jpg",
+    avatar: "/avatars/dayong-quan.jpg",
     comingSoon: false,
     availability: "Accepting new clients",
     acceptingNewClients: true,
@@ -322,6 +325,7 @@ export const therapists: Therapist[] = [
     credentialSummary: "Registered Psychotherapist (Qualifying)",
     initials: "MI",
     photo: "/meryem-ibrahim.png",
+    avatar: "/avatars/meryem-ibrahim.jpg",
     comingSoon: false,
     availability: "Accepting new clients",
     acceptingNewClients: true,
@@ -490,6 +494,7 @@ export const therapists: Therapist[] = [
     credentialSummary: "Registered Psychotherapist",
     initials: "TK",
     photo: "/tim-kahtava.jpg",
+    avatar: "/avatars/tim-kahtava.jpg",
     carouselPhotoPosition: "center -10px",
     availability: "Accepting new clients",
     acceptingNewClients: true,
@@ -635,6 +640,7 @@ export const therapists: Therapist[] = [
     credentialSummary: "Registered Social Worker",
     initials: "RS",
     photo: "/ryann-simpson.png",
+    avatar: "/avatars/ryann-simpson.jpg",
     comingSoon: false,
     availability: "Accepting new clients",
     acceptingNewClients: true,
