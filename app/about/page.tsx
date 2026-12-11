@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   path: "/about",
   title: "About Valisen | Ottawa Virtual Psychotherapy Clinic",
   description:
-    "Valisen Mental Health is an Ottawa psychotherapy clinic offering secure virtual sessions with Registered Psychotherapists and a Registered Social Worker across Ontario.",
+    "Valisen Mental Health is an Ottawa psychotherapy clinic offering secure virtual sessions with Registered Psychotherapists and Registered Social Workers across Ontario.",
   absoluteTitle: true,
 });
 

@@ -4,6 +4,7 @@ import {
   PAID_SEARCH_LANDING_SLUG,
   paidSearchLandingPage,
 } from "@/lib/paidSearchLandingPages";
+import { hasConsultationSchedule } from "@/lib/consultationSchedules";
 import { getAcceptingTherapists } from "@/lib/therapists";
 
 describe("universal Google Ads landing page configuration", () => {
@@ -13,9 +14,11 @@ describe("universal Google Ads landing page configuration", () => {
     expect(paidSearchLandingPage.hero.heading).toContain("alone");
   });
 
-  it("prioritizes every currently accepting therapist", () => {
+  it("prioritizes every accepting therapist with consultation hours", () => {
     const accepting = new Set(
-      getAcceptingTherapists().map((therapist) => therapist.slug),
+      getAcceptingTherapists()
+        .map((therapist) => therapist.slug)
+        .filter(hasConsultationSchedule),
     );
     expect(new Set(paidSearchLandingPage.therapistPriority)).toEqual(accepting);
   });

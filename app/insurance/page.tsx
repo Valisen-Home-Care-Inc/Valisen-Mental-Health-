@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "Is therapy at Valisen covered by OHIP?",
-    a: "No. Psychotherapy with our Registered Psychotherapists and Registered Social Worker is a private service that OHIP does not cover. OHIP can cover psychotherapy provided by a physician; Valisen is preparing that service and you can join its waitlist on our OHIP psychotherapy page.",
+    a: "No. Psychotherapy with our Registered Psychotherapists and Registered Social Workers is a private service that OHIP does not cover. OHIP can cover psychotherapy provided by a physician; Valisen is preparing that service and you can join its waitlist on our OHIP psychotherapy page.",
   },
   {
     q: "Do I need a doctor's referral to claim therapy on insurance?",

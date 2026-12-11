@@ -130,7 +130,7 @@ const SCHEMA = {
       ],
       knowsLanguage: getVerifiedLanguages(),
       description:
-        "Valisen Mental Health is an Ottawa psychotherapy clinic offering secure virtual sessions with Registered Psychotherapists and a Registered Social Worker across Ontario.",
+        "Valisen Mental Health is an Ottawa psychotherapy clinic offering secure virtual sessions with Registered Psychotherapists and Registered Social Workers across Ontario.",
       priceRange: "$$",
     },
     {

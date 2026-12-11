@@ -159,6 +159,7 @@ const THERAPIST_DISPLAY_ORDER = [
   "meryem-ibrahim",
   "tim-kahtava",
   "dayong-quan",
+  "salima-chehardine",
 ];
 
 export const therapists: Therapist[] = [
@@ -790,6 +791,167 @@ export const therapists: Therapist[] = [
         "people pleasing therapy Ontario",
         "highly sensitive person therapist Ontario",
         "telephone therapy Ontario",
+      ],
+    },
+  },
+  {
+    slug: "salima-chehardine",
+    name: "Salima Chehardine",
+    credentials: "Registered Social Worker (RSW), MSW",
+    credentialSummary: "Registered Social Worker",
+    initials: "SC",
+    photo: "/salima-chehardine.jpg",
+    avatar: "/avatars/salima-chehardine.jpg",
+    comingSoon: false,
+    availability: "Accepting new clients",
+    acceptingNewClients: true,
+    profileUrl: "/therapists/salima-chehardine",
+    consultationBookingUrl:
+      "https://valisenmentalhealth.janeapp.com/#/staff_member/10",
+    usesClinicBookingFallback: false,
+    janeStaffId: "10",
+    consultationPrice: CONSULTATION_PRICE,
+    consultationDurationMinutes: CONSULTATION_DURATION_MINUTES,
+    consultationFormat: "Phone",
+    therapySessionPriceMinimum: CURRENT_THERAPIST_SESSION_PRICE,
+    therapySessionPriceMaximum: CURRENT_THERAPIST_SESSION_PRICE,
+    therapySessionDurationMinutes: THERAPY_SESSION_DURATION_MINUTES,
+    formats: ["Virtual"],
+    jurisdictions: ["Ontario"],
+    populationsServed: ["Individual adults (18+)"],
+    approachStyles: ["Practical / structured", "Reflective / exploratory"],
+    matching: {
+      gender: "woman",
+      concernTags: [
+        "anxiety",
+        "depression",
+        "trauma",
+        "grief",
+        "relationship-challenges",
+        "stress-burnout",
+      ],
+      dimensions: ["worry", "mood", "stress", "relationships"],
+      populations: ["adults-18-plus"],
+      lastVerifiedAt: "2026-12-10",
+    },
+    rate: SESSION_RATE,
+    primaryConcerns:
+      "Anxiety, Depression, Grief, Trauma and PTSD, Relationship Issues, and Work Burnout",
+    headline:
+      "Therapy in English, Arabic, and French for Anxiety, Depression, Grief, Trauma, and Life's Challenges",
+    cardStatement:
+      "Salima is a Registered Social Worker with over 10 years of experience, offering therapy in English, Arabic, and French. She supports adults through life challenges, depression, anxiety, grief, relationship issues, work burnout, and PTSD, drawing on approaches that include CBT, DBT, ACT, and trauma-informed care.",
+    specialties: [
+      "Anxiety",
+      "Depression",
+      "Grief",
+      "Trauma and PTSD",
+      "Relationship issues",
+      "Work burnout",
+      "Life challenges",
+      "Spiritual and culturally responsive therapy",
+    ],
+    languages: ["English", "Arabic", "French"],
+    sessionTypes: ["Virtual therapy", "Ontario"],
+    featureLabel: "English, Arabic, and French",
+    featuredHero: {
+      badge: "Therapy in English, Arabic, and French",
+      headline:
+        "Supportive Therapy for Anxiety, Depression, Grief, and Life's Challenges",
+      description:
+        "Therapy in English, Arabic, and French for adults navigating anxiety, depression, grief, relationship issues, work burnout, and PTSD.",
+      ctaLabel: "View Salima's profile",
+    },
+    intro: [
+      "Salima Chehardine is a Registered Social Worker (RSW) with over 10 years of experience in mental health. She is fluent in English, Arabic, and French, and offers therapy in all three languages.",
+      "Salima provides mental and emotional support to people going through life challenges, depression, anxiety, grief, relationship issues, work burnout, and PTSD. Her experience includes supporting individuals, families, older adults, and teens; at Valisen, she offers individual therapy for adults.",
+      "She earned her Master of Social Work (MSW) from Dalhousie University and her Bachelor of Social Work (BSW) from the University of Manitoba.",
+    ],
+    areasOfSupport: [
+      {
+        title: "Anxiety",
+        description:
+          "Support for worry, overwhelm, and the anxious patterns that can make everyday life harder to manage.",
+      },
+      {
+        title: "Depression",
+        description:
+          "Therapy for low mood, low motivation, and the emotional heaviness that can come with depression.",
+      },
+      {
+        title: "Grief",
+        description:
+          "A supportive space to process loss and the changes and emotions that come with it.",
+      },
+      {
+        title: "Trauma and PTSD",
+        description:
+          "Trauma-informed care for people living with PTSD and the lasting effects of difficult experiences.",
+      },
+      {
+        title: "Relationship Issues",
+        description:
+          "Support for adults working through relationship difficulties, communication, and recurring patterns.",
+      },
+      {
+        title: "Work Burnout",
+        description:
+          "Support for exhaustion and work stress, and for rebuilding sustainable ways of coping.",
+      },
+      {
+        title: "Life Challenges",
+        description:
+          "Support through difficult seasons of life, when your usual ways of coping no longer feel like enough.",
+      },
+      {
+        title: "Spiritual and Culturally Responsive Therapy",
+        description:
+          "Therapy that makes room for faith, spirituality, culture, and identity, in English, Arabic, or French.",
+      },
+    ],
+    therapyStyle: {
+      summary: "Collaborative, reflective, and grounded in a range of therapeutic approaches.",
+      paragraphs: [
+        "Salima believes therapy is both a science and an art — a collaborative journey that provides space for exploration, reflection, healing, and personal growth. Her goal is to help clients build resilience, gain insight, and create meaningful, lasting change in their lives.",
+        "She draws on diverse therapeutic modalities, including person-centred therapy, Cognitive Behavioural Therapy (CBT), Dialectical Behaviour Therapy (DBT), Acceptance and Commitment Therapy (ACT), Solution-Focused Therapy (SFT), Emotion-Focused Therapy (EFT), Narrative Therapy, spiritual and culturally responsive therapy, and a trauma-informed care approach.",
+      ],
+      tags: [
+        "Person-centred",
+        "CBT",
+        "DBT",
+        "ACT",
+        "Solution-focused",
+        "EFT",
+        "Narrative therapy",
+        "Trauma-informed",
+      ],
+    },
+    credentialsList: [
+      { label: "Registration", value: "Registered Social Worker (RSW)" },
+      { label: "Experience", value: "Over 10 years as a mental health social worker" },
+      { label: "Graduate Degree", value: "Master of Social Work (MSW), Dalhousie University" },
+      { label: "Undergraduate Degree", value: "Bachelor of Social Work (BSW), University of Manitoba" },
+      { label: "Languages", value: "English, Arabic, and French" },
+      { label: "Client Population", value: "Individual adults (18+)" },
+      {
+        label: "Approaches",
+        value:
+          "Person-centred therapy, CBT, DBT, ACT, SFT, EFT, Narrative Therapy, spiritual and culturally responsive therapy, and trauma-informed care",
+      },
+    ],
+    logistics: standardLogistics(),
+    seo: {
+      title: "Salima Chehardine | Arabic and French-Speaking RSW in Ontario",
+      description:
+        "Salima Chehardine, RSW, offers virtual therapy in English, Arabic, and French for anxiety, depression, grief, trauma and PTSD, relationship issues, and work burnout. Sessions are $190 per 50 minutes.",
+      keywords: [
+        "Arabic-speaking therapist Ontario",
+        "French-speaking therapist Ontario",
+        "Arabic social worker Ontario",
+        "RSW therapist Ontario",
+        "virtual therapy in Arabic",
+        "virtual therapy in French",
+        "grief counselling Ontario",
       ],
     },
   },

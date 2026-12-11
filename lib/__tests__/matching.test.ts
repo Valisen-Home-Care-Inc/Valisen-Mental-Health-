@@ -9,6 +9,7 @@ import {
   type MatchPreferences,
 } from "@/lib/matching";
 import { getTherapistBookingConfig } from "@/lib/therapistBooking";
+import { hasConsultationSchedule } from "@/lib/consultationSchedules";
 import { therapists, type Therapist } from "@/lib/therapists";
 
 const scoredIds = QUESTIONS.filter((q) => q.kind === "scored").map((q) => q.id);
@@ -316,5 +317,17 @@ describe("matchTherapist — hard eligibility filters (synthetic roster)", () =>
 
   it("uses a zero threshold so every eligible quiz result gets a recommendation", () => {
     expect(MIN_MATCH_SCORE).toBe(0);
+  });
+});
+
+describe("directory-only therapists", () => {
+  it("keeps a listed therapist out of the quiz until her consultation hours are added", () => {
+    const outcome = scoreQuiz(answersWithDimension("worry"));
+    expect(hasConsultationSchedule("salima-chehardine")).toBe(false);
+    for (const language of ["french", "arabic"] as const) {
+      const result = matchTherapist(outcome, { ...NO_PREFS, concerns: ["anxiety"], language });
+      expect(result.status === "match" && result.therapistSlug).not.toBe("salima-chehardine");
+      expect(result.status === "match" && result.runnersUp).not.toContain("salima-chehardine");
+    }
   });
 });

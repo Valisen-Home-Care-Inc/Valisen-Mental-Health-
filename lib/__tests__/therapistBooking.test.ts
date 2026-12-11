@@ -51,6 +51,7 @@ describe("central therapist booking configuration", () => {
       "meryem-ibrahim",
       "tim-kahtava",
       "dayong-quan",
+      "salima-chehardine",
     ]);
   });
 

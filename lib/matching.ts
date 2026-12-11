@@ -3,7 +3,8 @@
  *
  * HOW IT WORKS (in plain language):
  *  1. Hard eligibility filters remove any therapist who is not active, not
- *     accepting new clients, has no verified Valisen Jane destination, or
+ *     accepting new clients, has no verified Valisen Jane destination, has no
+ *     free-consultation hours in lib/consultationSchedules.ts yet, or
  *     cannot satisfy a firm therapist-gender preference the visitor stated.
  *     A documented clinic fallback is allowed where a staff URL is missing.
  *  2. Remaining therapists are scored with the documented weights below,
@@ -41,6 +42,7 @@ import {
   hasVerifiedTherapistBooking,
   isVerifiedValisenJaneUrl,
 } from "@/lib/therapistBooking";
+import { hasConsultationSchedule } from "@/lib/consultationSchedules";
 
 /* ────────────────────────────────────────────────────────────────────────
  * Documented weights. Update these (not the engine code) to re-balance.
@@ -270,7 +272,10 @@ export function matchTherapist(
 
   // 1. Hard eligibility filters.
   const baseline = roster.filter(
-    (t) => t.acceptingNewClients && hasVerifiedTherapistBooking(t.slug),
+    (t) =>
+      t.acceptingNewClients &&
+      hasVerifiedTherapistBooking(t.slug) &&
+      hasConsultationSchedule(t.slug),
   );
   if (baseline.length === 0) {
     return { status: "no-clear-match", reason: "no-eligible-therapist" };

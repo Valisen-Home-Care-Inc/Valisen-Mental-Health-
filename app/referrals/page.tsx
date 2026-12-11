@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const benefits = [
   ["Current clinician availability", "Browse clinicians accepting new clients and help patients explore available appointments. Timing is confirmed individually; no appointment window is guaranteed."],
   ["Ontario-wide virtual access", "Patients can attend from a private space in Ontario. Video appointments are available, with telephone options depending on the clinician."],
-  ["A diverse clinician team", "Registered Psychotherapists, including a Qualifying clinician, and a Registered Social Worker bring different clinical backgrounds and language capabilities."],
+  ["A diverse clinician team", "Registered Psychotherapists, including a Qualifying clinician, and Registered Social Workers bring different clinical backgrounds and language capabilities."],
   ["Simple coordination", "Refer a patient with their consent, or share our information so they can contact us independently. The patient chooses their next step."],
 ];
 const steps = [
@@ -33,10 +33,10 @@ const steps = [
 const faqs = [
   ["Does a patient need a physician referral?", "No. Patients can contact Valisen directly or request a consultation. Healthcare professionals can also submit a referral with the patient’s consent."],
   ["Do you accept patients from anywhere in Ontario?", "Valisen offers virtual therapy across Ontario. Patients should have a private place for their appointment; the clinician will confirm location and suitability for virtual care."],
-  ["What types of professionals provide care at Valisen?", "Our current team includes Registered Psychotherapists, a Registered Psychotherapist (Qualifying), and a Registered Social Worker. Individual credentials and clinical backgrounds are listed on each profile."],
+  ["What types of professionals provide care at Valisen?", "Our current team includes Registered Psychotherapists, a Registered Psychotherapist (Qualifying), and Registered Social Workers. Individual credentials and clinical backgrounds are listed on each profile."],
   ["How quickly can a patient get an appointment?", "The profiles below identify clinicians currently listed as accepting new clients. Appointment times vary by clinician and are confirmed during coordination. Submitting a referral does not reserve an appointment."],
   ["Can patients use insurance benefits?", "Valisen offers direct billing with Sun Life for eligible private psychotherapy services and provides itemized receipts for other insurers. Coverage depends on the patient’s plan, the clinician’s designation and insurer requirements; patients remain responsible for any amount not covered."],
-  ["Is psychotherapy at Valisen covered by OHIP?", "Current services are private psychotherapy with Registered Psychotherapists and a Registered Social Worker, which OHIP does not cover. Valisen is preparing a separate physician-provided psychotherapy pathway that can be OHIP-insured for eligible patients; patients can join its waitlist now, and referrals for it are accepted by fax."],
+  ["Is psychotherapy at Valisen covered by OHIP?", "Current services are private psychotherapy with Registered Psychotherapists and Registered Social Workers, which OHIP does not cover. Valisen is preparing a separate physician-provided psychotherapy pathway that can be OHIP-insured for eligible patients; patients can join its waitlist now, and referrals for it are accepted by fax."],
   ["Which referral method should I use?", "For private psychotherapy, OceanMD eReferral is the most secure and direct option. Fax is also accepted. Please don’t send patient information by regular email."],
   ["Can I refer a patient to a specific therapist?", "Yes. Indicate a therapist preference in the referral form. Our team will discuss suitability and current availability with the patient; a preference does not guarantee a booking."],
   ["What happens after I submit a referral?", "After the form confirms receipt, our team reviews the referral and contacts the patient using their preferred method. Patients can explore therapist fit and scheduling. Clinical information is not automatically shared back with the referring provider."],
@@ -109,7 +109,7 @@ export default async function ReferralsPage({ searchParams }: { searchParams: Pr
           <article>
             <h3>Private psychotherapy <span>Available now</span></h3>
             <dl>
-              <div><dt>Provided by</dt><dd>Registered Psychotherapists and a Registered Social Worker</dd></div>
+              <div><dt>Provided by</dt><dd>Registered Psychotherapists and Registered Social Workers</dd></div>
               <div><dt>Funding</dt><dd>Private fee; not covered by OHIP. Sun Life direct billing for eligible services; receipts for other insurers.</dd></div>
               <div><dt>Access</dt><dd>No waitlist. Clinicians are accepting new clients.</dd></div>
               <div><dt>How to refer</dt><dd>OceanMD eReferral, fax or the online form</dd></div>

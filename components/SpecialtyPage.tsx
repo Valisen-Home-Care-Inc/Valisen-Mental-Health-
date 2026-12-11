@@ -47,7 +47,7 @@ const FAQS = [
   {
     question: "Is this covered by OHIP or insurance?",
     answer:
-      "Therapy with our Registered Psychotherapists and Registered Social Worker is private and not covered by OHIP. Many extended health plans include it, and Valisen offers direct billing with Sun Life for eligible services. If you are looking for OHIP-covered physician psychotherapy, you can join our separate waitlist.",
+      "Therapy with our Registered Psychotherapists and Registered Social Workers is private and not covered by OHIP. Many extended health plans include it, and Valisen offers direct billing with Sun Life for eligible services. If you are looking for OHIP-covered physician psychotherapy, you can join our separate waitlist.",
   },
 ];
 

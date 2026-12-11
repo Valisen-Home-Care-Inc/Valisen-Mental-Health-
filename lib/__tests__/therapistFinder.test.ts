@@ -81,7 +81,7 @@ describe("lightweight therapist finder", () => {
     );
 
     expect(matching.map(({ slug }) => slug).sort()).toEqual(
-      ["meryem-ibrahim", "tim-kahtava"].sort(),
+      ["meryem-ibrahim", "tim-kahtava", "salima-chehardine"].sort(),
     );
     expect([...matching, ...other]).toHaveLength(roster.length);
   });
@@ -135,6 +135,7 @@ describe("verified therapist languages", () => {
       "meryem-ibrahim": ["English", "Arabic"],
       "tim-kahtava": ["English"],
       "dayong-quan": ["English", "Mandarin"],
+      "salima-chehardine": ["English", "Arabic", "French"],
     });
   });
 });

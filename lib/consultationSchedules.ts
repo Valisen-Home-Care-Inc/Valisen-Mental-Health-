@@ -11,6 +11,12 @@ export const WEEKLY_CONSULTATION_SHIFTS = {
 } as const;
 export type ConsultationTherapist = keyof typeof WEEKLY_CONSULTATION_SHIFTS;
 export const ALL_CONSULTATION_THERAPISTS = Object.keys(WEEKLY_CONSULTATION_SHIFTS) as ConsultationTherapist[];
+/** True when the clinic has supplied free-consultation hours for this therapist.
+ * Therapists listed in the directory before their hours are added are left
+ * out of flows that book a named consultation time (such as the quiz). */
+export function hasConsultationSchedule(slug: string): slug is ConsultationTherapist {
+  return (ALL_CONSULTATION_THERAPISTS as readonly string[]).includes(slug);
+}
 
 export function consultationTimeMinutes(time: string): number | null {
   const match = /^(1[0-2]|[1-9]):([0-5][0-9]) (AM|PM)$/.exec(time);
