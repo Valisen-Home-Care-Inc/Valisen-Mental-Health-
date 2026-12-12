@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, Check, Phone, Sparkles } from "lucide-react";
 import TrackedLink from "@/components/TrackedLink";
+import HeroTrustMarks from "@/components/home/HeroTrustMarks";
 import { MATCHING_FORM_URL } from "@/lib/intake";
 import {
   CONSULTATION_DURATION_MINUTES,
@@ -150,12 +151,14 @@ export default function HeroSection() {
             </div>
           </div>
 
+          <HeroTrustMarks />
+
           <ul className="mt-8 hidden gap-x-7 gap-y-3 border-t border-black/10 pt-6 text-[13px] leading-5 text-ink-secondary sm:grid-cols-2 lg:grid">
             {[
               `Free ${CONSULTATION_DURATION_MINUTES}-minute consultation`,
               getTherapyPriceSummary(activeTherapists),
               "Virtual across Ontario · evenings and weekends",
-              "Direct billing with Sun Life for eligible services",
+              "Official receipts for other extended health plans",
             ].map((fact) => (
               <li key={fact} className="flex items-start gap-2.5">
                 <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-teal-xlight text-teal-dark">

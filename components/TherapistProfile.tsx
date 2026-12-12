@@ -19,6 +19,7 @@ import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 import NavBar from "@/components/NavBar";
 import TrackedLink from "@/components/TrackedLink";
+import TherapistPsychologyTodaySeal from "@/components/TherapistPsychologyTodaySeal";
 import { CONSULTATION_CTA_LABEL, getTherapistIntakeUrl } from "@/lib/intake";
 import {
   formatConsultation,
@@ -171,6 +172,10 @@ function Hero({ therapist, intakeHref }: { therapist: Therapist; intakeHref: str
                 value={formatConsultation(therapist)}
               />
             </div>
+            <TherapistPsychologyTodaySeal
+              name={therapist.name}
+              profileId={therapist.psychologyTodayProfileId}
+            />
           </div>
         </div>
       </div>
@@ -345,7 +350,7 @@ function DetailPanel({
       </div>
       <dl className="space-y-4">
         {items.map((item) => (
-          <div key={item.label} className="border-t border-hairline pt-4">
+          <div key={`${item.label}:${item.value}`} className="border-t border-hairline pt-4">
             <dt className="text-[12px] font-semibold uppercase tracking-[1.1px] text-ink-hint">
               {item.label}
             </dt>
