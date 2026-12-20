@@ -92,6 +92,7 @@ type ConsultationFormData = {
   phone: string;
   therapyType: string;
   preferredTherapist: string;
+  preferredTimes: string;
   additionalInfo: string;
   consent: boolean;
   privatePayAck: boolean;
@@ -106,6 +107,7 @@ const INITIAL: ConsultationFormData = {
   phone: "",
   therapyType: "",
   preferredTherapist: "",
+  preferredTimes: "",
   additionalInfo: "",
   consent: false,
   privatePayAck: false,
@@ -627,6 +629,7 @@ export default function ConsultationPage() {
           firstName: name.firstName, lastName: name.lastName,
           email: data.email.trim(), phone: data.phone.trim(), reason: data.therapyType,
           preferredTherapist: data.preferredTherapist || "flexible",
+          preferredSlotLabel: data.preferredTimes.trim() || undefined,
           notes: data.additionalInfo.trim() || undefined, days: CONSULTATION_DAYS, timeOfDay: "flexible",
           consent: data.consent, consentLanguage: CONSENT_TEXT, consentVersion: CONSENT_VERSION, source,
           ...privatePayAcknowledgementFields(),
@@ -941,6 +944,9 @@ export default function ConsultationPage() {
                             <option value="Child and Youth Therapy">Child and Youth Therapy</option>
                             <option value="Not Sure">Not Sure</option>
                           </select>
+                        </Field>
+                        <Field id="preferred-times" label="What days and times work best for you? (optional)">
+                          <input id="preferred-times" type="text" autoComplete="off" maxLength={80} value={data.preferredTimes} onChange={(event) => set("preferredTimes", event.target.value)} className={inputClass} placeholder="For example: weekday evenings, or Sunday afternoon" />
                         </Field>
                         <Field id="additional-info" label="Anything else you'd like us to know? (optional)">
                           <textarea id="additional-info" data-google-ads-field-id="additional-info" rows={3} maxLength={1500} value={data.additionalInfo} onChange={(event) => set("additionalInfo", event.target.value)} className={inputClass} placeholder="Share only what feels useful for coordinating your consultation." />

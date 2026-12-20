@@ -43,7 +43,7 @@ Validation: `npm test`, `npm run lint`, `npm run build`, and
 - Free-consultation and online-therapy pages place booking beside the opening.
   A separate contact option covers therapist choice, unavailable times, or a
   different way to connect; it does not imply an unconfirmed alternative service.
-- Couples sessions are **$200 CAD per 50 minutes, total for both partners**.
+- Couples sessions are **$225 CAD per 50 minutes or $295 per 75 minutes, total for both partners**.
   This fee applies to both featured clinicians on the couples concept. Individual
   rates remain $160 for Meryem and $190 for the other featured clinicians.
 - ADHD service scope is near the opening. OCD copy does not promise ERP or
@@ -100,7 +100,7 @@ testimonials, scarcity, or additional certification claims have been invented.
 | --- | --- |
 | Direct therapist call, selected time, 20 minutes, free | Confirmed by owner |
 | Named-therapist flow; remove English popup | Explicitly approved, superseding earlier instructions |
-| Couples fee/duration | Owner confirmed $200 CAD / 50 minutes, both partners total |
+| Couples fee/duration | Owner confirmed $225 CAD / 50 minutes and $295 / 75 minutes, both partners total (Dec 20, 2026) |
 | One or both partners at consultation | Unconfirmed; deliberately omitted from the page |
 | OCD clinicians | Owner confirmed Ryann, Wilfred, Meryem, Dayong; verify each clinician's methods and OCD-specific training before paid traffic; ERP not established |
 | Trauma / EMDR | Tim lists EMDR, but exact training, protocol, and service scope still need clinician confirmation before an EMDR campaign |

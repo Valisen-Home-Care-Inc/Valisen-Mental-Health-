@@ -12,7 +12,7 @@ describe("clinic weekly schedules", () => {
     expect(getAvailableTimeSlotsForDate("2026-09-19", ["tim-kahtava"]).map((s) => s.time)).toEqual(["1:15 PM", "1:35 PM", "1:55 PM"]);
     expect(getAvailableTimeSlotsForDate("2026-09-16", ["tim-kahtava"]).map((s) => s.time)).toEqual(["3:15 PM", "3:35 PM", "3:55 PM"]);
     expect(getAvailableTimeSlotsForDate("2026-09-21", ["tim-kahtava"]).map((s) => s.time)).toEqual(["6:30 PM", "6:50 PM", "7:10 PM"]);
-    expect(getAvailableTimeSlotsForDate("2026-09-20", ["meryem-ibrahim"])).toHaveLength(33);
+    expect(getAvailableTimeSlotsForDate("2026-09-20", ["meryem-ibrahim"])).toHaveLength(24);
     expect(getAvailableTimeSlotsForDate("2026-09-20", ["dayong-quan"])).toEqual([]);
     const calendar = getConsultationCalendarMonth(2026, 8, new Date(2026, 8, 14), ["meryem-ibrahim"]);
     expect(calendar.find((day) => day.date === "2026-09-20")?.selectable).toBe(true);

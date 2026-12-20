@@ -5,6 +5,7 @@ import sitemap from "@/app/sitemap";
 import { LANGUAGE_PAGES, getLiveLanguagePages } from "@/lib/languagePages";
 import { SPECIALTIES } from "@/lib/specialties";
 import {
+  COUPLES_PRICE_TEXT,
   CURRENT_THERAPIST_SESSION_PRICE,
   THERAPY_SESSION_PRICE_MAXIMUM,
   THERAPY_SESSION_PRICE_MINIMUM,
@@ -56,6 +57,12 @@ describe("fees come from one place", () => {
       expect(therapist.seo.description).toContain(fee);
       expect(therapist.logistics.find((item) => item.label === "Session Fee")?.value).toBe(fee);
     }
+  });
+
+  it("states the clinic-confirmed couples fees", () => {
+    expect(COUPLES_PRICE_TEXT).toBe("$225 for 50 minutes or $295 for 75 minutes");
+    const couples = SPECIALTIES.find((item) => item.slug === "relationship-counselling-ottawa");
+    expect(JSON.stringify(couples?.faqs)).toContain(COUPLES_PRICE_TEXT);
   });
 
   it("lists Dayong Quan at the standard fee", () => {

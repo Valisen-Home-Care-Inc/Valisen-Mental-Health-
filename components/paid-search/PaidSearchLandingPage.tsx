@@ -40,6 +40,8 @@ const THERAPIST_FIT_STATEMENTS: Record<string, string> = {
     "Calm, practical support for anxiety, stress, cultural adjustment, and life transitions.",
   "tim-kahtava":
     "Practical, collaborative support for anxiety, trauma, resilience, and relationship concerns.",
+  "salima-chehardine":
+    "Support for anxiety, depression, grief, trauma, and work burnout in English, Arabic, or French.",
 };
 
 function getRelevantTherapists(config: PaidSearchLandingPageConfig): Therapist[] {

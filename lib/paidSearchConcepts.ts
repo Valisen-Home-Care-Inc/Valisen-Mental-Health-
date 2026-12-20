@@ -1,4 +1,4 @@
-import { getTherapistBySlug, type Therapist } from "@/lib/therapists";
+import { COUPLES_PRICE_TEXT, COUPLES_SESSIONS, COUPLES_SESSION_PRICE, getTherapistBySlug, type Therapist } from "@/lib/therapists";
 import { ALL_CONSULTATION_THERAPISTS, type ConsultationTherapist } from "@/lib/consultationSchedules";
 import { meryemPaidSearchConcepts } from "@/lib/meryemPaidSearchConcepts";
 
@@ -119,7 +119,7 @@ export const paidSearchConcepts: PaidSearchConcept[] = [
     ],
     therapists: [{ ...ryannPatterns, heading: "Understand what each of you brings to the pattern.", description: "Ryann works with adult couples and individuals on relationship challenges, boundaries, people-pleasing, and communication. Her curious style makes room for understanding and practical tools.", reasons: ["Works with adult couples", "Boundaries & communication", "Virtual & telephone sessions"] }],
     proof: ["Communication & connection", "Couples therapy with Ryann"],
-    faqs: [{ question: "Is the couples fee per person?", answer: "No. Couples therapy is $200 CAD per 50-minute session, total for both partners. The initial 20-minute phone consultation with your selected therapist is free." }, { question: "Can we talk about infidelity or broken trust?", answer: "Yes. You can raise broken trust during the free consultation and ask how the therapist would approach it, without sharing the details in this form." }],
+    faqs: [{ question: "Is the couples fee per person?", answer: `No. Couples therapy is ${COUPLES_PRICE_TEXT} (CAD), total for both partners. The initial 20-minute phone consultation with your selected therapist is free.` }, { question: "Can we talk about infidelity or broken trust?", answer: "Yes. You can raise broken trust during the free consultation and ask how the therapist would approach it, without sharing the details in this form." }],
     bookingHeading: "Make space for a different conversation.",
   },
   {
@@ -380,5 +380,5 @@ export function isCouplesConcept(slug: string): boolean {
 
 /** Couples pricing explicitly confirmed by the clinic for these concepts. */
 export function conceptSessionFee(conceptSlug: string, clinician: { fee: number; duration: number }) {
-  return isCouplesConcept(conceptSlug) ? { fee: 200, duration: 50 } : { fee: clinician.fee, duration: clinician.duration };
+  return isCouplesConcept(conceptSlug) ? { fee: COUPLES_SESSION_PRICE, duration: COUPLES_SESSIONS[0].minutes } : { fee: clinician.fee, duration: clinician.duration };
 }

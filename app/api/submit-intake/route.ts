@@ -96,6 +96,7 @@ const THERAPIST_EMAILS: Record<SpecificTherapistSlug, string | undefined> = {
   "meryem-ibrahim": process.env.MERYEM_IBRAHIM_EMAIL,
   "tim-kahtava": process.env.TIM_KAHTAVA_EMAIL,
   "dayong-quan": process.env.DAYONG_QUAN_EMAIL,
+  "salima-chehardine": process.env.SALIMA_CHEHARDINE_EMAIL,
 };
 
 const ALLOW_SELF_SIGNED_SMTP_CERT =

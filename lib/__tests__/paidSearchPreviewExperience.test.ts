@@ -47,7 +47,7 @@ describe("service-specific booking information", () => {
   it("charges the confirmed couples fee for either clinician without changing individual rates", () => {
     for (const { therapist } of conceptTherapists(getPaidSearchConcept("couples")!)) {
       const individual = { fee: therapist.therapySessionPriceMinimum, duration: therapist.therapySessionDurationMinutes };
-      expect(conceptSessionFee("couples", individual)).toEqual({ fee: 200, duration: 50 });
+      expect(conceptSessionFee("couples", individual)).toEqual({ fee: 225, duration: 50 });
       expect(conceptSessionFee("anxiety", individual)).toEqual(individual);
     }
   });

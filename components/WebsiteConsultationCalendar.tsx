@@ -6,7 +6,7 @@ import { CheckCircle2 } from "lucide-react";
 import ConsultationTimeSlotPicker from "@/components/paid-search/ConsultationTimeSlotPicker";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { confirmedConsultationReferenceFromResponse, formatPreferredSlotLabel, type ConsultationSlotSelection } from "@/lib/consultation";
-import { ALL_CONSULTATION_THERAPISTS, type ConsultationTherapist } from "@/lib/consultationSchedules";
+import { ALL_CONSULTATION_THERAPISTS, hasConsultationSchedule, type ConsultationTherapist } from "@/lib/consultationSchedules";
 import { getTherapistBySlug } from "@/lib/therapists";
 import { announceConsultationBooked } from "@/lib/useConsultationAvailability";
 
@@ -22,7 +22,11 @@ export default function WebsiteConsultationCalendar({ contact, contactReference,
     // This panel mounts only after the visitor's successful submission.
     panelRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   }, []);
-  const [therapistSlug, setTherapistSlug] = useState<ConsultationTherapist | "flexible">("flexible");
+  const [therapistSlug, setTherapistSlug] = useState<ConsultationTherapist | "flexible">(() => {
+    // Keep the therapist whose "Book" button the visitor used.
+    const requested = String(contact.preferredTherapist ?? "");
+    return hasConsultationSchedule(requested) ? requested : "flexible";
+  });
   const therapist = therapistSlug === "flexible" ? undefined : getTherapistBySlug(therapistSlug);
   const [selection, setSelection] = useState<ConsultationSlotSelection | null>(null);
   const [busy, setBusy] = useState(false);
@@ -79,7 +83,7 @@ export default function WebsiteConsultationCalendar({ contact, contactReference,
     if (busy || inFlight.current || booked || (!request.current && selection?.kind !== "specific")) return;
     if (!request.current && selection?.kind === "specific") {
       request.current = {
-        ...contact, formVariant: "website", bookingStage: "booking", continuationToken,
+        ...contact, preferredSlotLabel: undefined, formVariant: "website", bookingStage: "booking", continuationToken,
         clientSubmissionId: `booking-${contactReference.slice(3)}`,
         preferredTherapist: therapistSlug, consultationDate: selection.date, consultationTime: selection.time,
         timeOfDay: selection.availability,
@@ -118,8 +122,8 @@ export default function WebsiteConsultationCalendar({ contact, contactReference,
     {error ? <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p> : null}
     <button type="button" className="btn-primary min-h-[52px] w-full justify-center" disabled={busy || (!locked && selection?.kind !== "specific")} onClick={confirm}>{busy ? "Confirming…" : locked ? "Retry this booking" : "Confirm my free consultation"}</button>
     <TurnstileWidget action="consultation_request" execution="execute" reserveSpace={false} executeKey={executeKey} resetKey={resetKey} onToken={handleToken} onError={handleError} />
-    <button type="button" className="min-h-11 text-sm font-semibold text-teal underline underline-offset-4" onClick={() => setHelp(true)}>Have our team help me schedule</button>
-    {help ? <p role="status" className="rounded-xl bg-[#edf6f1] p-4 text-sm leading-6">Your request is already saved. Our team will contact you within 24 hours to help arrange a time. You don&apos;t need to submit anything else.</p> : null}
+    <button type="button" className="min-h-11 text-sm font-semibold text-teal underline underline-offset-4" onClick={() => setHelp(true)}>None of these times work? Ask for another</button>
+    {help ? <p role="status" className="rounded-xl bg-[#edf6f1] p-4 text-sm leading-6">Your request is already saved. Our team will contact you within 24 hours to find a time that suits you, including times not shown here. You don&apos;t need to submit anything else.</p> : null}
     <p className="text-xs leading-5 text-ink-secondary">Your free consultation is separate from paid therapy. <a className="text-teal underline" href={therapist ? `/therapists/${therapistSlug}` : "/therapists"} target="_blank" rel="noreferrer">{therapist ? `View ${therapist.name.split(" ")[0]}'s session fees and profile` : "View our therapists and session fees"}</a>.</p>
   </div>;
 }

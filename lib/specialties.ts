@@ -1,4 +1,4 @@
-import type { ConcernTag } from "@/lib/therapists";
+import { COUPLES_PRICE_TEXT, type ConcernTag } from "@/lib/therapists";
 
 export type SpecialtySlug =
   | "anxiety-therapy-ottawa"
@@ -435,7 +435,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
       {
         question: "How much does couples counselling cost?",
         answer:
-          "Couples sessions are priced separately from individual sessions. We'll confirm the fee with you both before your first paid session. The free consultation is a good time to ask.",
+          `Couples sessions are ${COUPLES_PRICE_TEXT}. That's the total for both of you, not per person. The first 20-minute phone consultation is free.`,
       },
       {
         question: "Does insurance cover couples counselling?",

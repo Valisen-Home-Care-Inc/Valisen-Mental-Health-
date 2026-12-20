@@ -16,6 +16,7 @@ export const SPECIFIC_THERAPIST_VALUES = [
   "meryem-ibrahim",
   "tim-kahtava",
   "dayong-quan",
+  "salima-chehardine",
 ] as const;
 
 export type SpecificTherapistSlug = (typeof SPECIFIC_THERAPIST_VALUES)[number];
@@ -29,6 +30,7 @@ const PREFERRED_THERAPIST_LABELS = {
   "meryem-ibrahim": "Meryem Ibrahim",
   "tim-kahtava": "Tim Kahtava",
   "dayong-quan": "Dayong Quan",
+  "salima-chehardine": "Salima Chehardine",
 } satisfies Record<PreferredTherapistValue, string>;
 
 export const PREFERRED_THERAPIST_OPTIONS: Array<{

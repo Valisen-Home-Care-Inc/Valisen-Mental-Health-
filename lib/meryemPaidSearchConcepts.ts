@@ -1,4 +1,5 @@
 import type { PaidSearchConcept, TherapistFit } from "@/lib/paidSearchConcepts";
+import { COUPLES_PRICE_TEXT, COUPLES_SESSION_PRICE } from "@/lib/therapists";
 
 // Individual/couples work and explicitly faith-integrated Islamic counselling
 // confirmed by the clinic on September 27, 2026.
@@ -77,8 +78,8 @@ export const meryemPaidSearchConcepts: PaidSearchConcept[] = [
       { title: "Practise a different conversation", description: "Work on listening, expressing needs and taking practical steps toward the goals you agree on together." },
     ],
     therapists: [{ ...meryem, heading: "A Muslim therapist for the conversations your relationship needs.", description: "Meryem offers couples and marriage counselling, including explicitly faith-integrated Islamic counselling. A Registered Psychotherapist (Qualifying), CRPO #21069, she brings a compassionate, culturally responsive approach to communication, relationship stress and shared goals.", reasons: ["Couples & marriage counselling", "Islamic faith and values welcomed", "English or Arabic · Virtual sessions in Ontario"] }],
-    proof: ["$200 CAD · 50 minutes", "Couples session · Total for both partners"],
-    faqs: [{ question: "Is this Islamic marriage counselling?", answer: "Meryem offers couples and marriage psychotherapy that can explicitly include your Islamic faith and values. You can discuss communication, relationship patterns, expectations and shared goals. She does not provide religious rulings or guarantee a particular outcome for your relationship." }, { question: "Is the couples fee per person?", answer: "No. A couples therapy session is $200 CAD for 50 minutes, total for both partners. The first 20-minute phone consultation directly with Meryem is free." }, languageFaq, locationFaq],
+    proof: [`$${COUPLES_SESSION_PRICE} CAD · 50 minutes`, "Couples session · Total for both partners"],
+    faqs: [{ question: "Is this Islamic marriage counselling?", answer: "Meryem offers couples and marriage psychotherapy that can explicitly include your Islamic faith and values. You can discuss communication, relationship patterns, expectations and shared goals. She does not provide religious rulings or guarantee a particular outcome for your relationship." }, { question: "Is the couples fee per person?", answer: `No. Couples sessions are ${COUPLES_PRICE_TEXT} (CAD), total for both partners. The first 20-minute phone consultation directly with Meryem is free.` }, languageFaq, locationFaq],
     bookingHeading: "Start with one conversation about what you both need.",
   },
 ];

@@ -37,7 +37,7 @@ inside the shift. General welcome/quiz calendars retain other clinicians' capaci
 The server rejects an off-roster clinician, and retries preserve booking identity.
 
 Individual sessions retain Meryem's current $160 CAD / 50-minute fee. Couples
-sessions use the clinic's confirmed $200 CAD / 50-minute fee, total for both
+sessions use the clinic's confirmed $225 CAD / 50-minute fee, total for both
 partners. The booking submission identifies couples therapy on the marriage page.
 All three pages allow English or Arabic calls; their page copy is English. The
 existing Arabic destination retains native Arabic and its visible English toggle.

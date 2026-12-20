@@ -1,13 +1,16 @@
 /** Permanent weekly consultation shifts supplied by the clinic, Toronto time.
  * Sunday=0. End times are exclusive: the full 20-minute call must fit.
- *
+ * Every therapist here must also have shifts in public.consultation_weekly_shifts
+ * (see supabase/migrations) BEFORE this code is deployed, or the shared
+ * calendar fails for everyone.
  */
 export const CONSULTATION_MINUTES = 20;
 export const WEEKLY_CONSULTATION_SHIFTS = {
   "ryann-simpson": { 1: [[1020, 1200]], 2: [[1020, 1200]], 3: [[1020, 1140]], 4: [[960, 1140]] },
-  "meryem-ibrahim": { 0: [[540, 1200]], 2: [[540, 1080]] },
+  "meryem-ibrahim": { 0: [[540, 1020]], 2: [[540, 1020]] },
   "tim-kahtava": { 1: [[1110, 1170]], 2: [[600, 720]], 3: [[915, 975]], 6: [[795, 855]] },
   "dayong-quan": { 1: [[540, 1020]], 5: [[540, 1020]] },
+  "salima-chehardine": { 1: [[540, 660]], 5: [[540, 660]] },
 } as const;
 export type ConsultationTherapist = keyof typeof WEEKLY_CONSULTATION_SHIFTS;
 export const ALL_CONSULTATION_THERAPISTS = Object.keys(WEEKLY_CONSULTATION_SHIFTS) as ConsultationTherapist[];

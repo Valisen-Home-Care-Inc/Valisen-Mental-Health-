@@ -111,8 +111,7 @@ describe("extractPreferences", () => {
     const mandarin = matchTherapist(outcome, { ...NO_PREFS, concerns: ["anxiety"], language: "mandarin" });
     expect(mandarin).toMatchObject({ status: "match", therapistSlug: "dayong-quan" });
     const french = matchTherapist(outcome, { ...NO_PREFS, concerns: ["anxiety"], language: "french" });
-    // No current clinician offers French; a French request must not claim a language match.
-    expect(JSON.stringify(french)).not.toContain("French");
+    expect(french).toMatchObject({ status: "match", therapistSlug: "salima-chehardine" });
   });
 
   it("ignores a leftover eligibility answer (question was removed)", () => {
@@ -146,6 +145,7 @@ describe("matchTherapist — real roster", () => {
       "meryem-ibrahim",
       "tim-kahtava",
       "dayong-quan",
+      "salima-chehardine",
     ]);
 
     // Relationship-dominant + couples concern gives several therapists the
@@ -320,14 +320,11 @@ describe("matchTherapist — hard eligibility filters (synthetic roster)", () =>
   });
 });
 
-describe("directory-only therapists", () => {
-  it("keeps a listed therapist out of the quiz until her consultation hours are added", () => {
+describe("Salima Chehardine's consultation hours", () => {
+  it("can be matched by the quiz now that her hours are on file", () => {
     const outcome = scoreQuiz(answersWithDimension("worry"));
-    expect(hasConsultationSchedule("salima-chehardine")).toBe(false);
-    for (const language of ["french", "arabic"] as const) {
-      const result = matchTherapist(outcome, { ...NO_PREFS, concerns: ["anxiety"], language });
-      expect(result.status === "match" && result.therapistSlug).not.toBe("salima-chehardine");
-      expect(result.status === "match" && result.runnersUp).not.toContain("salima-chehardine");
-    }
+    expect(hasConsultationSchedule("salima-chehardine")).toBe(true);
+    const french = matchTherapist(outcome, { ...NO_PREFS, concerns: ["anxiety"], language: "french" });
+    expect(french).toMatchObject({ status: "match", therapistSlug: "salima-chehardine" });
   });
 });

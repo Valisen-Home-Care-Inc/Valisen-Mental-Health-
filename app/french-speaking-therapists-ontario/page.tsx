@@ -27,6 +27,7 @@ import {
 
 const PATH = "/french-speaking-therapists-ontario";
 const therapists = getTherapistsByLanguage("French");
+const onlyTherapist = therapists.length === 1 ? therapists[0].slug : undefined;
 
 // This page is written in French only. It has no hreflang links because no
 // English page on the site is a translation of it.
@@ -90,7 +91,7 @@ const CONCERNS = [
 const STEPS = [
   {
     title: "Faites votre demande",
-    body: "Remplissez le court formulaire en ligne ou appelez-nous. Le formulaire est en anglais, mais vous pouvez y répondre en français. Dans la dernière case, écrivez « thérapie en français ».",
+    body: "Remplissez le court formulaire en ligne ou appelez-nous. Le formulaire est en anglais, mais vous pouvez y répondre en français. Indiquez aussi les jours et les heures qui vous conviennent.",
   },
   {
     title: `Parlez à une thérapeute pendant ${CONSULTATION_DURATION_MINUTES} minutes`,
@@ -153,6 +154,7 @@ export default function FrenchTherapyPage() {
       <NavBar />
       <main lang="fr-CA">
         <LanguageHero
+          therapistSlug={onlyTherapist}
           title={
             <>
               Thérapie en français à Ottawa et{" "}
@@ -295,7 +297,7 @@ export default function FrenchTherapyPage() {
             <h2 className="max-w-[560px] font-serif text-[32px] font-medium leading-tight md:text-[42px]">
               Prenez {CONSULTATION_DURATION_MINUTES} minutes pour en parler
             </h2>
-            <LanguageActions dark bookLabel="Demander une consultation gratuite" callLabel="Appeler le 613-707-0333" />
+            <LanguageActions dark therapistSlug={onlyTherapist} bookLabel="Demander une consultation gratuite" callLabel="Appeler le 613-707-0333" />
           </div>
         </section>
       </main>

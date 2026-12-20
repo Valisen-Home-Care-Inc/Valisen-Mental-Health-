@@ -10,15 +10,15 @@ describe("Meryem's Muslim and Arabic ad groups", () => {
     expect(getPaidSearchConcept(slug)?.therapists.map((row) => row.slug)).toEqual(["meryem-ibrahim"]);
     const pool = consultationPoolForConcept(slug)!;
     expect(pool).toEqual(consultationPoolForConcept("arabic"));
-    expect(scheduledConsultationMinutes("2026-10-04", pool)).toHaveLength(33);
-    expect(scheduledConsultationMinutes("2026-10-06", pool)).toHaveLength(27);
+    expect(scheduledConsultationMinutes("2026-10-04", pool)).toHaveLength(24);
+    expect(scheduledConsultationMinutes("2026-10-06", pool)).toHaveLength(24);
     expect(scheduledConsultationMinutes("2026-10-05", pool)).toEqual([]);
-    expect(eligibleConsultationTherapists("2026-10-06", "5:40 PM", pool)).toEqual(["meryem-ibrahim"]);
-    expect(eligibleConsultationTherapists("2026-10-06", "6:00 PM", pool)).toEqual([]);
+    expect(eligibleConsultationTherapists("2026-10-06", "4:40 PM", pool)).toEqual(["meryem-ibrahim"]);
+    expect(eligibleConsultationTherapists("2026-10-06", "5:00 PM", pool)).toEqual([]);
   });
   it("keeps approved routes and concepts aligned and applies couples pricing only to couples pages", () => {
     expect(paidSearchConcepts.map((row) => row.slug).sort()).toEqual([...PAID_SEARCH_CONCEPT_SLUGS].sort());
-    expect(conceptSessionFee("muslim-marriage", { fee: 190, duration: 50 })).toEqual({ fee: 200, duration: 50 });
+    expect(conceptSessionFee("muslim-marriage", { fee: 190, duration: 50 })).toEqual({ fee: 225, duration: 50 });
     expect(conceptSessionFee("muslim-therapy", { fee: 190, duration: 50 })).toEqual({ fee: 190, duration: 50 });
   });
   it("maps all 30 supplied exact keywords to their appropriate intent", () => {

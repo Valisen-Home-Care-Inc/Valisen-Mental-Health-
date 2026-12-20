@@ -13,6 +13,7 @@ import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import { getLiveLanguagePages } from "@/lib/languagePages";
 import {
   CONSULTATION_DURATION_MINUTES,
+  COUPLES_PRICE_TEXT,
   THERAPY_PRICE_RANGE,
   THERAPY_PRICE_RANGE_SHORT,
   getAcceptingTherapists,
@@ -488,7 +489,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         ],
         table: "valisen-fees",
         callout:
-          "Couples sessions are priced separately. We'll confirm the fee with you before your first couples session.",
+          `Couples sessions are ${COUPLES_PRICE_TEXT}. That's the total for both partners.`,
         internalLinks: [
           { href: "/therapists", label: "Compare therapists, languages and specialties" },
           { href: "/consultation?source=website", label: "Book a free consultation" },

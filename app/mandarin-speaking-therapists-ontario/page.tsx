@@ -23,6 +23,7 @@ import {
 
 const PATH = "/mandarin-speaking-therapists-ontario";
 const therapists = getTherapistsByLanguage("Mandarin");
+const onlyTherapist = therapists.length === 1 ? therapists[0].slug : undefined;
 
 export const metadata: Metadata = pageMetadata({
   path: PATH,
@@ -111,6 +112,7 @@ export default function MandarinTherapyPage() {
       <NavBar />
       <main>
         <LanguageHero
+          therapistSlug={onlyTherapist}
           title={
             <>
               Counselling in Mandarin, in{" "}
@@ -200,7 +202,7 @@ export default function MandarinTherapyPage() {
               个人咨询每次 {THERAPY_SESSION_DURATION_MINUTES} 分钟，费用为 {fees.join(" 或 ")} 加元。安大略省健康保险（OHIP）不包括此项私人服务。许多雇主或学校提供的附加医疗保险可报销部分或全部费用，具体请向您的保险公司确认。
             </p>
 
-            <LanguageActions bookLabel="预约免费咨询" callLabel="致电 613-707-0333" className="mt-8" />
+            <LanguageActions therapistSlug={onlyTherapist} bookLabel="预约免费咨询" callLabel="致电 613-707-0333" className="mt-8" />
             <p className="mt-8 border-s-2 border-gold ps-4 text-[15.5px] leading-[1.9] text-ink-secondary">
               Valisen 不提供紧急服务。如果您有自杀的念头或正处于危机之中，请随时拨打 9-8-8 或向该号码发送短信。如有紧急危险，请拨打 911。
             </p>
@@ -224,7 +226,7 @@ export default function MandarinTherapyPage() {
             <h2 className="max-w-[560px] font-serif text-[32px] font-medium leading-tight md:text-[42px]">
               Start with a free 20-minute call
             </h2>
-            <LanguageActions dark bookLabel="Book a free consultation" callLabel="Call 613-707-0333" />
+            <LanguageActions dark therapistSlug={onlyTherapist} bookLabel="Book a free consultation" callLabel="Call 613-707-0333" />
           </div>
         </section>
       </main>

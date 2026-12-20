@@ -9,6 +9,17 @@ export const THERAPY_SESSION_PRICE_MAXIMUM = 190;
 export const CURRENT_THERAPIST_SESSION_PRICE = 190;
 export const MERYEM_IBRAHIM_SESSION_PRICE = 160;
 export const THERAPY_SESSION_DURATION_MINUTES = 50;
+/** Couples sessions, total for both partners. Clinic-confirmed December 20, 2026. */
+export const COUPLES_SESSIONS = [
+  { minutes: 50, price: 225 },
+  { minutes: 75, price: 295 },
+] as const;
+/** The standard 50-minute couples fee, used on ads and check-in pages. */
+export const COUPLES_SESSION_PRICE = COUPLES_SESSIONS[0].price;
+/** "$225 for 50 minutes or $295 for 75 minutes" */
+export const COUPLES_PRICE_TEXT = COUPLES_SESSIONS.map(
+  (session) => `$${session.price} for ${session.minutes} minutes`,
+).join(" or ");
 export const CONSULTATION_PRICE = 0;
 export const CONSULTATION_DURATION_MINUTES = 20;
 export const THERAPY_PRICE_RANGE = `$${THERAPY_SESSION_PRICE_MINIMUM}–$${THERAPY_SESSION_PRICE_MAXIMUM} per ${THERAPY_SESSION_DURATION_MINUTES} minutes`;

@@ -262,7 +262,7 @@ describe("consultation submission boundary", () => {
     const booking = { ...contact, clientSubmissionId: "booking-" + saved.referenceId.slice(3), bookingStage: "booking", continuationToken: saved.continuationToken, consultationDate: "2026-09-08", consultationTime: "9:20 AM" };
     const response = await POST(request(booking)); expect(response.status).toBe(200);
     expect((await response.json()).bookedTherapistSlug).toBe("meryem-ibrahim");
-    expect(flowMocks.claimConsultationSlot).toHaveBeenCalledWith(expect.objectContaining({ pool: ["ryann-simpson", "meryem-ibrahim", "tim-kahtava", "dayong-quan"] }));
+    expect(flowMocks.claimConsultationSlot).toHaveBeenCalledWith(expect.objectContaining({ pool: ["ryann-simpson", "meryem-ibrahim", "tim-kahtava", "dayong-quan", "salima-chehardine"] }));
     expect(flowMocks.upsertConsultationLead).toHaveBeenLastCalledWith(expect.objectContaining({ previousContactReference: saved.referenceId, preferredTherapist: "Meryem Ibrahim" }));
     expect(flowMocks.sendMail.mock.calls.findLast(([mail]) => mail.to === "alex@example.com")?.[0].text).toContain("Meryem Ibrahim");
     const mailCount = flowMocks.sendMail.mock.calls.length;

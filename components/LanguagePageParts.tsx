@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import TrackedLink from "@/components/TrackedLink";
-import { MATCHING_FORM_URL } from "@/lib/intake";
+import { MATCHING_FORM_URL, getConsultationRequestUrl } from "@/lib/intake";
 import { CLINIC_CONTACT } from "@/lib/siteConfig";
 
 export const SECTION_HEADING =
@@ -18,6 +18,7 @@ export function LanguageHero({
   bookLabel,
   callLabel,
   aside,
+  therapistSlug,
 }: {
   title: ReactNode;
   native?: { text: string; lang: string; dir?: "rtl" };
@@ -25,6 +26,7 @@ export function LanguageHero({
   bookLabel: string;
   callLabel: string;
   aside?: ReactNode;
+  therapistSlug?: string;
 }) {
   return (
     <section className="relative overflow-hidden bg-[#F4F0E8] py-14 md:py-24">
@@ -47,7 +49,7 @@ export function LanguageHero({
             </p>
           ) : null}
           <div className="mt-5 max-w-[660px] text-[17px] leading-[1.75] text-ink-secondary">{lead}</div>
-          <LanguageActions bookLabel={bookLabel} callLabel={callLabel} className="mt-8" />
+          <LanguageActions bookLabel={bookLabel} callLabel={callLabel} therapistSlug={therapistSlug} className="mt-8" />
           {aside ? <div className="mt-5 max-w-[660px] text-[14px] leading-6 text-ink-secondary">{aside}</div> : null}
         </div>
       </div>
@@ -60,16 +62,19 @@ export function LanguageActions({
   callLabel,
   className = "",
   dark = false,
+  therapistSlug,
 }: {
   bookLabel: string;
   callLabel: string;
   className?: string;
   dark?: boolean;
+  /** Set when only one therapist offers the language, so the request names them. */
+  therapistSlug?: string;
 }) {
   return (
     <div className={`flex flex-col gap-3 sm:flex-row ${className}`}>
       <TrackedLink
-        href={MATCHING_FORM_URL}
+        href={therapistSlug ? getConsultationRequestUrl(therapistSlug, "website") : MATCHING_FORM_URL}
         event="consultation_request_clicked"
         page="sitewide"
         placement="hero_primary"

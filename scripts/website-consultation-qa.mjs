@@ -90,7 +90,7 @@ try {
     };
     await checkTimes(); assert(availability.includes(null), 'Flexible loads the shared clinic pool');
     const clickText = text => page.evaluate(label => [...document.querySelectorAll('button')].find(el => el.textContent.trim() === label)?.click(), text);
-    await clickText('Have our team help me schedule');
+    await clickText('None of these times work? Ask for another');
     await page.waitForFunction(() => document.body.innerText.includes("You don't need to submit anything else."));
     assert.equal(contacts.length, 2); assert.equal(bookings.length, 0);
     for (const slug of ['ryann-simpson','wilfred-bengnwi','tim-kahtava','dayong-quan','meryem-ibrahim']) {

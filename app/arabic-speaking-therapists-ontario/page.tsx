@@ -18,6 +18,7 @@ import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
 import {
   CONSULTATION_DURATION_MINUTES,
+  COUPLES_PRICE_TEXT,
   THERAPY_SESSION_DURATION_MINUTES,
   getTherapistsByLanguage,
   joinList,
@@ -26,6 +27,7 @@ import {
 
 const PATH = "/arabic-speaking-therapists-ontario";
 const therapists = getTherapistsByLanguage("Arabic");
+const onlyTherapist = therapists.length === 1 ? therapists[0].slug : undefined;
 
 export const metadata: Metadata = pageMetadata({
   path: PATH,
@@ -66,7 +68,7 @@ const FAQS = [
     ? [
         {
           question: "Do you offer couples therapy in Arabic?",
-          answer: `Yes, with ${joinList(coupleNames)}. Couples sessions are priced separately, and we confirm the fee before your first one.`,
+          answer: `Yes, with ${joinList(coupleNames)}. Couples sessions are ${COUPLES_PRICE_TEXT}, total for both partners.`,
         },
       ]
     : []),
@@ -102,6 +104,7 @@ export default function ArabicTherapyPage() {
       <NavBar />
       <main>
         <LanguageHero
+          therapistSlug={onlyTherapist}
           title={
             <>
               Arabic-speaking therapists in{" "}
@@ -216,6 +219,7 @@ export default function ArabicTherapyPage() {
             </p>
 
             <LanguageActions
+              therapistSlug={onlyTherapist}
               bookLabel="احجزوا استشارة مجانية"
               callLabel="اتصلوا بنا"
               className="mt-8"
@@ -246,7 +250,7 @@ export default function ArabicTherapyPage() {
             <h2 className="max-w-[560px] font-serif text-[32px] font-medium leading-tight md:text-[42px]">
               Start with a free 20-minute call
             </h2>
-            <LanguageActions dark bookLabel="Book a free consultation" callLabel="Call 613-707-0333" />
+            <LanguageActions dark therapistSlug={onlyTherapist} bookLabel="Book a free consultation" callLabel="Call 613-707-0333" />
           </div>
         </section>
       </main>
