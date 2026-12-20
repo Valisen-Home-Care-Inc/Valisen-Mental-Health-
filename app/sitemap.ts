@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getLiveLanguagePages } from "@/lib/languagePages";
 import { getActiveTherapists } from "@/lib/therapists";
 
 import { SITE_URL as BASE_URL } from "@/lib/siteConfig";
@@ -8,6 +9,25 @@ import { SITE_URL as BASE_URL } from "@/lib/siteConfig";
  * signal than the request time, which changed on every crawl.
  */
 const CONTENT_UPDATED = new Date("2026-12-05T00:00:00Z");
+/** Pages whose content changed in the December 20, 2026 SEO update. */
+const SEO_UPDATE = new Date("2026-12-20T00:00:00Z");
+const UPDATED_IN_SEO_UPDATE = new Set([
+  "/",
+  "/services",
+  "/therapists",
+  "/insurance",
+  "/faq",
+  "/faq/therapy-cost-ottawa",
+  "/faq/rp-vs-rsw",
+  "/faq/which-plans-cover-rps",
+  "/faq/does-insurance-cover-therapy",
+  "/faq/tax-deductible-therapy",
+  "/faq/how-to-book",
+  "/faq/languages-offered",
+  "/faq/therapist-credentials",
+  "/faq/how-to-find-therapist",
+  "/faq/what-is-valisen",
+]);
 
 const SPECIALTY_SLUGS = [
   "anxiety-therapy-ottawa",
@@ -72,13 +92,20 @@ const STATIC_PAGES: Entry[] = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const entry = ([path, changeFrequency, priority]: Entry) => ({
     url: path === "/" ? BASE_URL : `${BASE_URL}${path}`,
-    lastModified: CONTENT_UPDATED,
+    lastModified:
+      UPDATED_IN_SEO_UPDATE.has(path) ||
+      path.startsWith("/therapists/") ||
+      path.endsWith("-ottawa") ||
+      path.endsWith("-therapists-ontario")
+        ? SEO_UPDATE
+        : CONTENT_UPDATED,
     changeFrequency,
     priority,
   });
 
   return [
     ...STATIC_PAGES.map(entry),
+    ...getLiveLanguagePages().map((page) => entry([page.path, "monthly", 0.9])),
     ...SPECIALTY_SLUGS.map((slug) => entry([`/${slug}`, "monthly", 0.9])),
     ...FAQ_SLUGS.map((slug) => entry([`/faq/${slug}`, "monthly", 0.7])),
     ...getActiveTherapists().map((therapist) =>

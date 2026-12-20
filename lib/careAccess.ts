@@ -1,3 +1,5 @@
+import { getVerifiedLanguages, joinList } from "@/lib/therapists";
+
 /**
  * Clinic-confirmed access advantages. Wording deliberately separates online
  * intake (always open) from clinical care (by appointment) and scopes
@@ -26,7 +28,7 @@ export const CARE_ACCESS_ITEMS: readonly CareAccessItem[] = [
   {
     id: "multilingual",
     title: "Therapy in more than one language",
-    detail: "Sessions are available in English, Arabic and Mandarin.",
+    detail: `Sessions are available in ${joinList(getVerifiedLanguages())}.`,
   },
   {
     id: "virtual-ontario",

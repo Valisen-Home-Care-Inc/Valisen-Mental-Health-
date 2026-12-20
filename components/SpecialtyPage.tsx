@@ -9,6 +9,18 @@ import { SPECIALTIES, type SpecialtyPageData } from "@/lib/specialties";
 import CareAccess from "./home/CareAccess";
 import { breadcrumbSchema, jsonLd } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/siteConfig";
+import FeaturedTherapists from "./FeaturedTherapists";
+import { directBillingProviderNames } from "@/lib/insuranceProviders";
+import {
+  CONSULTATION_DURATION_MINUTES,
+  THERAPY_PRICE_RANGE,
+  getTherapistsByConcern,
+  getVerifiedLanguages,
+  joinList,
+  seesCouples,
+  type ConcernTag,
+  type Therapist,
+} from "@/lib/therapists";
 
 const EXPECTATIONS = [
   {
@@ -28,30 +40,28 @@ const EXPECTATIONS = [
   },
 ];
 
-const FAQS = [
+/** Shown on every specialty page, after that page's own questions. */
+const SHARED_FAQS = [
   {
     question: "How much does therapy cost?",
     answer:
-      "Sessions are $160–$190 for 50 minutes, depending on the therapist, and the first 20-minute consultation is free. Many extended health plans may cover sessions in full or in part. Check your plan for eligible provider types and annual limits.",
-  },
-  {
-    question: "How do I book a session?",
-    answer:
-      "Browse our therapist profiles, choose who feels right for you, and request a free consultation. You can also call Valisen if you would like help deciding who may be a good fit.",
+      `Individual sessions are ${THERAPY_PRICE_RANGE}, depending on the therapist. The first ${CONSULTATION_DURATION_MINUTES}-minute consultation is free. Many extended health plans cover part or all of a session, so check your plan for eligible provider types and yearly limits.`,
   },
   {
     question: "Do I need a referral from a doctor?",
     answer:
-      "No. You can self-refer to a Registered Psychotherapist or Registered Social Worker in Ontario. No doctor referral required.",
+      "No. You can contact a Registered Psychotherapist or Registered Social Worker yourself. Some benefits plans ask for a referral before they'll reimburse you.",
   },
   {
     question: "Is this covered by OHIP or insurance?",
     answer:
-      "Therapy with our Registered Psychotherapists and Registered Social Workers is private and not covered by OHIP. Many extended health plans include it, and Valisen offers direct billing with Sun Life for eligible services. If you are looking for OHIP-covered physician psychotherapy, you can join our separate waitlist.",
+      `Private therapy with our Registered Psychotherapists and Registered Social Workers isn't covered by OHIP. Many extended health plans include it, and Valisen offers direct billing with ${directBillingProviderNames()} for eligible services. If you're looking for OHIP-covered physician psychotherapy, you can join our separate waitlist.`,
   },
 ];
 
 export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageData }) {
+  const faqs = [...(specialty.faqs ?? []), ...SHARED_FAQS];
+  const therapists = getTherapistsByConcern(specialty.concernTags);
   const pageSchema = {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
@@ -65,7 +75,7 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQS.map((faq) => ({
+    mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: { "@type": "Answer", text: faq.answer },
@@ -82,19 +92,21 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
           __html: jsonLd(breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Services", path: "/services" },
-            { name: specialty.title.split(" | ")[0], path: `/${specialty.slug}` },
+            { name: specialty.name, path: `/${specialty.slug}` },
           ])),
         }}
       />
       <NavBar />
       <Hero specialty={specialty} />
       <WhatItIs specialty={specialty} />
-      <HowValisenHelps topic={specialty.topic} />
+      {specialty.reasons ? <Reasons reasons={specialty.reasons} /> : null}
+      <Therapists specialty={specialty} therapists={therapists} />
+      {specialty.focus ? <Focus focus={specialty.focus} /> : null}
       <WhatToExpect />
       <CareAccess />
       <DarkCta />
       <InsuranceBand />
-      <FAQ />
+      <FAQ faqs={faqs} reading={specialty.reading} />
       <nav aria-labelledby="related-services-heading" className="border-t border-hairline bg-canvas py-14">
         <div className="container-v">
           <h2 id="related-services-heading" className="font-serif text-[26px] font-medium text-ink">
@@ -104,7 +116,7 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
             {related.map((item) => (
               <li key={item.slug}>
                 <Link href={`/${item.slug}`} className="flex min-h-11 items-center gap-2 border-b border-hairline text-[14.5px] text-ink no-underline hover:text-teal">
-                  {item.title.split(" | ")[0]}
+                  {item.name}
                   <ArrowRight size={14} className="ml-auto text-teal" aria-hidden="true" />
                 </Link>
               </li>
@@ -130,8 +142,8 @@ function Hero({ specialty }: { specialty: SpecialtyPageData }) {
             {specialty.subtext}
           </p>
           <p className="mt-5 max-w-[620px] text-[12px] leading-[1.6] text-ink-secondary">
-            Our Registered Psychotherapists and Registered Social Workers deliver virtual therapy
-            across Ontario.
+            Online sessions with Registered Psychotherapists and Registered Social Workers across
+            Ontario.
           </p>
         </div>
         <div className="mx-auto w-full max-w-[520px]">
@@ -144,7 +156,7 @@ function Hero({ specialty }: { specialty: SpecialtyPageData }) {
 
 function WhatItIs({ specialty }: { specialty: SpecialtyPageData }) {
   return (
-    <section className="bg-white py-24 md:py-32">
+    <section className="bg-white py-16 md:py-24">
       <div className="container-v grid grid-cols-1 gap-10 md:grid-cols-[0.9fr_1.1fr]">
         <div>
           <span className="badge-outline-teal mb-5">WHAT IT IS</span>
@@ -162,21 +174,102 @@ function WhatItIs({ specialty }: { specialty: SpecialtyPageData }) {
   );
 }
 
-function HowValisenHelps({ topic }: { topic: string }) {
+function Reasons({ reasons }: { reasons: NonNullable<SpecialtyPageData["reasons"]> }) {
   return (
-    <section className="bg-canvas py-24 md:py-32">
+    <section className="bg-canvas py-16 md:py-24">
       <div className="container-v">
-        <div className="mx-auto max-w-[800px] rounded-card border-[0.5px] border-hairline bg-white p-8 text-center md:p-12">
-          <span className="badge-outline-teal mb-5">HOW VALISEN HELPS</span>
-          <h2 className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-1px] text-ink md:text-v2xl">
-            Browse and book directly
+        <h2 className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-1px] text-ink md:text-v2xl">
+          {reasons.heading}
+        </h2>
+        <ul className="mt-8 grid gap-x-12 md:grid-cols-2">
+          {reasons.items.map((item) => (
+            <li key={item} className="border-t border-black/[0.08] py-4 text-[15.5px] leading-7 text-ink">
+              {item}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 max-w-[680px] text-[14px] leading-6 text-ink-secondary">
+          This list isn&apos;t a diagnosis, and you don&apos;t need to match any of it to get in touch.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/** Words that mark a therapist's listed specialty as relevant to a concern tag. */
+const TAG_WORDS: Partial<Record<ConcernTag, string[]>> = {
+  anxiety: ["anxiety"],
+  depression: ["depression"],
+  trauma: ["trauma"],
+  grief: ["grief"],
+  "stress-burnout": ["stress", "burnout"],
+  "relationship-challenges": ["relationship"],
+  "couples-therapy": ["couples"],
+  "self-esteem": ["self-esteem"],
+  "perfectionism-people-pleasing": ["perfectionism", "people-pleasing"],
+  "life-transitions": ["transition"],
+  "cultural-adjustment": ["cultural"],
+};
+
+/** The therapist's own specialties, with the ones this page is about first. */
+function relevantFocus(therapist: Therapist, tags: readonly ConcernTag[]): string {
+  const words = tags.flatMap((tag) => TAG_WORDS[tag] ?? []);
+  const relevant = therapist.specialties.filter((item) =>
+    words.some((word) => item.toLowerCase().includes(word)),
+  );
+  const rest = therapist.specialties.filter((item) => !relevant.includes(item));
+  return [...relevant, ...rest].slice(0, 4).join(", ");
+}
+
+function Therapists({ specialty, therapists }: { specialty: SpecialtyPageData; therapists: Therapist[] }) {
+  if (therapists.length === 0) return null;
+  const languages = getVerifiedLanguages(therapists);
+  const couples = therapists.filter(seesCouples).map((therapist) => therapist.name.split(" ")[0]);
+  return (
+    <section id="therapists" className="scroll-mt-24 bg-[#E7EFE9] py-16 md:py-24" aria-labelledby="specialty-therapists-heading">
+      <div className="container-v">
+        <div className="max-w-[720px]">
+          <h2 id="specialty-therapists-heading" className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-1px] text-ink md:text-v2xl">
+            Therapists who work with {specialty.topic}
           </h2>
-          <p className="mx-auto mt-5 max-w-[650px] text-[15px] leading-[1.7] text-ink-secondary">
-            Review our therapist profiles to find someone with experience in {topic}. Choose who
-            feels right for you and book a free 20-minute consultation directly with them through
-            Jane — no referral or intake form needed.
+          <p className="mt-4 text-[15.5px] leading-7 text-ink-secondary">
+            {specialty.therapistIntro}
+            {specialty.concernTags.includes("couples-therapy") && couples.length > 0
+              ? ` ${joinList(couples)} see couples as well as individuals.`
+              : ""}
+            {languages.length > 1 ? ` Sessions are available in ${joinList(languages)}.` : ""}
           </p>
         </div>
+        <div className="mt-9">
+          <FeaturedTherapists
+            therapists={therapists}
+            display={(therapist) => ({ focus: relevantFocus(therapist, specialty.concernTags) })}
+          />
+        </div>
+        <Link href="/therapists" className="mt-7 inline-flex min-h-11 items-center gap-2 text-[14.5px] font-semibold text-teal-dark no-underline hover:underline">
+          Compare the whole team
+          <ArrowRight size={15} aria-hidden="true" />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+function Focus({ focus }: { focus: NonNullable<SpecialtyPageData["focus"]> }) {
+  return (
+    <section className="bg-canvas py-16 md:py-24">
+      <div className="container-v grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+        <h2 className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-1px] text-ink md:text-v2xl">
+          {focus.heading}
+        </h2>
+        <dl>
+          {focus.items.map((item) => (
+            <div key={item.title} className="border-t border-black/[0.08] py-5 last:pb-0">
+              <dt className="font-serif text-[21px] font-medium text-ink">{item.title}</dt>
+              <dd className="mt-2 text-[15.5px] leading-7 text-ink-secondary">{item.body}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
@@ -184,7 +277,7 @@ function HowValisenHelps({ topic }: { topic: string }) {
 
 function WhatToExpect() {
   return (
-    <section className="bg-white py-24 md:py-32">
+    <section className="bg-white py-16 md:py-24">
       <div className="container-v">
         <div className="mb-12 max-w-[660px]">
           <span className="badge-outline-teal mb-5">WHAT TO EXPECT</span>
@@ -211,7 +304,7 @@ function WhatToExpect() {
 
 function DarkCta() {
   return (
-    <section className="bg-teal-dark py-24 md:py-32">
+    <section className="bg-teal-dark py-16 md:py-24">
       <div className="container-v text-center">
         <h2 className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-1px] text-canvas md:text-v2xl">
           Compare your next-step options
@@ -242,17 +335,17 @@ function ConsultationPanel() {
           Free Consultation
         </div>
         <h2 className="font-serif text-[30px] font-medium leading-[1.12] tracking-[-0.6px] text-ink">
-          Book your first appointment online.
+          Talk to a therapist before you decide.
         </h2>
         <p className="mt-3 text-[14px] leading-[1.6] text-ink-secondary">
-          Choose a therapist in the request form or call Valisen if you would like support deciding who
-          may be a good fit.
+          Send a short request and pick a time, or let our team call you. We can help you choose a
+          therapist if you&apos;re not sure.
         </p>
       </div>
       <div className="space-y-3 border-y border-hairline py-5">
         {[
-          "Direct Jane booking",
-          "Flexible therapist preference",
+          `${CONSULTATION_DURATION_MINUTES}-minute phone call, at no cost`,
+          "No doctor's referral needed",
           "No detailed clinical history needed",
         ].map((item) => (
           <div key={item} className="flex items-center gap-2.5">
@@ -270,9 +363,9 @@ function ConsultationPanel() {
   );
 }
 
-function FAQ() {
+function FAQ({ faqs, reading }: { faqs: Array<{ question: string; answer: string }>; reading?: SpecialtyPageData["reading"] }) {
   return (
-    <section className="bg-white py-24 md:py-32">
+    <section className="bg-white py-16 md:py-24">
       <div className="container-v max-w-[800px]">
         <div className="mb-8 text-center">
           <span className="badge-outline-teal mb-5">FAQ</span>
@@ -281,7 +374,7 @@ function FAQ() {
           </h2>
         </div>
         <div className="space-y-3">
-          {FAQS.map((faq) => (
+          {faqs.map((faq) => (
             <details
               key={faq.question}
               className="group rounded-card border-[0.5px] border-hairline bg-white p-5"
@@ -294,6 +387,20 @@ function FAQ() {
             </details>
           ))}
         </div>
+        {reading && reading.length > 0 ? (
+          <div className="mt-10">
+            <h3 className="text-[15px] font-semibold text-ink">Read more</h3>
+            <ul className="mt-2">
+              {reading.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="inline-flex min-h-11 items-center gap-2 text-[14.5px] font-medium text-teal-dark underline underline-offset-2 hover:text-teal">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </div>
     </section>
   );

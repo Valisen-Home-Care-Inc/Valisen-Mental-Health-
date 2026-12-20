@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -6,6 +6,7 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { ChevronDown, ChevronRight, Brain, Heart, Users, DollarSign, Calendar } from "lucide-react";
 import { MATCHING_FORM_URL } from "@/lib/intake";
+import { THERAPY_PRICE_RANGE, getVerifiedLanguages, joinList } from "@/lib/therapists";
 
 // --- Types -------------------------------------------------------------------
 
@@ -71,7 +72,7 @@ const CATEGORIES: FAQCategory[] = [
     ],
   },
   {
-    id: "finding-therapist",
+    id: "finding-a-therapist",
     label: "Finding a Therapist",
     icon: <Users size={18} />,
     description: "How to choose a therapist who is right for you",
@@ -112,25 +113,25 @@ const CATEGORIES: FAQCategory[] = [
         slug: "therapy-cost-ottawa",
         question: "How much does therapy cost in Ottawa?",
         shortAnswer:
-          "Individual therapy in Ottawa typically ranges from $140–$200 per 50-minute session with an RP or RSW. Many employer benefit plans cover a meaningful portion of this — check your plan for annual limits and eligible provider types. We provide itemized receipts for insurance reimbursement after every session.",
+          `Private therapy in Ottawa usually costs between about $150 and $250 a session, depending on the type of provider. Valisen's individual sessions are ${THERAPY_PRICE_RANGE}. Many benefits plans cover part or all of the fee, so check your plan for eligible provider types and yearly limits.`,
       },
       {
         slug: "does-insurance-cover-therapy",
         question: "Does insurance cover therapy in Canada?",
         shortAnswer:
-          "Most group health benefit plans include mental health coverage for registered psychotherapists and registered social workers. Coverage depends on your specific plan design, not just your insurer. The key things to check are eligible provider types, annual maximum, and whether pre-authorization is required.",
+          "Many group health plans cover registered psychotherapists, registered social workers, or both. Coverage depends on your specific plan, not just your insurer. The key things to check are eligible provider types, the annual maximum, and whether you need a referral or pre-authorization.",
       },
       {
         slug: "which-plans-cover-rps",
         question: "Which major insurance plans cover Registered Psychotherapists?",
         shortAnswer:
-          "Manulife, Sun Life, Canada Life, Greenshield, and Equitable Life all include RP and RSW coverage across most standard plan tiers. Coverage varies by your specific plan design, not just the insurer. Valisen's team includes both Registered Psychotherapists (RP) and Registered Social Workers (RSW).",
+          "There's no single list, because the same insurer can cover RPs under one employer's plan and not another's. Ask your insurer whether your plan covers Registered Psychotherapists (RP) and Registered Social Workers (RSW). Valisen's team includes both.",
       },
       {
         slug: "tax-deductible-therapy",
         question: "Can I claim therapy costs on my taxes in Canada?",
         shortAnswer:
-          "Therapy with a regulated professional in Ontario may qualify as a medical expense under the CRA's Medical Expense Tax Credit. Sessions with RPs and RSWs are likely eligible, though CRA guidance can change annually. We provide itemized receipts after every session with the documentation needed for a claim.",
+          "Often, yes. The CRA recognizes registered psychotherapists and social workers in Ontario for the Medical Expense Tax Credit, though you only get a credit for expenses above a yearly threshold. We give you an official receipt after every session to support a claim.",
       },
     ],
   },
@@ -161,7 +162,7 @@ const CATEGORIES: FAQCategory[] = [
     ],
   },
   {
-    id: "valisen",
+    id: "about-valisen",
     label: "About Valisen",
     icon: <Heart size={18} />,
     description: "How our clinic works and what makes us different",
@@ -182,13 +183,13 @@ const CATEGORIES: FAQCategory[] = [
         slug: "languages-offered",
         question: "Do you offer therapy in languages other than English?",
         shortAnswer:
-          "Our team currently offers therapy in English, Arabic, and Mandarin. Meryem provides therapy in English and Arabic, and Dayong in English and Mandarin. Filter by language on our therapists page to find the right fit.",
+          `Yes. Valisen therapists currently offer sessions in ${joinList(getVerifiedLanguages())}. Each therapist's languages are listed on our therapists page.`,
       },
       {
         slug: "therapist-credentials",
         question: "Are your therapists licensed and regulated in Ontario?",
         shortAnswer:
-          "Yes. Valisen therapists are Registered Psychotherapists (RP) with CRPO or Registered Social Workers (RSW) with OCSWSSW — both regulated designations requiring graduate-level training and professional accountability. You can verify any therapist's registration through their college's public registry.",
+          "Yes. Valisen therapists are Registered Psychotherapists (RP) with CRPO or Registered Social Workers (RSW) with OCSWSSW — both regulated designations with professional accountability. You can verify any therapist's registration through their college's public registry.",
       },
     ],
   },
@@ -205,7 +206,7 @@ const FAQ_SCHEMA = {
       name: faq.question,
       acceptedAnswer: {
         "@type": "Answer",
-        text: faq.shortAnswer + ` Full answer: https://valisenmentalhealth.ca/faq/${faq.slug}`,
+        text: faq.shortAnswer,
       },
     })),
   ),
@@ -279,7 +280,7 @@ export default function FAQPage() {
           </div>
 
           {/* Category headline */}
-          <div className="mb-6" id={current.id}>
+          <div className="mb-6">
             <div className="flex items-center gap-2.5">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal/10 text-teal">
                 {current.icon}
@@ -337,7 +338,7 @@ export default function FAQPage() {
                         href={`/faq/${faq.slug}`}
                         className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-teal underline underline-offset-2 hover:text-teal-dark"
                       >
-                        Read the full answer ?
+                        Read the full answer
                       </Link>
                     </div>
                   )}
@@ -357,12 +358,12 @@ export default function FAQPage() {
               Browse all topics
             </h2>
             <p className="mt-2 text-[13px] text-ink-secondary">
-              Each article below is a full, indexed page — written for Google and for you.
+              Every question has its own page with a fuller answer.
             </p>
           </div>
           <div className="space-y-8">
             {CATEGORIES.map((cat) => (
-              <div key={cat.id}>
+              <div key={cat.id} id={cat.id} className="scroll-mt-24">
                 <div className="mb-3 flex items-center gap-2">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal/10 text-teal">
                     {cat.icon}

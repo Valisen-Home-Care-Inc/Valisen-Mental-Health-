@@ -17,6 +17,8 @@ type PageMetadataInput = {
   absoluteTitle?: boolean;
   noindex?: boolean;
   keywords?: string[];
+  /** Open Graph locale, for pages written in another language. */
+  locale?: string;
 };
 
 /**
@@ -30,6 +32,7 @@ export function pageMetadata({
   absoluteTitle = false,
   noindex = false,
   keywords,
+  locale = "en_CA",
 }: PageMetadataInput): Metadata {
   const url = absoluteUrl(path);
   return {
@@ -39,7 +42,7 @@ export function pageMetadata({
     alternates: { canonical: url },
     openGraph: {
       type: "website",
-      locale: "en_CA",
+      locale,
       siteName: SITE_NAME,
       url,
       title,

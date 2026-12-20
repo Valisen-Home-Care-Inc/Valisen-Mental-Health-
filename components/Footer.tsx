@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CrisisNote from "./CrisisNote";
 import Logo from "./Logo";
+import { getLiveLanguagePages } from "@/lib/languagePages";
 import { CLINIC_CONTACT } from "@/lib/siteConfig";
 
 const COL_SERVICES = [
@@ -14,6 +15,7 @@ const COL_SERVICES = [
   { href: "/self-esteem-therapy-ottawa", label: "Self-Esteem Therapy" },
   { href: "/relationship-counselling-ottawa", label: "Relationship Counselling" },
   { href: "/life-transitions-therapy-ottawa", label: "Life Transitions Therapy" },
+  ...getLiveLanguagePages().map((page) => ({ href: page.path, label: page.label })),
 ];
 
 const COL_COMPANY = [

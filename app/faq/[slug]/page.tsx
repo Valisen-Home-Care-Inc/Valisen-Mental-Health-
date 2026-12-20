@@ -5,7 +5,34 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { ChevronRight, ArrowLeft } from "lucide-react";
 import { MATCHING_FORM_URL } from "@/lib/intake";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/siteConfig";
+import { BenefitsExamples, ProviderComparison } from "@/components/CostGuide";
+import TherapistFeeTable from "@/components/TherapistFeeTable";
+import { directBillingProviderNames } from "@/lib/insuranceProviders";
+import { getLiveLanguagePages } from "@/lib/languagePages";
+import {
+  CONSULTATION_DURATION_MINUTES,
+  THERAPY_PRICE_RANGE,
+  THERAPY_PRICE_RANGE_SHORT,
+  getAcceptingTherapists,
+  getVerifiedLanguages,
+  joinList,
+} from "@/lib/therapists";
+
+const LANGUAGES = getVerifiedLanguages();
+const LANGUAGE_LIST = joinList(LANGUAGES);
+const DIRECT_BILLERS = directBillingProviderNames();
+
+/** "Meryem and Salima offer therapy in Arabic; Dayong in Mandarin; …" */
+const WHO_SPEAKS_WHAT = LANGUAGES.filter((language) => language !== "English")
+  .map((language) => {
+    const names = getAcceptingTherapists()
+      .filter((therapist) => therapist.languages.includes(language))
+      .map((therapist) => therapist.name.split(" ")[0]);
+    return `${joinList(names)} ${names.length === 1 ? "offers" : "offer"} sessions in ${language}.`;
+  })
+  .join(" ");
 
 // ─── Data types ──────────────────────────────────────────────────────────────
 
@@ -13,6 +40,8 @@ type PageSection = {
   h2?: string;
   paragraphs: string[];
   callout?: string; // highlighted note block
+  /** Live fee and comparison tables, rendered after the paragraphs. */
+  table?: "valisen-fees" | "provider-comparison" | "benefits-examples";
   internalLinks?: Array<{ href: string; label: string }>;
 };
 
@@ -26,6 +55,14 @@ type FAQPageEntry = {
   sections: PageSection[];
   relatedSlugs: string[];
   updatedDate: string;
+  /** Short extra questions shown at the end of the article. */
+  faqs?: Array<{ question: string; answer: string }>;
+  sources?: Array<{ label: string; href: string }>;
+  /**
+   * Set only after a named, registered clinician has actually reviewed the
+   * page. Without it the page shows "Last updated" and makes no review claim.
+   */
+  clinicalReview?: { name: string; credentials: string; date: string; profileHref?: string };
 };
 
 // ─── Page Content ─────────────────────────────────────────────────────────────
@@ -36,7 +73,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     question: "Am I depressed? How do I know if what I'm feeling is depression?",
     category: "Mental Health Signs",
     categorySlug: "mental-health-signs",
-    metaTitle: "Am I Depressed? Signs of Depression Explained | Valisen Mental Health Ottawa",
+    metaTitle: "Am I Depressed? Signs of Depression Explained | Valisen Ottawa",
     metaDescription:
       "Wondering if you're depressed? Learn the real signs of depression, how it differs from sadness, and when to seek support. Ottawa therapists answer clearly.",
     updatedDate: "2026-05-01",
@@ -88,7 +125,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     categorySlug: "mental-health-signs",
     metaTitle: "Do I Have Anxiety? Signs of an Anxiety Disorder | Valisen Ottawa",
     metaDescription:
-      "Wondering if your worry is normal or an anxiety disorder? Learn the real signs of anxiety, types of anxiety disorders, and when therapy helps — from Ottawa therapists.",
+      "Wondering if your worry is normal or an anxiety disorder? Learn the signs of anxiety, the types of anxiety disorders, and when therapy can help.",
     updatedDate: "2026-05-01",
     intro:
       "Anxiety is a normal part of being human. Your nervous system is designed to produce worry and alertness in the face of genuine threat. An anxiety disorder is different — it is when that alarm system becomes overactive, triggering distress that is disproportionate to the situation, difficult to control, and persistent enough to interfere with your daily life.",
@@ -127,7 +164,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     question: "What is the difference between stress and an anxiety disorder?",
     category: "Mental Health Signs",
     categorySlug: "mental-health-signs",
-    metaTitle: "Stress vs Anxiety Disorder — What Is the Difference? | Valisen Ottawa",
+    metaTitle: "Stress vs Anxiety: What Is the Difference? | Valisen Ottawa",
     metaDescription:
       "Stress and anxiety feel similar but are clinically different. Learn how to tell them apart and when anxiety becomes a disorder that responds well to therapy.",
     updatedDate: "2026-05-01",
@@ -247,7 +284,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     question: "Is my grief normal? When does grief become something that needs support?",
     category: "Mental Health Signs",
     categorySlug: "mental-health-signs",
-    metaTitle: "Is My Grief Normal? When to Seek Grief Counselling | Valisen Ottawa",
+    metaTitle: "Is My Grief Normal? When to Seek Support | Valisen Ottawa",
     metaDescription:
       "Grief is deeply personal and has no fixed timeline. Learn the difference between normal grief and complicated grief, and when grief counselling in Ottawa can help.",
     updatedDate: "2026-05-01",
@@ -283,7 +320,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     metaTitle: "How to Find the Right Therapist in Ottawa | Valisen Mental Health",
     metaDescription:
       "Finding the right therapist in Ottawa takes more than a Google search. Here's a practical, honest guide from a local mental health team on what actually matters.",
-    updatedDate: "2026-05-01",
+    updatedDate: "2026-12-20",
     intro:
       "Finding the right therapist is both more important and more complicated than most people expect. The research on therapy effectiveness is clear: the quality of the therapeutic relationship — the alliance between you and your therapist — is one of the strongest predictors of outcome, often more predictive than the specific modality your therapist uses. That means finding the right fit matters enormously.",
     sections: [
@@ -297,7 +334,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
       {
         h2: "What credentials to look for in Ontario",
         paragraphs: [
-          "In Ontario, therapists are regulated through two main bodies: the College of Registered Psychotherapists of Ontario (CRPO), which registers Registered Psychotherapists (RP), and the Ontario College of Social Workers and Social Service Workers (OCSWSSW), which registers Registered Social Workers (RSW). Both designations require graduate-level training and ongoing professional accountability.",
+          "In Ontario, therapists are regulated through two main bodies: the College of Registered Psychotherapists of Ontario (CRPO), which registers Registered Psychotherapists (RP), and the Ontario College of Social Workers and Social Service Workers (OCSWSSW), which registers Registered Social Workers (RSW). RPs complete master's-level psychotherapy training, RSWs hold a bachelor's or master's degree in social work, and both are accountable to their college.",
           "Be cautious of unregulated practitioners who use terms like \"counsellor\" or \"life coach\" without a regulated designation — in Ontario, these titles are not protected, meaning anyone can use them regardless of training. A regulated designation offers meaningful consumer protection.",
         ],
       },
@@ -309,7 +346,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         ],
         internalLinks: [
           { href: "/therapists", label: "Meet our therapists" },
-          { href: "/book-consultation", label: "Book a free 20-minute consultation" },
+          { href: "/consultation?source=website", label: "Book a free 20-minute consultation" },
         ],
       },
     ],
@@ -322,29 +359,29 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     categorySlug: "finding-a-therapist",
     metaTitle: "RP vs RSW — What Is the Difference? | Valisen Ottawa",
     metaDescription:
-      "Wondering what the difference is between a Registered Psychotherapist (RP) and a Registered Social Worker (RSW) in Ontario? We explain clearly — including insurance coverage.",
-    updatedDate: "2026-05-01",
+      "How Registered Psychotherapists (RP) and Registered Social Workers (RSW) in Ontario differ in training, regulation and insurance coverage, and how to choose.",
+    updatedDate: "2026-12-20",
     intro:
       "If you have started searching for a therapist in Ontario, you have probably encountered these two designations. Both RPs and RSWs provide psychotherapy, and both are regulated health professionals. But their training backgrounds, regulatory frameworks, and insurance coverage can differ in ways that matter for your situation.",
     sections: [
       {
         h2: "Registered Psychotherapist (RP)",
         paragraphs: [
-          "A Registered Psychotherapist (RP) is regulated by the College of Registered Psychotherapists of Ontario (CRPO). The RP designation was established in 2015 when Ontario passed the Psychotherapy Act, making psychotherapy a controlled act that can only be performed by regulated professionals. RPs typically hold a master's degree in psychotherapy, counselling psychology, or a related field, and their training centres specifically on the practice of psychotherapy.",
+          "A Registered Psychotherapist (RP) is regulated by the College of Registered Psychotherapists of Ontario (CRPO). The RP designation was established in 2015 when Ontario passed the Psychotherapy Act, making psychotherapy a controlled act that can only be performed by regulated professionals. CRPO requires a master's-level program in psychotherapy, counselling psychology, or a related field, and RPs' training centres specifically on the practice of psychotherapy.",
           "The RP designation is relatively specific to Ontario and is not widely recognized across Canada the way that social work designations are. This matters primarily for insurance: while many insurance plans now include RPs in their mental health coverage, some plans (particularly older benefit structures) may list only psychologists and social workers. Always verify with your specific plan.",
         ],
       },
       {
         h2: "Registered Social Worker (RSW)",
         paragraphs: [
-          "A Registered Social Worker (RSW) is regulated by the Ontario College of Social Workers and Social Service Workers (OCSWSSW). Social work is a broader profession that encompasses community work, case management, and policy — but RSWs who specialize in direct clinical practice provide psychotherapy that is clinically indistinguishable from that provided by RPs.",
+          "A Registered Social Worker (RSW) is regulated by the Ontario College of Social Workers and Social Service Workers (OCSWSSW). Social work is a broader profession that encompasses community work, case management, and policy — but OCSWSSW members are also authorized to provide psychotherapy, and many RSWs work mainly as therapists. RSWs hold a bachelor's or master's degree in social work.",
           "RSWs are more widely recognized across Canada and by insurance providers. Many benefit plans, including those that predate the RP designation, include RSWs under their mental health coverage. If your plan specifies \"registered social worker\" as a covered provider, an RSW is eligible.",
         ],
       },
       {
         h2: "Which should you choose?",
         paragraphs: [
-          "For clinical purposes, the distinction matters less than the individual therapist's training, specialization, and the fit between you. Both designations are held to legally enforceable professional standards. The main practical difference is insurance eligibility: check your benefits plan to confirm which designations your plan covers before booking.",
+          "For clinical purposes, the distinction matters less than the individual therapist's training, specialization, and the fit between you. Both designations are held to legally enforceable professional standards. The main practical difference is insurance eligibility, so check which designations your benefits plan covers before booking.",
           "Valisen's team includes both Registered Psychotherapists (RP) and Registered Social Workers (RSW), and any therapist can confirm their designation and registration number upon request.",
         ],
         internalLinks: [
@@ -399,7 +436,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     categorySlug: "finding-a-therapist",
     metaTitle: "CBT vs DBT vs EMDR — What Is the Difference? | Valisen Ottawa",
     metaDescription:
-      "CBT, DBT, and EMDR are all evidence-based therapy approaches — but they treat different things. Ottawa therapists explain each clearly and which conditions they suit.",
+      "CBT, DBT and EMDR are all evidence-based therapies, but they're used for different things. What each one involves and which concerns it suits.",
     updatedDate: "2026-05-01",
     intro:
       "When you are researching therapy, you will encounter a range of acronyms — CBT, DBT, EMDR, ACT, IFS. These are not competing philosophies so much as different tools designed for different situations. Here is a clear, practical overview of the most common ones.",
@@ -437,38 +474,107 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     question: "How much does therapy cost in Ottawa?",
     category: "Cost and Insurance",
     categorySlug: "cost-insurance",
-    metaTitle: "How Much Does Therapy Cost in Ottawa in 2026? | Valisen",
+    metaTitle: "How Much Does Therapy Cost in Ottawa? | Valisen Mental Health",
     metaDescription:
-      "Therapy costs in Ottawa vary by provider type, experience, and format. This guide covers current rates, what affects price, and how to use your insurance benefits.",
-    updatedDate: "2026-05-01",
+      `What psychotherapists, social workers and psychologists charge in Ottawa, Valisen's fees (${THERAPY_PRICE_RANGE_SHORT} a session), and how insurance and OHIP apply.`,
+    updatedDate: "2026-12-20",
     intro:
-      "Cost is one of the most common practical barriers to starting therapy, and it is worth being honest about what the numbers look like. Therapy in Ottawa is an investment — but understanding the range helps you make an informed decision and use your insurance benefits effectively.",
+      `Private therapy in Ottawa usually costs somewhere between $150 and $250 a session, depending mostly on whether you see a psychotherapist, a social worker or a psychologist. At Valisen, individual sessions are ${THERAPY_PRICE_RANGE}, and the first ${CONSULTATION_DURATION_MINUTES}-minute phone consultation is free.`,
     sections: [
       {
-        h2: "Current therapy rates in Ottawa (2026)",
+        h2: "What each Valisen therapist charges",
         paragraphs: [
-          "Individual therapy sessions with a Registered Psychotherapist (RP) or Registered Social Worker (RSW) in Ottawa typically range from $120 to $200 per 50-minute session, with $140–$175 being the most common range for experienced private-practice therapists. Sessions with psychologists (who hold doctoral-level training) typically run higher, from $175 to $250 or more.",
-          "Some therapists offer a sliding scale — fees adjusted based on income — which can significantly reduce costs for those without adequate insurance coverage. Community mental health centres and Employee Assistance Programs (EAPs) may offer free or reduced-cost sessions, though these are often limited in number (typically 6–12 sessions) and may have wait times.",
+          "These are our current fees for individual therapy. Sessions are held online, and you'll know your fee before you book a paid session.",
+        ],
+        table: "valisen-fees",
+        callout:
+          "Couples sessions are priced separately. We'll confirm the fee with you before your first couples session.",
+        internalLinks: [
+          { href: "/therapists", label: "Compare therapists, languages and specialties" },
+          { href: "/consultation?source=website", label: "Book a free consultation" },
         ],
       },
       {
-        h2: "What affects the cost",
+        h2: "Psychotherapist, social worker or psychologist: what's the difference?",
         paragraphs: [
-          "Session length (50 vs. 75 minutes), therapist credential level (RP vs. RSW vs. psychologist vs. psychiatrist), years of experience, and specialty training all influence pricing. Highly specialized therapists — those trained in EMDR, DBT, or trauma-specific modalities — may charge at the upper end of the range.",
-          "Insurance coverage can significantly offset these costs. Many group benefit plans include $500–$2,000 per year for mental health services, which at average Ottawa rates covers approximately 4–14 sessions. Some plans renew annually, allowing you to budget across the year.",
+          "All three are regulated in Ontario and all three can provide psychotherapy. The main differences are their training, whether they can diagnose, what they charge, and which of them your benefits plan covers.",
+        ],
+        table: "provider-comparison",
+        internalLinks: [
+          { href: "/faq/rp-vs-rsw", label: "RP and RSW compared in more detail" },
         ],
       },
       {
-        h2: "Getting the most out of your benefits",
         paragraphs: [
-          "Before booking, check your benefits plan carefully: confirm which provider types are eligible (RP, RSW, psychologist), whether pre-authorization or a referral is required, the annual maximum, and whether sessions have a per-session cap. Many plans reimburse after the session; some have direct billing arrangements.",
-          "If you are unsure whether your plan covers therapy at Valisen, we are happy to help you verify your coverage during your free initial consultation.",
+          "You may also see the title Registered Psychotherapist (Qualifying). These therapists have finished their psychotherapy training, are registered with CRPO, and practise under clinical supervision while they complete the last steps to full registration. Their fees are often a little lower.",
+          "If you need a formal diagnosis or a psychological assessment, for school or work accommodations for example, you'll need a psychologist or a physician. If you're looking for regular talk therapy, an RP or RSW is a common place to start.",
+        ],
+      },
+      {
+        h2: "Using your insurance",
+        paragraphs: [
+          "Many extended health plans, including plans through work or school, pay for part or all of a therapy session. What you get back depends on your own plan: which designations it covers, how much it pays per visit, and its yearly maximum.",
+          `With most insurers, you pay for the session and then send in your receipt to be reimbursed. Valisen also offers direct billing with ${DIRECT_BILLERS} for eligible services, which means we send the claim for you and you pay whatever your plan doesn't cover. Direct billing isn't available for every plan, service or therapist.`,
+        ],
+        table: "benefits-examples",
+        internalLinks: [
+          { href: "/insurance", label: "How insurance and direct billing work at Valisen" },
+          { href: "/faq/does-insurance-cover-therapy", label: "What to check in your benefits plan" },
+        ],
+      },
+      {
+        h2: "Is therapy covered by OHIP?",
+        paragraphs: [
+          "OHIP covers psychotherapy when a physician provides it, such as a psychiatrist or a family doctor who practises psychotherapy. It doesn't cover private sessions with a Registered Psychotherapist, Registered Social Worker or psychologist, so the Valisen fees on this page are not covered by OHIP.",
+          "Valisen is preparing a separate service in which a physician provides the psychotherapy. It isn't open yet, but you can join the waitlist. You're welcome to start private therapy while you wait.",
         ],
         internalLinks: [
-          { href: "/insurance", label: "Insurance and coverage at Valisen" },
-          { href: "/faq/does-insurance-cover-therapy", label: "Does insurance cover therapy in Canada?" },
+          { href: "/ohip-psychotherapy", label: "OHIP psychotherapy waitlist" },
         ],
       },
+      {
+        h2: "Ways to bring the cost down",
+        paragraphs: [
+          "Start with your workplace. Many employers offer an Employee Assistance Program with a few free, confidential counselling sessions, separate from your regular benefits.",
+          "Therapy can also count toward the Medical Expense Tax Credit, so keep your receipts for tax time.",
+          "Valisen has a small subsidy fund that can lower the session fee for people facing financial barriers, when money is available in the fund. Ask about it when you contact us.",
+        ],
+        internalLinks: [
+          { href: "/faq/tax-deductible-therapy", label: "Claiming therapy on your taxes" },
+          { href: "/contact", label: "Contact Valisen" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is the first consultation really free?",
+        answer:
+          `Yes. It's a ${CONSULTATION_DURATION_MINUTES}-minute phone call to talk about what you're looking for and whether the therapist is a good fit. You don't have to book a paid session afterward.`,
+      },
+      {
+        question: "Do I need a doctor's referral?",
+        answer:
+          "Not to see a Valisen therapist. Some benefits plans do ask for one before they'll reimburse you, so check your plan first.",
+      },
+      {
+        question: "Can every Valisen therapist bill my insurer directly?",
+        answer:
+          `No. Direct billing is available with ${DIRECT_BILLERS} for eligible services, and it depends on your plan and your therapist's designation. Otherwise you'll get an official receipt to submit yourself.`,
+      },
+      {
+        question: "How many sessions will I need?",
+        answer:
+          "It depends on what you're working on. Many people start weekly or every two weeks and space sessions out later. You can talk about frequency and budget with your therapist at any point.",
+      },
+    ],
+    sources: [
+      {
+        label: "Ontario Psychological Association, 2024 fee survey (PDF)",
+        href: "https://www.psych.on.ca/getmedia/5d9c963c-50a4-4295-81ce-466987596ebc/2024-Ontario-P%5B%E2%80%A6%5DPractice-Diversity-Across-Public-and-Private-Sector-FINAL.pdf",
+      },
+      { label: "CRPO, education requirements", href: "https://www.crpo.ca/?p=5582" },
+      { label: "OCSWSSW, registration requirements", href: "https://www.ocswssw.org/registration-requirements/" },
+      { label: "CPBAO, requirements for psychologists", href: "https://cpo.on.ca/applicants/general-information" },
     ],
     relatedSlugs: ["does-insurance-cover-therapy", "which-plans-cover-rps", "tax-deductible-therapy"],
   },
@@ -480,14 +586,14 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     metaTitle: "Does Insurance Cover Therapy in Canada? | Valisen Ottawa",
     metaDescription:
       "Yes — many Canadian employee benefit plans cover psychotherapy. Learn what to check in your plan, which providers are eligible, and how to claim therapy costs.",
-    updatedDate: "2026-05-01",
+    updatedDate: "2026-12-20",
     intro:
       "Many Canadians are surprised to discover that their employer health benefits cover a meaningful portion of psychotherapy costs. Understanding how your plan works can make the difference between accessing care and delaying it indefinitely.",
     sections: [
       {
         h2: "The short answer: yes, often",
         paragraphs: [
-          "Most group health benefit plans in Canada include a mental health or paramedical coverage category that covers registered psychotherapists, registered social workers, or both — in addition to psychologists. The annual coverage typically ranges from $500 to $2,500 depending on your plan, employer, and tier.",
+          "Many group health benefit plans in Canada include a mental health or paramedical category that covers Registered Psychotherapists, Registered Social Workers, or both, in addition to psychologists. Most set a yearly maximum, and the amount varies widely between employers.",
           "Some plans distinguish between provider types: they may cover psychologists but not RPs, or cover RSWs but not RPs, or cover all regulated mental health professionals equally. The key is checking your specific plan's wording rather than assuming.",
         ],
       },
@@ -515,18 +621,18 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     question: "Which major insurance plans cover Registered Psychotherapists?",
     category: "Cost and Insurance",
     categorySlug: "cost-insurance",
-    metaTitle: "Which Insurance Plans Cover Registered Psychotherapists? | Valisen",
+    metaTitle: "Which Insurance Plans Cover Psychotherapists? | Valisen",
     metaDescription:
-      "Manulife, Sun Life, Canada Life, Greenshield, and Equitable Life all cover Registered Psychotherapists in Ontario — but coverage varies by plan. Here's what to know.",
-    updatedDate: "2026-05-01",
+      "Whether a plan covers Registered Psychotherapists depends on the plan your employer or school chose, not only the insurer. Here's how to check yours.",
+    updatedDate: "2026-12-20",
     intro:
-      "Coverage for Registered Psychotherapists has expanded significantly in Canada over the past five years. Most major insurers now include RPs as eligible providers under mental health benefit categories — but coverage depends on your specific plan design, not just your insurer.",
+      "Many Canadian benefits plans now include Registered Psychotherapists (RPs), but there's no single list of plans that do. The same insurer can cover RPs under one employer's plan and not under another's, so the only reliable answer is in your own plan.",
     sections: [
       {
-        h2: "The major Canadian insurers",
+        h2: "Why the insurer's name isn't enough",
         paragraphs: [
-          "Manulife, Sun Life, Canada Life, Greenshield, and Equitable Life are the five largest group benefit insurers in Canada and all include coverage for Registered Psychotherapists across many of their standard plan tiers. Blue Cross plans (COLOUR and others) typically also include RP coverage. Most Desjardins plans cover RPs as well.",
-          "That said, \"the plan includes RPs\" is a generalization. Whether your specific plan covers RPs depends on how your employer's plan was structured when it was set up. Older plans, particularly those designed before the Psychotherapy Act (2015) created the RP designation in Ontario, may list only psychologists and social workers as eligible. These plans are increasingly being updated, but not all have been.",
+          "Insurers such as Manulife, Sun Life, Canada Life, GreenShield, Equitable and Blue Cross sell many different plans, and employers choose what each one includes. Knowing your insurer tells you who to call, not what you're covered for.",
+          "Whether your specific plan covers RPs depends on how your employer's plan was structured when it was set up. Older plans, particularly those designed before the Psychotherapy Act (2015) created the RP designation in Ontario, may list only psychologists and social workers as eligible. These plans are increasingly being updated, but not all have been.",
         ],
       },
       {
@@ -534,6 +640,12 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         paragraphs: [
           "The most reliable way to confirm coverage is to call the member services number on your benefit card and ask specifically: \"Does my plan include coverage for sessions with a Registered Psychotherapist (RP) under the College of Registered Psychotherapists of Ontario?\" Ask also about the annual maximum and any per-session limits.",
           "Alternatively, log into your insurer's member portal. Benefit summaries are usually accessible online and will list eligible provider types under the mental health or extended health category.",
+        ],
+      },
+      {
+        h2: "If your plan doesn't cover RPs",
+        paragraphs: [
+          "Check whether it covers Registered Social Workers. Plans often list social workers and psychotherapists separately, and Valisen has both. If your therapist is an RP (Qualifying), ask your insurer about that category specifically, because some plans treat it differently.",
         ],
       },
       {
@@ -557,21 +669,21 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     metaTitle: "Is Therapy Tax Deductible in Canada? | Valisen Ottawa",
     metaDescription:
       "Therapy with an RP or RSW in Ontario may qualify as a medical expense under the CRA's Medical Expense Tax Credit. Here's what you need to know for 2026.",
-    updatedDate: "2026-05-01",
+    updatedDate: "2026-12-20",
     intro:
       "Canada's Medical Expense Tax Credit (METC) allows you to claim eligible health-related costs on your federal tax return. Psychotherapy may be eligible — but the rules depend on your province, the type of provider, and current CRA guidance.",
     sections: [
       {
         h2: "How the Medical Expense Tax Credit works",
         paragraphs: [
-          "The METC is a non-refundable federal tax credit that allows you to claim medical expenses that exceed 3% of your net income (or $2,635 in 2026 — whichever is less). The credit is worth approximately 15 cents on every eligible dollar claimed federally, plus a provincial component that varies by province.",
+          "The METC is a non-refundable federal tax credit that allows you to claim medical expenses above a threshold. For the 2026 tax year, the threshold is 3% of your net income or $2,890, whichever is less. The federal credit is worth about 14 cents on every eligible dollar above that, plus a provincial credit.",
           "To claim it, you add up all eligible medical expenses paid in any 12-month period ending in the tax year. Only the amount above the threshold is eligible for the credit. This means smaller out-of-pocket therapy costs may not generate a meaningful tax saving — but higher annual therapy costs can.",
         ],
       },
       {
         h2: "Is therapy with an RP or RSW eligible?",
         paragraphs: [
-          "In Ontario, sessions with Registered Psychotherapists (RP) and Registered Social Workers (RSW) providing psychotherapy are likely eligible under the METC as services provided by a regulated health professional. The CRA's guidance in this area has evolved as the RP designation has matured; recent CRA publications and rulings have generally supported RP and RSW services as eligible medical expenses.",
+          "The CRA keeps a list of the health professionals it recognizes for this credit in each province. For Ontario, the list includes registered psychotherapists and social workers, so sessions with an RP or RSW can generally be claimed.",
           "However, CRA interpretations and guidance can change, and individual situations vary. We strongly recommend consulting a tax professional or the CRA directly to confirm what is eligible for your specific circumstances in the current tax year.",
         ],
       },
@@ -581,6 +693,13 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
           "We provide itemized receipts after every session that include your therapist's full name, professional registration number, credential designation, and the session date and amount — the documentation typically required to support a medical expense claim. Retain these receipts for your tax filing.",
         ],
       },
+    ],
+    sources: [
+      {
+        label: "CRA, authorized medical practitioners by province",
+        href: "https://canada.ca/taxes-medical-expenses-practitioners",
+      },
+      { label: "CRA, eligible medical expenses (lines 33099 and 33199)", href: "https://www.canada.ca/line-33099" },
     ],
     relatedSlugs: ["therapy-cost-ottawa", "does-insurance-cover-therapy", "which-plans-cover-rps"],
   },
@@ -626,7 +745,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     categorySlug: "sessions",
     metaTitle: "How Long Does Therapy Take? Honest Answer | Valisen Ottawa",
     metaDescription:
-      "There's no universal timeline for therapy — it depends on what you're working on. Ottawa therapists give an honest answer about what progress realistically looks like.",
+      "There's no universal timeline for therapy. It depends on what you're working on. An honest look at what progress realistically looks like.",
     updatedDate: "2026-05-01",
     intro:
       "This is the question almost everyone wants to ask at the start of therapy and is often afraid to — either because they fear the answer, or because they worry it will make them seem impatient. The honest answer is: it depends. But we can give you a realistic picture of what different kinds of work typically require.",
@@ -664,7 +783,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     question: "What if I don't know what kind of therapy I need?",
     category: "About Sessions",
     categorySlug: "sessions",
-    metaTitle: "What If I Don't Know What Kind of Therapy I Need? | Valisen Ottawa",
+    metaTitle: "Don't Know What Kind of Therapy You Need? | Valisen Ottawa",
     metaDescription:
       "Not knowing what you need is the most common starting point for therapy. Ottawa therapists explain why that's perfectly fine and what happens next.",
     updatedDate: "2026-05-01",
@@ -691,7 +810,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
           "Many people find that within two or three sessions, something clarifies — a thread emerges that they did not know was there. That is often where the meaningful work begins.",
         ],
         internalLinks: [
-          { href: "/book-consultation", label: "Book a free 20-minute consultation call" },
+          { href: "/consultation?source=website", label: "Book a free 20-minute consultation call" },
         ],
       },
     ],
@@ -704,8 +823,8 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     categorySlug: "about-valisen",
     metaTitle: "What Is Valisen Mental Health? | Ottawa Therapy Practice",
     metaDescription:
-      "Valisen Mental Health is an Ottawa-based private therapy practice offering individual therapy, couples counselling, and specialized services from a focused team of registered therapists.",
-    updatedDate: "2026-05-01",
+      "Valisen Mental Health is an Ottawa-based private practice offering online individual and couples therapy with registered therapists across Ontario.",
+    updatedDate: "2026-12-20",
     intro:
       "Valisen Mental Health is a private therapy practice based in Ottawa, Ontario. We offer evidence-based, personalized therapy for individuals dealing with anxiety, depression, trauma, grief, relationship challenges, and life transitions.",
     sections: [
@@ -720,7 +839,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         h2: "Our team",
         paragraphs: [
           "Valisen's team includes Registered Psychotherapists (RP) with the College of Registered Psychotherapists of Ontario and Registered Social Workers (RSW) with the Ontario College of Social Workers and Social Service Workers. Our team is intentionally small — we prioritize quality and clinical fit over volume.",
-          "Sessions with Valisen therapists are covered by most major Canadian insurance benefit plans that include mental health coverage. We provide itemized receipts for every session.",
+          "Many extended health plans cover sessions with an RP or RSW, depending on the plan. We provide an official receipt for every session.",
         ],
         internalLinks: [
           { href: "/therapists", label: "Meet our therapists" },
@@ -737,8 +856,8 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     categorySlug: "about-valisen",
     metaTitle: "How to Book Therapy at Valisen | Ottawa Mental Health",
     metaDescription:
-      "Booking at Valisen is straightforward — start with a free 20-minute phone consultation, or book directly online. Here's exactly how the process works.",
-    updatedDate: "2026-05-01",
+      "Send a short request, have a free 20-minute phone consultation, then decide whether to book a first session. Here's how booking works at Valisen.",
+    updatedDate: "2026-12-20",
     intro:
       "Starting therapy should not be complicated. Here is exactly how the process works at Valisen.",
     sections: [
@@ -746,7 +865,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         h2: "Step 1: Free 20-minute consultation",
         paragraphs: [
           "The simplest starting point is to book a free 20-minute phone consultation. During that call, you can share (briefly) what has brought you to therapy, ask questions about our team and approach, and get a sense of whether Valisen is the right fit. There is no obligation to continue, and you do not need to prepare anything specific.",
-          "You can book this call directly through our online booking system — no referral required. Sessions are typically available within a few days of your inquiry.",
+          "Request the call through our online form. You can pick an available time after you send it, or wait for our team to contact you. You don't need a referral.",
         ],
       },
       {
@@ -762,7 +881,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
           "If you would rather speak with someone directly before booking online, you can reach us by phone at 613-707-0333. We are happy to answer questions and help you figure out the right next step.",
         ],
         internalLinks: [
-          { href: "/book-consultation", label: "Book your free consultation online" },
+          { href: "/consultation?source=website", label: "Book your free consultation online" },
         ],
       },
     ],
@@ -773,28 +892,29 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     question: "Do you offer therapy in languages other than English?",
     category: "About Valisen",
     categorySlug: "about-valisen",
-    metaTitle: "Therapy in English, Arabic & Mandarin | Valisen",
+    metaTitle: `Therapy in ${LANGUAGE_LIST} | Valisen`,
     metaDescription:
-      "Valisen Mental Health offers therapy in English, Arabic, and Mandarin — because the language you work in shapes the depth and safety of therapy.",
-    updatedDate: "2026-07-29",
+      `Valisen Mental Health offers online therapy in ${LANGUAGE_LIST} across Ontario. See who speaks each language and how to book a free consultation.`,
+    updatedDate: "2026-12-20",
     intro:
-      "The language in which therapy happens is not a neutral detail. The depth of emotional access, the precision of self-expression, and the safety of the therapeutic relationship are all meaningfully affected by whether you are working in your first language. At Valisen, therapy is available in English, Arabic, and Mandarin.",
+      `Yes. Valisen therapists currently offer sessions in ${LANGUAGE_LIST}. The language you work in matters: it can be hard to describe a feeling, a memory or a family situation precisely when you're translating it first.`,
     sections: [
       {
-        h2: "Languages currently available",
+        h2: "Who offers therapy in each language",
         paragraphs: [
-          "Our team currently offers therapy in English, Arabic, and Mandarin. Meryem offers sessions in English and Arabic, and Dayong offers sessions in English and Mandarin. When booking, please indicate your language preference so we can match you with the right therapist.",
+          WHO_SPEAKS_WHAT,
+          "When you request a consultation, add your preferred language in the notes so we can match you with the right therapist.",
+        ],
+        internalLinks: [
+          ...getLiveLanguagePages().map((page) => ({ href: page.path, label: page.label })),
+          { href: "/therapists", label: "Compare all therapists" },
         ],
       },
       {
         h2: "Why it matters",
         paragraphs: [
-          "Many people who are fluent or highly proficient in English still find that certain experiences, emotions, or memories are encoded in their first language. This is especially true for childhood experiences, intergenerational patterns, and identity-related material. Working in the language that holds those experiences can make the therapeutic process significantly more effective.",
-          "For Arabic-speaking clients, working in Arabic can make it easier to explore culture, identity, faith, immigration or refugee experiences, family dynamics, and emotional concerns without translating every detail first.",
-          "For Mandarin-speaking clients, working in Mandarin can make it easier to describe family dynamics, migration and cultural adjustment, and personal concerns without translating every detail first.",
-        ],
-        internalLinks: [
-          { href: "/therapists", label: "Meet our therapists and see language options" },
+          "Many people who are fluent in English still find that certain experiences, emotions or memories are tied to their first language. This can be especially true of childhood, family and identity.",
+          "You can also move between languages during a session. Some people talk about work in English and family in their first language, and that's fine.",
         ],
       },
     ],
@@ -805,24 +925,24 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     question: "Are your therapists licensed and regulated in Ontario?",
     category: "About Valisen",
     categorySlug: "about-valisen",
-    metaTitle: "Are Valisen Therapists Licensed in Ontario? | Credentials Explained",
+    metaTitle: "Are Valisen Therapists Licensed and Regulated in Ontario?",
     metaDescription:
-      "Valisen therapists are Registered Psychotherapists with the College of Registered Psychotherapists of Ontario (CRPO) or Registered Social Workers with OCSWSSW. Learn what regulated means and how to verify your therapist's credentials.",
-    updatedDate: "2026-05-01",
+      "Valisen therapists are registered with CRPO or OCSWSSW, the Ontario colleges for psychotherapists and social workers. How to check any therapist's registration.",
+    updatedDate: "2026-12-20",
     intro:
       "Credential transparency matters. In Ontario, anyone can call themselves a \"counsellor\" or \"life coach\" without any regulated training. Understanding what makes a therapist regulated — and how to verify it — protects you as a client.",
     sections: [
       {
         h2: "What it means to be regulated in Ontario",
         paragraphs: [
-          "Regulated health professionals in Ontario are registered with a professional college that holds them to legally enforceable standards of practice. These standards cover initial training requirements (typically a master's degree for psychotherapy providers), ongoing professional development, professional liability insurance, and a formal complaints and discipline process that the public can access.",
+          "Regulated health professionals in Ontario are registered with a professional college that holds them to legally enforceable standards of practice. These standards cover initial training requirements (a master's-level program for RPs, and a bachelor's or master's degree in social work for RSWs), ongoing professional development, professional liability insurance, and a formal complaints and discipline process that the public can access.",
           "Being regulated is not the same as being licensed — in Canada, we typically use the term \"registered\" — but the implications are similar: you have recourse if your care falls below professional standards.",
         ],
       },
       {
         h2: "Valisen therapist designations",
         paragraphs: [
-          "Valisen therapists are credentialed members of either the College of Registered Psychotherapists of Ontario (CRPO), as Registered Psychotherapists (RP), or the Ontario College of Social Workers and Social Service Workers (OCSWSSW), as Registered Social Workers (RSW). Both designations require graduate-level training and active registration in good standing.",
+          "Valisen therapists are credentialed members of either the College of Registered Psychotherapists of Ontario (CRPO), as Registered Psychotherapists (RP), or the Ontario College of Social Workers and Social Service Workers (OCSWSSW), as Registered Social Workers (RSW). RPs complete master's-level psychotherapy training, and RSWs hold a bachelor's or master's degree in social work. Both must keep an active registration with their college.",
         ],
       },
       {
@@ -881,7 +1001,7 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
     .map((s) => FAQ_PAGES[s])
     .filter(Boolean) as FAQPageEntry[];
 
-  const jsonLd = {
+  const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: [
@@ -893,6 +1013,11 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
           text: page.intro + " " + page.sections.map((s) => s.paragraphs.join(" ")).join(" "),
         },
       },
+      ...(page.faqs ?? []).map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
     ],
   };
 
@@ -902,22 +1027,32 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
     headline: page.question,
     description: page.metaDescription,
     dateModified: page.updatedDate,
-    publisher: {
-      "@type": "Organization",
-      name: "Valisen Mental Health",
-      url: "https://valisenmentalhealth.ca",
-    },
+    inLanguage: "en-CA",
+    mainEntityOfPage: absoluteUrl(`/faq/${slug}`),
+    author: { "@id": `${absoluteUrl("/")}/#organization` },
+    publisher: { "@id": `${absoluteUrl("/")}/#organization` },
   };
+
+  const breadcrumbs = breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "FAQ", path: "/faq" },
+    { name: page.question, path: `/faq/${slug}` },
+  ]);
+  const shownDate = page.clinicalReview?.date ?? page.updatedDate;
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs) }}
       />
       <NavBar />
 
@@ -967,7 +1102,7 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
             {/* Back link */}
             <Link
               href="/faq"
-              className="mb-8 inline-flex items-center gap-1.5 text-[13px] text-teal hover:text-teal-dark"
+              className="mb-8 flex w-fit items-center gap-1.5 text-[13px] text-teal hover:text-teal-dark"
             >
               <ArrowLeft size={14} />
               Back to all FAQs
@@ -983,13 +1118,31 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
               {page.question}
             </h1>
 
-            {/* Last updated */}
-            <p className="mt-4 text-[12px] text-ink-secondary">
-              Last reviewed:{" "}
-              {new Date(page.updatedDate).toLocaleDateString("en-CA", {
-                year: "numeric",
-                month: "long",
-              })}
+            {/* A review is only claimed when a named clinician did one. */}
+            <p className="mt-4 text-[13px] text-ink-secondary">
+              {page.clinicalReview ? (
+                <>
+                  Clinically reviewed by{" "}
+                  {page.clinicalReview.profileHref ? (
+                    <Link href={page.clinicalReview.profileHref} className="text-teal-dark underline underline-offset-2">
+                      {page.clinicalReview.name}
+                    </Link>
+                  ) : (
+                    page.clinicalReview.name
+                  )}
+                  , {page.clinicalReview.credentials},{" "}
+                </>
+              ) : (
+                "Last updated "
+              )}
+              <time dateTime={shownDate}>
+                {new Date(`${shownDate}T12:00:00Z`).toLocaleDateString("en-CA", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                  timeZone: "UTC",
+                })}
+              </time>
             </p>
 
             {/* Intro */}
@@ -1017,6 +1170,12 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
                     ))}
                   </div>
 
+                  {section.table === "valisen-fees" ? (
+                    <div className="mt-6"><TherapistFeeTable /></div>
+                  ) : null}
+                  {section.table === "provider-comparison" ? <ProviderComparison /> : null}
+                  {section.table === "benefits-examples" ? <BenefitsExamples /> : null}
+
                   {/* Callout block */}
                   {section.callout && (
                     <div className="mt-5 rounded-[12px] border border-teal/20 bg-teal/[0.06] px-5 py-4 text-[14px] leading-[1.7] text-teal-dark">
@@ -1042,6 +1201,45 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
                   )}
                 </section>
               ))}
+
+              {page.faqs && page.faqs.length > 0 ? (
+                <section aria-labelledby="more-questions">
+                  <h2
+                    id="more-questions"
+                    className="mb-5 font-serif text-[22px] font-medium leading-[1.2] tracking-[-0.4px] text-ink md:text-[26px]"
+                  >
+                    Other common questions
+                  </h2>
+                  <dl className="divide-y divide-hairline border-y border-hairline">
+                    {page.faqs.map((faq) => (
+                      <div key={faq.question} className="py-5">
+                        <dt className="text-[16px] font-semibold text-ink">{faq.question}</dt>
+                        <dd className="mt-2 text-[15.5px] leading-[1.75] text-ink-secondary">{faq.answer}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              ) : null}
+
+              {page.sources && page.sources.length > 0 ? (
+                <section aria-labelledby="sources">
+                  <h2 id="sources" className="mb-3 text-[14px] font-semibold text-ink">Sources</h2>
+                  <ul className="space-y-1.5 text-[14px]">
+                    {page.sources.map((source) => (
+                      <li key={source.href}>
+                        <a
+                          href={source.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-teal-dark underline underline-offset-2 hover:text-teal"
+                        >
+                          {source.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
             </div>
           </div>
         </article>

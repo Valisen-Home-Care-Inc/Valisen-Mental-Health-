@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: { absolute: "Mental Health FAQ | Therapy Questions Answered | Valisen Ottawa" },
   description:
-    "Honest answers to the most common mental health questions — including signs of depression and anxiety, how to find the right therapist, insurance coverage in Ontario, and what to expect from therapy.",
+    "Clear answers about signs of anxiety and depression, finding a therapist in Ottawa, what therapy costs, insurance coverage, and what to expect from sessions.",
   keywords: [
     "am I depressed",
     "do I have anxiety",

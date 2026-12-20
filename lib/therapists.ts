@@ -143,13 +143,13 @@ function standardLogistics(
     { label: "Session Fee", value: sessionRate },
     {
       label: "Free Consultation",
-      value: "Book directly through Jane or call Valisen if you need help choosing a therapist",
+      value: `Free ${CONSULTATION_DURATION_MINUTES}-minute phone call. Request it online or call Valisen if you need help choosing a therapist`,
     },
     { label: "Session Format", value: sessionFormat },
-    { label: "Session Length", value: "50 minutes" },
+    { label: "Session Length", value: `${THERAPY_SESSION_DURATION_MINUTES} minutes` },
     { label: "Availability", value: "Accepting new clients" },
     { label: "Receipts", value: "Receipts provided for insurance reimbursement where applicable" },
-    { label: "Next Step", value: "Use the button below to book through Jane." },
+    { label: "Next Step", value: "Use the button below to request your free consultation." },
     { label: "Province Eligibility", value: provinceEligibility },
   ];
 }
@@ -306,9 +306,9 @@ export const therapists: Therapist[] = [
       ],
     },
     seo: {
-      title: "Dayong Quan | Mandarin-Speaking Therapist in Ontario",
+      title: "Dayong Quan, RP | Mandarin-Speaking Therapist in Ontario",
       description:
-        "Dayong Quan offers therapy in English and Mandarin for anxiety, stress, depression, addiction-related concerns, mindfulness, cultural adjustment, and life transitions. Sessions are $190 per 50 minutes.",
+        `Registered Psychotherapist offering online therapy in Mandarin and English for anxiety, stress, depression and cultural adjustment. ${SESSION_RATE}.`,
       keywords: [
         "Mandarin-speaking therapist Ontario",
         "Chinese therapist Ontario",
@@ -325,7 +325,7 @@ export const therapists: Therapist[] = [
     credentials: "Registered Psychotherapist (Qualifying)",
     credentialSummary: "Registered Psychotherapist (Qualifying)",
     initials: "MI",
-    photo: "/meryem-ibrahim.png",
+    photo: "/meryem-ibrahim.jpg",
     avatar: "/avatars/meryem-ibrahim.jpg",
     comingSoon: false,
     availability: "Accepting new clients",
@@ -473,10 +473,9 @@ export const therapists: Therapist[] = [
       MERYEM_IBRAHIM_SESSION_RATE,
     ),
     seo: {
-      title:
-        "Meryem Ibrahim | Arabic-Speaking RP (Qualifying) in Ontario",
+      title: "Meryem Ibrahim, RP (Qualifying) | Arabic-Speaking Therapist",
       description:
-        "Meryem Ibrahim is a Registered Psychotherapist (Qualifying) offering therapy in English and Arabic for anxiety, depression, trauma, stress, grief, relationship challenges, and life transitions. Sessions are $160 per 50 minutes.",
+        `Online therapy in Arabic and English for anxiety, depression, trauma, grief and relationships, across Ontario. ${MERYEM_IBRAHIM_SESSION_RATE}.`,
       keywords: [
         "Arabic-speaking therapist Ontario",
         "Arabic therapy Ontario",
@@ -621,9 +620,9 @@ export const therapists: Therapist[] = [
     ],
     logistics: standardLogistics(),
     seo: {
-      title: "Tim Kahtava | Registered Psychotherapist in Ontario",
+      title: "Tim Kahtava, RP | Online Psychotherapist in Ontario",
       description:
-        "Tim Kahtava is a Registered Psychotherapist in Ontario with over 20 years of experience supporting individuals, couples, and families through CBT, DBT, EMDR, and solution-focused therapy. Sessions are $190 per 50 minutes.",
+        `Registered Psychotherapist with 20+ years of experience helping individuals and couples using CBT, DBT, EMDR and solution-focused therapy. ${SESSION_RATE}.`,
       keywords: [
         "Registered Psychotherapist Ontario",
         "CBT therapist Ontario",
@@ -640,7 +639,7 @@ export const therapists: Therapist[] = [
     credentials: "Registered Social Worker (RSW)",
     credentialSummary: "Registered Social Worker",
     initials: "RS",
-    photo: "/ryann-simpson.png",
+    photo: "/ryann-simpson.jpg",
     avatar: "/avatars/ryann-simpson.jpg",
     comingSoon: false,
     availability: "Accepting new clients",
@@ -780,9 +779,9 @@ export const therapists: Therapist[] = [
       "Ontario and Saskatchewan residents",
     ),
     seo: {
-      title: "Ryann Simpson | RSW Therapist in Ontario and Saskatchewan",
+      title: "Ryann Simpson, RSW | Online Therapist in Ontario",
       description:
-        "Ryann Simpson, RSW, offers virtual and telephone therapy for individual adults and couples in Ontario and Saskatchewan navigating anxiety, perfectionism, people-pleasing, ADHD, self-esteem, and life transitions. Sessions are $190 per 50 minutes.",
+        `Registered Social Worker helping adults and couples with anxiety, perfectionism, people-pleasing, ADHD and self-esteem. ${SESSION_RATE}.`,
       keywords: [
         "RSW therapist Ontario",
         "RSW therapist Saskatchewan",
@@ -941,9 +940,9 @@ export const therapists: Therapist[] = [
     ],
     logistics: standardLogistics(),
     seo: {
-      title: "Salima Chehardine | Arabic and French-Speaking RSW in Ontario",
+      title: "Salima Chehardine, RSW | Arabic & French-Speaking Therapist",
       description:
-        "Salima Chehardine, RSW, offers virtual therapy in English, Arabic, and French for anxiety, depression, grief, trauma and PTSD, relationship issues, and work burnout. Sessions are $190 per 50 minutes.",
+        `Online therapy in French, Arabic and English for anxiety, depression, grief, trauma and burnout, across Ontario. ${SESSION_RATE}.`,
       keywords: [
         "Arabic-speaking therapist Ontario",
         "French-speaking therapist Ontario",
@@ -976,6 +975,43 @@ export function getAcceptingTherapists(): Therapist[] {
     (therapist) => therapist.acceptingNewClients,
   );
 }
+
+/** Accepting therapists who offer therapy in the given language. */
+export function getTherapistsByLanguage(language: string): Therapist[] {
+  return getAcceptingTherapists().filter((therapist) =>
+    therapist.languages.includes(language),
+  );
+}
+
+/** Accepting therapists whose verified profile lists any of these concerns. */
+export function getTherapistsByConcern(tags: readonly ConcernTag[]): Therapist[] {
+  return getAcceptingTherapists().filter((therapist) =>
+    tags.some((tag) => therapist.matching.concernTags.includes(tag)),
+  );
+}
+
+export function seesCouples(therapist: Therapist): boolean {
+  return therapist.populationsServed.some((population) =>
+    population.toLowerCase().includes("couple"),
+  );
+}
+
+/** The college that regulates this therapist's designation. */
+export function regulatoryCollege(therapist: Therapist): "CRPO" | "OCSWSSW" {
+  return (
+    therapist.registration?.college ??
+    (therapist.credentialSummary.includes("Social Worker") ? "OCSWSSW" : "CRPO")
+  );
+}
+
+/** "English, Arabic and French" */
+export function joinList(items: readonly string[], conjunction = "and"): string {
+  if (items.length <= 1) return items[0] ?? "";
+  return `${items.slice(0, -1).join(", ")} ${conjunction} ${items[items.length - 1]}`;
+}
+
+/** "$160–$190", for copy that states the range without the duration. */
+export const THERAPY_PRICE_RANGE_SHORT = `$${THERAPY_SESSION_PRICE_MINIMUM}–$${THERAPY_SESSION_PRICE_MAXIMUM}`;
 
 export function formatTherapySession(therapist: Therapist): string {
   const price =

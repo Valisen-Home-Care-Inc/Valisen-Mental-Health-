@@ -501,7 +501,7 @@ function ComparisonResults({
           id="comparison-heading"
           className="mt-2 font-serif text-[30px] font-medium"
         >
-          Compare without opening four biographies.
+          Compare without opening every profile.
         </h3>
       </div>
       <div

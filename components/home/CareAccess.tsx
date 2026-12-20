@@ -1,6 +1,5 @@
 import { CalendarClock, Clock3, CreditCard, Globe2, Languages, MonitorSmartphone, Send } from "lucide-react";
 import { CARE_ACCESS_ITEMS, CLINICAL_HOURS_NOTE } from "@/lib/careAccess";
-import { getVerifiedLanguages } from "@/lib/therapists";
 
 const ICONS: Record<string, typeof Clock3> = {
   "online-intake": Clock3,
@@ -14,8 +13,6 @@ const ICONS: Record<string, typeof Clock3> = {
 
 /** Access advantages as an editorial list rather than a card grid. */
 export default function CareAccess({ tone = "light" }: { tone?: "light" | "white" }) {
-  const languages = getVerifiedLanguages();
-  const languageLine = `Sessions are available in ${languages.slice(0, -1).join(", ")}${languages.length > 1 ? " and " : ""}${languages[languages.length - 1]}.`;
   return (
     <section
       className={`${tone === "white" ? "bg-white" : "bg-canvas"} py-16 md:py-24`}
@@ -44,7 +41,7 @@ export default function CareAccess({ tone = "light" }: { tone?: "light" | "white
                 <div>
                   <dt className="text-[15.5px] font-semibold text-ink">{item.title}</dt>
                   <dd className="mt-1 text-[14px] leading-6 text-ink-secondary">
-                    {item.id === "multilingual" ? languageLine : item.detail}
+                    {item.detail}
                   </dd>
                 </div>
               </div>

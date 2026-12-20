@@ -6,6 +6,7 @@ import {
   CONSULTATION_DURATION_MINUTES,
   getActiveTherapists,
   getTherapyPriceSummary,
+  THERAPY_PRICE_RANGE_SHORT,
 } from "@/lib/therapists";
 
 const activeTherapists = getActiveTherapists();
@@ -140,7 +141,7 @@ export default function HeroSection() {
               <p className="text-[9px] uppercase tracking-[0.08em] text-ink-hint">
                 Sessions
               </p>
-              <p className="mt-1 text-[11px] font-bold text-ink">$160–$190</p>
+              <p className="mt-1 text-[11px] font-bold text-ink">{THERAPY_PRICE_RANGE_SHORT}</p>
             </div>
             <div className="px-1">
               <p className="text-[9px] uppercase tracking-[0.08em] text-ink-hint">

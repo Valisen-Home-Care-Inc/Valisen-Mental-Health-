@@ -20,6 +20,7 @@ import Footer from "@/components/Footer";
 import NavBar from "@/components/NavBar";
 import TrackedLink from "@/components/TrackedLink";
 import { CONSULTATION_CTA_LABEL, getTherapistIntakeUrl } from "@/lib/intake";
+import { getLanguagePagesFor } from "@/lib/languagePages";
 import {
   formatConsultation,
   formatTherapySession,
@@ -44,7 +45,7 @@ export default function TherapistProfile({ therapist }: { therapist: Therapist }
           dark
           href="#"
           buttonLabel="Coming Soon — Accepting Clients Shortly"
-          headline="Dayong will be accepting new clients soon."
+          headline={`${therapist.name.split(" ")[0]} will be accepting new clients soon.`}
           subtext="Please check back soon or call Valisen if you would like help choosing another therapist."
         />
       ) : (
@@ -76,6 +77,7 @@ export default function TherapistProfile({ therapist }: { therapist: Therapist }
 }
 
 function Hero({ therapist, intakeHref }: { therapist: Therapist; intakeHref: string }) {
+  const languagePages = getLanguagePagesFor(therapist);
   return (
     <section className="relative overflow-hidden bg-canvas">
       <div className="container-v grid grid-cols-1 gap-10 py-6 md:grid-cols-[0.95fr_1.05fr] md:items-center md:py-24">
@@ -116,6 +118,19 @@ function Hero({ therapist, intakeHref }: { therapist: Therapist; intakeHref: str
             <HeroBadgeRow icon={<Languages size={15} aria-hidden="true" />} items={therapist.languages} variant="language" />
             <HeroBadgeRow icon={<Video size={15} aria-hidden="true" />} items={therapist.sessionTypes} variant="session" />
           </div>
+          {languagePages.length > 0 ? (
+            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[14px]">
+              {languagePages.map((page) => (
+                <Link
+                  key={page.path}
+                  href={page.path}
+                  className="font-medium text-teal-dark underline underline-offset-2 hover:text-teal"
+                >
+                  More about {page.label.charAt(0).toLowerCase() + page.label.slice(1)}
+                </Link>
+              ))}
+            </p>
+          ) : null}
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             {therapist.comingSoon ? (
@@ -311,6 +326,11 @@ function CredentialsAndLogistics({
           intakeHref={intakeHref}
         />
       </div>
+      <p className="container-v mt-6 text-[14px] leading-6 text-ink-secondary">
+        Paying with benefits? Read{" "}
+        <Link href="/insurance" className="font-medium text-teal-dark underline underline-offset-2">how insurance works at Valisen</Link>{" "}
+        or <Link href="/faq/therapy-cost-ottawa" className="font-medium text-teal-dark underline underline-offset-2">what therapy costs in Ottawa</Link>.
+      </p>
     </section>
   );
 }
@@ -399,13 +419,11 @@ function ProfilePortrait({ therapist }: { therapist: Therapist }) {
   return (
     <div
       className="relative aspect-[4/5] overflow-hidden rounded-[18px] border border-black/[0.06] bg-gradient-to-br from-teal-xlight via-white to-canvas"
-      aria-label={`${therapist.name} professional photo`}
-      role="img"
     >
       {therapist.photo ? (
         <Image
           src={therapist.photo}
-          alt={therapist.name}
+          alt={`${therapist.name}, ${therapist.credentialSummary}`}
           fill
           className="object-cover object-top"
           style={therapist.photoPosition ? { objectPosition: therapist.photoPosition } : undefined}

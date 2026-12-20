@@ -4,7 +4,7 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Valisen Mental Health",
+  title: { absolute: "Terms of Service | Valisen Mental Health" },
   description:
     "Terms of Service for Valisen Mental Health. Read our conditions of use, client obligations, and liability terms applicable in Ontario, Canada.",
   alternates: { canonical: "https://valisenmentalhealth.com/terms" },

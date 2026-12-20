@@ -65,7 +65,7 @@ export default function PrivacyPolicyContent({ homeHref = "/" }: { homeHref?: st
 
             <Section title="3. What Information We Collect">
               <p>We collect the following categories of personal information:</p>
-              <h4 className="mt-4 font-semibold text-ink">a) Information you provide directly</h4>
+              <h3 className="mt-4 font-semibold text-ink">a) Information you provide directly</h3>
               <ul className="ml-5 mt-2 list-disc space-y-1">
                 <li>
                   Name, email address, and phone number on the quiz results-access form; plus any
@@ -114,7 +114,7 @@ export default function PrivacyPolicyContent({ homeHref = "/" }: { homeHref?: st
                 <li>Insurance provider information (if applicable)</li>
                 <li>Communication preferences</li>
               </ul>
-              <h4 className="mt-4 font-semibold text-ink">b) Clinical information</h4>
+              <h3 className="mt-4 font-semibold text-ink">b) Clinical information</h3>
               <p className="mt-2">
                 Session notes and treatment records are maintained exclusively by your
                 therapist. Valisen does not hold, access, or store clinical
@@ -122,7 +122,7 @@ export default function PrivacyPolicyContent({ homeHref = "/" }: { homeHref?: st
                 care and is not retained beyond that purpose. Quiz answers and generated quiz
                 results are administrative lead records, not clinical records or a diagnosis.
               </p>
-              <h4 className="mt-4 font-semibold text-ink">c) Technical information</h4>
+              <h3 className="mt-4 font-semibold text-ink">c) Technical information</h3>
               <ul className="ml-5 mt-2 list-disc space-y-1">
                 <li>IP address, browser type, and pages visited on our website (analytics)</li>
                 <li>Cookies (see Section 9)</li>

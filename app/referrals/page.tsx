@@ -11,7 +11,7 @@ import styles from "./referrals.module.css";
 
 export const dynamic = "force-dynamic";
 const title = "Refer a Patient | OceanMD eReferral & Fax | Valisen Mental Health";
-const description = "Refer patients to Valisen Mental Health for virtual psychotherapy across Ontario through secure OceanMD eReferral or fax. Clinician availability, process and OHIP pathway information for referring providers.";
+const description = "Refer patients for virtual psychotherapy across Ontario by OceanMD eReferral or secure fax. Clinician availability, process and OHIP pathway details.";
 export const metadata: Metadata = {
   title: { absolute: title }, description, alternates: { canonical: "https://valisenmentalhealth.com/referrals" },
   openGraph: { title, description, url: "/referrals", type: "website", locale: "en_CA", images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Valisen Mental Health" }] },

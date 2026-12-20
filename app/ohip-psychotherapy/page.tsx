@@ -12,7 +12,7 @@ import { THERAPY_PRICE_RANGE } from "@/lib/therapists";
 
 export const metadata = pageMetadata({
   path: OHIP_PATHWAY_PATH,
-  title: "OHIP-Covered Psychotherapy in Ontario | Physician Psychotherapy Waitlist | Valisen",
+  title: "OHIP-Covered Psychotherapy in Ontario: Waitlist | Valisen",
   description:
     "Join Valisen’s waitlist for physician-provided psychotherapy that can be insured by OHIP for eligible Ontario residents. Learn how referrals work and what to expect.",
   absoluteTitle: true,

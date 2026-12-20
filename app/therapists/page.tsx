@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   Check,
@@ -13,30 +14,32 @@ import NavBar from "@/components/NavBar";
 import TherapistDirectoryExperience from "@/components/TherapistDirectoryExperience";
 import TrackedLink from "@/components/TrackedLink";
 import { MATCHING_FORM_URL } from "@/lib/intake";
+import { getLiveLanguagePages } from "@/lib/languagePages";
+import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
 import {
   CONSULTATION_DURATION_MINUTES,
   THERAPY_PRICE_RANGE,
+  THERAPY_PRICE_RANGE_SHORT,
   getAcceptingTherapists,
   getActiveTherapists,
   getTherapyPriceSummary,
 } from "@/lib/therapists";
 
-export const metadata: Metadata = {
-  title: "Compare Ontario Therapists, Availability & Fees",
+export const metadata: Metadata = pageMetadata({
+  path: "/therapists",
+  title: "Find an Online Therapist in Ottawa & Ontario | Valisen Mental Health",
   description:
-    "Compare Valisen therapists by areas of practice, language, approach, availability, and the current fee range. Book a free 20-minute consultation through the selected therapist’s Jane page.",
-  alternates: {
-    canonical: "https://valisenmentalhealth.com/therapists",
-  },
+    `Compare registered therapists by specialty, language, fee (${THERAPY_PRICE_RANGE_SHORT}) and who they see. Online sessions in Ottawa and across Ontario.`,
+  absoluteTitle: true,
   keywords: [
-    "therapists Ottawa",
-    "therapists Ontario",
+    "online therapist Ottawa",
+    "virtual therapist Ontario",
     "registered psychotherapist Ontario",
-    "virtual therapy Ontario",
     "Arabic-speaking therapist Ontario",
     "Mandarin-speaking therapist Ontario",
+    "French-speaking therapist Ontario",
   ],
-};
+});
 
 const therapists = getActiveTherapists();
 const acceptingTherapists = getAcceptingTherapists();
@@ -54,12 +57,23 @@ const DIRECTORY_SCHEMA = {
   })),
 };
 
+const BREADCRUMBS = breadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Therapists", path: "/therapists" },
+]);
+
+const languagePages = getLiveLanguagePages();
+
 export default function TherapistsPage() {
   return (
     <main className="overflow-x-clip bg-canvas pb-20 md:pb-0">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(DIRECTORY_SCHEMA) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(DIRECTORY_SCHEMA) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(BREADCRUMBS) }}
       />
       <FunnelPageAnalytics page="therapist_directory" />
       <NavBar />
@@ -75,12 +89,13 @@ export default function TherapistsPage() {
               {therapists.length} regulated therapists · Virtual across Ontario
             </span>
             <h1 className="mt-7 max-w-[720px] font-serif text-[46px] font-medium leading-[1.02] tracking-[-1.5px] text-ink md:text-[64px]">
-              Start with what matters{" "}
-              <em className="font-normal italic text-teal-dark">most to you.</em>
+              Find an online therapist in{" "}
+              <em className="font-normal italic text-teal-dark">Ottawa and across Ontario.</em>
             </h1>
             <p className="mt-6 max-w-[650px] text-[16px] leading-7 text-ink-secondary">
-              Compare areas of practice, language, approach, availability, and
-              price.
+              Every session is online, so you can see any of our therapists from
+              home. Compare what they help with, who they see, the languages
+              they speak and what they charge.
             </p>
             <div className="mt-8">
               <div className="flex flex-col gap-3 sm:flex-row">
@@ -190,6 +205,31 @@ export default function TherapistsPage() {
 
 
       <TherapistDirectoryExperience />
+
+      {languagePages.length > 0 ? (
+        <section className="border-t border-hairline bg-canvas py-14" aria-labelledby="language-heading">
+          <div className="container-v flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 id="language-heading" className="font-serif text-[26px] font-medium text-ink">
+                Prefer a language other than English?
+              </h2>
+              <p className="mt-2 text-[15px] leading-7 text-ink-secondary">
+                See who offers sessions in your language and how it works.
+              </p>
+            </div>
+            <ul className="flex flex-wrap gap-3">
+              {languagePages.map((page) => (
+                <li key={page.path}>
+                  <Link href={page.path} className="btn-outline min-h-12 bg-white px-5 no-underline">
+                    {page.label}
+                    <span lang={page.htmlLang} className="ml-2 text-ink-secondary">{page.nativeName}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       <section className="border-y border-hairline bg-white py-16 md:py-20">
         <div className="container-v">

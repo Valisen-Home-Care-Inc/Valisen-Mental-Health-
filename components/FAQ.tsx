@@ -9,7 +9,7 @@ const therapists = getActiveTherapists();
 const FAQS = [
   {
     question: "How much does therapy cost?",
-    answer: `${getTherapyPriceSummary(therapists)}. The exact fee may depend on the therapist and session type. Confirm the service and fee shown in Jane before booking.`,
+    answer: `${getTherapyPriceSummary(therapists)}. The exact fee depends on the therapist and session type, and we confirm it before your first paid session.`,
   },
   {
     question: `Is the ${CONSULTATION_DURATION_MINUTES}-minute consultation free?`,

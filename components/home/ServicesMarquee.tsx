@@ -19,6 +19,7 @@ export const MARQUEE_ITEMS = [
   "Islamic counselling",
   "Therapy in Arabic",
   "Therapy in Mandarin",
+  "Therapy in French",
   "Virtual across Ontario",
   "Sun Life direct billing",
 ] as const;

@@ -20,7 +20,7 @@ export const metadata = pageMetadata({
   path: "/services",
   title: "Therapy Services in Ottawa & Ontario | Valisen Mental Health",
   description:
-    "Individual and couples psychotherapy for anxiety, depression, trauma, grief, stress and more. Virtual sessions across Ontario, evening and weekend times, and Sun Life direct billing.",
+    "Individual and couples therapy for anxiety, depression, trauma, grief, stress and more. Online sessions across Ontario, with evening and weekend times.",
   absoluteTitle: true,
 });
 
@@ -46,7 +46,7 @@ const SERVICES = [
   {
     title: "Couples Therapy",
     description:
-      "Sessions for two - for partners working on communication, repair, or major life transitions. Browse our therapists who specialise in relational work and book directly with the one who feels right.",
+      "Sessions for two - for partners working on communication, repair, or major life transitions. Compare therapists who see couples and request a free consultation.",
     href: MATCHING_FORM_URL,
     linkLabel: MATCHING_CTA_LABEL,
     icon: (
@@ -133,8 +133,9 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-canvas pb-16 md:pb-20">
+      <section className="bg-canvas pb-16 md:pb-20" aria-labelledby="session-types-heading">
         <div className="container-v">
+          <h2 id="session-types-heading" className="sr-only">Session types</h2>
           <div className="mx-auto grid max-w-[820px] grid-cols-1 gap-5 md:grid-cols-2">
             {SERVICES.map((service) => (
               <ServiceCard key={service.title} {...service} />
@@ -196,9 +197,9 @@ export default function ServicesPage() {
                 </h2>
               </div>
               <p className="text-[15px] leading-[1.6] text-ink-secondary">
-                If you have benefits through Manulife, Sun Life, Canada Life, Green Shield, or
-                Equitable, your sessions may be covered. We help you confirm coverage during
-                intake - no paperwork surprises.
+                Plans through work or school often cover Registered Psychotherapists, Registered
+                Social Workers, or both. Your insurer can confirm what your own plan includes, and our
+                insurance guide lists the questions to ask.
               </p>
             </div>
           </div>

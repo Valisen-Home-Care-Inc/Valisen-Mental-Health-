@@ -26,12 +26,15 @@ import {
   getActiveTherapists,
   getTherapyPriceSummary,
   getVerifiedLanguages,
+  THERAPY_PRICE_RANGE,
+  THERAPY_PRICE_RANGE_SHORT,
 } from "@/lib/therapists";
+import { getLiveLanguagePages } from "@/lib/languagePages";
 
 export const metadata: Metadata = {
   title: "Find a Therapist in Ontario | Fees & Free Consultation",
   description:
-    "Compare Valisen therapists, see the $160–$190 per 50-minute fee range upfront, and book a free 20-minute consultation.",
+    `Compare registered therapists offering online sessions in Ottawa and across Ontario. See fees upfront (${THERAPY_PRICE_RANGE_SHORT}) and book a free 20-minute consultation.`,
   alternates: {
     canonical: "https://valisenmentalhealth.com",
   },
@@ -149,6 +152,19 @@ export default function HomePage() {
           <div data-reveal data-reveal-delay="1" className="mt-10">
             <TherapistPreviewGrid />
           </div>
+          <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-1" aria-label="Therapy in other languages">
+            {getLiveLanguagePages().map((page) => (
+              <li key={page.path}>
+                <Link
+                  href={page.path}
+                  className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-teal-dark no-underline hover:underline"
+                >
+                  {page.label}
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -246,10 +262,12 @@ export default function HomePage() {
               <ul className="mt-6 space-y-3 text-[13px] leading-6 text-ink-secondary">
                 <li className="flex gap-2.5">
                   <Check size={15} className="mt-1 shrink-0 text-teal" aria-hidden="true" />
-                  The clinic-wide fee range is $160–$190 for a 50-minute
-                  session. Meryem&apos;s fee is $160 and each other therapist
-                  currently listed above is $190; confirm the selected service
-                  in Jane before booking.
+                  Individual sessions are {THERAPY_PRICE_RANGE}, depending on
+                  the therapist. We confirm your fee before your first paid
+                  session.{" "}
+                  <Link href="/faq/therapy-cost-ottawa" className="font-semibold text-teal-dark underline underline-offset-2">
+                    What therapy costs in Ottawa
+                  </Link>
                 </li>
                 <li className="flex gap-2.5">
                   <Check size={15} className="mt-1 shrink-0 text-teal" aria-hidden="true" />

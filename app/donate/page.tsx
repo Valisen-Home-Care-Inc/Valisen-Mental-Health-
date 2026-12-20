@@ -32,7 +32,7 @@ import styles from "./donate.module.css";
 const PAGE_URL = "https://valisenmentalhealth.com/donate";
 const TITLE = "Help Fund a Therapy Session";
 const DESCRIPTION =
-  "Contribute to Valisen Mental Health's subsidy fund, which lowers psychotherapy session fees for people in Ontario facing financial barriers. Secure one-time payment in CAD.";
+  "Contribute to Valisen Mental Health's subsidy fund, which lowers therapy fees for people in Ontario facing financial barriers. One-time payment in CAD.";
 
 export const metadata: Metadata = {
   title: TITLE,
