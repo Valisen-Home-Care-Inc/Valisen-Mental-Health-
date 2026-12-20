@@ -971,7 +971,7 @@ export const therapists: Therapist[] = [
   },
   {
     // Profile written from Rachel's own description (December 20, 2026) and her
-    // public Psychology Today listing. Fee: clinic standard, awaiting confirmation.
+    // public Psychology Today listing. Fee confirmed by the clinic the same day.
     slug: "rachel-chen",
     name: "Rachel Chen",
     registration: { college: "CRPO", number: "19140" },
