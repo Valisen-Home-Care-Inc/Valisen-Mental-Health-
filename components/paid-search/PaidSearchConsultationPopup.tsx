@@ -136,7 +136,7 @@ export default function PaidSearchConsultationPopup() {
           Still deciding? You will hear back within 24 hours.
         </h2>
         <p className="mt-2 text-[13px] leading-6 text-ink-secondary">
-          No long waitlist. Send the short form and our team gets back to you within one business day to arrange your free {CONSULTATION_DURATION_MINUTES}-minute call.
+          No long waitlist. Send the short form and our team gets back to you within 24 hours to arrange your free {CONSULTATION_DURATION_MINUTES}-minute call.
         </p>
         <ConsultationCta
           placement="consultation_primary"

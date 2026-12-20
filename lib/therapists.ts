@@ -82,6 +82,12 @@ export type Therapist = {
   credentials: string;
   /** Clinic-supplied college registration; string preserves leading zeroes. */
   registration?: { college: "CRPO" | "OCSWSSW"; number: string };
+  /**
+   * This person's own Psychology Today listing, once it carries the "Verified
+   * by Psychology Today" seal. The seal covers one professional's licence, not
+   * the clinic, so the site names who has it and links to the listing.
+   */
+  psychologyTodayUrl?: string;
   credentialSummary: string;
   initials: string;
   availability: string;
@@ -1000,6 +1006,11 @@ export function getTherapistsByConcern(tags: readonly ConcernTag[]): Therapist[]
   return getAcceptingTherapists().filter((therapist) =>
     tags.some((tag) => therapist.matching.concernTags.includes(tag)),
   );
+}
+
+/** Active therapists with a verified Psychology Today listing on file. */
+export function getPsychologyTodayVerified(): Therapist[] {
+  return getActiveTherapists().filter((therapist) => therapist.psychologyTodayUrl);
 }
 
 export function seesCouples(therapist: Therapist): boolean {

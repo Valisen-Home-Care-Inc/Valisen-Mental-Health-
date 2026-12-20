@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { DIRECT_BILLING_CONDITIONS, DIRECT_BILLING_PROVIDERS, directBillingProviderNames } from "@/lib/insuranceProviders";
@@ -43,7 +44,17 @@ export default function InsuranceDirectBilling({
                   key={provider.id}
                   className="inline-flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-black/[0.1] bg-white px-5 py-2.5 text-[17px] font-semibold tracking-[-0.01em] text-ink shadow-sm"
                 >
-                  <span className="whitespace-nowrap">{provider.name}</span>
+                  {provider.logo?.permissionOn ? (
+                    <Image
+                      src={provider.logo.src}
+                      alt={provider.name}
+                      width={provider.logo.width}
+                      height={provider.logo.height}
+                      className="h-7 w-auto"
+                    />
+                  ) : (
+                    <span className="whitespace-nowrap">{provider.name}</span>
+                  )}
                   <span className="text-[12px] font-medium text-ink-secondary sm:border-l sm:border-black/10 sm:pl-3">
                     {provider.appliesTo}
                   </span>

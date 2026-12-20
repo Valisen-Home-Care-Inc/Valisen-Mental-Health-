@@ -84,7 +84,7 @@ export default function TermsPage() {
             <Section title="4. Booking and Intake">
               <p>
                 Submitting an intake form does not guarantee placement or constitute a therapeutic
-                agreement. We will contact you within one business day to discuss availability and
+                agreement. We will contact you within 24 hours to discuss availability and
                 confirm your match.
               </p>
               <p>

@@ -10,6 +10,11 @@ export type DirectBillingProvider = {
   appliesTo: string;
   /** ISO date the clinic last confirmed this arrangement. */
   confirmedAt: string;
+  /**
+   * Insurer logo. Shown only once `permissionOn` holds the date the insurer
+   * agreed to it in writing; until then the name appears as text.
+   */
+  logo?: { src: string; width: number; height: number; permissionOn: string | null };
 };
 
 export const DIRECT_BILLING_PROVIDERS: readonly DirectBillingProvider[] = [
@@ -17,7 +22,8 @@ export const DIRECT_BILLING_PROVIDERS: readonly DirectBillingProvider[] = [
     id: "sun-life",
     name: "Sun Life",
     appliesTo: "Eligible private psychotherapy services",
-    confirmedAt: "2026-12-05",
+    confirmedAt: "2026-12-20",
+    logo: { src: "/logos/sun-life-cropped.png", width: 582, height: 161, permissionOn: null },
   },
 ];
 

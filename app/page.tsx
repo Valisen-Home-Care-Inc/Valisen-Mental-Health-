@@ -17,6 +17,7 @@ import FunnelPageAnalytics from "@/components/FunnelPageAnalytics";
 import HeroSection from "@/components/HeroSection";
 import ServicesMarquee from "@/components/home/ServicesMarquee";
 import NavBar from "@/components/NavBar";
+import PsychologyTodayNote from "@/components/PsychologyTodayNote";
 import { TherapistPreviewGrid } from "@/components/TherapistDirectoryExperience";
 import TrackedLink from "@/components/TrackedLink";
 import {
@@ -152,6 +153,7 @@ export default function HomePage() {
           <div data-reveal data-reveal-delay="1" className="mt-10">
             <TherapistPreviewGrid />
           </div>
+          <PsychologyTodayNote className="mt-8" />
           <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-1" aria-label="Therapy in other languages">
             {getLiveLanguagePages().map((page) => (
               <li key={page.path}>
