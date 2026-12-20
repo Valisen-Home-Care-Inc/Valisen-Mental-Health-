@@ -56,6 +56,8 @@ type FAQPageEntry = {
   sections: PageSection[];
   relatedSlugs: string[];
   updatedDate: string;
+  /** Only for articles added after the first set. */
+  publishedDate?: string;
   /** Short extra questions shown at the end of the article. */
   faqs?: Array<{ question: string; answer: string }>;
   sources?: Array<{ label: string; href: string }>;
@@ -66,7 +68,7 @@ type FAQPageEntry = {
   clinicalReview?: { name: string; credentials: string; date: string; profileHref?: string };
 };
 
-/** Every article below first went live together on this date (Git history). */
+/** Articles without their own publishedDate first went live together on this date (Git history). */
 const PUBLISHED_DATE = "2026-06-03";
 
 // ─── Page Content ─────────────────────────────────────────────────────────────
@@ -367,6 +369,81 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
       },
     ],
     relatedSlugs: ["am-i-depressed", "trauma-signs", "first-therapy-session"],
+  },
+
+  "does-my-child-need-therapy": {
+    question: "Does my child need therapy? How to tell, and what to do first",
+    category: "Mental Health Signs",
+    categorySlug: "mental-health-signs",
+    metaTitle: "Does My Child Need Therapy? Signs & First Steps | Valisen",
+    metaDescription:
+      "How to tell a rough patch from something your child needs help with, what to say to them, how consent and privacy work in Ontario, and where to get help.",
+    publishedDate: "2026-12-20",
+    updatedDate: "2026-12-20",
+    intro:
+      "Every child has hard weeks. It's normal to wonder whether this is one of them or something more. You don't need to be certain before you ask for help, and asking doesn't commit you or your child to anything.",
+    sections: [
+      {
+        h2: "Signs worth paying attention to",
+        paragraphs: [
+          "One bad day rarely means much. A change that sticks around is worth noticing. Parents often see it first in everyday things: a child who sleeps or eats differently, loses their temper a lot, worries all the time, stops seeing friends, drops activities they loved, or whose marks fall suddenly.",
+          "Younger children may not tell you they're anxious or sad. They might complain of a sore stomach, cling to you, or go back to habits they had outgrown. Teens may seem irritable, shut the door, or say everything is fine in a way that tells you it isn't.",
+        ],
+      },
+      {
+        h2: "When to reach out",
+        paragraphs: [
+          "Three questions can help. Has it gone on for weeks? Is it getting stronger? Is it getting in the way of school, friends, sleep or family life? If you answer yes to any of them, it's reasonable to talk to someone.",
+          "Start with your family doctor or pediatrician if there are physical symptoms, sudden changes, or you think your child may need an assessment for something like ADHD. Therapists can help with feelings and coping, but psychotherapists and social workers don't diagnose.",
+        ],
+        callout:
+          "If your child talks about wanting to die or hurting themselves, don't wait. In Ottawa and Eastern Ontario, call the Youth Services Bureau crisis line at 613-260-2360, any time. Anywhere in Canada, call or text 9-8-8. If they're in immediate danger, call 911.",
+      },
+      {
+        h2: "What to say to your child",
+        paragraphs: [
+          "Pick a calm moment, not the middle of an argument. Say what you've noticed without blame: \"You've seemed worried before school lately. I'd like to find someone who can help with that.\" Let them know they aren't in trouble and that lots of kids talk to someone.",
+          "Give them a choice where you can, such as which therapist to meet or what time of day suits them. For teens, offer to let them ask their own questions on the first call.",
+        ],
+      },
+      {
+        h2: "Consent and privacy in Ontario",
+        paragraphs: [
+          "Ontario has no minimum age for agreeing to health care. What matters is whether the young person understands the decision and what could follow from it, and that's looked at case by case. Many teens can make this decision. For a younger child, a parent or guardian usually does.",
+          "At Valisen, we ask for written consent from a parent or legal guardian for clients under 18, and the therapist makes sure your child has a say as well. Before sessions start, they'll explain what stays private, what they'll share with you, and when the law requires them to tell someone.",
+        ],
+      },
+      {
+        h2: "How to get started",
+        paragraphs: [
+          "At Valisen, the first step is a free 20-minute phone call with you. Your child doesn't have to be there. You can describe what's been happening, ask how sessions work online, and decide whether it feels right.",
+          "We aren't the only option, and some are free. 1Call1Click.ca connects families in Eastern Ontario with mental health services for children and youth. Elsewhere in the province, Children's Mental Health Ontario can help you find a centre near you.",
+        ],
+        internalLinks: [
+          { href: "/child-therapy-ottawa", label: "Child therapy at Valisen, from age 6" },
+          { href: "/teen-therapy-ottawa", label: "Teen therapy at Valisen" },
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: "Government of Ontario, Children and youth mental health: signs and symptoms",
+        href: "https://www.ontario.ca/page/children-and-youth-mental-health-signs-and-symptoms",
+      },
+      {
+        label: "Children's Mental Health Ontario, When to seek formal support",
+        href: "https://family.cmho.org/part-3-how-can-i-seek-formal-support-for-anxiety/",
+      },
+      {
+        label: "Canadian Paediatric Society, Your child's mental health",
+        href: "https://caringforkids.cps.ca/handouts/mental_health",
+      },
+      {
+        label: "CRPO, Standard 3.2: Consent",
+        href: "https://crpo.ca/practice-standards/client-therapist-relationship/consent/",
+      },
+    ],
+    relatedSlugs: ["do-i-have-anxiety", "first-therapy-session", "rp-vs-rsw"],
   },
 
   "how-to-find-therapist": {
@@ -1116,7 +1193,7 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
     "@type": "Article",
     headline: page.question,
     description: page.metaDescription,
-    datePublished: PUBLISHED_DATE,
+    datePublished: page.publishedDate ?? PUBLISHED_DATE,
     dateModified: page.updatedDate,
     inLanguage: "en-CA",
     mainEntityOfPage: absoluteUrl(`/faq/${slug}`),
@@ -1130,7 +1207,7 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
     { name: page.question, path: `/faq/${slug}` },
   ]);
   const shownDate = page.clinicalReview?.date ?? page.updatedDate;
-  const wasUpdated = page.updatedDate > PUBLISHED_DATE;
+  const wasUpdated = page.updatedDate > (page.publishedDate ?? PUBLISHED_DATE);
 
   return (
     <>

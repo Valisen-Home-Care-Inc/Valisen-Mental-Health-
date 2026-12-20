@@ -146,6 +146,7 @@ describe("matchTherapist — real roster", () => {
       "tim-kahtava",
       "dayong-quan",
       "salima-chehardine",
+      "rachel-chen",
     ]);
 
     // Relationship-dominant + couples concern gives several therapists the

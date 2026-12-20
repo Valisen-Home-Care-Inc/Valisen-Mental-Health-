@@ -42,6 +42,8 @@ const THERAPIST_FIT_STATEMENTS: Record<string, string> = {
     "Practical, collaborative support for anxiety, trauma, resilience, and relationship concerns.",
   "salima-chehardine":
     "Support for anxiety, depression, grief, trauma, and work burnout in English, Arabic, or French.",
+  "rachel-chen":
+    "Support for anxiety, ADHD, self-esteem, relationships, and family concerns in English or Mandarin.",
 };
 
 function getRelevantTherapists(config: PaidSearchLandingPageConfig): Therapist[] {

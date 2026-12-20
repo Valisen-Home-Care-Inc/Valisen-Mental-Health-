@@ -31,7 +31,7 @@ describe("lightweight therapist finder", () => {
       "mandarin",
     ]);
 
-    expect(recommendations).toHaveLength(1);
+    expect(recommendations.every(({ therapist }) => therapist.languages.includes("Mandarin"))).toBe(true);
     expect(recommendations[0].therapist.slug).toBe("dayong-quan");
     expect(recommendations[0].therapist.languages).toContain("Mandarin");
     expect(recommendations[0].therapist.consultationBookingUrl).toBe(
@@ -136,6 +136,7 @@ describe("verified therapist languages", () => {
       "tim-kahtava": ["English"],
       "dayong-quan": ["English", "Mandarin"],
       "salima-chehardine": ["English", "Arabic", "French"],
+      "rachel-chen": ["English", "Mandarin"],
     });
   });
 });

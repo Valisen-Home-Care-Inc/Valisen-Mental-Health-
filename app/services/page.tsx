@@ -5,22 +5,27 @@ import {
   Brain,
   CloudRain,
   Flame,
+  Focus,
   HeartHandshake,
   Leaf,
+  MessageCircle,
   RefreshCcw,
   ShieldCheck,
+  Smile,
 } from "lucide-react";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import InsuranceBand from "@/components/InsuranceBand";
 import ServiceCard from "@/components/ServiceCard";
 import { MATCHING_CTA_LABEL, MATCHING_FORM_URL } from "@/lib/intake";
+import { getLiveSpecialties } from "@/lib/specialties";
+import { getTherapistsByPopulation } from "@/lib/therapists";
 
 export const metadata = pageMetadata({
   path: "/services",
   title: "Therapy Services in Ottawa & Ontario | Valisen Mental Health",
   description:
-    "Individual and couples therapy for anxiety, depression, trauma, grief, stress and more. Online sessions across Ontario, with evening and weekend times.",
+    "Online therapy for adults, couples, teens and children 6+ across Ontario: anxiety, depression, ADHD, trauma, grief and more. Evening and weekend times.",
   absoluteTitle: true,
 });
 
@@ -62,6 +67,29 @@ const SERVICES = [
       </svg>
     ),
   },
+  ...(getTherapistsByPopulation("children-6-plus").length > 0
+    ? [
+        {
+          title: "Child and Teen Therapy",
+          description:
+            "For children from age 6 and teens, with a therapist who works with young people. The free first call is with you, the parent.",
+          href: "/child-therapy-ottawa",
+          linkLabel: "Learn about child therapy",
+          icon: (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="8.5" cy="7.5" r="3.2" stroke="currentColor" strokeWidth="2" />
+              <circle cx="17" cy="11.5" r="2.3" stroke="currentColor" strokeWidth="2" />
+              <path
+                d="M2.5 20 Q 2.5 13.5, 8.5 13.5 Q 13 13.5, 14 17 M13.5 20 Q 13.5 16.5, 17 16.5 Q 21 16.5, 21 20"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
+          ),
+        },
+      ]
+    : []),
 ];
 
 const SPECIALTY_CARDS = [
@@ -113,7 +141,25 @@ const SPECIALTY_CARDS = [
     href: "/life-transitions-therapy-ottawa",
     icon: RefreshCcw,
   },
-];
+  {
+    title: "ADHD Therapy",
+    description: "Focus, big feelings, and going easier on yourself.",
+    href: "/adhd-therapy-ottawa",
+    icon: Focus,
+  },
+  {
+    title: "Child Therapy",
+    description: "Support for children from age 6, and for you as a parent.",
+    href: "/child-therapy-ottawa",
+    icon: Smile,
+  },
+  {
+    title: "Teen Therapy",
+    description: "Someone to talk to who isn't a parent or a teacher.",
+    href: "/teen-therapy-ottawa",
+    icon: MessageCircle,
+  },
+].filter((card) => getLiveSpecialties().some((page) => `/${page.slug}` === card.href));
 
 export default function ServicesPage() {
   return (
@@ -122,7 +168,7 @@ export default function ServicesPage() {
 
       <section className="bg-canvas py-16 md:py-24">
         <div className="container-v max-w-[820px] text-center">
-          <span className="badge-outline-teal mb-5">INDIVIDUAL AND COUPLES</span>
+          <span className="badge-outline-teal mb-5">CHILDREN, TEENS, ADULTS AND COUPLES</span>
           <h1 className="font-serif text-[40px] font-medium leading-[1.05] tracking-[-1.5px] text-ink md:text-v3xl">
             Therapy that <span className="italic text-teal">fits your life</span>
           </h1>
@@ -139,7 +185,7 @@ export default function ServicesPage() {
       <section className="bg-canvas pb-16 md:pb-20" aria-labelledby="session-types-heading">
         <div className="container-v">
           <h2 id="session-types-heading" className="sr-only">Session types</h2>
-          <div className="mx-auto grid max-w-[820px] grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="mx-auto grid max-w-[1080px] grid-cols-1 gap-5 md:grid-cols-3">
             {SERVICES.map((service) => (
               <ServiceCard key={service.title} {...service} />
             ))}

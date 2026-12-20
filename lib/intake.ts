@@ -3,6 +3,7 @@ import {
   getTherapistConsultationUrl,
 } from "@/lib/therapistBooking";
 import { isConsultationSourceDetail } from "@/lib/consultationCrm";
+import { getTherapistBySlug, getTherapistsByPopulation, seesYouth } from "@/lib/therapists";
 
 export const JANE_BOOKING_URL = CLINIC_JANE_BOOKING_URL;
 export const MATCHING_FORM_URL = "/consultation?source=website";
@@ -11,12 +12,16 @@ export const CONSULTATION_CTA_LABEL = "Book a Free Consultation";
 export const INTAKE_NOTE =
   "Send a consultation request and our team will coordinate the next step with you. Returning clients can still book directly through Jane.";
 
+/** The form's therapy type for anyone under 18. */
+export const YOUTH_THERAPY = "Child and Youth Therapy";
+
 export const SPECIFIC_THERAPIST_VALUES = [
   "ryann-simpson",
   "meryem-ibrahim",
   "tim-kahtava",
   "dayong-quan",
   "salima-chehardine",
+  "rachel-chen",
 ] as const;
 
 export type SpecificTherapistSlug = (typeof SPECIFIC_THERAPIST_VALUES)[number];
@@ -31,6 +36,7 @@ const PREFERRED_THERAPIST_LABELS = {
   "tim-kahtava": "Tim Kahtava",
   "dayong-quan": "Dayong Quan",
   "salima-chehardine": "Salima Chehardine",
+  "rachel-chen": "Rachel Chen",
 } satisfies Record<PreferredTherapistValue, string>;
 
 export const PREFERRED_THERAPIST_OPTIONS: Array<{
@@ -58,6 +64,18 @@ export function isSpecificTherapistSlug(
 ): value is SpecificTherapistSlug {
   return value !== "flexible";
 }
+
+/**
+ * The therapist a website request should name. Someone under 18 is only ever
+ * sent to a therapist who sees that age group, whoever was chosen before.
+ */
+export function therapistForRequest(therapyType: string, chosen: string): string {
+  if (therapyType !== YOUTH_THERAPY || seesYouth(getTherapistBySlug(chosen))) return chosen || "flexible";
+  return getTherapistsByPopulation("teens")[0]?.slug ?? "flexible";
+}
+
+/** Opens the request form with "Child and Youth Therapy" already chosen. */
+export const YOUTH_REQUEST_URL = "/consultation?source=website&service=child-youth";
 
 /**
  * Per-therapist Jane booking links live on each therapist record in

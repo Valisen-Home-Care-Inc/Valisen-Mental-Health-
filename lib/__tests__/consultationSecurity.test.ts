@@ -256,6 +256,7 @@ describe("consultation submission boundary", () => {
   it.each([
     ["meryem-ibrahim", "Meryem Ibrahim", "2026-09-08"],
     ["salima-chehardine", "Salima Chehardine", "2026-09-11"],
+    ["rachel-chen", "Rachel Chen", "2026-09-11"],
   ])("takes a request for %s but never confirms a time with her online", async (slug, name, date) => {
     vi.useFakeTimers(); vi.setSystemTime(new Date("2026-09-07T15:00:00Z"));
     const contact = payload({ formVariant: "website", bookingStage: "contact", lastName: "", preferredTherapist: slug, timeOfDay: "flexible", preferredSlotLabel: "Weekday evenings" });

@@ -1,5 +1,5 @@
 import type { ConcernTag, Therapist } from "@/lib/therapists";
-import { getAcceptingTherapists } from "@/lib/therapists";
+import { getAcceptingTherapists, seesYouth } from "@/lib/therapists";
 
 export const FINDER_CONCERNS = [
   {
@@ -43,6 +43,7 @@ export type FinderConcernId = (typeof FINDER_CONCERNS)[number]["id"];
 export const FINDER_PREFERENCES = [
   { id: "individual", label: "Individual therapy" },
   { id: "couples-family", label: "Couples or family therapy" },
+  { id: "child-teen", label: "Therapy for a child or teen" },
   { id: "arabic", label: "Therapy in Arabic" },
   { id: "mandarin", label: "Therapy in Mandarin" },
   { id: "structured", label: "A practical, structured approach" },
@@ -93,6 +94,9 @@ function scorePreference(
     )
   ) {
     return { points: 3, reason: "Works with couples or families." };
+  }
+  if (preference === "child-teen" && seesYouth(therapist)) {
+    return { points: 6, reason: "Works with children from age 6 and teens." };
   }
   if (
     preference === "arabic" &&

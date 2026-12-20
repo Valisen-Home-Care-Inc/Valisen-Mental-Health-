@@ -81,6 +81,7 @@ export const MATCHING_TIE_BREAK_ORDER = [
   "tim-kahtava",
   "dayong-quan",
   "salima-chehardine",
+  "rachel-chen",
 ] as const;
 
 /* ────────────────────────────────────────────────────────────────────────

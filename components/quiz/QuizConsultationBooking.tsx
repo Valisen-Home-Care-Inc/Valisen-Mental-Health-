@@ -198,7 +198,7 @@ export default function QuizConsultationBooking({ submissionToken, firstName, em
         <p className={styles.preference}>
           {chosenTherapist.photo ? <Image src={chosenTherapist.photo} alt="" width={36} height={36} /> : null}
           {requestOnly
-            ? <span><strong>{chosenTherapist.firstName}</strong> is usually available {usualConsultationHoursText(chosenTherapist.slug)}. Send your request and we&apos;ll contact you within 24 hours to set a time that suits you.</span>
+            ? <span>{usualConsultationHoursText(chosenTherapist.slug) ? <><strong>{chosenTherapist.firstName}</strong> is usually available {usualConsultationHoursText(chosenTherapist.slug)}. </> : null}Send your request and we&apos;ll contact you within 24 hours to set a time that suits you.</span>
             : <span>Available times with <strong>{chosenTherapist.firstName}</strong> for your free 20-minute phone call.</span>}
         </p>
       ) : null}

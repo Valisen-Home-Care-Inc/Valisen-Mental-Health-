@@ -97,6 +97,7 @@ const THERAPIST_EMAILS: Record<SpecificTherapistSlug, string | undefined> = {
   "tim-kahtava": process.env.TIM_KAHTAVA_EMAIL,
   "dayong-quan": process.env.DAYONG_QUAN_EMAIL,
   "salima-chehardine": process.env.SALIMA_CHEHARDINE_EMAIL,
+  "rachel-chen": process.env.RACHEL_CHEN_EMAIL,
 };
 
 const ALLOW_SELF_SIGNED_SMTP_CERT =
@@ -447,7 +448,7 @@ function parsePayload(body: unknown): { payload?: IntakePayload; error?: string 
       reason,
       preferredTherapist: cleanSingleLine(input.preferredTherapist, 40),
       notes: bookingStage === "contact"
-        ? `CONTACT DETAILS RECEIVED — DATE/TIME NOT SELECTED. No appointment is reserved. Follow up to arrange the free 20-minute phone call.\n${landingConcept ? `Landing page: /welcome/${landingConcept}. Preferred therapist: ${selectedTherapist?.name}. Consultation language: ${consultationLanguage}.\n` : ""}${isRequestOnlyTherapist(selectedTherapist?.slug) ? `${selectedTherapist?.name} is by request: check the time with them before confirming it with the client. Usually available ${usualConsultationHoursText(selectedTherapist?.slug ?? "")}.\n` : ""}${notesWithSlot}`.slice(0, 1500)
+        ? `CONTACT DETAILS RECEIVED — DATE/TIME NOT SELECTED. No appointment is reserved. Follow up to arrange the free 20-minute phone call.\n${landingConcept ? `Landing page: /welcome/${landingConcept}. Preferred therapist: ${selectedTherapist?.name}. Consultation language: ${consultationLanguage}.\n` : ""}${isRequestOnlyTherapist(selectedTherapist?.slug) ? `${selectedTherapist?.name} is by request: check the time with them before confirming it with the client.${usualConsultationHoursText(selectedTherapist?.slug ?? "") ? ` Usually available ${usualConsultationHoursText(selectedTherapist?.slug ?? "")}.` : ""}\n` : ""}${notesWithSlot}`.slice(0, 1500)
         : bookedSlot
         ? `20-minute phone consultation booked through ${isQuizBooking ? "/quiz" : isWebsiteBooking ? "/consultation" : landingConcept ? `/welcome/${landingConcept}` : "/welcome"}: ${bookedSlot.label}${selectedTherapist ? `\nSelected therapist: ${selectedTherapist.name}.${consultationLanguage ? ` Consultation language: ${consultationLanguage}. Page language: ${landingLocale}.` : ""} The client speaks directly with this therapist at the selected time.` : ""}${notes ? `\n${notes}` : ""}`.slice(0, 1500)
         : notesWithSlot || undefined,

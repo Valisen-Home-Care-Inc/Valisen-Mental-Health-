@@ -37,6 +37,7 @@ export const paidSearchLandingPage: PaidSearchLandingPageConfig = {
     "dayong-quan",
     "tim-kahtava",
     "salima-chehardine",
+    "rachel-chen",
   ],
   specialtyKeywords: [
     "anxiety",

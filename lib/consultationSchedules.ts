@@ -8,6 +8,8 @@ export const WEEKLY_CONSULTATION_SHIFTS = {
   "tim-kahtava": { 1: [[1110, 1170]], 2: [[600, 720]], 3: [[915, 975]], 6: [[795, 855]] },
   "dayong-quan": { 1: [[540, 1020]], 5: [[540, 1020]] },
   "salima-chehardine": { 1: [[540, 660]], 5: [[540, 660]] },
+  // No usual hours on file: the site asks for a request and shows no times.
+  "rachel-chen": {},
 } as const;
 export type ConsultationTherapist = keyof typeof WEEKLY_CONSULTATION_SHIFTS;
 /** Everyone with consultation hours on file, however their calls are arranged. */
@@ -21,7 +23,7 @@ export const SCHEDULED_CONSULTATION_THERAPISTS = Object.keys(WEEKLY_CONSULTATION
  * That therapist must ALREADY have rows in public.consultation_weekly_shifts,
  * or the shared calendar fails for everyone.
  */
-export const REQUEST_ONLY_THERAPISTS: readonly ConsultationTherapist[] = ["meryem-ibrahim", "salima-chehardine"];
+export const REQUEST_ONLY_THERAPISTS: readonly ConsultationTherapist[] = ["meryem-ibrahim", "salima-chehardine", "rachel-chen"];
 export function isRequestOnlyTherapist(slug: string | null | undefined): boolean {
   return (REQUEST_ONLY_THERAPISTS as readonly string[]).includes(slug ?? "");
 }

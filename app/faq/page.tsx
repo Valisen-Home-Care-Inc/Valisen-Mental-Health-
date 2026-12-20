@@ -69,6 +69,12 @@ const CATEGORIES: FAQCategory[] = [
         shortAnswer:
           "Normal grief is intense and non-linear, but tends to soften over time. Complicated grief is characterized by grief that remains acutely debilitating for many months with no change, and a persistent inability to engage with life. If your grief has not shifted at all, or has triggered depression or trauma symptoms, therapy can help.",
       },
+      {
+        slug: "does-my-child-need-therapy",
+        question: "Does my child need therapy? How to tell, and what to do first",
+        shortAnswer:
+          "Look for changes that last for weeks, get stronger, or get in the way of school, friends, sleep or family life. You don't need to be sure before you ask. A free call with a therapist who works with children can help you decide what to do next.",
+      },
     ],
   },
   {

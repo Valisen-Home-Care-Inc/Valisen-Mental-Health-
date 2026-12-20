@@ -59,7 +59,9 @@ import {
 } from "@/lib/consultation";
 import {
   SPECIFIC_THERAPIST_VALUES,
+  YOUTH_THERAPY,
   getSecondaryJaneUrl,
+  therapistForRequest,
   type SpecificTherapistSlug,
 } from "@/lib/intake";
 import { getFirstPartyFunnelSessionId } from "@/lib/funnelTracking";
@@ -419,6 +421,7 @@ export default function ConsultationPage() {
     setData((current) => ({
       ...current,
       preferredTherapist: preferredTherapist || current.preferredTherapist,
+      therapyType: params.get("service") === "child-youth" ? YOUTH_THERAPY : current.therapyType,
       fullName: prefill?.firstName || current.fullName,
       email: prefill?.email || current.email,
       phone: prefill?.phone || current.phone,
@@ -628,7 +631,7 @@ export default function ConsultationPage() {
           formStartedAt: formStartedAtRef.current,
           firstName: name.firstName, lastName: name.lastName,
           email: data.email.trim(), phone: data.phone.trim(), reason: data.therapyType,
-          preferredTherapist: data.preferredTherapist || "flexible",
+          preferredTherapist: therapistForRequest(data.therapyType, data.preferredTherapist),
           preferredSlotLabel: data.preferredTimes.trim() || undefined,
           notes: data.additionalInfo.trim() || undefined, days: CONSULTATION_DAYS, timeOfDay: "flexible",
           consent: data.consent, consentLanguage: CONSENT_TEXT, consentVersion: CONSENT_VERSION, source,
@@ -945,6 +948,12 @@ export default function ConsultationPage() {
                             <option value="Not Sure">Not Sure</option>
                           </select>
                         </Field>
+                        {data.therapyType === YOUTH_THERAPY ? (
+                          <p className="rounded-xl bg-[#edf6f1] p-4 text-sm leading-6 text-ink">
+                            If you&apos;re a parent or guardian, use your own name, email and phone number above. You
+                            don&apos;t need to give your child&apos;s name here. Their age is helpful.
+                          </p>
+                        ) : null}
                         <Field id="preferred-times" label="What days and times work best for you? (optional)">
                           <input id="preferred-times" type="text" autoComplete="off" maxLength={80} value={data.preferredTimes} onChange={(event) => set("preferredTimes", event.target.value)} className={inputClass} placeholder="For example: weekday evenings, or Sunday afternoon" />
                         </Field>

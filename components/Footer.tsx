@@ -3,7 +3,14 @@ import Link from "next/link";
 import CrisisNote from "./CrisisNote";
 import Logo from "./Logo";
 import { getLiveLanguagePages } from "@/lib/languagePages";
+import { getLiveSpecialties } from "@/lib/specialties";
 import { CLINIC_CONTACT } from "@/lib/siteConfig";
+
+const YOUTH_AND_ADHD_LINKS = [
+  { href: "/child-therapy-ottawa", label: "Child Therapy" },
+  { href: "/teen-therapy-ottawa", label: "Teen Therapy" },
+  { href: "/adhd-therapy-ottawa", label: "ADHD Therapy" },
+].filter((link) => getLiveSpecialties().some((page) => `/${page.slug}` === link.href));
 
 const COL_SERVICES = [
   { href: "/services", label: "Individual therapy" },
@@ -16,6 +23,7 @@ const COL_SERVICES = [
   { href: "/self-esteem-therapy-ottawa", label: "Self-Esteem Therapy" },
   { href: "/relationship-counselling-ottawa", label: "Relationship Counselling" },
   { href: "/life-transitions-therapy-ottawa", label: "Life Transitions Therapy" },
+  ...YOUTH_AND_ADHD_LINKS,
   ...getLiveLanguagePages().map((page) => ({ href: page.path, label: page.label })),
 ];
 

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getLiveLanguagePages } from "@/lib/languagePages";
+import { getLiveSpecialties } from "@/lib/specialties";
 import { getActiveTherapists } from "@/lib/therapists";
 
 import { SITE_URL as BASE_URL } from "@/lib/siteConfig";
@@ -33,6 +34,7 @@ const UPDATED_IN_SEO_UPDATE = new Set([
   "/faq/am-i-burnt-out",
   "/faq/trauma-signs",
   "/faq/is-my-grief-normal",
+  "/faq/does-my-child-need-therapy",
   "/faq/therapy-approaches",
   "/faq/dont-know-what-i-need",
   "/about",
@@ -47,17 +49,6 @@ const FIRST_PUBLISHED: Record<string, Date> = {
   "/resources/five-signs-of-perfectionism": new Date("2026-08-03T00:00:00Z"),
 };
 
-const SPECIALTY_SLUGS = [
-  "anxiety-therapy-ottawa",
-  "depression-therapy-ottawa",
-  "trauma-therapy-ottawa",
-  "grief-counselling-ottawa",
-  "stress-therapy-ottawa",
-  "self-esteem-therapy-ottawa",
-  "relationship-counselling-ottawa",
-  "life-transitions-therapy-ottawa",
-];
-
 const FAQ_SLUGS = [
   // Understanding your symptoms
   "am-i-depressed",
@@ -66,6 +57,7 @@ const FAQ_SLUGS = [
   "am-i-burnt-out",
   "trauma-signs",
   "is-my-grief-normal",
+  "does-my-child-need-therapy",
   // Finding a therapist
   "how-to-find-therapist",
   "rp-vs-rsw",
@@ -125,7 +117,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...STATIC_PAGES.map(entry),
     ...getLiveLanguagePages().map((page) => entry([page.path, "monthly", 0.9])),
-    ...SPECIALTY_SLUGS.map((slug) => entry([`/${slug}`, "monthly", 0.9])),
+    ...getLiveSpecialties().map(({ slug }) => entry([`/${slug}`, "monthly", 0.9])),
     ...FAQ_SLUGS.map((slug) => entry([`/faq/${slug}`, "monthly", 0.7])),
     ...getActiveTherapists().map((therapist) =>
       entry([`/therapists/${therapist.slug}`, "monthly", 0.8]),

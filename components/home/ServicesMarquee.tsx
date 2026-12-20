@@ -14,6 +14,7 @@ export const MARQUEE_ITEMS = [
   "OCD",
   "ADHD",
   "Family therapy",
+  "Children 6+ & teens",
   "Self-esteem",
   "Life transitions",
   "Islamic counselling",

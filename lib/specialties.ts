@@ -1,4 +1,11 @@
-import { COUPLES_PRICE_TEXT, type ConcernTag } from "@/lib/therapists";
+import {
+  COUPLES_PRICE_TEXT,
+  getTherapistsByConcern,
+  getTherapistsByPopulation,
+  type ConcernTag,
+  type Population,
+  type Therapist,
+} from "@/lib/therapists";
 
 export type SpecialtySlug =
   | "anxiety-therapy-ottawa"
@@ -8,7 +15,10 @@ export type SpecialtySlug =
   | "stress-therapy-ottawa"
   | "self-esteem-therapy-ottawa"
   | "relationship-counselling-ottawa"
-  | "life-transitions-therapy-ottawa";
+  | "life-transitions-therapy-ottawa"
+  | "child-therapy-ottawa"
+  | "teen-therapy-ottawa"
+  | "adhd-therapy-ottawa";
 
 export type SpecialtyPageData = {
   slug: SpecialtySlug;
@@ -24,6 +34,15 @@ export type SpecialtyPageData = {
    * lib/therapists.ts, so the list always follows the current roster.
    */
   concernTags: readonly ConcernTag[];
+  /**
+   * Set on pages for an age group. The page then lists therapists who see that
+   * group and goes offline (404, no links) if nobody does.
+   */
+  population?: Population;
+  /** Wording for headings that would read oddly with `topic` filled in. */
+  headings?: { whatItIs: string; therapists: string };
+  /** Replaces the standard "what to expect" steps. */
+  steps?: Array<{ title: string; body: string }>;
   whatItIs: [string, string];
   /** Everyday reasons people reach out. Not diagnostic criteria. */
   reasons?: { heading: string; items: string[] };
@@ -476,7 +495,292 @@ export const SPECIALTIES: SpecialtyPageData[] = [
       { href: "/faq/how-often-therapy", label: "How often should I go to therapy?" },
     ],
   },
+  {
+    slug: "child-therapy-ottawa",
+    name: "Child Therapy in Ottawa",
+    title: "Child Therapist in Ottawa & Ontario (Ages 6+) | Valisen",
+    metaDescription:
+      "Online therapy for children from age 6, in Ottawa and across Ontario, in English or Mandarin. See who your child would meet, the fee, and book a free call.",
+    headline: "Child therapy in Ottawa, online from home",
+    subtext:
+      "When your child is worried, angry, withdrawn or dreading school, it's hard to know what to do next. Meet online with a Registered Psychotherapist who works with children from age 6, in English or Mandarin.",
+    topic: "child therapy",
+    population: "children-6-plus",
+    concernTags: [],
+    headings: { whatItIs: "What child therapy looks like", therapists: "Who your child would meet" },
+    whatItIs: [
+      "Children don't always have words for what's wrong. It can come out as a sore stomach before school, an outburst over something small, or a child who loved soccer and now won't go.",
+      "Therapy gives your child time with a trained adult who isn't a parent or a teacher. Sessions are shaped to your child's age, and you're part of the process. You know your child best, so your therapist will want to hear from you too.",
+    ],
+    reasons: {
+      heading: "What parents often notice first",
+      items: [
+        "Worry that won't settle, or fear of things they used to manage",
+        "Frequent outbursts of anger that are hard to calm",
+        "Pulling away from friends or family",
+        "Changes in sleep or eating",
+        "Falling marks, or not wanting to go to school",
+        "A hard time after a move, a separation, a loss or a new baby",
+      ],
+    },
+    focus: {
+      heading: "What sessions can help with",
+      items: [
+        {
+          title: "Putting feelings into words",
+          body: "Noticing what worry, anger or sadness feels like, and finding a way to say it before it boils over.",
+        },
+        {
+          title: "Getting through hard moments",
+          body: "Simple ways to calm down and cope that your child can practise at home and use at school.",
+        },
+        {
+          title: "School, friends and focus",
+          body: "Support with school stress, friendships, self-esteem, and the everyday challenges that can come with ADHD.",
+        },
+        {
+          title: "Growing up between two cultures",
+          body: "For children settling into a new country, or whose life at home and at school can feel like two different worlds.",
+        },
+      ],
+    },
+    steps: [
+      {
+        title: "A free call with you",
+        body: "You tell us what you've been noticing and ask anything you like. Your child doesn't need to be on the call.",
+      },
+      {
+        title: "Getting to know your child",
+        body: "Your therapist learns what's been hard and what your child enjoys, and agrees with you on what to work on.",
+      },
+      {
+        title: "Regular sessions and check-ins",
+        body: "Sessions are by video from home. Your therapist agrees with you early on how you'll be kept in the loop.",
+      },
+    ],
+    therapistIntro:
+      "Not every therapist works with children. This page lists only the ones who do and who are accepting new clients.",
+    faqs: [
+      {
+        question: "What ages do you see?",
+        answer:
+          "We see children from age 6, as well as teens and adults. If your child is younger than 6, your family doctor or 1Call1Click.ca, which connects families in Eastern Ontario with child and youth mental health services, can help you find the right place.",
+      },
+      {
+        question: "Does online therapy work for a young child?",
+        answer:
+          "It suits some children better than others. Your child needs a quiet, private spot, a screen, and a parent nearby at home. Ask about it on the free call. If in-person care would suit your child better, we'll tell you.",
+      },
+      {
+        question: "Will I be in the sessions?",
+        answer:
+          "That depends on your child's age and what they need. Your therapist will talk it through with you at the start, including what they'll share with you and what stays between them and your child.",
+      },
+      {
+        question: "Do both parents need to agree?",
+        answer:
+          "For anyone under 18, we ask for written consent from a parent or legal guardian. If you're separated or share custody, tell us on the free call so we can confirm who makes health decisions for your child.",
+      },
+      {
+        question: "Can you diagnose ADHD, autism or a learning disability?",
+        answer:
+          "No. Our therapists don't provide diagnoses or school assessments. A pediatrician, psychologist or psychiatrist can, and your child can start therapy with or without one.",
+      },
+    ],
+    reading: [
+      { href: "/faq/does-my-child-need-therapy", label: "Does my child need therapy? How to tell" },
+      { href: "/teen-therapy-ottawa", label: "Therapy for teens" },
+      { href: "/mandarin-speaking-therapists-ontario", label: "Therapy in Mandarin, including for children" },
+    ],
+  },
+  {
+    slug: "teen-therapy-ottawa",
+    name: "Teen Therapy in Ottawa",
+    title: "Teen Therapist in Ottawa & Online in Ontario | Valisen",
+    metaDescription:
+      "Online therapy for teens in Ottawa and across Ontario, in English or Mandarin. Help with anxiety, low mood, ADHD, school stress and identity. Free first call.",
+    headline: "Teen therapy in Ottawa, online from home",
+    subtext:
+      "School, friends, family and figuring out who you are can all get heavy at once. Teens can talk by video with a Registered Psychotherapist, in English or Mandarin, from anywhere private in Ontario.",
+    topic: "teen therapy",
+    population: "teens",
+    concernTags: [],
+    headings: { whatItIs: "A place that's theirs", therapists: "Who teens can talk to" },
+    whatItIs: [
+      "Teenagers often carry a lot without saying so. From the outside it can look like irritability, sleeping all weekend, slipping marks or a door that stays shut.",
+      "Therapy gives a teen someone to talk to who won't grade them, ground them or panic. They set the pace, and they have a real say in what gets worked on.",
+    ],
+    reasons: {
+      heading: "When teens and parents reach out",
+      items: [
+        "Constant worry, panic, or dread about school",
+        "Losing interest in friends, sports or things they used to love",
+        "Being hard on themselves, or never feeling good enough",
+        "Arguments at home that go nowhere",
+        "Trouble focusing, starting work or keeping up, with or without an ADHD diagnosis",
+        "Questions about identity, culture, sexuality or gender",
+      ],
+    },
+    focus: {
+      heading: "What teens can work on",
+      items: [
+        {
+          title: "Anxiety and low mood",
+          body: "Understanding what sets it off, and building ways to get through the day that fit a teenager's life.",
+        },
+        {
+          title: "Pressure and perfectionism",
+          body: "Marks, applications, sports and comparison online, and what to do when nothing feels good enough.",
+        },
+        {
+          title: "Family and friendships",
+          body: "Saying what they mean, handling conflict, and living between a family's expectations and their own.",
+        },
+        {
+          title: "Identity",
+          body: "Space to think about culture, sexuality or gender without being pushed toward an answer.",
+        },
+      ],
+    },
+    steps: [
+      {
+        title: "A free call",
+        body: "A parent can call first, a teen can, or you can do it together. It's a chance to ask questions, not a commitment.",
+      },
+      {
+        title: "Agreeing on privacy",
+        body: "Before the first session, the therapist explains what stays private, what doesn't, and how parents will be involved.",
+      },
+      {
+        title: "Regular sessions",
+        body: "Sessions are by video, from any private spot with a good connection. Plans can change as things get easier or harder.",
+      },
+    ],
+    therapistIntro:
+      "Not every therapist works with teens. This page lists only the ones who do and who are accepting new clients.",
+    faqs: [
+      {
+        question: "Will you tell my parents what I say?",
+        answer:
+          "Most of what you talk about stays between you and your therapist. There are limits: if you or someone else is in serious danger, or a child is being harmed, your therapist may have to tell someone. They'll explain all of this before you start, so nothing is a surprise.",
+      },
+      {
+        question: "Does a parent have to agree?",
+        answer:
+          "We ask for written consent from a parent or legal guardian for clients under 18. Ontario has no set age for agreeing to your own therapy. What counts is whether you understand the decision. If involving a parent is difficult or unsafe for you, call us and we'll talk about your options.",
+      },
+      {
+        question: "My teen doesn't want to go. What can I do?",
+        answer:
+          "Let them use the free call to ask their own questions, and let them have a say in who they talk to. Pushing hard rarely helps. If they still don't want to, you can talk to a therapist yourself about how to support them.",
+      },
+      {
+        question: "Can you diagnose ADHD, anxiety or depression?",
+        answer:
+          "No. Our therapists don't provide diagnoses. A family doctor, pediatrician, psychologist or psychiatrist can. A teen can start therapy without one.",
+      },
+    ],
+    reading: [
+      { href: "/faq/does-my-child-need-therapy", label: "Does my child need therapy? How to tell" },
+      { href: "/adhd-therapy-ottawa", label: "ADHD therapy for kids, teens and adults" },
+      { href: "/child-therapy-ottawa", label: "Therapy for children from age 6" },
+    ],
+  },
+  {
+    slug: "adhd-therapy-ottawa",
+    name: "ADHD Therapy in Ottawa",
+    title: "ADHD Therapy in Ottawa & Online in Ontario | Valisen",
+    metaDescription:
+      "Online ADHD therapy for children 6+, teens and adults in Ottawa and across Ontario. Practical help with focus, emotions and self-esteem. Book a free call.",
+    headline: "ADHD therapy in Ottawa",
+    subtext:
+      "ADHD affects more than attention. It can touch your mood, your relationships and how you see yourself. Meet online with a therapist who works with ADHD, from anywhere in Ontario.",
+    topic: "ADHD",
+    concernTags: ["adhd"],
+    headings: { whatItIs: "Living with ADHD", therapists: "Therapists who work with ADHD" },
+    whatItIs: [
+      "Maybe you've been called lazy, careless or too much for as long as you can remember. Maybe your child is bright and kind and still comes home in trouble every week. Living with ADHD often means working twice as hard for things other people barely think about.",
+      "Therapy doesn't cure ADHD, and it doesn't replace medication if you and your doctor decide that's right. It can help with the parts medication doesn't teach: routines that hold up, handling big emotions, and undoing years of harsh self-criticism.",
+    ],
+    reasons: {
+      heading: "When people reach out",
+      items: [
+        "You start ten things, finish two, and feel guilty about the rest",
+        "Deadlines only become real the night before",
+        "Small frustrations turn into big reactions",
+        "Your partner or family reads forgetfulness as not caring",
+        "You were diagnosed as an adult and are rethinking a lot of your life",
+        "Your child is struggling at school or melting down at home",
+      ],
+    },
+    focus: {
+      heading: "What you can work on in sessions",
+      items: [
+        {
+          title: "Systems that fit your brain",
+          body: "Planning, starting and finishing things in ways you can keep up on a bad day, not only a good one.",
+        },
+        {
+          title: "Big feelings",
+          body: "Noticing frustration or rejection earlier, and having something to do with it before it takes over.",
+        },
+        {
+          title: "How you talk to yourself",
+          body: "Separating who you are from years of being told to try harder.",
+        },
+        {
+          title: "Home and relationships",
+          body: "Explaining ADHD to the people close to you, and sharing the load in a way that feels fair.",
+        },
+      ],
+    },
+    therapistIntro:
+      "These therapists list ADHD among the concerns they work with and are accepting new clients. Each card shows the ages they see.",
+    faqs: [
+      {
+        question: "Do you assess or diagnose ADHD?",
+        answer:
+          "No. A family doctor, pediatrician, psychiatrist or psychologist with ADHD training can assess and diagnose it. We offer therapy before, during or after that process.",
+      },
+      {
+        question: "Do I need a diagnosis to start?",
+        answer:
+          "No. If focus, organization or emotions are getting in the way of your life, that's enough reason to talk to someone.",
+      },
+      {
+        question: "Do you see children with ADHD?",
+        answer:
+          "Yes, from age 6. Not every therapist sees children, so check the ages on each therapist's card above.",
+      },
+      {
+        question: "Does therapy help with ADHD?",
+        answer:
+          "It can. Canadian ADHD guidelines describe Cognitive Behavioural Therapy (CBT) as a useful addition to medical care for teens and adults. The research on children is less clear, so a plan for a child usually involves parents and school too.",
+      },
+    ],
+    reading: [
+      { href: "/child-therapy-ottawa", label: "Therapy for children from age 6" },
+      { href: "/teen-therapy-ottawa", label: "Therapy for teens" },
+      { href: "/self-esteem-therapy-ottawa", label: "Self-esteem therapy" },
+    ],
+  },
 ];
+
+/** Therapists shown on a specialty page. */
+export function therapistsForSpecialty(specialty: SpecialtyPageData): Therapist[] {
+  return specialty.population
+    ? getTherapistsByPopulation(specialty.population)
+    : getTherapistsByConcern(specialty.concernTags);
+}
+
+/** Pages for an age group are live only while someone sees that group. */
+export function isSpecialtyLive(specialty: SpecialtyPageData): boolean {
+  return !specialty.population || therapistsForSpecialty(specialty).length > 0;
+}
+
+export function getLiveSpecialties(): SpecialtyPageData[] {
+  return SPECIALTIES.filter(isSpecialtyLive);
+}
 
 export function getSpecialty(slug: SpecialtySlug) {
   return SPECIALTIES.find((specialty) => specialty.slug === slug);

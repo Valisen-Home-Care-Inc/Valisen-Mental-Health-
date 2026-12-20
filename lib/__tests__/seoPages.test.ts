@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import sitemap from "@/app/sitemap";
 import { LANGUAGE_PAGES, getLiveLanguagePages } from "@/lib/languagePages";
-import { SPECIALTIES } from "@/lib/specialties";
+import { SPECIALTIES, getLiveSpecialties, therapistsForSpecialty } from "@/lib/specialties";
 import {
   COUPLES_PRICE_TEXT,
   CURRENT_THERAPIST_SESSION_PRICE,
@@ -11,7 +11,6 @@ import {
   THERAPY_SESSION_PRICE_MINIMUM,
   formatTherapySession,
   getActiveTherapists,
-  getTherapistsByConcern,
   getTherapistsByLanguage,
   getVerifiedLanguages,
 } from "@/lib/therapists";
@@ -74,11 +73,27 @@ describe("fees come from one place", () => {
 describe("specialty pages", () => {
   it("each have a matched therapist and distinct search snippets", () => {
     for (const specialty of SPECIALTIES) {
-      expect(getTherapistsByConcern(specialty.concernTags).length).toBeGreaterThan(0);
+      expect(therapistsForSpecialty(specialty).length).toBeGreaterThan(0);
       expect(specialty.title.length).toBeLessThanOrEqual(65);
       expect(specialty.metaDescription.length).toBeLessThanOrEqual(165);
     }
     expect(new Set(SPECIALTIES.map((item) => item.metaDescription)).size).toBe(SPECIALTIES.length);
+  });
+});
+
+describe("child, teen and ADHD pages", () => {
+  it("are live, in the sitemap, and list only therapists who see that age group", () => {
+    for (const slug of ["child-therapy-ottawa", "teen-therapy-ottawa", "adhd-therapy-ottawa"]) {
+      const page = getLiveSpecialties().find((item) => item.slug === slug);
+      expect(page).toBeDefined();
+      expect(existsSync(join(root, "app", slug, "page.tsx"))).toBe(true);
+      expect(urls).toContain(`https://valisenmentalhealth.com/${slug}`);
+      if (page?.population) {
+        for (const therapist of therapistsForSpecialty(page)) {
+          expect(therapist.matching.populations).toContain(page.population);
+        }
+      }
+    }
   });
 });
 
@@ -87,7 +102,7 @@ describe("article dates", () => {
   it("never claims an update from before the articles were published", () => {
     const published = /const PUBLISHED_DATE = "([\d-]+)"/.exec(source)![1];
     const updated = [...source.matchAll(/updatedDate: "([\d-]+)"/g)].map((match) => match[1]);
-    expect(updated).toHaveLength(21);
+    expect(updated).toHaveLength(22);
     for (const date of updated) expect(date >= published).toBe(true);
   });
 });

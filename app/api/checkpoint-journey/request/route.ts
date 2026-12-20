@@ -26,10 +26,10 @@ export async function POST(request: NextRequest) {
   if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) return fail("Contact requests are temporarily unavailable. Please call 613-707-0333.",503);
   const referenceId = `VC-${createHash("sha256").update(`checkpoint-free-call-v3:${payload.clientSubmissionId}`).digest("hex").slice(0,24).toUpperCase()}`;
   const payloadHash = createHash("sha256").update(JSON.stringify([payload.checkpointCode,payload.sessionId,payload.firstName,payload.phone,payload.therapist,payload.language,payload.service])).digest("hex");
-  // The database function does not list Salima yet and rejects the whole request
-  // when she is named. Store those as a team request; the clinic email below
-  // still names her.
-  const storedTherapist = payload.therapist === "salima-chehardine" ? "team-help" : payload.therapist;
+  // The database function knows only these names and rejects the whole request
+  // for anyone newer. Store those as a team request; the clinic email below
+  // still names the therapist the visitor chose.
+  const storedTherapist = ["ryann-simpson", "meryem-ibrahim", "tim-kahtava", "dayong-quan"].includes(payload.therapist) ? payload.therapist : "team-help";
   let saved: { accepted: boolean; created: boolean; leadId: string; referenceId: string };
   try {
     saved = await callSupabaseRpc("save_checkpoint_call_request", { p_checkpoint_code: payload.checkpointCode,p_session_key: payload.sessionId,p_client_submission_id: payload.clientSubmissionId,p_reference_id: referenceId,p_payload_hash: payloadHash,p_first_name: payload.firstName,p_phone: payload.phone,p_therapist: storedTherapist,p_language: payload.language,p_service: payload.service });
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
     return fail("Your request is saved, but we couldn’t notify the clinic yet. Please try again with the same details.",503);
   }
   // The clinic notification is authoritative. The optional clinician copy follows the existing intake convention.
-  const therapistEnv: Record<string,string> = { "ryann-simpson":"RYANN_SIMPSON_EMAIL","meryem-ibrahim":"MERYEM_IBRAHIM_EMAIL","tim-kahtava":"TIM_KAHTAVA_EMAIL","dayong-quan":"DAYONG_QUAN_EMAIL","salima-chehardine":"SALIMA_CHEHARDINE_EMAIL" };
+  const therapistEnv: Record<string,string> = { "ryann-simpson":"RYANN_SIMPSON_EMAIL","meryem-ibrahim":"MERYEM_IBRAHIM_EMAIL","tim-kahtava":"TIM_KAHTAVA_EMAIL","dayong-quan":"DAYONG_QUAN_EMAIL","salima-chehardine":"SALIMA_CHEHARDINE_EMAIL","rachel-chen":"RACHEL_CHEN_EMAIL" };
   const therapistEmail = process.env[therapistEnv[payload.therapist] || ""];
   if (therapistEmail) await transport.sendMail({ from: `"Valisen Mental Health" <${process.env.GMAIL_USER}>`,to: therapistEmail,...email,messageId: `<checkpoint-call-therapist-${payload.clientSubmissionId}@valisenmentalhealth.com>` }).catch(() => console.warn("checkpoint-call: optional therapist copy unavailable"));
   await completeConsultationNotificationClaim(saved.leadId,referenceId,claim.claimToken,"sent").catch(() => console.warn("checkpoint-call: notification completion marker delayed"));

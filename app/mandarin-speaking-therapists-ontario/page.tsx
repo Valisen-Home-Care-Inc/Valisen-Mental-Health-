@@ -29,7 +29,7 @@ export const metadata: Metadata = pageMetadata({
   path: PATH,
   title: "Mandarin-Speaking Therapist in Ottawa & Ontario | Valisen",
   description:
-    "Online counselling in Mandarin with a Registered Psychotherapist, in Ottawa and across Ontario. See fees and book a free call. 安大略省中文心理咨询（普通话）",
+    "Online counselling in Mandarin for adults, couples, teens and children 6+, in Ottawa and across Ontario. Book a free call. 安大略省中文心理咨询（普通话）",
   absoluteTitle: true,
 });
 
@@ -37,7 +37,11 @@ export const metadata: Metadata = pageMetadata({
 const NOTES: Record<string, string> = {
   "dayong-quan":
     "Dayong trained in both China and Canada: a master's in psychology from East China Normal University and a master's in counselling psychology from Yorkville University. He has practised meditation for more than 20 years and brings mindfulness into his work.",
+  "rachel-chen":
+    "Rachel sees children from age 6, teens, adults and couples. She trained in counselling psychology at the University of Ottawa, and her own experience is part of why she cares about supporting new and settled immigrants.",
 };
+
+const seesChildren = therapists.some((therapist) => therapist.matching.populations.includes("children-6-plus"));
 
 const fees = Array.from(new Set(therapists.map((therapist) => therapist.therapySessionPriceMaximum)));
 
@@ -62,9 +66,26 @@ const TOPICS = [
     title: "Alcohol, gambling or other habits",
     body: "When something you use to cope has started to cause problems of its own.",
   },
+  ...(seesChildren
+    ? [
+        {
+          title: "Children and teens",
+          body: "School pressure, worry, anger or ADHD, and growing up with one language at home and another at school.",
+        },
+      ]
+    : []),
 ];
 
 const FAQS = [
+  ...(seesChildren
+    ? [
+        {
+          question: "Do you see children in Mandarin?",
+          answer:
+            "Yes, from age 6. Your child can speak English, Mandarin or both in sessions, and you can talk with the therapist in Mandarin. Anyone under 18 needs written consent from a parent or guardian.",
+        },
+      ]
+    : []),
   {
     question: "Do you offer sessions in Cantonese?",
     answer:
@@ -136,14 +157,14 @@ export default function MandarinTherapyPage() {
         />
 
         <section className="bg-canvas py-16 md:py-24" aria-labelledby="mandarin-therapist">
-          <div className="container-v grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+          <div className={`container-v grid gap-10 lg:items-start ${therapists.length === 1 ? "lg:grid-cols-[1.1fr_0.9fr]" : ""}`}>
             <div>
               <h2 id="mandarin-therapist" className={SECTION_HEADING}>Who you&apos;ll talk to</h2>
               <div className="mt-7">
                 <FeaturedTherapists therapists={therapists} display={(therapist) => ({ note: NOTES[therapist.slug] })} />
               </div>
             </div>
-            <div className={`space-y-5 lg:pt-[88px] ${BODY_TEXT}`}>
+            <div className={`${therapists.length === 1 ? "space-y-5 lg:pt-[88px]" : "grid gap-x-12 gap-y-5 border-t border-black/[0.08] pt-8 lg:grid-cols-[0.6fr_1fr_1fr]"} ${BODY_TEXT}`}>
               <h3 className="text-[18px] font-semibold text-ink">New to counselling in Canada?</h3>
               <p>
                 In Ontario, &ldquo;Registered Psychotherapist&rdquo; is a protected title. It means your therapist is
@@ -187,8 +208,25 @@ export default function MandarinTherapyPage() {
                   咨询师 Dayong Quan 是安大略省注册心理治疗师（Registered Psychotherapist），提供普通话和英语咨询。他拥有华东师范大学心理学硕士学位和加拿大约克维尔大学咨询心理学硕士学位。他的咨询方向包括焦虑、抑郁、压力与职业倦怠、成瘾相关困扰、文化适应以及人生转变。
                 </p>
               ) : null}
+              {therapists.some((therapist) => therapist.slug === "rachel-chen") ? (
+                <p>
+                  咨询师 Rachel Chen 是安大略省注册心理治疗师（Registered Psychotherapist），提供普通话和英语咨询，毕业于渥太华大学，获咨询心理学教育硕士学位。她为6岁以上儿童、青少年、成人和伴侣提供咨询，方向包括焦虑、抑郁、注意缺陷多动障碍（ADHD）、自尊、完美主义、愤怒情绪、亲密关系与家庭问题，以及学业和工作压力。她也十分关注新移民和已定居移民的心理需要。
+                </p>
+              ) : null}
               <p>咨询内容会为您保密。法律规定的少数例外情况，咨询师会在开始时向您说明。</p>
             </div>
+
+            {seesChildren ? (
+              <>
+                <h3 className="mt-10 text-[22px] font-semibold text-ink">儿童和青少年心理咨询</h3>
+                <p className="mt-3 text-[17px] leading-[1.95] text-ink-secondary">
+                  孩子在学校说英语，回到家说中文，有些心事不知道该怎么开口。我们为6岁以上的儿童和青少年提供普通话或英语的线上咨询，家长也可以用普通话与咨询师沟通。首次免费电话由家长参加即可，孩子不必在场。未满18岁的来访者需要父母或法定监护人的书面同意。
+                </p>
+                <p className="mt-3 text-[17px] leading-[1.95]">
+                  <Link href="/child-therapy-ottawa" className={TEXT_LINK}>儿童心理咨询（英文页面）</Link>
+                </p>
+              </>
+            ) : null}
 
             <h3 className="mt-10 text-[22px] font-semibold text-ink">如何开始</h3>
             <ol className="mt-4 list-decimal space-y-2 ps-6 text-[17px] leading-[1.95] text-ink-secondary marker:font-semibold marker:text-teal-dark">

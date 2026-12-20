@@ -4,8 +4,8 @@ import BookingNote from "./BookingNote";
 import Footer from "./Footer";
 import InsuranceBand from "./InsuranceBand";
 import NavBar from "./NavBar";
-import { MATCHING_CTA_LABEL, MATCHING_FORM_URL } from "@/lib/intake";
-import { SPECIALTIES, type SpecialtyPageData } from "@/lib/specialties";
+import { MATCHING_CTA_LABEL, MATCHING_FORM_URL, YOUTH_REQUEST_URL } from "@/lib/intake";
+import { getLiveSpecialties, therapistsForSpecialty, type SpecialtyPageData } from "@/lib/specialties";
 import CareAccess from "./home/CareAccess";
 import { breadcrumbSchema, jsonLd } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/siteConfig";
@@ -14,7 +14,7 @@ import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import {
   CONSULTATION_DURATION_MINUTES,
   THERAPY_PRICE_RANGE,
-  getTherapistsByConcern,
+  formatTherapySession,
   getVerifiedLanguages,
   joinList,
   seesCouples,
@@ -59,9 +59,22 @@ const SHARED_FAQS = [
   },
 ];
 
+/** The shared cost answer, with the real fees of the therapists on this page. */
+function costAnswer(therapists: Therapist[]): string {
+  const fees = Array.from(new Set(therapists.map(formatTherapySession)));
+  return `Individual sessions are ${joinList(fees, "or")}. The first ${CONSULTATION_DURATION_MINUTES}-minute phone call is free. Many extended health plans cover dependants, so check that your child is on your plan, which provider types it covers and the yearly limit.`;
+}
+
 export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageData }) {
-  const faqs = [...(specialty.faqs ?? []), ...SHARED_FAQS];
-  const therapists = getTherapistsByConcern(specialty.concernTags);
+  const therapists = therapistsForSpecialty(specialty);
+  const forYouth = specialty.population === "children-6-plus" || specialty.population === "teens";
+  const requestUrl = forYouth ? YOUTH_REQUEST_URL : MATCHING_FORM_URL;
+  const faqs = [
+    ...(specialty.faqs ?? []),
+    ...SHARED_FAQS.map((faq, index) =>
+      forYouth && index === 0 ? { ...faq, answer: costAnswer(therapists) } : faq,
+    ),
+  ];
   const pageSchema = {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
@@ -81,7 +94,7 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
       acceptedAnswer: { "@type": "Answer", text: faq.answer },
     })),
   };
-  const related = SPECIALTIES.filter((item) => item.slug !== specialty.slug);
+  const related = getLiveSpecialties().filter((item) => item.slug !== specialty.slug);
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(pageSchema) }} />
@@ -97,14 +110,15 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
         }}
       />
       <NavBar />
-      <Hero specialty={specialty} />
+      <Hero specialty={specialty} requestUrl={requestUrl} />
       <WhatItIs specialty={specialty} />
       {specialty.reasons ? <Reasons reasons={specialty.reasons} /> : null}
       <Therapists specialty={specialty} therapists={therapists} />
       {specialty.focus ? <Focus focus={specialty.focus} /> : null}
-      <WhatToExpect />
+      <WhatToExpect steps={specialty.steps} />
+      {forYouth ? <YouthCrisisLines /> : null}
       <CareAccess />
-      <DarkCta />
+      <DarkCta requestUrl={requestUrl} />
       <InsuranceBand />
       <FAQ faqs={faqs} reading={specialty.reading} />
       <nav aria-labelledby="related-services-heading" className="border-t border-hairline bg-canvas py-14">
@@ -129,7 +143,7 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
   );
 }
 
-function Hero({ specialty }: { specialty: SpecialtyPageData }) {
+function Hero({ specialty, requestUrl }: { specialty: SpecialtyPageData; requestUrl: string }) {
   return (
     <section className="flex min-h-[88vh] flex-col justify-center bg-canvas">
       <div className="container-v grid w-full grid-cols-1 items-center gap-12 py-20 md:grid-cols-[1.02fr_0.98fr] md:py-28">
@@ -142,12 +156,13 @@ function Hero({ specialty }: { specialty: SpecialtyPageData }) {
             {specialty.subtext}
           </p>
           <p className="mt-5 max-w-[620px] text-[12px] leading-[1.6] text-ink-secondary">
-            Online sessions with Registered Psychotherapists and Registered Social Workers across
-            Ontario.
+            {requestUrl === YOUTH_REQUEST_URL
+              ? "Online sessions with a Registered Psychotherapist, for families anywhere in Ontario."
+              : "Online sessions with Registered Psychotherapists and Registered Social Workers across Ontario."}
           </p>
         </div>
         <div className="mx-auto w-full max-w-[520px]">
-          <ConsultationPanel />
+          <ConsultationPanel requestUrl={requestUrl} />
         </div>
       </div>
     </section>
@@ -161,7 +176,7 @@ function WhatItIs({ specialty }: { specialty: SpecialtyPageData }) {
         <div>
           <span className="badge-outline-teal mb-5">WHAT IT IS</span>
           <h2 className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-1px] text-ink md:text-v2xl">
-            Understanding {specialty.topic}
+            {specialty.headings?.whatItIs ?? `Understanding ${specialty.topic}`}
           </h2>
         </div>
         <div className="space-y-5 text-[15px] leading-[1.7] text-ink-secondary">
@@ -209,6 +224,7 @@ const TAG_WORDS: Partial<Record<ConcernTag, string[]>> = {
   "perfectionism-people-pleasing": ["perfectionism", "people-pleasing"],
   "life-transitions": ["transition"],
   "cultural-adjustment": ["cultural"],
+  adhd: ["adhd"],
 };
 
 /** The therapist's own specialties, with the ones this page is about first. */
@@ -230,7 +246,7 @@ function Therapists({ specialty, therapists }: { specialty: SpecialtyPageData; t
       <div className="container-v">
         <div className="max-w-[720px]">
           <h2 id="specialty-therapists-heading" className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-1px] text-ink md:text-v2xl">
-            Therapists who work with {specialty.topic}
+            {specialty.headings?.therapists ?? `Therapists who work with ${specialty.topic}`}
           </h2>
           <p className="mt-4 text-[15.5px] leading-7 text-ink-secondary">
             {specialty.therapistIntro}
@@ -275,7 +291,27 @@ function Focus({ focus }: { focus: NonNullable<SpecialtyPageData["focus"]> }) {
   );
 }
 
-function WhatToExpect() {
+/** Youth Services Bureau number from ysb.ca, checked December 2026. */
+function YouthCrisisLines() {
+  return (
+    <section className="bg-canvas pt-14" aria-labelledby="youth-crisis-heading">
+      <div className="container-v max-w-[900px]">
+        <div className="border-s-2 border-gold ps-5">
+          <h2 id="youth-crisis-heading" className="text-[16px] font-semibold text-ink">If a young person needs help right now</h2>
+          <p className="mt-2 text-[15px] leading-7 text-ink-secondary">
+            Valisen isn&apos;t an emergency service. In Ottawa and Eastern Ontario, the Youth Services Bureau crisis line is
+            open day and night at <a href="tel:613-260-2360" className="font-medium text-teal-dark underline underline-offset-2">613-260-2360</a>.
+            Anywhere in Canada, call Kids Help Phone at <a href="tel:1-800-668-6868" className="font-medium text-teal-dark underline underline-offset-2">1-800-668-6868</a>{" "}
+            or text CONNECT to 686868, or call or text 9-8-8. If someone is in immediate danger, call 911.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WhatToExpect({ steps }: { steps?: SpecialtyPageData["steps"] }) {
+  const items = steps?.map((step, index) => ({ ...step, n: `0${index + 1}` })) ?? EXPECTATIONS;
   return (
     <section className="bg-white py-16 md:py-24">
       <div className="container-v">
@@ -286,7 +322,7 @@ function WhatToExpect() {
           </h2>
         </div>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {EXPECTATIONS.map((item) => (
+          {items.map((item) => (
             <article
               key={item.n}
               className="rounded-card border-[0.5px] border-hairline bg-white p-7"
@@ -302,19 +338,22 @@ function WhatToExpect() {
   );
 }
 
-function DarkCta() {
+function DarkCta({ requestUrl }: { requestUrl: string }) {
+  const forYouth = requestUrl === YOUTH_REQUEST_URL;
   return (
     <section className="bg-teal-dark py-16 md:py-24">
       <div className="container-v text-center">
         <h2 className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-1px] text-canvas md:text-v2xl">
-          Compare your next-step options
+          {forYouth ? "Start with a free call" : "Compare your next-step options"}
         </h2>
         <p className="mx-auto mt-4 max-w-[520px] text-[15px] leading-[1.6] text-canvas/80">
-          Request a consultation or call us if you would like help choosing a therapist.
+          {forYouth
+            ? "Tell us a little about what's been going on. You don't need to have it all figured out."
+            : "Request a consultation or call us if you would like help choosing a therapist."}
         </p>
         <div className="mt-8">
           <Link
-            href={MATCHING_FORM_URL}
+            href={requestUrl}
             className="btn border border-canvas/80 bg-transparent text-canvas hover:bg-canvas hover:text-ink"
           >
             {MATCHING_CTA_LABEL}
@@ -327,7 +366,8 @@ function DarkCta() {
   );
 }
 
-function ConsultationPanel() {
+function ConsultationPanel({ requestUrl }: { requestUrl: string }) {
+  const forYouth = requestUrl === YOUTH_REQUEST_URL;
   return (
     <div className="rounded-card border-[0.5px] border-hairline bg-white p-6 shadow-card md:p-8">
       <div className="mb-6">
@@ -338,8 +378,9 @@ function ConsultationPanel() {
           Talk to a therapist before you decide.
         </h2>
         <p className="mt-3 text-[14px] leading-[1.6] text-ink-secondary">
-          Send a short request and pick a time, or let our team call you. We can help you choose a
-          therapist if you&apos;re not sure.
+          {forYouth
+            ? "Send a short request and we'll arrange a time that works for you."
+            : "Send a short request and pick a time, or let our team call you. We can help you choose a therapist if you're not sure."}
         </p>
       </div>
       <div className="space-y-3 border-y border-hairline py-5">
@@ -354,7 +395,7 @@ function ConsultationPanel() {
           </div>
         ))}
       </div>
-      <Link href={MATCHING_FORM_URL} className="btn-primary mt-6 w-full justify-center">
+      <Link href={requestUrl} className="btn-primary mt-6 w-full justify-center">
         <CalendarDays size={16} className="mr-2" aria-hidden="true" />
         {MATCHING_CTA_LABEL}
       </Link>

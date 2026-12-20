@@ -6,6 +6,7 @@ import { CheckCircle2 } from "lucide-react";
 import ConsultationTimeSlotPicker from "@/components/paid-search/ConsultationTimeSlotPicker";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { confirmedConsultationReferenceFromResponse, formatPreferredSlotLabel, type ConsultationSlotSelection } from "@/lib/consultation";
+import { YOUTH_THERAPY } from "@/lib/intake";
 import { ALL_CONSULTATION_THERAPISTS, hasConsultationSchedule, isRequestOnlyTherapist, usualConsultationHoursText, type ConsultationTherapist } from "@/lib/consultationSchedules";
 import { getTherapistBySlug } from "@/lib/therapists";
 import { announceConsultationBooked } from "@/lib/useConsultationAvailability";
@@ -31,8 +32,11 @@ export default function WebsiteConsultationCalendar({ contact, contactReference,
   const requestOnly = isRequestOnlyTherapist(therapistSlug);
   // A request-only therapist is offered only to visitors whose saved request
   // already names them; switching to one here would not reach the clinic.
+  const forYouth = contact.reason === YOUTH_THERAPY;
   const [selectable] = useState<readonly ConsultationTherapist[]>(() => {
     const requested = String(contact.preferredTherapist ?? "");
+    // Only offer a child or teen the therapists who see under-18s.
+    if (forYouth && hasConsultationSchedule(requested)) return [requested];
     return hasConsultationSchedule(requested) && isRequestOnlyTherapist(requested) ? [requested, ...ALL_CONSULTATION_THERAPISTS] : ALL_CONSULTATION_THERAPISTS;
   });
   const [selection, setSelection] = useState<ConsultationSlotSelection | null>(null);
@@ -117,14 +121,14 @@ export default function WebsiteConsultationCalendar({ contact, contactReference,
     <fieldset disabled={busy || locked} className="min-w-0 space-y-4">
       <label className="block text-sm font-medium" htmlFor="website-booking-therapist">Choose your therapist</label>
       <select id="website-booking-therapist" value={therapistSlug} onChange={(event) => { setTherapistSlug(event.target.value as ConsultationTherapist | "flexible"); setSelection(null); setError(""); }} className="form-input w-full">
-        <option value="flexible">Flexible — any therapist</option>
+        {forYouth && selectable.length === 1 ? null : <option value="flexible">Flexible — any therapist</option>}
         {selectable.map((slug) => <option key={slug} value={slug}>{getTherapistBySlug(slug)?.name}</option>)}
       </select>
       <div className="flex items-center gap-3">
         {therapist?.photo ? <Image src={therapist.photo} alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover" /> : null}
         <div><p className="font-semibold">{therapist?.name || "All available therapists"}</p><p className="text-xs text-ink-secondary">Free · 20 minutes · by phone · Toronto time</p></div>
       </div>
-      {requestOnly ? <p className="rounded-xl border border-black/10 bg-canvas p-4 text-sm leading-6"><strong className="block">Usually available {usualConsultationHoursText(therapistSlug)}</strong>If another day or time suits you better, tell us when we call. Prefer to book online right now? Choose another therapist above.</p>
+      {requestOnly ? <p className="rounded-xl border border-black/10 bg-canvas p-4 text-sm leading-6">{usualConsultationHoursText(therapistSlug) ? <><strong className="block">Usually available {usualConsultationHoursText(therapistSlug)}</strong>If another day or time suits you better, tell us when we call.</> : "Tell us which days and times suit you when we call."}{forYouth ? "" : " Prefer to book online right now? Choose another therapist above."}</p>
         : <ConsultationTimeSlotPicker key={therapistSlug} therapistSlug={therapistSlug === "flexible" ? undefined : therapistSlug} idPrefix="website-consultation-slot" value={selection} onChange={(slot) => { setSelection(slot); setError(""); }} allowFlexible={false} availabilityRefreshKey={refreshKey} />}
     </fieldset>
     {error ? <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p> : null}

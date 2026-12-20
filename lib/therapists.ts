@@ -53,6 +53,8 @@ export type ConcernTag =
   | "life-transitions"
   | "grief";
 
+export type Population = "children-6-plus" | "teens" | "adults-18-plus" | "couples";
+
 export type MatchingProfile = {
   /** Sourced from the pronouns used in the therapist's own bio text. */
   gender: "man" | "woman";
@@ -60,8 +62,8 @@ export type MatchingProfile = {
   concernTags: ConcernTag[];
   /** Quiz dimensions this therapist verifiably works with. */
   dimensions: Dimension[];
-  /** All current therapists serve adults (18+) across Ontario. */
-  populations: Array<"adults-18-plus" | "couples">;
+  /** Who this therapist sees. Every current therapist sees adults. */
+  populations: Population[];
   /** ISO date the metadata above was last verified against this profile. */
   lastVerifiedAt: string;
 };
@@ -171,6 +173,7 @@ const THERAPIST_DISPLAY_ORDER = [
   "tim-kahtava",
   "dayong-quan",
   "salima-chehardine",
+  "rachel-chen",
 ];
 
 export const therapists: Therapist[] = [
@@ -966,6 +969,181 @@ export const therapists: Therapist[] = [
       ],
     },
   },
+  {
+    // Profile written from Rachel's own description (December 20, 2026) and her
+    // public Psychology Today listing. Fee: clinic standard, awaiting confirmation.
+    slug: "rachel-chen",
+    name: "Rachel Chen",
+    registration: { college: "CRPO", number: "19140" },
+    credentials: "Registered Psychotherapist, MEd",
+    credentialSummary: "Registered Psychotherapist",
+    initials: "RC",
+    photo: "/rachel-chen.jpg",
+    avatar: "/avatars/rachel-chen.jpg",
+    comingSoon: false,
+    availability: "Accepting new clients",
+    acceptingNewClients: true,
+    profileUrl: "/therapists/rachel-chen",
+    // Not on Jane yet, so this opens the clinic's Jane home page.
+    consultationBookingUrl: CLINIC_JANE_BOOKING_URL,
+    usesClinicBookingFallback: true,
+    consultationPrice: CONSULTATION_PRICE,
+    consultationDurationMinutes: CONSULTATION_DURATION_MINUTES,
+    consultationFormat: "Phone",
+    therapySessionPriceMinimum: CURRENT_THERAPIST_SESSION_PRICE,
+    therapySessionPriceMaximum: CURRENT_THERAPIST_SESSION_PRICE,
+    therapySessionDurationMinutes: THERAPY_SESSION_DURATION_MINUTES,
+    formats: ["Virtual"],
+    jurisdictions: ["Ontario"],
+    populationsServed: ["Children (6+)", "Teens", "Individual adults (18+)", "Couples"],
+    approachStyles: ["Practical / structured", "Reflective / exploratory"],
+    matching: {
+      gender: "woman",
+      concernTags: [
+        "anxiety",
+        "depression",
+        "adhd",
+        "relationship-challenges",
+        "couples-therapy",
+        "self-esteem",
+        "perfectionism-people-pleasing",
+        "stress-burnout",
+        "cultural-adjustment",
+        "life-transitions",
+      ],
+      dimensions: ["worry", "mood", "stress", "relationships"],
+      populations: ["children-6-plus", "teens", "adults-18-plus", "couples"],
+      lastVerifiedAt: "2026-12-20",
+    },
+    rate: SESSION_RATE,
+    primaryConcerns: "Anxiety, Depression, ADHD, Relationships, and Family Concerns",
+    headline: "Therapy in English and Mandarin for Children, Teens, Adults, and Couples",
+    cardStatement:
+      "Rachel is a Registered Psychotherapist who works with children from age 6, teens, adults, and couples, in English and Mandarin. She helps with anxiety, depression, ADHD, self-esteem, relationships, and family concerns, and is passionate about supporting new and settled immigrants.",
+    specialties: [
+      "Anxiety",
+      "Depression",
+      "ADHD",
+      "Relationship concerns",
+      "Self-esteem",
+      "Perfectionism",
+      "Anger",
+      "Family concerns",
+      "Attachment",
+      "Cultural concerns",
+      "Work and school stress",
+      "Life transitions",
+      "LGBTQ2+ identity exploration",
+    ],
+    languages: ["English", "Mandarin"],
+    sessionTypes: ["Virtual therapy", "Ontario"],
+    featureLabel: "Sees children, teens, and adults",
+    featuredHero: {
+      badge: "Children, teens, adults, and couples",
+      headline: "Therapy in English and Mandarin, From Age 6 to Adulthood",
+      description:
+        "Support for children, teens, adults, and couples with anxiety, low mood, ADHD, self-esteem, relationships, and settling into a new country.",
+      secondaryLine: "提供普通话心理咨询服务",
+      ctaLabel: "View Rachel's profile",
+    },
+    intro: [
+      "Maybe life, work, or school has left you anxious, low, or overwhelmed. Maybe a breakup or a setback has shaken your confidence, or you're finding your feet after moving to a new country. Rachel helps people work through times like these.",
+      "She works with children from age 6, teens, adults, and couples. Parents can bring a child who is struggling with worry, anger, ADHD, or school.",
+      "Her own experience as a BIPOC individual makes her passionate about supporting both new and settled immigrants. She offers therapy in English and Mandarin.",
+    ],
+    areasOfSupport: [
+      {
+        title: "Children and Teens",
+        description:
+          "Support from age 6 for worry, low mood, anger, school stress, self-esteem, and changes at home.",
+      },
+      {
+        title: "Anxiety and Depression",
+        description:
+          "Help when you feel anxious, down, or overwhelmed by life, work, or studies.",
+      },
+      {
+        title: "ADHD",
+        description:
+          "Support with emotions, self-esteem, and everyday coping for people living with ADHD. This isn't an ADHD assessment.",
+      },
+      {
+        title: "Relationships and Couples",
+        description:
+          "For couples, and for anyone who feels insecure or anxious in relationships or finds it hard to say what they need.",
+      },
+      {
+        title: "Family Concerns and Attachment",
+        description:
+          "Space to look at family patterns that are holding you back, and how they shape the way you connect with people now.",
+      },
+      {
+        title: "Self-Esteem and Perfectionism",
+        description:
+          "Support for harsh self-criticism, impossible standards, and rebuilding confidence after a setback.",
+      },
+      {
+        title: "Cultural Concerns and Immigration",
+        description:
+          "For students, newcomers, and settled immigrants dealing with a new country, family expectations, and belonging.",
+      },
+      {
+        title: "LGBTQ2+ Identity Exploration",
+        description:
+          "A welcoming space to explore your identity at your own pace.",
+      },
+    ],
+    therapyStyle: {
+      summary: "Integrative, and shaped around what you need.",
+      paragraphs: [
+        "Rachel doesn't use one method for everyone. She builds a plan around you, whether you want a few focused sessions or longer-term support. Together you clarify what's worrying you, work out what's getting in the way, and build coping skills.",
+        "For longer-term therapy, she works from an attachment and relational approach and draws on psychodynamic therapy, EFT, ACT, mindfulness, and narrative therapy. For shorter-term work, she focuses on CBT, DBT, and solution-focused therapy.",
+      ],
+      tags: [
+        "Integrative",
+        "Attachment / relational",
+        "Psychodynamic",
+        "EFT",
+        "ACT",
+        "Mindfulness",
+        "Narrative therapy",
+        "CBT",
+        "DBT",
+        "Solution-focused",
+      ],
+    },
+    credentialsList: [
+      { label: "Registration", value: "Registered Psychotherapist (RP)" },
+      { label: "Graduate Degree", value: "Master of Education in Counselling Psychology, University of Ottawa" },
+      { label: "Couples Training", value: "Gottman Method Couples Therapy, Level 1 and Level 2" },
+      { label: "Additional Training", value: "CPI Nonviolent Crisis Intervention" },
+      { label: "Languages", value: "English and Mandarin" },
+      { label: "Client Population", value: "Children (6+), teens, adults, and couples" },
+    ],
+    logistics: standardLogistics(),
+    languageSection: {
+      eyebrow: "Therapy available in English and Mandarin",
+      heading: "Mandarin-Speaking Therapist for Children, Teens, Adults, and Couples",
+      mandarinHeading: "为6岁以上儿童、青少年、成人和伴侣提供普通话心理咨询",
+      paragraphs: [
+        "Families often live in two languages at once. A child may be most at ease in English while a parent thinks and worries in Mandarin. Rachel speaks both, so nobody has to translate for anyone else.",
+        "She works with newcomers, international students, and families who settled in Canada years ago, on stress, relationships, family expectations, and belonging.",
+      ],
+    },
+    seo: {
+      title: "Rachel Chen, RP | Mandarin-Speaking Child & Adult Therapist",
+      description:
+        `Registered Psychotherapist for children 6+, teens, adults and couples. Online therapy in English and Mandarin across Ontario. ${SESSION_RATE}.`,
+      keywords: [
+        "Mandarin-speaking therapist Ottawa",
+        "child therapist Ottawa",
+        "teen therapist Ottawa",
+        "Mandarin child therapist Ontario",
+        "ADHD therapist Ottawa",
+        "couples therapist Mandarin",
+      ],
+    },
+  },
 ];
 
 therapists.sort(
@@ -999,6 +1177,22 @@ export function getTherapistsByLanguage(language: string): Therapist[] {
 export function getTherapistsByConcern(tags: readonly ConcernTag[]): Therapist[] {
   return getAcceptingTherapists().filter((therapist) =>
     tags.some((tag) => therapist.matching.concernTags.includes(tag)),
+  );
+}
+
+/** Accepting therapists who see this group, for example children. */
+export function getTherapistsByPopulation(population: Population): Therapist[] {
+  return getAcceptingTherapists().filter((therapist) =>
+    therapist.matching.populations.includes(population),
+  );
+}
+
+/** True when this therapist sees anyone under 18. */
+export function seesYouth(therapist: Therapist | undefined): boolean {
+  return Boolean(
+    therapist?.matching.populations.some(
+      (population) => population === "children-6-plus" || population === "teens",
+    ),
   );
 }
 

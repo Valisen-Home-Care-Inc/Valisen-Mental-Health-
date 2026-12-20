@@ -1,6 +1,7 @@
 import {
   CONSULTATION_DURATION_MINUTES,
   getActiveTherapists,
+  getTherapistsByPopulation,
   getTherapyPriceSummary,
 } from "@/lib/therapists";
 
@@ -30,6 +31,15 @@ const FAQS = [
     answer:
       "You can briefly describe what you want support with and ask about the therapist’s approach, scheduling, fees, and whether their experience aligns with what you are looking for.",
   },
+  ...(getTherapistsByPopulation("children-6-plus").length > 0
+    ? [
+        {
+          question: "Do you see children and teens?",
+          answer:
+            "Yes, from age 6. Not every therapist works with young people, so check who each therapist sees, or choose Child and Youth Therapy on the request form and we’ll guide you to the right person. Anyone under 18 needs written consent from a parent or guardian.",
+        },
+      ]
+    : []),
   {
     question: "Can I switch therapists?",
     answer:
