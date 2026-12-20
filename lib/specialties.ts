@@ -378,6 +378,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
       "The therapist below lists self-esteem, perfectionism and people-pleasing among the concerns they work with, and is accepting new clients.",
     reading: [
       { href: "/resources/five-signs-of-perfectionism", label: "Five signs of perfectionism" },
+      { href: "/faq/how-long-therapy", label: "How long does therapy take?" },
     ],
   },
   {
@@ -472,6 +473,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
       "These therapists list life transitions or cultural adjustment among the concerns they work with and are accepting new clients.",
     reading: [
       { href: "/faq/dont-know-what-i-need", label: "What if I don't know what kind of therapy I need?" },
+      { href: "/faq/how-often-therapy", label: "How often should I go to therapy?" },
     ],
   },
 ];

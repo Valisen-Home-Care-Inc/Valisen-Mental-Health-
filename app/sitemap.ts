@@ -27,7 +27,25 @@ const UPDATED_IN_SEO_UPDATE = new Set([
   "/faq/therapist-credentials",
   "/faq/how-to-find-therapist",
   "/faq/what-is-valisen",
+  "/faq/am-i-depressed",
+  "/faq/do-i-have-anxiety",
+  "/faq/stress-vs-anxiety",
+  "/faq/am-i-burnt-out",
+  "/faq/trauma-signs",
+  "/faq/is-my-grief-normal",
+  "/faq/therapy-approaches",
+  "/faq/dont-know-what-i-need",
+  "/about",
+  "/consultation",
+  "/terms",
 ]);
+/** Articles untouched since they were first published. */
+const FIRST_PUBLISHED: Record<string, Date> = {
+  "/faq/first-therapy-session": new Date("2026-06-03T00:00:00Z"),
+  "/faq/how-often-therapy": new Date("2026-06-03T00:00:00Z"),
+  "/faq/how-long-therapy": new Date("2026-06-03T00:00:00Z"),
+  "/resources/five-signs-of-perfectionism": new Date("2026-08-03T00:00:00Z"),
+};
 
 const SPECIALTY_SLUGS = [
   "anxiety-therapy-ottawa",
@@ -93,12 +111,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entry = ([path, changeFrequency, priority]: Entry) => ({
     url: path === "/" ? BASE_URL : `${BASE_URL}${path}`,
     lastModified:
-      UPDATED_IN_SEO_UPDATE.has(path) ||
+      FIRST_PUBLISHED[path] ??
+      (UPDATED_IN_SEO_UPDATE.has(path) ||
       path.startsWith("/therapists/") ||
       path.endsWith("-ottawa") ||
       path.endsWith("-therapists-ontario")
         ? SEO_UPDATE
-        : CONTENT_UPDATED,
+        : CONTENT_UPDATED),
     changeFrequency,
     priority,
   });

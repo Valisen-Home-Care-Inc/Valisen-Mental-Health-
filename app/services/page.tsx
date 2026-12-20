@@ -128,7 +128,10 @@ export default function ServicesPage() {
           </h1>
           <p className="mx-auto mt-5 max-w-[620px] text-vbase leading-[1.6] text-ink-secondary">
             All of our therapists are Registered Psychotherapists or Registered Social Workers
-            practicing across Ontario. Your extended health plan may cover more than you think.
+            practicing across Ontario. See{" "}
+            <Link href="/faq/therapy-cost-ottawa" className="font-medium text-teal-dark underline underline-offset-2">what therapy costs</Link>,{" "}
+            <Link href="/faq/rp-vs-rsw" className="font-medium text-teal-dark underline underline-offset-2">how an RP and an RSW differ</Link>{" "}
+            and <Link href="/faq/how-to-book" className="font-medium text-teal-dark underline underline-offset-2">how booking works</Link>.
           </p>
         </div>
       </section>

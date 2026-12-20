@@ -66,6 +66,9 @@ type FAQPageEntry = {
   clinicalReview?: { name: string; credentials: string; date: string; profileHref?: string };
 };
 
+/** Every article below first went live together on this date (Git history). */
+const PUBLISHED_DATE = "2026-06-03";
+
 // ─── Page Content ─────────────────────────────────────────────────────────────
 
 const FAQ_PAGES: Record<string, FAQPageEntry> = {
@@ -77,7 +80,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     metaTitle: "Am I Depressed? Signs of Depression Explained | Valisen Ottawa",
     metaDescription:
       "Wondering if you're depressed? Learn the real signs of depression, how it differs from sadness, and when to seek support. Ottawa therapists answer clearly.",
-    updatedDate: "2026-05-01",
+    updatedDate: "2026-12-20",
     intro:
       "Depression is one of the most common and most misunderstood mental health conditions. Many people spend months — or years — wondering whether what they're experiencing is \"just a rough patch\" or something that deserves professional attention. This page is here to help you answer that question honestly.",
     sections: [
@@ -96,7 +99,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
           "Another useful signal is what happens when circumstances briefly improve. In a normal low mood, a nice evening out, a piece of good news, or a connection with a friend can genuinely lift things. In clinical depression, even positive events tend not to shift the underlying heaviness for long — or at all.",
         ],
         callout:
-          "If you have had recurring thoughts of death or suicide, please reach out for support immediately. You can call or text the 988 Suicide and Crisis Lifeline (Canada and US) at 988, or go to your nearest emergency department.",
+          "If you have had recurring thoughts of death or suicide, please reach out for support immediately. Call or text 9-8-8, Canada's Suicide Crisis Helpline, at any hour. If you are in immediate danger, call 911 or go to your nearest emergency department.",
       },
       {
         h2: "Common types of depression",
@@ -117,6 +120,12 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         ],
       },
     ],
+    sources: [
+      {
+        label: "CAMH, Depression",
+        href: "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/depression",
+      },
+    ],
     relatedSlugs: ["am-i-burnt-out", "do-i-have-anxiety", "trauma-signs"],
   },
 
@@ -127,7 +136,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     metaTitle: "Do I Have Anxiety? Signs of an Anxiety Disorder | Valisen Ottawa",
     metaDescription:
       "Wondering if your worry is normal or an anxiety disorder? Learn the signs of anxiety, the types of anxiety disorders, and when therapy can help.",
-    updatedDate: "2026-05-01",
+    updatedDate: "2026-12-20",
     intro:
       "Anxiety is a normal part of being human. Your nervous system is designed to produce worry and alertness in the face of genuine threat. An anxiety disorder is different — it is when that alarm system becomes overactive, triggering distress that is disproportionate to the situation, difficult to control, and persistent enough to interfere with your daily life.",
     sections: [
@@ -158,6 +167,16 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         ],
       },
     ],
+    sources: [
+      {
+        label: "CAMH, Anxiety disorders: An information guide (PDF)",
+        href: "https://www.camh.ca/-/media/health-info-files/publications/anxiety-disorders-information-guide2024-pdf.pdf",
+      },
+      {
+        label: "CAMH, Understanding anxiety",
+        href: "https://www.camh.ca/en/camh-news-and-stories/understanding-anxiety",
+      },
+    ],
     relatedSlugs: ["stress-vs-anxiety", "am-i-depressed", "trauma-signs"],
   },
 
@@ -168,7 +187,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     metaTitle: "Stress vs Anxiety: What Is the Difference? | Valisen Ottawa",
     metaDescription:
       "Stress and anxiety feel similar but are clinically different. Learn how to tell them apart and when anxiety becomes a disorder that responds well to therapy.",
-    updatedDate: "2026-05-01",
+    updatedDate: "2026-12-20",
     intro:
       "Stress and anxiety share many of the same physical sensations — a racing heart, tension headaches, difficulty sleeping — and people often use the two words interchangeably. But understanding the distinction matters, because the two have different origins and respond to different approaches.",
     sections: [
@@ -199,6 +218,12 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         ],
       },
     ],
+    sources: [
+      {
+        label: "American Psychological Association, What's the difference between stress and anxiety?",
+        href: "https://www.apa.org/topics/stress/anxiety-difference",
+      },
+    ],
     relatedSlugs: ["do-i-have-anxiety", "am-i-burnt-out", "therapy-approaches"],
   },
 
@@ -209,14 +234,14 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     metaTitle: "Am I Burnt Out? Burnout vs Depression Explained | Valisen Ottawa",
     metaDescription:
       "Burnout and depression share symptoms but have different causes and treatments. Ottawa therapists explain how to tell them apart and what to do next.",
-    updatedDate: "2026-05-01",
+    updatedDate: "2026-12-20",
     intro:
-      "Burnout has become one of the most widely used terms in mental health conversations — and one of the most misunderstood. It is a real and serious condition, but it is not the same as depression, and knowing the difference affects how you recover.",
+      "Burnout has become one of the most widely used terms in mental health conversations — and one of the most misunderstood. Its effects are real and can be serious, but it is not the same as depression, and knowing the difference affects how you recover.",
     sections: [
       {
         h2: "What burnout actually is",
         paragraphs: [
-          "Burnout is a state of chronic exhaustion that develops after prolonged exposure to overwhelming, unsustainable demands — most commonly in a work context, but also in caregiving roles, parenting, or other high-responsibility environments. The World Health Organization defines it through three dimensions: emotional exhaustion (feeling depleted, drained, running on empty), depersonalization or cynicism (emotional distance from your work or the people you serve), and a reduced sense of personal accomplishment (feeling like your efforts no longer matter or make a difference).",
+          "Burnout is a state of chronic exhaustion that develops after prolonged exposure to overwhelming, unsustainable demands — most commonly in a work context, but also in caregiving roles, parenting, or other high-responsibility environments. The World Health Organization uses the word only for work. It describes burnout as an occupational phenomenon rather than a medical condition, with three parts: exhaustion, growing distance from or cynicism about your job, and feeling less effective at it.",
           "People experiencing burnout describe it as a kind of deep tiredness that rest does not fix, a growing numbness or cynicism toward things that used to feel meaningful, and a creeping sense of going through the motions without really being present.",
         ],
       },
@@ -239,6 +264,12 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         ],
       },
     ],
+    sources: [
+      {
+        label: "World Health Organization, Burn-out an occupational phenomenon",
+        href: "https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon",
+      },
+    ],
     relatedSlugs: ["am-i-depressed", "stress-vs-anxiety", "how-often-therapy"],
   },
 
@@ -249,7 +280,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     metaTitle: "Do I Have Trauma or PTSD? Signs and What to Do | Valisen Ottawa",
     metaDescription:
       "Trauma and PTSD look different for everyone. Ottawa therapists explain the signs, types of trauma, and how evidence-based therapy like EMDR can help.",
-    updatedDate: "2026-05-01",
+    updatedDate: "2026-12-20",
     intro:
       "Trauma is not defined by what happened to you — it is defined by the impact that experience continues to have on your nervous system and your life. Two people can have similar experiences and have entirely different responses; that is not a reflection of strength or weakness. It is a reflection of how individual nervous systems process and store overwhelming events.",
     sections: [
@@ -270,12 +301,26 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
       {
         h2: "How trauma is treated",
         paragraphs: [
-          "Trauma responds well to evidence-based therapy. EMDR (Eye Movement Desensitization and Reprocessing) has the strongest evidence base for PTSD and trauma processing; it helps the brain reprocess stored traumatic memories so they lose their intrusive, activating quality. Trauma-focused Cognitive Behavioural Therapy (TF-CBT) and somatic-based approaches are also well-supported. The first step does not require you to re-tell your trauma in detail — a good trauma therapist will work at a pace that is safe for your nervous system.",
+          "Trauma responds well to evidence-based therapy. For PTSD, clinical guidelines most strongly recommend therapies that work directly with the trauma: EMDR (Eye Movement Desensitization and Reprocessing), Cognitive Processing Therapy and Prolonged Exposure. EMDR aims to help you process a traumatic memory so that it feels less intrusive. Some therapists also draw on body-based (somatic) approaches. The first step does not require you to re-tell your trauma in detail — a good trauma therapist will work at a pace that is safe for your nervous system.",
         ],
         internalLinks: [
           { href: "/trauma-therapy-ottawa", label: "Trauma therapy at Valisen" },
           { href: "/faq/therapy-approaches", label: "What is EMDR and how does it work?" },
         ],
+      },
+    ],
+    sources: [
+      {
+        label: "U.S. National Center for PTSD, PTSD basics",
+        href: "https://www.ptsd.va.gov/understand/what/ptsd_basics.asp",
+      },
+      {
+        label: "U.S. National Center for PTSD, Complex PTSD",
+        href: "https://www.ptsd.va.gov/understand/what/complex_ptsd.asp",
+      },
+      {
+        label: "U.S. National Center for PTSD, Overview of psychotherapy for PTSD",
+        href: "https://www.ptsd.va.gov/professional/treat/txessentials/overview_therapy.asp",
       },
     ],
     relatedSlugs: ["am-i-depressed", "is-my-grief-normal", "therapy-approaches"],
@@ -288,7 +333,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     metaTitle: "Is My Grief Normal? When to Seek Support | Valisen Ottawa",
     metaDescription:
       "Grief is deeply personal and has no fixed timeline. Learn the difference between normal grief and complicated grief, and when grief counselling in Ottawa can help.",
-    updatedDate: "2026-05-01",
+    updatedDate: "2026-12-20",
     intro:
       "Grief is one of the most universal human experiences and one of the least supported. There is no grief that is too much or too little, and there is no correct timeline. But there are patterns in grief that suggest professional support would help — not because your grief is wrong, but because you deserve to move through it with skilled companionship.",
     sections: [
@@ -302,13 +347,23 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
       {
         h2: "When grief may need professional support",
         paragraphs: [
-          "Complicated Grief (also called Prolonged Grief Disorder) is a recognized clinical condition in which grief does not follow the expected trajectory. Signs include: grief that remains acutely painful and impairing months or years after the loss without any softening; an inability to accept the reality of the loss even intellectually; complete withdrawal from normal activities, relationships, or future planning; intense, prolonged yearning for the deceased; and difficulty imagining a meaningful life without the person.",
+          "Complicated Grief (also called Prolonged Grief Disorder) is a recognized clinical condition in which intense grief does not ease with time. In adults, it can be diagnosed once at least a year has passed since the death. Signs include: grief that remains acutely painful and impairing months or years after the loss without any softening; an inability to accept the reality of the loss even intellectually; complete withdrawal from normal activities, relationships, or future planning; intense, prolonged yearning for the deceased; and difficulty imagining a meaningful life without the person.",
           "Grief can also trigger or unmask depression, anxiety, trauma symptoms, or substance use. If your grief has been accompanied by persistent low mood, panic attacks, significant alcohol or drug use, or thoughts of ending your own life, these are important signals that warrant professional attention.",
-          "You do not need to be in crisis to seek support. Many people find grief therapy valuable not because they cannot cope at all, but because processing loss in the presence of a skilled therapist accelerates healing and helps them honour the loss in a way that feels true to the relationship.",
+          "You do not need to be in crisis to seek support. Many people find grief therapy valuable not because they cannot cope at all, but because working through a loss with a skilled therapist can help them honour it in a way that feels true to the relationship.",
         ],
         internalLinks: [
           { href: "/grief-counselling-ottawa", label: "Grief counselling at Valisen" },
         ],
+      },
+    ],
+    sources: [
+      {
+        label: "American Psychiatric Association, Understanding prolonged grief disorder",
+        href: "https://www.psychiatry.org/news-room/news-releases/apa-offers-tips-for-understanding-prolonged-grief/",
+      },
+      {
+        label: "U.S. National Cancer Institute, Grief, bereavement, and coping with loss",
+        href: "https://www.ncbi.nlm.nih.gov/books/NBK66052/",
       },
     ],
     relatedSlugs: ["am-i-depressed", "trauma-signs", "first-therapy-session"],
@@ -363,12 +418,12 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
       "How Registered Psychotherapists (RP) and Registered Social Workers (RSW) in Ontario differ in training, regulation and insurance coverage, and how to choose.",
     updatedDate: "2026-12-20",
     intro:
-      "If you have started searching for a therapist in Ontario, you have probably encountered these two designations. Both RPs and RSWs provide psychotherapy, and both are regulated health professionals. But their training backgrounds, regulatory frameworks, and insurance coverage can differ in ways that matter for your situation.",
+      "If you have started searching for a therapist in Ontario, you have probably encountered these two designations. Both RPs and RSWs provide psychotherapy, and both are regulated professionals. But their training backgrounds, regulatory frameworks, and insurance coverage can differ in ways that matter for your situation.",
     sections: [
       {
         h2: "Registered Psychotherapist (RP)",
         paragraphs: [
-          "A Registered Psychotherapist (RP) is regulated by the College of Registered Psychotherapists of Ontario (CRPO). The RP designation was established in 2015 when Ontario passed the Psychotherapy Act, making psychotherapy a controlled act that can only be performed by regulated professionals. CRPO requires a master's-level program in psychotherapy, counselling psychology, or a related field, and RPs' training centres specifically on the practice of psychotherapy.",
+          "A Registered Psychotherapist (RP) is regulated by the College of Registered Psychotherapists of Ontario (CRPO). CRPO began regulating the profession in April 2015, when the Psychotherapy Act, 2007 came into force. Since December 30, 2017, the controlled act of psychotherapy has been limited to members of six regulated professions, including psychotherapists and social workers. CRPO requires a master's-level program in psychotherapy, counselling psychology, or a related field, and RPs' training centres specifically on the practice of psychotherapy.",
           "The RP designation is relatively specific to Ontario and is not widely recognized across Canada the way that social work designations are. This matters primarily for insurance: while many insurance plans now include RPs in their mental health coverage, some plans (particularly older benefit structures) may list only psychologists and social workers. Always verify with your specific plan.",
         ],
       },
@@ -391,6 +446,20 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         ],
       },
     ],
+    sources: [
+      {
+        label: "CRPO, Who we are",
+        href: "https://crpo.ca/about-us/who-we-are/",
+      },
+      {
+        label: "CRPO, Standard 1.4: Controlled acts",
+        href: "https://crpo.ca/practice-standards/professional-conduct/controlled-acts/",
+      },
+      {
+        label: "OCSWSSW, Psychotherapy",
+        href: "https://www.ocswssw.org/registrants/psychotherapy/",
+      },
+    ],
     relatedSlugs: ["does-insurance-cover-therapy", "which-plans-cover-rps", "how-to-find-therapist"],
   },
 
@@ -401,7 +470,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     metaTitle: "What Happens in a First Therapy Session? | Valisen Ottawa",
     metaDescription:
       "Not sure what to expect from your first therapy appointment? Ottawa therapists walk you through exactly what happens so you can walk in feeling prepared.",
-    updatedDate: "2026-05-01",
+    updatedDate: "2026-06-03",
     intro:
       "The first therapy session is one of the most common things people feel anxious about before starting. Knowing what to expect — and what not to expect — makes it significantly easier to walk in.",
     sections: [
@@ -438,7 +507,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     metaTitle: "CBT vs DBT vs EMDR — What Is the Difference? | Valisen Ottawa",
     metaDescription:
       "CBT, DBT and EMDR are all evidence-based therapies, but they're used for different things. What each one involves and which concerns it suits.",
-    updatedDate: "2026-05-01",
+    updatedDate: "2026-12-20",
     intro:
       "When you are researching therapy, you will encounter a range of acronyms — CBT, DBT, EMDR, ACT, IFS. These are not competing philosophies so much as different tools designed for different situations. Here is a clear, practical overview of the most common ones.",
     sections: [
@@ -459,13 +528,23 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
       {
         h2: "EMDR (Eye Movement Desensitization and Reprocessing)",
         paragraphs: [
-          "EMDR is a specialized approach developed specifically for trauma. It is endorsed by the World Health Organization (WHO) and has the strongest evidence base of any approach for PTSD. The core of EMDR involves bilateral stimulation (often side-to-side eye movements, though tapping or auditory tones are also used) while the client holds a targeted traumatic memory in mind. This process appears to help the brain reprocess stored traumatic material so that it loses its intrusive, activating quality.",
+          "EMDR is a specialized approach developed specifically for trauma. Clinical guidelines recommend it as one of the most effective treatments for PTSD, alongside Cognitive Processing Therapy and Prolonged Exposure. The core of EMDR involves bilateral stimulation (often side-to-side eye movements, though tapping or auditory tones are also used) while the client holds a targeted traumatic memory in mind. This process appears to help the brain reprocess stored traumatic material so that it loses its intrusive, activating quality.",
           "EMDR does not require you to talk through your trauma in detail, which makes it more accessible for people who find verbal processing of traumatic events retraumatizing. The process works at the level of how the memory is stored in the nervous system, not just at the cognitive level.",
         ],
         internalLinks: [
           { href: "/trauma-therapy-ottawa", label: "Trauma therapy and EMDR at Valisen" },
           { href: "/faq/first-therapy-session", label: "What to expect in a first therapy session" },
         ],
+      },
+    ],
+    sources: [
+      {
+        label: "CAMH, Psychotherapy for anxiety disorders",
+        href: "https://www.camh.ca/en/professionals/treating-conditions-and-disorders/anxiety-disorders/anxiety---treatment/anxiety---psychotherapy",
+      },
+      {
+        label: "U.S. National Center for PTSD, Overview of psychotherapy for PTSD",
+        href: "https://www.ptsd.va.gov/professional/treat/txessentials/overview_therapy.asp",
       },
     ],
     relatedSlugs: ["trauma-signs", "first-therapy-session", "how-long-therapy"],
@@ -633,7 +712,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         h2: "Why the insurer's name isn't enough",
         paragraphs: [
           "Insurers such as Manulife, Sun Life, Canada Life, GreenShield, Equitable and Blue Cross sell many different plans, and employers choose what each one includes. Knowing your insurer tells you who to call, not what you're covered for.",
-          "Whether your specific plan covers RPs depends on how your employer's plan was structured when it was set up. Older plans, particularly those designed before the Psychotherapy Act (2015) created the RP designation in Ontario, may list only psychologists and social workers as eligible. These plans are increasingly being updated, but not all have been.",
+          "Whether your specific plan covers RPs depends on how your employer's plan was structured when it was set up. Older plans, particularly those designed before Ontario began registering psychotherapists in 2015, may list only psychologists and social workers as eligible. These plans are increasingly being updated, but not all have been.",
         ],
       },
       {
@@ -712,7 +791,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     metaTitle: "How Often Should I Go to Therapy? | Valisen Mental Health Ottawa",
     metaDescription:
       "Weekly, biweekly, or monthly? Ottawa therapists explain how session frequency affects progress and how to find the right cadence for your situation.",
-    updatedDate: "2026-05-01",
+    updatedDate: "2026-06-03",
     intro:
       "Therapy frequency is not one-size-fits-all — it depends on what you are working on, where you are in the process, and what is practical for your life. But there are some clinical principles that can help you make a good decision.",
     sections: [
@@ -747,7 +826,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     metaTitle: "How Long Does Therapy Take? Honest Answer | Valisen Ottawa",
     metaDescription:
       "There's no universal timeline for therapy. It depends on what you're working on. An honest look at what progress realistically looks like.",
-    updatedDate: "2026-05-01",
+    updatedDate: "2026-06-03",
     intro:
       "This is the question almost everyone wants to ask at the start of therapy and is often afraid to — either because they fear the answer, or because they worry it will make them seem impatient. The honest answer is: it depends. But we can give you a realistic picture of what different kinds of work typically require.",
     sections: [
@@ -787,7 +866,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     metaTitle: "Don't Know What Kind of Therapy You Need? | Valisen Ottawa",
     metaDescription:
       "Not knowing what you need is the most common starting point for therapy. Ottawa therapists explain why that's perfectly fine and what happens next.",
-    updatedDate: "2026-05-01",
+    updatedDate: "2026-12-20",
     intro:
       "Not knowing what kind of therapy you need — or even what is wrong, exactly — is by far the most common position people are in when they first reach out. You do not need to arrive with a diagnosis, a clear treatment goal, or an understanding of therapeutic modalities. The not-knowing is itself something a good therapist is trained to work with.",
     sections: [
@@ -936,7 +1015,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
       {
         h2: "What it means to be regulated in Ontario",
         paragraphs: [
-          "Regulated health professionals in Ontario are registered with a professional college that holds them to legally enforceable standards of practice. These standards cover initial training requirements (a master's-level program for RPs, and a bachelor's or master's degree in social work for RSWs), ongoing professional development, professional liability insurance, and a formal complaints and discipline process that the public can access.",
+          "Regulated professionals in Ontario are registered with a professional college that holds them to legally enforceable standards of practice. These standards cover initial training requirements (a master's-level program for RPs, and a bachelor's or master's degree in social work for RSWs), ongoing professional development, professional liability insurance, and a formal complaints and discipline process that the public can access.",
           "Being regulated is not the same as being licensed — in Canada, we typically use the term \"registered\" — but the implications are similar: you have recourse if your care falls below professional standards.",
         ],
       },
@@ -955,6 +1034,16 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
           { href: "/therapists", label: "Meet our therapists" },
           { href: "/faq/rp-vs-rsw", label: "What is the difference between an RP and an RSW?" },
         ],
+      },
+    ],
+    sources: [
+      {
+        label: "CRPO, Who we are",
+        href: "https://crpo.ca/about-us/who-we-are/",
+      },
+      {
+        label: "OCSWSSW, Psychotherapy",
+        href: "https://www.ocswssw.org/registrants/psychotherapy/",
       },
     ],
     relatedSlugs: ["rp-vs-rsw", "what-is-valisen", "does-insurance-cover-therapy"],
@@ -1027,6 +1116,7 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
     "@type": "Article",
     headline: page.question,
     description: page.metaDescription,
+    datePublished: PUBLISHED_DATE,
     dateModified: page.updatedDate,
     inLanguage: "en-CA",
     mainEntityOfPage: absoluteUrl(`/faq/${slug}`),
@@ -1040,6 +1130,7 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
     { name: page.question, path: `/faq/${slug}` },
   ]);
   const shownDate = page.clinicalReview?.date ?? page.updatedDate;
+  const wasUpdated = page.updatedDate > PUBLISHED_DATE;
 
   return (
     <>
@@ -1133,8 +1224,10 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
                   )}
                   , {page.clinicalReview.credentials},{" "}
                 </>
+              ) : wasUpdated ? (
+                "By Valisen Mental Health. Last updated "
               ) : (
-                "Last updated "
+                "By Valisen Mental Health. Published "
               )}
               <time dateTime={shownDate}>
                 {new Date(`${shownDate}T12:00:00Z`).toLocaleDateString("en-CA", {

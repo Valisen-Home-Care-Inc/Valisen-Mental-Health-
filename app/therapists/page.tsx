@@ -214,7 +214,8 @@ export default function TherapistsPage() {
                 Prefer a language other than English?
               </h2>
               <p className="mt-2 text-[15px] leading-7 text-ink-secondary">
-                See who offers sessions in your language and how it works.
+                See who offers sessions in your language, or read{" "}
+                <Link href="/faq/languages-offered" className="font-medium text-teal-dark underline underline-offset-2">how therapy works in other languages</Link>.
               </p>
             </div>
             <ul className="flex flex-wrap gap-3">

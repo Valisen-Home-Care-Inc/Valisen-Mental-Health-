@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import sitemap from "@/app/sitemap";
 import { LANGUAGE_PAGES, getLiveLanguagePages } from "@/lib/languagePages";
@@ -79,5 +79,15 @@ describe("specialty pages", () => {
       expect(specialty.metaDescription.length).toBeLessThanOrEqual(165);
     }
     expect(new Set(SPECIALTIES.map((item) => item.metaDescription)).size).toBe(SPECIALTIES.length);
+  });
+});
+
+describe("article dates", () => {
+  const source = readFileSync(join(process.cwd(), "app/faq/[slug]/page.tsx"), "utf8");
+  it("never claims an update from before the articles were published", () => {
+    const published = /const PUBLISHED_DATE = "([\d-]+)"/.exec(source)![1];
+    const updated = [...source.matchAll(/updatedDate: "([\d-]+)"/g)].map((match) => match[1]);
+    expect(updated).toHaveLength(21);
+    for (const date of updated) expect(date >= published).toBe(true);
   });
 });

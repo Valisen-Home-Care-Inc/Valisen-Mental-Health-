@@ -13,7 +13,7 @@ import NavBar from "@/components/NavBar";
 
 const PAGE_URL =
   "https://valisenmentalhealth.com/resources/five-signs-of-perfectionism";
-const REVIEWED_DATE = "2026-08-03";
+const PUBLISHED_DATE = "2026-08-03";
 
 export const metadata: Metadata = {
   title: "Five Signs of Perfectionism",
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
       "How to recognize when high standards start costing you time, confidence, rest, or connection.",
     url: PAGE_URL,
     type: "article",
-    publishedTime: REVIEWED_DATE,
-    modifiedTime: REVIEWED_DATE,
+    publishedTime: PUBLISHED_DATE,
+    modifiedTime: PUBLISHED_DATE,
   },
 };
 
@@ -91,8 +91,8 @@ export default function FiveSignsOfPerfectionismPage() {
     headline: "Five Signs of Perfectionism",
     description:
       "Five common signs that high standards may have become unhelpful perfectionism, with practical reflection prompts.",
-    datePublished: REVIEWED_DATE,
-    dateModified: REVIEWED_DATE,
+    datePublished: PUBLISHED_DATE,
+    dateModified: PUBLISHED_DATE,
     mainEntityOfPage: PAGE_URL,
     author: {
       "@type": "Organization",
@@ -192,7 +192,7 @@ export default function FiveSignsOfPerfectionismPage() {
                 become a rule that never lets you rest.
               </p>
               <p className="mt-7 text-[12px] text-ink-hint">
-                Published and reviewed August 3, 2026 · Educational information,
+                Published August 3, 2026 · Educational information,
                 not a diagnosis
               </p>
             </div>

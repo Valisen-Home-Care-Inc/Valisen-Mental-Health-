@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import NavBar from "@/components/NavBar";
@@ -13,7 +14,7 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-const VALUES = [
+const VALUES: Array<{ title: string; body: string; link?: { href: string; label: string }; icon: ReactNode }> = [
   {
     title: "Accessibility",
     body: "Therapy shouldn't be reserved for people who already know how to navigate the system. We meet you where you are.",
@@ -27,6 +28,7 @@ const VALUES = [
   {
     title: "Trust",
     body: "Our therapists are Registered Psychotherapists and Registered Social Workers — regulated professionals who are accountable to their college.",
+    link: { href: "/faq/therapist-credentials", label: "How to check a therapist's registration" },
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
@@ -118,6 +120,11 @@ export default function AboutPage() {
                 </div>
                 <h3 className="mb-3 font-serif text-vxl font-medium text-ink">{value.title}</h3>
                 <p className="text-[14px] leading-[1.6] text-ink-secondary">{value.body}</p>
+                {value.link ? (
+                  <Link href={value.link.href} className="mt-3 inline-block text-[14px] font-medium text-teal-dark underline underline-offset-2">
+                    {value.link.label}
+                  </Link>
+                ) : null}
               </article>
             ))}
           </div>

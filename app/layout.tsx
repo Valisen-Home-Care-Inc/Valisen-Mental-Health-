@@ -92,7 +92,9 @@ const SCHEMA = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "MedicalClinic",
+      // A virtual practice: not typed as a clinic or local business, which would
+      // tell search engines there is a place to visit.
+      "@type": "MedicalOrganization",
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
@@ -119,19 +121,18 @@ const SCHEMA = {
         { "@type": "City", name: "Ottawa" },
         { "@type": "AdministrativeArea", name: "Ontario" },
       ],
-      availableService: [
-        { "@type": "MedicalTherapy", name: "Individual psychotherapy" },
-        { "@type": "MedicalTherapy", name: "Couples therapy" },
-        { "@type": "MedicalTherapy", name: "Anxiety therapy" },
-        { "@type": "MedicalTherapy", name: "Depression therapy" },
-        { "@type": "MedicalTherapy", name: "Trauma therapy" },
-        { "@type": "MedicalTherapy", name: "Grief counselling" },
-        { "@type": "MedicalTherapy", name: "Virtual psychotherapy in Ontario" },
+      knowsAbout: [
+        "Individual psychotherapy",
+        "Couples therapy",
+        "Anxiety therapy",
+        "Depression therapy",
+        "Trauma therapy",
+        "Grief counselling",
+        "Virtual psychotherapy in Ontario",
       ],
       knowsLanguage: getVerifiedLanguages(),
       description:
-        "Valisen Mental Health is an Ottawa psychotherapy clinic offering secure virtual sessions with Registered Psychotherapists and Registered Social Workers across Ontario.",
-      priceRange: "$$",
+        "Valisen Mental Health is an Ottawa psychotherapy clinic offering secure virtual sessions with Registered Psychotherapists and Registered Social Workers across Ontario. Sessions are virtual; there is no office to visit.",
     },
     {
       "@type": "WebSite",

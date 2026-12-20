@@ -330,6 +330,8 @@ function CredentialsAndLogistics({
         Paying with benefits? Read{" "}
         <Link href="/insurance" className="font-medium text-teal-dark underline underline-offset-2">how insurance works at Valisen</Link>{" "}
         or <Link href="/faq/therapy-cost-ottawa" className="font-medium text-teal-dark underline underline-offset-2">what therapy costs in Ottawa</Link>.
+        You can also{" "}
+        <Link href="/faq/therapist-credentials" className="font-medium text-teal-dark underline underline-offset-2">check any therapist&apos;s registration</Link> yourself.
       </p>
     </section>
   );

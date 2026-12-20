@@ -15,6 +15,7 @@ import {
   TEXT_LINK,
   faqSchema,
 } from "@/components/LanguagePageParts";
+import HtmlLang from "@/components/HtmlLang";
 import NavBar from "@/components/NavBar";
 import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
@@ -151,6 +152,7 @@ export default function FrenchTherapyPage() {
           ])),
         }}
       />
+      <HtmlLang lang="fr-CA" />
       <NavBar />
       <main lang="fr-CA">
         <LanguageHero
