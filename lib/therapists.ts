@@ -796,6 +796,7 @@ export const therapists: Therapist[] = [
   {
     slug: "salima-chehardine",
     name: "Salima Chehardine",
+    registration: { college: "OCSWSSW", number: "836718" },
     credentials: "Registered Social Worker (RSW), MSW",
     credentialSummary: "Registered Social Worker",
     initials: "SC",
