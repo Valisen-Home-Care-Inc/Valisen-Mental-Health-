@@ -95,9 +95,12 @@ export function getConsultationRequestUrl(
   return query ? `/consultation?${query}` : MATCHING_FORM_URL;
 }
 
+/** No active Jane page (Dec 2026), so their link opens the clinic's Jane home page. */
+const WITHOUT_JANE_PAGE = new Set(["meryem-ibrahim"]);
+
 /** The verified Jane destination for the secondary, immediate-booking path. */
 export function getSecondaryJaneUrl(therapistSlug?: string | null): string {
-  return therapistSlug
+  return therapistSlug && !WITHOUT_JANE_PAGE.has(therapistSlug)
     ? getTherapistConsultationUrl(therapistSlug)
     : JANE_BOOKING_URL;
 }

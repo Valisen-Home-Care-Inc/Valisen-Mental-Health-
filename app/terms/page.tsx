@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://valisenmentalhealth.com/terms" },
 };
 
-const EFFECTIVE_DATE = "May 9, 2026";
+const EFFECTIVE_DATE = "December 20, 2026";
 
 export default function TermsPage() {
   return (
@@ -49,7 +49,8 @@ export default function TermsPage() {
               <p>
                 Valisen Mental Health connects clients with Registered Psychotherapists (RP)
                 and Registered Social Workers (RSW) for individual and couples therapy. Services are
-                available virtually for residents anywhere in Ontario.
+                available virtually across Ontario, and in Saskatchewan with a therapist who is
+                registered there.
               </p>
               <p>
                 Valisen is <strong className="text-ink">not</strong> an emergency mental health
@@ -76,7 +77,8 @@ export default function TermsPage() {
                 clinical judgment and applicable Ontario law.
               </p>
               <p>
-                Services are available to residents of Ontario, Canada. Virtual services may be
+                Services are available to residents of Ontario, and to residents of Saskatchewan
+                when the therapist is registered to practise there. Virtual services may be
                 subject to additional jurisdictional requirements.
               </p>
             </Section>

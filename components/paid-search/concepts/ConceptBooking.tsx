@@ -4,10 +4,10 @@ import PrivatePayAcknowledgement from "@/components/PrivatePayAcknowledgement";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Phone } from "lucide-react";
 import { CONSULTATION_BOOKING_WINDOW_DAYS, getAvailableTimeSlotsForDate, getConsultationCalendarMonth, isValidConsultationPhone } from "@/lib/consultation";
 import { torontoCalendarToday } from "@/lib/quizConsultation";
-import type { ConsultationTherapist } from "@/lib/consultationSchedules";
+import { isRequestOnlyTherapist, type ConsultationTherapist } from "@/lib/consultationSchedules";
 import { conceptSessionFee, isCouplesConcept } from "@/lib/paidSearchConcepts";
 import { formatReferralPhone } from "@/lib/phoneFormatting";
-import { landingTranslator, LANDING_BOOKING_CONSENT, localeTag, localizedTime, type LandingLocale } from "@/lib/paidSearchLocale";
+import { landingTranslator, LANDING_BOOKING_CONSENT, localeTag, localizedTime, localizedUsualHours, type LandingLocale } from "@/lib/paidSearchLocale";
 import { recordConceptPreviewEvent } from "@/lib/paidSearchPreviewExperience";
 import { arabicLandingTranslations, mandarinLandingTranslations } from "@/lib/paidSearchLanguageContent";
 import type { ConceptClinician } from "./ConceptLanding";
@@ -18,10 +18,13 @@ import { recordGoogleAdsEvent } from "@/lib/googleAdsTracking";
 import { CONSULTATION_DURATION_MINUTES } from "@/lib/therapists";
 import styles from "./ConceptLanding.module.css";
 
-export default function ConceptBooking({ conceptSlug, clinicians, selectedSlug, onTherapistChange, onBookingStart, locale, preview = true, contactFirst = true, onBookingLockChange }: { conceptSlug: string; clinicians: ConceptClinician[]; selectedSlug: string; onTherapistChange: (slug: string) => void; onBookingStart: () => void; locale: LandingLocale; preview?: boolean; contactFirst?: boolean; onBookingLockChange: (locked: boolean) => void }) {
+export default function ConceptBooking({ conceptSlug, clinicians, selectedSlug, onTherapistChange, onBookingStart, locale, preview = true, contactFirst: contactFirstEnabled = true, onBookingLockChange }: { conceptSlug: string; clinicians: ConceptClinician[]; selectedSlug: string; onTherapistChange: (slug: string) => void; onBookingStart: () => void; locale: LandingLocale; preview?: boolean; contactFirst?: boolean; onBookingLockChange: (locked: boolean) => void }) {
   const t = landingTranslator(locale, locale === "ar" ? arabicLandingTranslations : locale === "zh-Hans" ? mandarinLandingTranslations : {});
-  const immediateCalendar = contactFirst && !preview;
   const person = clinicians.find((item) => item.slug === selectedSlug) || clinicians[0];
+  // The clinic calls this therapist first: take a request, never a slot.
+  const requestOnly = isRequestOnlyTherapist(person.slug);
+  const contactFirst = contactFirstEnabled || requestOnly;
+  const immediateCalendar = contactFirst && !preview;
   const personName = t(person.name);
   const pool: ConsultationTherapist[] = [person.slug as ConsultationTherapist];
   const fee = conceptSessionFee(conceptSlug, person);
@@ -53,17 +56,19 @@ export default function ConceptBooking({ conceptSlug, clinicians, selectedSlug, 
   const previousSlug = useRef(selectedSlug);
   const started = useRef(false);
   const contactAccepted = useRef(false);
+  // The therapist named in the request the clinic has already received.
+  const contactTherapist = useRef("");
   const [website, setWebsite] = useState("");
-  const availability = useConsultationAvailability(conceptSlug, 0, preview, selectedSlug);
+  const availability = useConsultationAvailability(conceptSlug, 0, preview || requestOnly, selectedSlug);
   const live = useNamedConsultationBooking(onBookingLockChange, () => { setTime(""); setStep("time"); void availability.refresh(); });
   const blocked = (value: string, slotTime: string) => availability.booked.has(`${value}|${slotTime}`);
   const dayFull = (value: string) => getAvailableTimeSlotsForDate(value, pool).every((slot) => blocked(value, slot.time));
   useEffect(() => { if (live.reference) { setError(""); setStep("complete"); } }, [live.reference]);
   useEffect(() => {
     if (!live.contactReference || contactAccepted.current) return;
-    contactAccepted.current = true; setError(""); setStep(immediateCalendar ? "time" : "received");
-    if (immediateCalendar) recordGoogleAdsEvent("consultation_step_viewed", { formStep:2 });
-  }, [live.contactReference, immediateCalendar]);
+    contactAccepted.current = true; setError(""); setStep(requestOnly ? "later" : immediateCalendar ? "time" : "received");
+    if (immediateCalendar && !requestOnly) recordGoogleAdsEvent("consultation_step_viewed", { formStep:2 });
+  }, [live.contactReference, immediateCalendar, requestOnly]);
   useEffect(() => { setToday(torontoCalendarToday()); }, []);
   useEffect(() => {
     if (previousSlug.current === selectedSlug) return;
@@ -72,8 +77,13 @@ export default function ConceptBooking({ conceptSlug, clinicians, selectedSlug, 
     setPeriod(nextSlots.find((slot) => slot.time === time)?.availability || nextSlots[0]?.availability || "morning");
     if (!nextSlots.some((slot) => slot.time === time)) setTime("");
     if (!nextSlots.length) setDate("");
-    if (contactAccepted.current || !contactFirst) setStep("time"); setError("");
-  }, [selectedSlug, date, time, contactFirst]);
+    if (requestOnly && contactAccepted.current && contactTherapist.current !== selectedSlug) {
+      // Their saved request names someone else, so ask them to send it again.
+      contactAccepted.current = false; setStep("details");
+    } else if (requestOnly) setStep(contactAccepted.current ? "later" : "details");
+    else if (contactAccepted.current || !contactFirst) setStep("time");
+    setError("");
+  }, [selectedSlug, date, time, contactFirst, requestOnly]);
   useEffect(() => {
     // Initial render must leave visitors at the headline. Move/focus the
     // panel only after a visitor action actually changes the booking step.
@@ -115,12 +125,14 @@ export default function ConceptBooking({ conceptSlug, clinicians, selectedSlug, 
         if(!slot || (!live.locked && (availability.status!=="ready" || blocked(date,time)))) { setStep("time");setError("That time is no longer available. Please choose another time.");void availability.refresh();return; }
         void live.submit({conceptSlug,therapistSlug:selectedSlug,locale,language,date,time,availability:slot.availability,...contact,website});return;
       }
+      contactTherapist.current = selectedSlug;
       void live.submit({ conceptSlug, therapistSlug: selectedSlug, locale, language, stage: "contact", ...contact, website });
       return;
     }
+    contactTherapist.current = selectedSlug;
     // Preview completion is deliberately separate from a confirmed booking.
     recordConceptPreviewEvent("preview_completed", conceptSlug, "booking", locale);
-    setError(""); contactAccepted.current = true; setStep("received");
+    setError(""); contactAccepted.current = true; setStep(requestOnly ? "later" : "received");
   }
   function bookTime() {
     const slot = getAvailableTimeSlotsForDate(date, pool).find((item) => item.time === time);
@@ -135,7 +147,7 @@ export default function ConceptBooking({ conceptSlug, clinicians, selectedSlug, 
   const paidPricing = <details className={styles.calendarPricing}><summary>{t("Paid therapy session pricing")}</summary><p>{t("Paid sessions: {price} CAD / {duration} minutes", { price:`$${fee.fee}`, duration:fee.duration })}{isCouplesConcept(conceptSlug) ? ` · ${t("Total for both partners")}` : ""}</p><p>{t("The initial 20-minute consultation is free.")}</p></details>;
   const summary = <div className={styles.bookingSummary} aria-label={t("Consultation summary")}>
     <strong>{t("Free 20-minute phone call with {name}", { name: personName })}</strong>
-    <span>{dateLabel ? <>{dateLabel}{time ? <> · <bdi>{localizedTime(time, locale)}</bdi></> : null} · {t("Toronto time")}</> : t(contactFirst ? "Share your details first. You can choose a time afterward." : "Choose a date and time below.")}</span>
+    <span>{requestOnly ? <>{t("Usually available: {hours} (Toronto time)", { hours: localizedUsualHours(person.slug, locale) })} {t("We’ll call you to arrange a time.")}</> : dateLabel ? <>{dateLabel}{time ? <> · <bdi>{localizedTime(time, locale)}</bdi></> : null} · {t("Toronto time")}</> : t(contactFirst ? "Share your details first. You can choose a time afterward." : "Choose a date and time below.")}</span>
     <span>{t("Consultation language")}: <b>{t(language)}</b></span>
   </div>;
   return <div ref={card} className={styles.bookingCard} data-booking-step={step}>
@@ -149,10 +161,10 @@ export default function ConceptBooking({ conceptSlug, clinicians, selectedSlug, 
       <p className={styles.confirmationNote}>{preview ? t("This was a preview. Your details were not sent, and no appointment has been booked.") : t("To change or cancel your consultation, call 613-707-0333.")}</p>
       {preview ? <button type="button" className={styles.textButton} onClick={() => { setStep("time"); setError(""); }}>{t("Change therapist or time")}<ArrowRight size={16} /></button> : null}
     </div> : <>
-      {(!immediateCalendar || step === "details") && (!contactFirst ? <div className={styles.stepLabels} aria-label={t("Booking steps")}><span data-current={step === "time"}><b>{step === "details" ? <Check size={12} /> : number(1)}</b>{t("Choose a time")}</span><i /><span data-current={step === "details"}><b>{number(2)}</b>{t("Your details")}</span></div> : <div className={styles.stepLabels} aria-label={t("Booking steps")}><span data-current={step === "details"}><b>{step !== "details" ? <Check size={12} /> : number(1)}</b>{t("Your details")}</span><i /><span data-current={step === "time"}><b>{number(2)}</b>{t("Choose a time")}</span></div>)}
-      {immediateCalendar && step === "later" ? <div className={styles.schedulingHelp}>{savedNotice}<h3 ref={helpHeading} tabIndex={-1} className={styles.bookingTitle}>{t("We’ll help you schedule your consultation.")}</h3><p>{t("Our team will contact you within 24 hours to help arrange your free 20-minute phone consultation. A date and time have not been booked yet.")}</p><p>{t("Free 20-minute phone call with {name}", { name:personName })} · {t("Consultation language")}: {t(language)}</p><button type="button" data-google-ads-control-id="calendar-open" className={styles.textButton} onClick={openCalendar}>{t("Choose a time instead")}<ArrowRight size={16}/></button></div> : step === "received" || step === "later" ? <div className={styles.confirmation} role="status"><CheckCircle2 size={38} /><h3 tabIndex={-1}>{t("We’ve received your details.")}</h3><p>{t("Your consultation request is saved. A date and time have not been booked yet. Our team will contact you to arrange your free 20-minute phone consultation.")}</p><h4>{t("Want to confirm your call now?")}</h4><p>{t("Choose an available time to book your call. Otherwise, our team will help you arrange a time.")}</p><button type="button" data-google-ads-control-id="calendar-open" className={styles.primaryButton} onClick={openCalendar}>{t("Choose a time now")}<ArrowRight size={17} /></button>{step === "received" ? <button type="button" data-google-ads-control-id="calendar-later" className={styles.textButton} onClick={() => setStep("later")}>{t("I’ll arrange a time with the clinic")}</button> : <p>{t("Your request is saved. We’ll help you arrange a time.")}</p>}{live.contactReference ? <p>{t("Reference")}: <bdi>{live.contactReference}</bdi></p> : null}{preview ? <p className={styles.demoNote}>{t("Preview only. Nothing is sent or saved.")}</p> : null}</div> : step === "time" ? <div data-google-ads-consultation-form={preview ? undefined : "true"}>
+      {!requestOnly && (!immediateCalendar || step === "details") && (!contactFirst ? <div className={styles.stepLabels} aria-label={t("Booking steps")}><span data-current={step === "time"}><b>{step === "details" ? <Check size={12} /> : number(1)}</b>{t("Choose a time")}</span><i /><span data-current={step === "details"}><b>{number(2)}</b>{t("Your details")}</span></div> : <div className={styles.stepLabels} aria-label={t("Booking steps")}><span data-current={step === "details"}><b>{step !== "details" ? <Check size={12} /> : number(1)}</b>{t("Your details")}</span><i /><span data-current={step === "time"}><b>{number(2)}</b>{t("Choose a time")}</span></div>)}
+      {(immediateCalendar || requestOnly) && step === "later" ? <div className={styles.schedulingHelp}>{savedNotice}<h3 ref={helpHeading} tabIndex={-1} className={styles.bookingTitle}>{t("We’ll help you schedule your consultation.")}</h3><p>{t("Our team will contact you within 24 hours to help arrange your free 20-minute phone consultation. A date and time have not been booked yet.")}</p><p>{t("Free 20-minute phone call with {name}", { name:personName })} · {t("Consultation language")}: {t(language)}</p>{requestOnly ? <p>{t("Usually available: {hours} (Toronto time)", { hours: localizedUsualHours(person.slug, locale) })} {t("If another day or time suits you better, tell us when we call.")}</p> : <button type="button" data-google-ads-control-id="calendar-open" className={styles.textButton} onClick={openCalendar}>{t("Choose a time instead")}<ArrowRight size={16}/></button>}{preview ? <p className={styles.demoNote}>{t("Preview only. Nothing is sent or saved.")}</p> : null}</div> : step === "received" || step === "later" ? <div className={styles.confirmation} role="status"><CheckCircle2 size={38} /><h3 tabIndex={-1}>{t("We’ve received your details.")}</h3><p>{t("Your consultation request is saved. A date and time have not been booked yet. Our team will contact you to arrange your free 20-minute phone consultation.")}</p><h4>{t("Want to confirm your call now?")}</h4><p>{t("Choose an available time to book your call. Otherwise, our team will help you arrange a time.")}</p><button type="button" data-google-ads-control-id="calendar-open" className={styles.primaryButton} onClick={openCalendar}>{t("Choose a time now")}<ArrowRight size={17} /></button>{step === "received" ? <button type="button" data-google-ads-control-id="calendar-later" className={styles.textButton} onClick={() => setStep("later")}>{t("I’ll arrange a time with the clinic")}</button> : <p>{t("Your request is saved. We’ll help you arrange a time.")}</p>}{live.contactReference ? <p>{t("Reference")}: <bdi>{live.contactReference}</bdi></p> : null}{preview ? <p className={styles.demoNote}>{t("Preview only. Nothing is sent or saved.")}</p> : null}</div> : step === "time" ? <div data-google-ads-consultation-form={preview ? undefined : "true"}>
         {immediateCalendar ? <>{savedNotice}<h3 ref={calendarHeading} tabIndex={-1} className={styles.bookingTitle}>{t("Choose a time for your free consultation")}</h3><p className={styles.calendarIntroduction}>{t("Select an available time to confirm your free {duration}-minute phone call with {name}.", { duration:CONSULTATION_DURATION_MINUTES, name:personName })}</p></> : <h3 className={styles.bookingTitle}>{t("Choose your consultation.")}</h3>}
-        {clinicians.length > 1 ? <label className={styles.field}>{t("Your therapist")}<select data-google-ads-control-id="therapist-select" data-google-ads-field-id="preferred-therapist" disabled={live.locked} aria-label={t("Choose your therapist")} value={selectedSlug} onChange={(event) => { onBookingStart(); onTherapistChange(event.target.value); }}>{clinicians.map((candidate) => <option key={candidate.slug} value={candidate.slug}>{t(candidate.name)}</option>)}</select></label> : !immediateCalendar ? <p className={styles.selectedClinician}>{personName} · {t(person.role)}</p> : null}
+        {clinicians.filter((candidate) => !isRequestOnlyTherapist(candidate.slug)).length > 1 ? <label className={styles.field}>{t("Your therapist")}<select data-google-ads-control-id="therapist-select" data-google-ads-field-id="preferred-therapist" disabled={live.locked} aria-label={t("Choose your therapist")} value={selectedSlug} onChange={(event) => { onBookingStart(); onTherapistChange(event.target.value); }}>{clinicians.filter((candidate) => !isRequestOnlyTherapist(candidate.slug)).map((candidate) => <option key={candidate.slug} value={candidate.slug}>{t(candidate.name)}</option>)}</select></label> : !immediateCalendar ? <p className={styles.selectedClinician}>{personName} · {t(person.role)}</p> : null}
         {!immediateCalendar ? <p className={styles.bookingHint}>{t("Paid sessions: {price} CAD / {duration} minutes", { price: `$${fee.fee}`, duration: fee.duration })}{isCouplesConcept(conceptSlug) ? ` · ${t("Total for both partners")}` : ""}</p> : null}
         {person.languages.length > 1 ? <label className={styles.field}>{t("Consultation language")}<select data-google-ads-control-id="language-select" disabled={live.locked} aria-label={t("Consultation language")} value={language} onChange={(event) => { setConsultationLanguage(event.target.value); onBookingStart(); }}>{person.languages.map((value) => <option key={value} value={value}>{t(value)}</option>)}</select></label> : null}
         {immediateCalendar ? <p className={styles.calendarTimezone}>{t("All times shown in Toronto time.")}</p> : summary}
@@ -174,6 +186,7 @@ export default function ConceptBooking({ conceptSlug, clinicians, selectedSlug, 
         {summary}
         {!contactFirst ? <button type="button" disabled={live.locked} className={styles.backButton} onClick={() => { setError("");setStep("time"); }}><ArrowLeft size={14}/>{t("Change therapist or time")}</button> : null}
         <h3 className={styles.bookingTitle}>{t("Where can we reach you?")}</h3>{preview ? <p className={styles.bookingHint}>{t("Use sample details to try this design preview.")}</p> : null}
+        {requestOnly && person.languages.length > 1 ? <label className={styles.field}>{t("Consultation language")}<select data-google-ads-control-id="language-select" disabled={live.locked} aria-label={t("Consultation language")} value={language} onChange={(event) => { setConsultationLanguage(event.target.value); onBookingStart(); }}>{person.languages.map((value) => <option key={value} value={value}>{t(value)}</option>)}</select></label> : null}
         <label className={styles.field}>{t("Full name")}<input ref={firstField} name="firstName" data-google-ads-field-id="full-name" disabled={live.locked} autoComplete="name" required maxLength={160} placeholder={t("Full name")} value={contact.firstName} onChange={(event) => updateContact("firstName", event.target.value)} /></label>
         <label className={styles.field}>{t("Email address")}<input name="email" data-google-ads-field-id="email" disabled={live.locked} type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" dir="ltr" value={contact.email} onChange={(event) => updateContact("email", event.target.value)} /></label>
         <label className={styles.field}>{t("Phone number")}<input name="phone" data-google-ads-field-id="phone" disabled={live.locked} type="tel" inputMode="tel" autoComplete="tel" required maxLength={14} placeholder="(613) 555-0100" dir="ltr" value={contact.phone}

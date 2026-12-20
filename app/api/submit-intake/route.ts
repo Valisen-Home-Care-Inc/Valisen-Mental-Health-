@@ -70,7 +70,7 @@ import { consultationPoolForConcept } from "@/lib/paidSearchConcepts";
 import { getTherapistBySlug } from "@/lib/therapists";
 import { buildNamedConsultationEmail } from "@/lib/server/namedConsultationEmail";
 import { LANDING_BOOKING_CONSENT, LANDING_BOOKING_CONSENT_VERSION, LEGACY_LANDING_BOOKING_CONSENT, type LandingLocale } from "@/lib/paidSearchLocale";
-import type { ConsultationTherapist } from "@/lib/consultationSchedules";
+import { SCHEDULED_CONSULTATION_THERAPISTS, isRequestOnlyTherapist, usualConsultationHoursText, type ConsultationTherapist } from "@/lib/consultationSchedules";
 import {
   claimConsultationSlot,
   markConsultationSlotBooked,
@@ -263,11 +263,17 @@ function parsePayload(body: unknown): { payload?: IntakePayload; error?: string 
   if (landingConcept !== undefined && (typeof landingConcept !== "string" || !landingConcept || !isWelcomeBooking)) return { error: "Invalid landing calendar." };
   const eligiblePool = consultationPoolForConcept(landingConcept as string | undefined);
   if (!eligiblePool?.length) return { error: "Invalid landing calendar." };
-  if ((isQuizBooking || isWebsiteBooking) && input.preferredTherapist && input.preferredTherapist !== "flexible" && !eligiblePool.some((slug) => slug === input.preferredTherapist)) return { error: "Invalid consultation therapist." };
-  const selectedTherapist = (landingConcept || isQuizBooking || isWebsiteBooking) && typeof input.preferredTherapist === "string" && eligiblePool.some((slug) => slug === input.preferredTherapist)
+  // Anyone with consultation hours can be asked for; only some can be booked online.
+  const requestablePool = landingConcept ? eligiblePool : SCHEDULED_CONSULTATION_THERAPISTS;
+  if ((isQuizBooking || isWebsiteBooking) && input.preferredTherapist && input.preferredTherapist !== "flexible" && !requestablePool.some((slug) => slug === input.preferredTherapist)) return { error: "Invalid consultation therapist." };
+  const selectedTherapist = (landingConcept || isQuizBooking || isWebsiteBooking) && typeof input.preferredTherapist === "string" && requestablePool.some((slug) => slug === input.preferredTherapist)
     ? getTherapistBySlug(input.preferredTherapist) : null;
   if (landingConcept && !selectedTherapist) return { error: "Please choose a therapist from this page." };
   const pool = selectedTherapist ? [selectedTherapist.slug as ConsultationTherapist] : eligiblePool;
+  // The clinic calls these therapists before agreeing a time, so no slot can be claimed.
+  if (input.consultationDate !== undefined && isRequestOnlyTherapist(selectedTherapist?.slug)) {
+    return { error: "Our team arranges calls with this therapist. Please refresh the page and send your request, or call 613-707-0333." };
+  }
   const consultationLanguage = typeof input.consultationLanguage === "string" ? input.consultationLanguage : undefined;
   if (landingConcept && (!consultationLanguage || !selectedTherapist?.languages.includes(consultationLanguage))) return { error: "Please choose an available consultation language." };
   if (!landingConcept && input.consultationLanguage !== undefined) return { error: "Invalid consultation language." };
@@ -441,7 +447,7 @@ function parsePayload(body: unknown): { payload?: IntakePayload; error?: string 
       reason,
       preferredTherapist: cleanSingleLine(input.preferredTherapist, 40),
       notes: bookingStage === "contact"
-        ? `CONTACT DETAILS RECEIVED — DATE/TIME NOT SELECTED. No appointment is reserved. Follow up to arrange the free 20-minute phone call.\n${landingConcept ? `Landing page: /welcome/${landingConcept}. Preferred therapist: ${selectedTherapist?.name}. Consultation language: ${consultationLanguage}.\n` : ""}${notes || ""}`.slice(0, 1500)
+        ? `CONTACT DETAILS RECEIVED — DATE/TIME NOT SELECTED. No appointment is reserved. Follow up to arrange the free 20-minute phone call.\n${landingConcept ? `Landing page: /welcome/${landingConcept}. Preferred therapist: ${selectedTherapist?.name}. Consultation language: ${consultationLanguage}.\n` : ""}${isRequestOnlyTherapist(selectedTherapist?.slug) ? `${selectedTherapist?.name} is by request: check the time with them before confirming it with the client. Usually available ${usualConsultationHoursText(selectedTherapist?.slug ?? "")}.\n` : ""}${notesWithSlot}`.slice(0, 1500)
         : bookedSlot
         ? `20-minute phone consultation booked through ${isQuizBooking ? "/quiz" : isWebsiteBooking ? "/consultation" : landingConcept ? `/welcome/${landingConcept}` : "/welcome"}: ${bookedSlot.label}${selectedTherapist ? `\nSelected therapist: ${selectedTherapist.name}.${consultationLanguage ? ` Consultation language: ${consultationLanguage}. Page language: ${landingLocale}.` : ""} The client speaks directly with this therapist at the selected time.` : ""}${notes ? `\n${notes}` : ""}`.slice(0, 1500)
         : notesWithSlot || undefined,

@@ -30,14 +30,14 @@ describe("quiz therapist pairs", () => {
 describe("staff-managed quiz calendar", () => {
   const now = new Date("2026-09-07T15:00:00Z");
   it("validates the same preset slots and supplies a canonical Toronto label", () => {
-    expect(parseQuizConsultationSlot("2026-09-08", "9:00 AM", now)).toMatchObject({ date: "2026-09-08", time: "9:00 AM", availability: "morning", label: expect.stringContaining("2026 (Toronto time)") });
+    expect(parseQuizConsultationSlot("2026-09-11", "9:00 AM", now)).toMatchObject({ date: "2026-09-11", time: "9:00 AM", availability: "morning", label: expect.stringContaining("2026 (Toronto time)") });
   });
   it.each([["2026-09-07", "3:00 PM"], ["2026-09-12", "9:00 AM"], ["2026-10-08", "9:00 AM"], ["2026-09-31", "9:00 AM"], ["2026-09-08", "8:40 AM"], ["2026-09-08", "<script>"], ["2026-9-8", "9:00 AM"]])("rejects unavailable/invalid slots %s %s", (date, time) => expect(parseQuizConsultationSlot(date, time, now)).toBeNull());
   it("uses Toronto's date across the UTC midnight boundary", () => {
     expect(torontoCalendarToday(new Date("2026-09-08T01:00:00Z")).getDate()).toBe(7);
   });
   it("sends a concise escaped appointment email with its date, timezone, duration and phone format", () => {
-    const slot = parseQuizConsultationSlot("2026-09-08", "9:00 AM", now)!;
+    const slot = parseQuizConsultationSlot("2026-09-11", "9:00 AM", now)!;
     const email = buildQuizConsultationBookingEmail('<script>alert(1)</script>', slot);
     for (const body of [email.text, email.html]) { expect(body).toContain("20-minute phone consultation"); expect(body).toContain(slot.label); expect(body).toContain("reply to this email"); }
     expect(email.html).not.toContain("<script>");

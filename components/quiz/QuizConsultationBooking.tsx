@@ -11,8 +11,13 @@ import ConsultationTimeSlotPicker from "@/components/paid-search/ConsultationTim
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { CONSULTATION_DAYS, confirmedConsultationReferenceFromResponse, type ConsultationSlotSelection } from "@/lib/consultation";
 import { QUIZ_BOOKING_CONSENT_TEXT, QUIZ_BOOKING_CONSENT_VERSION, torontoCalendarToday } from "@/lib/quizConsultation";
-import type { ConsultationTherapist } from "@/lib/consultationSchedules";
+import { isRequestOnlyTherapist, usualConsultationHoursText, type ConsultationTherapist } from "@/lib/consultationSchedules";
 import { getTherapistBySlug } from "@/lib/therapists";
+
+// Matches the website consultation request, which this sends for therapists
+// whose calls the clinic arranges itself.
+const REQUEST_CONSENT_TEXT = "I consent to Valisen Mental Health using the name, email address, and phone number I have provided to contact me regarding my consultation request and to coordinate a consultation within my preferred availability.";
+const REQUEST_CONSENT_VERSION = "consultation-coordination-v1";
 
 export type BookingTherapistChoice = { slug: string; firstName: string; photo?: string };
 
@@ -47,13 +52,14 @@ export default function QuizConsultationBooking({ submissionToken, firstName, em
   useEffect(() => { onLockChange?.(locked); }, [locked, onLockChange]);
   const [error, setError] = useState<string | null>(null);
   const [privatePayAck, setPrivatePayAck] = useState(false);
-  const [booked, setBooked] = useState<{ reference: string; label: string; therapistName?: string } | null>(null);
+  const [booked, setBooked] = useState<{ reference: string; label: string; therapistName?: string; requested?: boolean } | null>(null);
   const [started] = useState(() => Date.now());
   const submissionId = useRef<string | null>(null);
   const inFlight = useRef(false);
   const waitingForToken = useRef(false);
 
   const preferredTherapist = chosenTherapist?.slug ?? "flexible";
+  const requestOnly = isRequestOnlyTherapist(chosenTherapist?.slug);
   useEffect(() => {
     setSelection(null);
     submissionId.current = null;
@@ -61,7 +67,8 @@ export default function QuizConsultationBooking({ submissionToken, firstName, em
   }, [preferredTherapist]);
 
   const send = useCallback(async (verification: string) => {
-    if (inFlight.current || !request.current) return;
+    const submitted = request.current;
+    if (inFlight.current || !submitted) return;
     inFlight.current = true;
     setSending(true);
     setError(null);
@@ -69,7 +76,7 @@ export default function QuizConsultationBooking({ submissionToken, firstName, em
       const response = await fetch("/api/submit-intake", {
         method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
         signal: AbortSignal.timeout(35000),
-        body: JSON.stringify({ ...request.current, turnstileToken: verification }),
+        body: JSON.stringify({ ...submitted, turnstileToken: verification }),
       });
       const body = await response.json().catch(() => null);
       if (response.status === 409 && body?.slotUnavailable) {
@@ -80,9 +87,13 @@ export default function QuizConsultationBooking({ submissionToken, firstName, em
       if ([400, 403].includes(response.status)) { request.current = null; setLocked(false); }
       const reference = confirmedConsultationReferenceFromResponse(body);
       if (!response.ok || !reference) throw new Error(body?.error || "We couldn't book your consultation. Please try again.");
-      const therapistName = getTherapistBySlug(body.bookedTherapistSlug)?.name;
-      setBooked({ reference, label: requestedLabel.current, therapistName });
-      announceConsultationBooked();
+      if (submitted.bookingStage === "contact") {
+        setBooked({ reference, label: "", therapistName: getTherapistBySlug(String(submitted.preferredTherapist))?.name, requested: true });
+      } else {
+        const therapistName = getTherapistBySlug(body.bookedTherapistSlug)?.name;
+        setBooked({ reference, label: requestedLabel.current, therapistName });
+        announceConsultationBooked();
+      }
       onInteraction("booking_completed");
       onBooked(reference);
     } catch (caught) {
@@ -124,12 +135,21 @@ export default function QuizConsultationBooking({ submissionToken, firstName, em
       setError(PRIVATE_PAY_ACKNOWLEDGEMENT_ERROR);
       return;
     }
-    if (!request.current && selection?.kind !== "specific") {
+    if (!request.current && !requestOnly && selection?.kind !== "specific") {
       setError("Please choose a day and time first.");
       return;
     }
     submissionId.current ||= crypto.randomUUID();
-    if (!request.current && selection?.kind === "specific") {
+    if (!request.current && requestOnly) {
+      setRequestLabel(`Request a call with ${chosenTherapist?.firstName}`);
+      request.current = {
+        formVariant: "website", bookingStage: "contact", clientSubmissionId: submissionId.current, formStartedAt: started,
+        firstName, lastName: "", email, phone, reason: "Not Sure", preferredTherapist,
+        quizSubmissionToken: submissionToken, source: "quiz_result", days: CONSULTATION_DAYS, timeOfDay: "flexible",
+        consent: true, consentLanguage: REQUEST_CONSENT_TEXT, consentVersion: REQUEST_CONSENT_VERSION, website: "",
+        ...privatePayAcknowledgementFields(),
+      };
+    } else if (!request.current && selection?.kind === "specific") {
       requestedLabel.current = selection.label;
       setRequestLabel(selection.label);
       request.current = {
@@ -157,30 +177,32 @@ export default function QuizConsultationBooking({ submissionToken, firstName, em
     return (
       <div role="status" className={styles.booked} data-result-section="booking">
         <CheckCircle2 size={44} aria-hidden="true" />
-        <h2>{firstName ? `You're booked, ${firstName}!` : "You're booked!"}</h2>
-        <p>{booked.therapistName ? `With ${booked.therapistName}. ` : ""}{booked.label} (Toronto time). Your free 20-minute call is by phone{phone ? ` — we'll call ${phone}` : ""}.</p>
+        <h2>{booked.requested ? "We have your request." : firstName ? `You're booked, ${firstName}!` : "You're booked!"}</h2>
+        {booked.requested ? <p>Our team will contact you within 24 hours to set a time for your free 20-minute phone call{booked.therapistName ? ` with ${booked.therapistName}` : ""}. No time has been booked yet.</p> : <p>{booked.therapistName ? `With ${booked.therapistName}. ` : ""}{booked.label} (Toronto time). Your free 20-minute call is by phone{phone ? ` — we'll call ${phone}` : ""}.</p>}
         <p>Watch your email for your confirmation.</p>
         <small>Reference: {booked.reference}</small>
       </div>
     );
   }
 
-  const ready = locked || selection?.kind === "specific";
+  const ready = locked || requestOnly || selection?.kind === "specific";
 
   return (
     <div className={styles.booking} data-result-section="booking">
       <div className={styles.bookingHeader}>
         <p className={styles.eyebrow}>Free · 20 minutes · by phone</p>
-        <h2>{exploring ? "Whenever you're ready, pick a time" : "Pick a time for your free call"}</h2>
+        <h2>{requestOnly ? `Ask for a free call with ${chosenTherapist?.firstName}` : exploring ? "Whenever you're ready, pick a time" : "Pick a time for your free call"}</h2>
         <p className={styles.bookingMeta}><Phone size={14} aria-hidden="true" />No cost, no commitment. Toronto time.</p>
       </div>
       {chosenTherapist ? (
         <p className={styles.preference}>
           {chosenTherapist.photo ? <Image src={chosenTherapist.photo} alt="" width={36} height={36} /> : null}
-          <span>Available times with <strong>{chosenTherapist.firstName}</strong> for your free 20-minute phone call.</span>
+          {requestOnly
+            ? <span><strong>{chosenTherapist.firstName}</strong> is usually available {usualConsultationHoursText(chosenTherapist.slug)}. Send your request and we&apos;ll contact you within 24 hours to set a time that suits you.</span>
+            : <span>Available times with <strong>{chosenTherapist.firstName}</strong> for your free 20-minute phone call.</span>}
         </p>
       ) : null}
-      <fieldset disabled={sending || locked} className="min-w-0" onClick={(event) => {
+      {requestOnly ? null : <fieldset disabled={sending || locked} className="min-w-0" onClick={(event) => {
         const button = (event.target as HTMLElement).closest("button[aria-pressed]");
         if (button?.closest('[aria-label^="Choose a date"]')) onInteraction("date_selected");
       }}>
@@ -200,18 +222,18 @@ export default function QuizConsultationBooking({ submissionToken, firstName, em
             if (value?.kind === "specific") onInteraction("time_selected");
           }}
         />
-      </fieldset>
+      </fieldset>}
       <div className={styles.bookBar}>
         <div className="min-w-0">
           <p className={styles.bookSummary}>
-            {locked ? requestLabel : selection?.kind === "specific" ? selection.label : "Choose a day and time above"}
+            {locked ? requestLabel : requestOnly ? `Free 20-minute call with ${chosenTherapist?.firstName}` : selection?.kind === "specific" ? selection.label : "Choose a day and time above"}
           </p>
           <p className={styles.bookingAs}>
-            Booking as {firstName || "you"}{phone ? ` · ${phone}` : ""}{email ? ` · ${email}` : ""}
+            {requestOnly ? "Requesting as" : "Booking as"} {firstName || "you"}{phone ? ` · ${phone}` : ""}{email ? ` · ${email}` : ""}
           </p>
         </div>
         <button type="button" className={styles.bookButton} onClick={bookNow} disabled={!ready || sending}>
-          {sending ? <><LoaderCircle size={18} className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> Booking…</> : <>Book now <ArrowRight size={18} aria-hidden="true" /></>}
+          {sending ? <><LoaderCircle size={18} className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> {requestOnly ? "Sending…" : "Booking…"}</> : <>{requestOnly ? "Request my call" : "Book now"} <ArrowRight size={18} aria-hidden="true" /></>}
         </button>
         <PrivatePayAcknowledgement
           checked={privatePayAck}
@@ -221,7 +243,7 @@ export default function QuizConsultationBooking({ submissionToken, firstName, em
           inputClassName={styles.bookAckInput}
           showOhipLink={false}
         />
-        <p className={styles.bookConsent}>By tapping “Book now”, you confirm: {QUIZ_BOOKING_CONSENT_TEXT}</p>
+        <p className={styles.bookConsent}>By tapping “{requestOnly ? "Request my call" : "Book now"}”, you confirm: {requestOnly ? REQUEST_CONSENT_TEXT : QUIZ_BOOKING_CONSENT_TEXT}</p>
       </div>
       {error ? <p role="alert" className={styles.bookError}>{error}</p> : null}
       <TurnstileWidget action="consultation_request" execution="execute" reserveSpace={false} executeKey={executeKey} onToken={handleToken} onError={handleVerificationError} resetKey={resetKey} />

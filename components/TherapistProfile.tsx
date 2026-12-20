@@ -18,7 +18,6 @@ import BookingNote from "@/components/BookingNote";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 import NavBar from "@/components/NavBar";
-import PsychologyTodayNote from "@/components/PsychologyTodayNote";
 import TrackedLink from "@/components/TrackedLink";
 import { CONSULTATION_CTA_LABEL, getTherapistIntakeUrl } from "@/lib/intake";
 import { getLanguagePagesFor } from "@/lib/languagePages";
@@ -132,8 +131,6 @@ function Hero({ therapist, intakeHref }: { therapist: Therapist; intakeHref: str
               ))}
             </p>
           ) : null}
-
-          <PsychologyTodayNote therapist={therapist} className="mt-5" />
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             {therapist.comingSoon ? (

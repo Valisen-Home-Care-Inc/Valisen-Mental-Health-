@@ -1,3 +1,4 @@
+import { BadgeCheck } from "lucide-react";
 import Link from "next/link";
 import CrisisNote from "./CrisisNote";
 import Logo from "./Logo";
@@ -73,7 +74,12 @@ export default function Footer({ tone = "default" }: { tone?: "default" | "brand
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 md:flex-row md:items-center">
+        <p className="mt-12 flex items-center gap-2 text-[13px] font-semibold text-white/90">
+          <BadgeCheck size={18} className="shrink-0 text-teal-light" aria-hidden="true" />
+          Verified by Psychology Today
+        </p>
+
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 md:flex-row md:items-center">
           <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-6">
             <span className="text-[12px] text-white/55">
               &copy; {new Date().getFullYear()} Valisen Mental Health. All rights reserved.

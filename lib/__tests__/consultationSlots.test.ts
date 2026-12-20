@@ -36,7 +36,18 @@ describe("shared consultation availability route", () => {
     expect(getBookedConsultationSlots).toHaveBeenCalledWith(expect.any(String), expect.any(String), ["ryann-simpson"]);
   });
 
-  it.each(["ryann-simpson", "meryem-ibrahim", "tim-kahtava", "dayong-quan", "salima-chehardine"])("shares %s inventory with quiz and website calendars", async (slug) => {
+  it.each(["therapist=meryem-ibrahim", "therapist=salima-chehardine", "concept=arabic", "concept=arabic&therapist=meryem-ibrahim"])("lists no bookable times for request-only therapists: %s", async (query) => {
+    expect((await GET(new Request(`https://valisenmentalhealth.com/api/consultation-slots?${query}`))).status).toBe(400);
+    expect(getBookedConsultationSlots).not.toHaveBeenCalled();
+  });
+
+  it("asks the database only about therapists who can be booked online", async () => {
+    getBookedConsultationSlots.mockResolvedValue([]);
+    await GET(new Request("https://valisenmentalhealth.com/api/consultation-slots"));
+    expect(getBookedConsultationSlots).toHaveBeenCalledWith(expect.any(String), expect.any(String), ["ryann-simpson", "tim-kahtava", "dayong-quan"]);
+  });
+
+  it.each(["ryann-simpson", "tim-kahtava", "dayong-quan"])("shares %s inventory with quiz and website calendars", async (slug) => {
     getBookedConsultationSlots.mockResolvedValue([]);
     const response = await GET(new Request(`https://valisenmentalhealth.com/api/consultation-slots?therapist=${slug}`));
     expect(response.status).toBe(200);

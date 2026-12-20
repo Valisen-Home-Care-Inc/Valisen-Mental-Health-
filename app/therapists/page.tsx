@@ -11,7 +11,6 @@ import {
 import Footer from "@/components/Footer";
 import FunnelPageAnalytics from "@/components/FunnelPageAnalytics";
 import NavBar from "@/components/NavBar";
-import PsychologyTodayNote from "@/components/PsychologyTodayNote";
 import TherapistDirectoryExperience from "@/components/TherapistDirectoryExperience";
 import TrackedLink from "@/components/TrackedLink";
 import { MATCHING_FORM_URL } from "@/lib/intake";
@@ -206,10 +205,6 @@ export default function TherapistsPage() {
 
 
       <TherapistDirectoryExperience />
-
-      <div className="bg-canvas">
-        <PsychologyTodayNote className="container-v pb-12" />
-      </div>
 
       {languagePages.length > 0 ? (
         <section className="border-t border-hairline bg-canvas py-14" aria-labelledby="language-heading">

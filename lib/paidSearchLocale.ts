@@ -1,3 +1,5 @@
+import { usualConsultationHours, usualConsultationHoursText } from "@/lib/consultationSchedules";
+
 export type LandingLocale = "en" | "ar" | "zh-Hans";
 export type LandingTranslations = Record<string, string>;
 export const localeTag = (locale: LandingLocale) => locale === "en" ? "en-CA" : locale === "ar" ? "ar" : "zh-CN";
@@ -17,6 +19,12 @@ export const LEGACY_LANDING_BOOKING_CONSENT = {
 
 /** Each row preserves the complete English information in Arabic and Mandarin. */
 const rows: Array<[string, string, string]> = [
+  ["Usually available: {hours} (Toronto time)", "الأوقات المتاحة عادةً: {hours} (بتوقيت تورونتو)", "通常可预约时间：{hours}（多伦多时间）"],
+  ["If another day or time suits you better, tell us when we call.", "إذا كان يوم أو وقت آخر أنسب لك، فأخبرنا عند اتصالنا بك.", "如果其他日期或时间更适合你，请在我们致电时告诉我们。"],
+  ["We’ll call you to arrange a time.", "سنتصل بك لترتيب موعد.", "我们会致电与你安排时间。"],
+  ["We’ll find a time that works for you and your therapist.", "سنجد موعدًا يناسبك ويناسب معالجك النفسي.", "我们会安排一个对你和治疗师都合适的时间。"],
+  ["Request a free 20-minute phone call directly with your selected therapist. We’ll contact you within 24 hours to set a time that suits you.", "اطلب مكالمة هاتفية مجانية لمدة 20 دقيقة مباشرة مع المعالج الذي اخترته. سنتواصل معك خلال 24 ساعة لتحديد موعد يناسبك.", "申请一次直接与你所选治疗师进行的免费20分钟电话交流。我们会在24小时内联系你，确定适合你的时间。"],
+  ["Our team contacts you within 24 hours to set a time that suits you. Your selected therapist then calls you for a free 20-minute conversation. Ask about their approach, discuss what you’re looking for, and decide whether you’d like to work together. This is separate from a full therapy session.", "يتواصل معك فريقنا خلال 24 ساعة لتحديد موعد يناسبك. بعد ذلك يتصل بك المعالج الذي اخترته لإجراء محادثة مجانية مدتها 20 دقيقة. اسأل عن نهجه، وناقش ما تبحث عنه، ثم قرر إن كنت ترغب في العمل معه. هذه المحادثة منفصلة عن جلسة العلاج النفسي الكاملة.", "我们的团队会在24小时内联系你，确定适合你的时间。随后，你选择的治疗师会致电，与你进行免费的20分钟交流。你可以询问其治疗方式、讨论自己的需求，再决定是否希望一起开展治疗。这次交流与完整的心理治疗会谈是分开的。"],
   ["Your details are saved.", "تم حفظ بياناتك.", "你的联系信息已保存。"],
   ["Choose a time for your free consultation", "اختر موعدًا لاستشارتك المجانية", "选择免费咨询时间"],
   ["Select an available time to confirm your free {duration}-minute phone call with {name}.", "اختر موعدًا متاحًا لتأكيد مكالمتك الهاتفية المجانية لمدة {duration} دقيقة مع {name}.", "选择一个可用时间，确认与{name}进行免费的{duration}分钟电话咨询。"],
@@ -249,4 +257,14 @@ export function localizedTime(time: string, locale: LandingLocale) {
   if (!match) return time;
   const hour = Number(match[1]) % 12 + (match[3] === "PM" ? 12 : 0);
   return new Intl.DateTimeFormat(localeTag(locale), { hour: "numeric", minute: "2-digit", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 0, 1, hour, Number(match[2]))));
+}
+/** A therapist's usual consultation hours, in the page's language. */
+export function localizedUsualHours(slug: string, locale: LandingLocale): string {
+  if (locale === "en") return usualConsultationHoursText(slug);
+  const weekday = new Intl.DateTimeFormat(localeTag(locale), { weekday: "long", timeZone: "UTC" });
+  // January 4, 2026 is a Sunday.
+  return usualConsultationHours(slug).map(({ weekdays, from, to }) => {
+    const days = new Intl.ListFormat(localeTag(locale), { type: "conjunction" }).format(weekdays.map((day) => weekday.format(new Date(Date.UTC(2026, 0, 4 + day)))));
+    return locale === "ar" ? `${days}، من ${localizedTime(from, locale)} إلى ${localizedTime(to, locale)}` : `${days}，${localizedTime(from, locale)}至${localizedTime(to, locale)}`;
+  }).join(locale === "ar" ? "؛ " : "；");
 }

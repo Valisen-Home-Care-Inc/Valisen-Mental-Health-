@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, Check, ChevronDown, Clock3, HeartHandshake, MessageCircle, Phone, ShieldCheck, Video } from "lucide-react";
+import { isRequestOnlyTherapist } from "@/lib/consultationSchedules";
 import { conceptSessionFee, isCouplesConcept, type PaidSearchConcept } from "@/lib/paidSearchConcepts";
 import ConceptBooking from "./ConceptBooking";
 import ConsultationReminder from "./ConsultationReminder";
@@ -41,6 +42,7 @@ export default function ConceptLanding({ concept: originalConcept, clinicians: o
   const earlyBooking = ["free-consultation", "online-therapy"].includes(concept.slug);
   const lead = clinicians[0];
   const selected = clinicians.find((person) => person.slug === selectedSlug) || lead;
+  const requestOnly = isRequestOnlyTherapist(selected?.slug);
   const minimum = Math.min(...clinicians.map((person) => conceptSessionFee(concept.slug, person).fee));
   const maximum = Math.max(...clinicians.map((person) => conceptSessionFee(concept.slug, person).fee));
   const price = minimum === maximum ? `$${minimum}` : `$${minimum}–$${maximum}`;
@@ -57,7 +59,7 @@ export default function ConceptLanding({ concept: originalConcept, clinicians: o
   }
   const bookingForm = <ConceptBooking conceptSlug={originalConcept.slug} clinicians={originalClinicians} selectedSlug={selectedSlug} onTherapistChange={setSelectedSlug} onBookingStart={startBooking} locale={locale} preview={preview} contactFirst={contactFirst} onBookingLockChange={setBookingLocked} />;
   const faqs = [...concept.faqs,
-    { question: "What happens in the free consultation?", answer: "Your selected therapist calls you at your chosen date and time for a free 20-minute conversation. Ask about their approach, discuss what you’re looking for, and decide whether you’d like to work together. This is separate from a full therapy session." },
+    { question: "What happens in the free consultation?", answer: requestOnly ? "Our team contacts you within 24 hours to set a time that suits you. Your selected therapist then calls you for a free 20-minute conversation. Ask about their approach, discuss what you’re looking for, and decide whether you’d like to work together. This is separate from a full therapy session." : "Your selected therapist calls you at your chosen date and time for a free 20-minute conversation. Ask about their approach, discuss what you’re looking for, and decide whether you’d like to work together. This is separate from a full therapy session." },
     { question: "How much do therapy sessions cost?", answer: `${t("Paid therapy sessions are {price} CAD per 50 minutes.", { price })} ${isCouplesConcept(concept.slug) ? t("Total for both partners.") + " " : ""}${t("The initial 20-minute consultation is free.")}` },
     { question: "Can I use my workplace benefits or insurance?", answer: "Receipts are provided for reimbursement where applicable. Coverage depends on your plan and the clinician’s designation. Check whether your plan covers an RP, RP (Qualifying), or RSW, as appropriate, before booking paid sessions." },
   ];
@@ -129,8 +131,8 @@ export default function ConceptLanding({ concept: originalConcept, clinicians: o
       </div></section>
 
       {!earlyBooking ? <section ref={booking} id="consultation" tabIndex={-1} className={styles.bookingSection} aria-labelledby="booking-heading"><div className={`${styles.container} ${styles.bookingGrid}`}>
-        <div className={styles.bookingCopy}><p className={styles.eyebrow}><span className={styles.eyebrowLine} />{t("Let’s talk")}</p><h2 id="booking-heading">{concept.bookingHeading}</h2><p>{t("Book a free 20-minute phone call directly with your selected therapist. The date and time you choose are when you’ll speak together.")}</p>
-          <ol className={styles.bookingSteps}><li><span>1</span><div><strong>{t(contactFirst ? "Share your contact details." : "Choose your therapist and time.")}</strong><p>{t(contactFirst ? "No detailed personal history needed here." : "Compare the people on this page, then choose an available time.")}</p></div></li><li><span>2</span><div><strong>{t(contactFirst ? "Choose a time now" : "Share your contact details.")}</strong><p>{t(contactFirst ? "Choose an available time to book your call. Otherwise, our team will help you arrange a time." : "No detailed personal history needed here.")}</p></div></li><li><span>3</span><div><strong>{t("Speak directly with your therapist.")}</strong><p>{t("Ask about their approach and decide whether you’d like to work together.")}</p></div></li></ol>
+        <div className={styles.bookingCopy}><p className={styles.eyebrow}><span className={styles.eyebrowLine} />{t("Let’s talk")}</p><h2 id="booking-heading">{concept.bookingHeading}</h2><p>{t(requestOnly ? "Request a free 20-minute phone call directly with your selected therapist. We’ll contact you within 24 hours to set a time that suits you." : "Book a free 20-minute phone call directly with your selected therapist. The date and time you choose are when you’ll speak together.")}</p>
+          <ol className={styles.bookingSteps}><li><span>1</span><div><strong>{t(contactFirst || requestOnly ? "Share your contact details." : "Choose your therapist and time.")}</strong><p>{t(contactFirst || requestOnly ? "No detailed personal history needed here." : "Compare the people on this page, then choose an available time.")}</p></div></li><li><span>2</span><div><strong>{t(requestOnly ? "We’ll call you to arrange a time." : contactFirst ? "Choose a time now" : "Share your contact details.")}</strong><p>{t(requestOnly ? "We’ll find a time that works for you and your therapist." : contactFirst ? "Choose an available time to book your call. Otherwise, our team will help you arrange a time." : "No detailed personal history needed here.")}</p></div></li><li><span>3</span><div><strong>{t("Speak directly with your therapist.")}</strong><p>{t("Ask about their approach and decide whether you’d like to work together.")}</p></div></li></ol>
           <div className={styles.bookingHuman}><MessageCircle size={24} strokeWidth={1.4} /><p>{t("An introduction, not a full therapy session.")}<br /><strong>{t("No obligation to continue.")}</strong></p></div>
         </div>
         {bookingForm}

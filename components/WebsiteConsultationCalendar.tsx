@@ -6,7 +6,7 @@ import { CheckCircle2 } from "lucide-react";
 import ConsultationTimeSlotPicker from "@/components/paid-search/ConsultationTimeSlotPicker";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { confirmedConsultationReferenceFromResponse, formatPreferredSlotLabel, type ConsultationSlotSelection } from "@/lib/consultation";
-import { ALL_CONSULTATION_THERAPISTS, hasConsultationSchedule, type ConsultationTherapist } from "@/lib/consultationSchedules";
+import { ALL_CONSULTATION_THERAPISTS, hasConsultationSchedule, isRequestOnlyTherapist, usualConsultationHoursText, type ConsultationTherapist } from "@/lib/consultationSchedules";
 import { getTherapistBySlug } from "@/lib/therapists";
 import { announceConsultationBooked } from "@/lib/useConsultationAvailability";
 
@@ -28,6 +28,13 @@ export default function WebsiteConsultationCalendar({ contact, contactReference,
     return hasConsultationSchedule(requested) ? requested : "flexible";
   });
   const therapist = therapistSlug === "flexible" ? undefined : getTherapistBySlug(therapistSlug);
+  const requestOnly = isRequestOnlyTherapist(therapistSlug);
+  // A request-only therapist is offered only to visitors whose saved request
+  // already names them; switching to one here would not reach the clinic.
+  const [selectable] = useState<readonly ConsultationTherapist[]>(() => {
+    const requested = String(contact.preferredTherapist ?? "");
+    return hasConsultationSchedule(requested) && isRequestOnlyTherapist(requested) ? [requested, ...ALL_CONSULTATION_THERAPISTS] : ALL_CONSULTATION_THERAPISTS;
+  });
   const [selection, setSelection] = useState<ConsultationSlotSelection | null>(null);
   const [busy, setBusy] = useState(false);
   const [locked, setLocked] = useState(false);
@@ -104,26 +111,27 @@ export default function WebsiteConsultationCalendar({ contact, contactReference,
   return <div ref={panelRef} className="scroll-mt-24 space-y-5" data-website-calendar>
     <p role="status" className="rounded-xl bg-[#edf6f1] p-3 text-sm font-semibold text-teal-dark">Your consultation details are saved.</p>
     <div>
-      <h2 className="font-serif text-[28px] leading-tight text-ink">Want to book your free call now?</h2>
-      <p className="mt-3 text-sm leading-6 text-ink-secondary">Scheduling is optional. If you don&apos;t choose a time now, our team will contact you within 24 hours to help arrange your free consultation.</p>
+      <h2 className="font-serif text-[28px] leading-tight text-ink">{requestOnly ? "We’ll call you to set a time." : "Want to book your free call now?"}</h2>
+      <p className="mt-3 text-sm leading-6 text-ink-secondary">{requestOnly ? `Our team will contact you within 24 hours to arrange your free call with ${therapist?.name}. No time has been booked yet.` : "Scheduling is optional. If you don’t choose a time now, our team will contact you within 24 hours to help arrange your free consultation."}</p>
     </div>
     <fieldset disabled={busy || locked} className="min-w-0 space-y-4">
       <label className="block text-sm font-medium" htmlFor="website-booking-therapist">Choose your therapist</label>
       <select id="website-booking-therapist" value={therapistSlug} onChange={(event) => { setTherapistSlug(event.target.value as ConsultationTherapist | "flexible"); setSelection(null); setError(""); }} className="form-input w-full">
         <option value="flexible">Flexible — any therapist</option>
-        {ALL_CONSULTATION_THERAPISTS.map((slug) => <option key={slug} value={slug}>{getTherapistBySlug(slug)?.name}</option>)}
+        {selectable.map((slug) => <option key={slug} value={slug}>{getTherapistBySlug(slug)?.name}</option>)}
       </select>
       <div className="flex items-center gap-3">
         {therapist?.photo ? <Image src={therapist.photo} alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover" /> : null}
         <div><p className="font-semibold">{therapist?.name || "All available therapists"}</p><p className="text-xs text-ink-secondary">Free · 20 minutes · by phone · Toronto time</p></div>
       </div>
-      <ConsultationTimeSlotPicker key={therapistSlug} therapistSlug={therapistSlug === "flexible" ? undefined : therapistSlug} idPrefix="website-consultation-slot" value={selection} onChange={(slot) => { setSelection(slot); setError(""); }} allowFlexible={false} availabilityRefreshKey={refreshKey} />
+      {requestOnly ? <p className="rounded-xl border border-black/10 bg-canvas p-4 text-sm leading-6"><strong className="block">Usually available {usualConsultationHoursText(therapistSlug)}</strong>If another day or time suits you better, tell us when we call. Prefer to book online right now? Choose another therapist above.</p>
+        : <ConsultationTimeSlotPicker key={therapistSlug} therapistSlug={therapistSlug === "flexible" ? undefined : therapistSlug} idPrefix="website-consultation-slot" value={selection} onChange={(slot) => { setSelection(slot); setError(""); }} allowFlexible={false} availabilityRefreshKey={refreshKey} />}
     </fieldset>
     {error ? <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p> : null}
-    <button type="button" className="btn-primary min-h-[52px] w-full justify-center" disabled={busy || (!locked && selection?.kind !== "specific")} onClick={confirm}>{busy ? "Confirming…" : locked ? "Retry this booking" : "Confirm my free consultation"}</button>
+    {requestOnly ? null : <button type="button" className="btn-primary min-h-[52px] w-full justify-center" disabled={busy || (!locked && selection?.kind !== "specific")} onClick={confirm}>{busy ? "Confirming…" : locked ? "Retry this booking" : "Confirm my free consultation"}</button>}
     <TurnstileWidget action="consultation_request" execution="execute" reserveSpace={false} executeKey={executeKey} resetKey={resetKey} onToken={handleToken} onError={handleError} />
-    <button type="button" className="min-h-11 text-sm font-semibold text-teal underline underline-offset-4" onClick={() => setHelp(true)}>None of these times work? Ask for another</button>
-    {help ? <p role="status" className="rounded-xl bg-[#edf6f1] p-4 text-sm leading-6">Your request is already saved. Our team will contact you within 24 hours to find a time that suits you, including times not shown here. You don&apos;t need to submit anything else.</p> : null}
+    {requestOnly ? null : <button type="button" className="min-h-11 text-sm font-semibold text-teal underline underline-offset-4" onClick={() => setHelp(true)}>None of these times work? Ask for another</button>}
+    {help && !requestOnly ? <p role="status" className="rounded-xl bg-[#edf6f1] p-4 text-sm leading-6">Your request is already saved. Our team will contact you within 24 hours to find a time that suits you, including times not shown here. You don&apos;t need to submit anything else.</p> : null}
     <p className="text-xs leading-5 text-ink-secondary">Your free consultation is separate from paid therapy. <a className="text-teal underline" href={therapist ? `/therapists/${therapistSlug}` : "/therapists"} target="_blank" rel="noreferrer">{therapist ? `View ${therapist.name.split(" ")[0]}'s session fees and profile` : "View our therapists and session fees"}</a>.</p>
   </div>;
 }

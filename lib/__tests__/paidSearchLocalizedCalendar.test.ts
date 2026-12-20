@@ -5,7 +5,16 @@ import { conceptTherapists, consultationPoolForConcept, getPaidSearchConcept } f
 import { getAvailableTimeSlotsForDate, getConsultationCalendarMonth } from "@/lib/paidSearchPreviewCalendar";
 import { eligibleConsultationTherapists, therapistShifts } from "@/lib/consultationSchedules";
 import { arabicLandingTranslations, mandarinLandingTranslations } from "@/lib/paidSearchLanguageContent";
-import { landingTranslator, sharedLandingTranslations } from "@/lib/paidSearchLocale";
+import { landingTranslator, localizedUsualHours, sharedLandingTranslations } from "@/lib/paidSearchLocale";
+
+describe("usual hours for request-only therapists", () => {
+  it("reads naturally in each page language", () => {
+    expect(localizedUsualHours("meryem-ibrahim", "en")).toBe("Sundays and Tuesdays, 9 AM to 5 PM");
+    expect(localizedUsualHours("salima-chehardine", "en")).toBe("Mondays and Fridays, 9 AM to 11 AM");
+    expect(localizedUsualHours("meryem-ibrahim", "ar")).toContain("الأحد والثلاثاء");
+    expect(localizedUsualHours("meryem-ibrahim", "zh-Hans")).toContain("星期日和星期二");
+  });
+});
 
 describe("clinic weekly schedules", () => {
   it("keeps each page within its own pool, including weekends and partial-hour shifts", () => {

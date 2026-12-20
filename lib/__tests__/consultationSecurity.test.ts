@@ -187,9 +187,9 @@ afterEach(() => {
 
 describe("consultation submission boundary", () => {
   it("saves and emails details before any slot is selected, then emails a linked booking", async () => {
-    flowMocks.claimConsultationSlot.mockResolvedValue({ accepted:true,capacityTherapistId:"meryem-ibrahim" });
+    flowMocks.claimConsultationSlot.mockResolvedValue({ accepted:true,capacityTherapistId:"dayong-quan" });
     vi.useFakeTimers(); vi.setSystemTime(new Date("2026-10-09T15:00:00Z"));
-    const contact = payload({ formVariant:"welcome", bookingStage:"contact", lastName:"", landingConcept:"arabic", landingLocale:"ar", preferredTherapist:"meryem-ibrahim", consultationLanguage:"Arabic", consentLanguage:LANDING_BOOKING_CONSENT.ar, consentVersion:LANDING_BOOKING_CONSENT_VERSION, timeOfDay:"flexible" });
+    const contact = payload({ formVariant:"welcome", bookingStage:"contact", lastName:"", landingConcept:"mandarin", landingLocale:"zh-Hans", preferredTherapist:"dayong-quan", consultationLanguage:"Mandarin", consentLanguage:LANDING_BOOKING_CONSENT["zh-Hans"], consentVersion:LANDING_BOOKING_CONSENT_VERSION, timeOfDay:"flexible" });
     const first = await POST(request(contact));
     expect(first.status).toBe(200);
     const saved = await first.json();
@@ -198,8 +198,8 @@ describe("consultation submission boundary", () => {
     expect(flowMocks.markConsultationSlotBooked).not.toHaveBeenCalled();
     expect(flowMocks.upsertConsultationLead).toHaveBeenCalledWith(expect.objectContaining({ preferredTime:expect.stringContaining("Time not selected"), coordinationDetails:expect.stringContaining("CONTACT DETAILS RECEIVED") }));
     expect(flowMocks.sendMail.mock.calls[0][0].subject).toContain("TIME NOT SELECTED");
-    expect(flowMocks.sendMail.mock.calls[1][0].html).toContain('dir="rtl"');
-    const followup = await POST(request({ ...contact, clientSubmissionId:"22222222-2222-4222-8222-222222222222", bookingStage:"booking", continuationToken:saved.continuationToken, consultationDate:"2026-10-13", consultationTime:"10:40 AM", timeOfDay:"morning" }));
+    expect(flowMocks.sendMail.mock.calls[1][0].html).toContain('lang="zh-Hans"');
+    const followup = await POST(request({ ...contact, clientSubmissionId:"22222222-2222-4222-8222-222222222222", bookingStage:"booking", continuationToken:saved.continuationToken, consultationDate:"2026-10-16", consultationTime:"10:40 AM", timeOfDay:"morning" }));
     expect(followup.status).toBe(200);
     expect(flowMocks.upsertConsultationLead).toHaveBeenLastCalledWith(expect.objectContaining({ previousContactReference:saved.referenceId }));
     expect(flowMocks.claimConsultationSlot).toHaveBeenCalledTimes(1);
@@ -226,7 +226,6 @@ describe("consultation submission boundary", () => {
   });
   it.each([
     ["ryann-simpson", "2026-09-08", "5:00 PM", "Ryann Simpson"],
-    ["meryem-ibrahim", "2026-09-08", "9:20 AM", "Meryem Ibrahim"],
     ["tim-kahtava", "2026-09-08", "10:00 AM", "Tim Kahtava"],
     ["dayong-quan", "2026-09-11", "9:00 AM", "Dayong Quan"],
   ])("saves a one-name website request before optional booking with %s", async (slug, date, time, name) => {
@@ -254,29 +253,50 @@ describe("consultation submission boundary", () => {
     expect(flowMocks.sendMail).toHaveBeenCalledTimes(before);
   });
 
+  it.each([
+    ["meryem-ibrahim", "Meryem Ibrahim", "2026-09-08"],
+    ["salima-chehardine", "Salima Chehardine", "2026-09-11"],
+  ])("takes a request for %s but never confirms a time with her online", async (slug, name, date) => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date("2026-09-07T15:00:00Z"));
+    const contact = payload({ formVariant: "website", bookingStage: "contact", lastName: "", preferredTherapist: slug, timeOfDay: "flexible", preferredSlotLabel: "Weekday evenings" });
+    const response = await POST(request(contact)); expect(response.status).toBe(200);
+    const saved = await response.json();
+    expect(flowMocks.upsertConsultationLead).toHaveBeenCalledWith(expect.objectContaining({ preferredTherapist: name }));
+    const clinic = flowMocks.sendMail.mock.calls.find(([mail]) => mail.to === "info@valisenmentalhealth.com")?.[0];
+    expect(clinic?.text).toContain(name); expect(clinic?.text).toContain("Requested time: Weekday evenings"); expect(clinic?.text).toContain("check the time with them before confirming");
+    const booking = await POST(request({ ...contact, preferredSlotLabel: undefined, clientSubmissionId: "booking-" + saved.referenceId.slice(3), bookingStage: "booking", continuationToken: saved.continuationToken, consultationDate: date, consultationTime: "9:20 AM" }));
+    expect(booking.status).toBe(400);
+    const match = { status: "match", therapistSlug: slug };
+    const quiz = quizBooking({ preferredTherapist: slug, consultationDate: date });
+    flowMocks.findBySubmissionTokenHash.mockResolvedValue({ referenceId: "VQ-CALENDAR1", firstName: "Alex", email: "alex@example.com", phone: "416-555-0100", attribution: {}, match });
+    expect((await POST(request(quiz))).status).toBe(400);
+    expect(flowMocks.claimConsultationSlot).not.toHaveBeenCalled();
+    expect(flowMocks.markConsultationSlotBooked).not.toHaveBeenCalled();
+  });
+
   it("assigns a flexible website booking from the full pool and preserves its therapist on retries", async () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date("2026-09-07T15:00:00Z"));
     const contact = payload({ formVariant: "website", bookingStage: "contact", lastName: "", preferredTherapist: "flexible", timeOfDay: "flexible" });
     const saved = await (await POST(request(contact))).json();
-    flowMocks.claimConsultationSlot.mockResolvedValue({ accepted: true, capacityTherapistId: "meryem-ibrahim" });
-    const booking = { ...contact, clientSubmissionId: "booking-" + saved.referenceId.slice(3), bookingStage: "booking", continuationToken: saved.continuationToken, consultationDate: "2026-09-08", consultationTime: "9:20 AM" };
+    flowMocks.claimConsultationSlot.mockResolvedValue({ accepted: true, capacityTherapistId: "dayong-quan" });
+    const booking = { ...contact, clientSubmissionId: "booking-" + saved.referenceId.slice(3), bookingStage: "booking", continuationToken: saved.continuationToken, consultationDate: "2026-09-11", consultationTime: "9:20 AM" };
     const response = await POST(request(booking)); expect(response.status).toBe(200);
-    expect((await response.json()).bookedTherapistSlug).toBe("meryem-ibrahim");
-    expect(flowMocks.claimConsultationSlot).toHaveBeenCalledWith(expect.objectContaining({ pool: ["ryann-simpson", "meryem-ibrahim", "tim-kahtava", "dayong-quan", "salima-chehardine"] }));
-    expect(flowMocks.upsertConsultationLead).toHaveBeenLastCalledWith(expect.objectContaining({ previousContactReference: saved.referenceId, preferredTherapist: "Meryem Ibrahim" }));
-    expect(flowMocks.sendMail.mock.calls.findLast(([mail]) => mail.to === "alex@example.com")?.[0].text).toContain("Meryem Ibrahim");
+    expect((await response.json()).bookedTherapistSlug).toBe("dayong-quan");
+    expect(flowMocks.claimConsultationSlot).toHaveBeenCalledWith(expect.objectContaining({ pool: ["ryann-simpson", "tim-kahtava", "dayong-quan"] }));
+    expect(flowMocks.upsertConsultationLead).toHaveBeenLastCalledWith(expect.objectContaining({ previousContactReference: saved.referenceId, preferredTherapist: "Dayong Quan" }));
+    expect(flowMocks.sendMail.mock.calls.findLast(([mail]) => mail.to === "alex@example.com")?.[0].text).toContain("Dayong Quan");
     const mailCount = flowMocks.sendMail.mock.calls.length;
     const replay = await POST(request(booking)); expect(replay.status).toBe(200);
-    expect((await replay.json()).bookedTherapistSlug).toBe("meryem-ibrahim");
+    expect((await replay.json()).bookedTherapistSlug).toBe("dayong-quan");
     expect(flowMocks.sendMail).toHaveBeenCalledTimes(mailCount);
   });
 
   it("retains a website request when the optional slot is taken", async () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date("2026-09-07T15:00:00Z"));
-    const contact = payload({ formVariant: "website", bookingStage: "contact", lastName: "", preferredTherapist: "meryem-ibrahim", timeOfDay: "flexible" });
+    const contact = payload({ formVariant: "website", bookingStage: "contact", lastName: "", preferredTherapist: "dayong-quan", timeOfDay: "flexible" });
     const saved = await (await POST(request(contact))).json();
     flowMocks.claimConsultationSlot.mockResolvedValue({ accepted: false, reason: "slot_unavailable" });
-    const response = await POST(request({ ...contact, clientSubmissionId: "booking-" + saved.referenceId.slice(3), bookingStage: "booking", continuationToken: saved.continuationToken, consultationDate: "2026-09-08", consultationTime: "9:20 AM" }));
+    const response = await POST(request({ ...contact, clientSubmissionId: "booking-" + saved.referenceId.slice(3), bookingStage: "booking", continuationToken: saved.continuationToken, consultationDate: "2026-09-11", consultationTime: "9:20 AM" }));
     expect(response.status).toBe(409);
     expect(flowMocks.upsertConsultationLead).toHaveBeenCalledTimes(1);
     expect(flowMocks.markConsultationSlotBooked).not.toHaveBeenCalled();
@@ -285,55 +305,57 @@ describe("consultation submission boundary", () => {
 
   function landingBooking(overrides: Record<string, unknown> = {}) {
     vi.useFakeTimers(); vi.setSystemTime(new Date("2026-09-07T15:00:00Z"));
-    return payload({ formVariant: "welcome", landingConcept: "arabic", landingLocale: "ar", preferredTherapist: "meryem-ibrahim", consultationLanguage: "Arabic", source: "paid_search_landing", consultationDate: "2026-09-08", consultationTime: "9:20 AM", consentLanguage: LANDING_BOOKING_CONSENT.ar, consentVersion: LANDING_BOOKING_CONSENT_VERSION, ...overrides });
+    return payload({ formVariant: "welcome", landingConcept: "mandarin", landingLocale: "zh-Hans", preferredTherapist: "dayong-quan", consultationLanguage: "Mandarin", source: "paid_search_landing", consultationDate: "2026-09-11", consultationTime: "9:20 AM", consentLanguage: LANDING_BOOKING_CONSENT["zh-Hans"], consentVersion: LANDING_BOOKING_CONSENT_VERSION, ...overrides });
   }
   it("books the selected language-page therapist and stores the actual translated consent", async () => {
-    flowMocks.claimConsultationSlot.mockResolvedValue({ accepted: true, capacityTherapistId: "meryem-ibrahim" });
+    flowMocks.claimConsultationSlot.mockResolvedValue({ accepted: true, capacityTherapistId: "dayong-quan" });
     const response = await POST(request(landingBooking()));
     expect(response.status).toBe(200);
-    expect(flowMocks.claimConsultationSlot).toHaveBeenCalledWith(expect.objectContaining({ pool: ["meryem-ibrahim"], time: "9:20 AM" }));
-    expect(flowMocks.upsertConsultationLead).toHaveBeenCalledWith(expect.objectContaining({ consentText: LANDING_BOOKING_CONSENT.ar, consentVersion: LANDING_BOOKING_CONSENT_VERSION }));
-    expect(flowMocks.upsertConsultationLead).toHaveBeenCalledWith(expect.objectContaining({ coordinationDetails: expect.stringContaining("Booked therapist: Meryem Ibrahim") }));
-    expect(flowMocks.sendMail.mock.calls[0][0].text).toContain("Booked therapist: Meryem Ibrahim");
-    expect(flowMocks.sendMail.mock.calls[1][0].text).not.toContain("Meryem Ibrahim");
-    expect(flowMocks.sendMail.mock.calls[1][0].text).toContain("مريم إبراهيم");
-    expect(flowMocks.sendMail.mock.calls[1][0].html).toContain('dir="rtl"');
+    expect(flowMocks.claimConsultationSlot).toHaveBeenCalledWith(expect.objectContaining({ pool: ["dayong-quan"], time: "9:20 AM" }));
+    expect(flowMocks.upsertConsultationLead).toHaveBeenCalledWith(expect.objectContaining({ consentText: LANDING_BOOKING_CONSENT["zh-Hans"], consentVersion: LANDING_BOOKING_CONSENT_VERSION }));
+    expect(flowMocks.upsertConsultationLead).toHaveBeenCalledWith(expect.objectContaining({ coordinationDetails: expect.stringContaining("Booked therapist: Dayong Quan") }));
+    expect(flowMocks.sendMail.mock.calls[0][0].text).toContain("Booked therapist: Dayong Quan");
+    expect(flowMocks.sendMail.mock.calls[1][0].html).toContain('lang="zh-Hans"');
     expect(await response.json()).not.toHaveProperty("capacityTherapistId");
   });
-  it.each(["muslim-therapy", "female-muslim-therapist", "muslim-marriage"])("reserves only Meryem and preserves the requested language on %s", async (landingConcept) => {
-    flowMocks.claimConsultationSlot.mockResolvedValue({ accepted: true, capacityTherapistId: "meryem-ibrahim" });
-    const response = await POST(request(landingBooking({ landingConcept, landingLocale: "en",
-      consultationLanguage: "Arabic", consentLanguage: LANDING_BOOKING_CONSENT.en,
-      reason: landingConcept === "muslim-marriage" ? "Couples Therapy" : "Not Sure" })));
-    expect(response.status).toBe(200);
-    expect(flowMocks.claimConsultationSlot).toHaveBeenCalledWith(expect.objectContaining({ pool: ["meryem-ibrahim"], time: "9:20 AM" }));
-    expect(flowMocks.upsertConsultationLead).toHaveBeenCalledWith(expect.objectContaining({ preferredTherapist: "Meryem Ibrahim" }));
+  it.each([["arabic", "ar"], ["muslim-therapy", "en"], ["female-muslim-therapist", "en"], ["muslim-marriage", "en"]] as const)("takes a request for Meryem on %s without reserving a time", async (landingConcept, landingLocale) => {
+    const details = { landingConcept, landingLocale, preferredTherapist: "meryem-ibrahim", consultationLanguage: "Arabic", consentLanguage: LANDING_BOOKING_CONSENT[landingLocale],
+      reason: landingConcept === "muslim-marriage" ? "Couples Therapy" : "Not Sure" };
+    const contact = landingBooking({ ...details, bookingStage: "contact", consultationDate: undefined, consultationTime: undefined, timeOfDay: "flexible" });
+    const response = await POST(request(contact)); expect(response.status).toBe(200);
+    const saved = await response.json();
+    expect(flowMocks.upsertConsultationLead).toHaveBeenCalledWith(expect.objectContaining({ preferredTherapist: "Meryem Ibrahim", preferredTime: expect.stringContaining("Time not selected") }));
+    expect(flowMocks.sendMail.mock.calls[0][0].text).toContain("Arabic");
+    if (landingLocale === "ar") expect(flowMocks.sendMail.mock.calls[1][0].html).toContain('dir="rtl"');
+    const booking = await POST(request({ ...contact, bookingStage: "booking", clientSubmissionId: "22222222-2222-4222-8222-222222222222", continuationToken: saved.continuationToken, consultationDate: "2026-09-08", consultationTime: "9:20 AM" }));
+    expect(booking.status).toBe(400);
+    expect(flowMocks.claimConsultationSlot).not.toHaveBeenCalled();
   });
   it.each(["muslim-therapy", "female-muslim-therapist", "muslim-marriage"])("rejects a different therapist on %s before booking", async (landingConcept) => {
-    const response = await POST(request(landingBooking({ landingConcept, preferredTherapist: "dayong-quan" })));
+    const response = await POST(request(landingBooking({ landingConcept, landingLocale: "en", consultationLanguage: "English", consentLanguage: LANDING_BOOKING_CONSENT.en, preferredTherapist: "dayong-quan" })));
     expect(response.status).toBe(400);
     expect(flowMocks.claimConsultationSlot).not.toHaveBeenCalled();
   });
   it("books Ryann for OCD using only her capacity", async () => {
     flowMocks.claimConsultationSlot.mockResolvedValue({ accepted: true, capacityTherapistId: "ryann-simpson" });
-    const response = await POST(request(landingBooking({ landingConcept: "ocd", landingLocale: "en", preferredTherapist: "ryann-simpson", consultationLanguage: "English", consultationTime: "5:00 PM", consentLanguage: LANDING_BOOKING_CONSENT.en })));
+    const response = await POST(request(landingBooking({ landingConcept: "ocd", landingLocale: "en", preferredTherapist: "ryann-simpson", consultationLanguage: "English", consultationDate: "2026-09-08", consultationTime: "5:00 PM", consentLanguage: LANDING_BOOKING_CONSENT.en })));
     expect(response.status).toBe(200);
     expect(flowMocks.claimConsultationSlot).toHaveBeenCalledWith(expect.objectContaining({ pool: ["ryann-simpson"] }));
     expect(flowMocks.upsertConsultationLead).toHaveBeenCalledWith(expect.objectContaining({ preferredTherapist: "Ryann Simpson" }));
     expect(flowMocks.sendMail.mock.calls[1][0].text).toContain("Ryann Simpson will call");
   });
-  it("preserves Arabic consultation language when the page is read in English", async () => {
-    flowMocks.claimConsultationSlot.mockResolvedValue({ accepted: true, capacityTherapistId: "meryem-ibrahim" });
+  it("preserves Mandarin consultation language when the page is read in English", async () => {
+    flowMocks.claimConsultationSlot.mockResolvedValue({ accepted: true, capacityTherapistId: "dayong-quan" });
     const response = await POST(request(landingBooking({ landingLocale: "en", consentLanguage: LANDING_BOOKING_CONSENT.en })));
     expect(response.status).toBe(200);
-    expect(flowMocks.sendMail.mock.calls[1][0].text).toContain("Consultation language: Arabic");
+    expect(flowMocks.sendMail.mock.calls[1][0].text).toContain("Consultation language: Mandarin");
   });
   it("revalidates the named therapist on a completed request retry", async () => {
     const input = landingBooking();
-    flowMocks.claimConsultationSlot.mockResolvedValueOnce({ accepted: true, capacityTherapistId: "meryem-ibrahim" });
+    flowMocks.claimConsultationSlot.mockResolvedValueOnce({ accepted: true, capacityTherapistId: "dayong-quan" });
     expect((await POST(request(input))).status).toBe(200);
     flowMocks.claimConsultationSlot.mockResolvedValueOnce({ accepted: false, reason: "identifier_in_use" });
-    const retry = { ...input, landingConcept: "ocd", landingLocale: "en", preferredTherapist: "meryem-ibrahim", consultationLanguage: "English", consentLanguage: LANDING_BOOKING_CONSENT.en };
+    const retry = { ...input, landingConcept: "ocd", landingLocale: "en", preferredTherapist: "dayong-quan", consultationLanguage: "English", consentLanguage: LANDING_BOOKING_CONSENT.en };
     expect((await POST(request(retry))).status).toBe(409);
     expect(flowMocks.sendMail).toHaveBeenCalledTimes(2);
   });
@@ -350,9 +372,9 @@ describe("consultation submission boundary", () => {
     { preferredTherapist: "ryann-simpson" },
     { pool: ["ryann-simpson"] },
     { landingConcept: "unknown" },
-    { landingLocale: "zh-Hans" },
+    { landingLocale: "ar" },
     { consentLanguage: LANDING_BOOKING_CONSENT.en },
-    { consultationLanguage: "Mandarin" },
+    { consultationLanguage: "Arabic" },
     { preferredTherapist: undefined },
     { consultationLanguage: undefined },
   ])("rejects an invalid landing pool, date, language, or consent before reserving %j", async (changes) => {
@@ -366,18 +388,18 @@ describe("consultation submission boundary", () => {
     flowMocks.findBySubmissionTokenHash.mockResolvedValue({
       referenceId: "VQ-CALENDAR1", firstName: "Alex", email: "alex@example.com", phone: "416-555-0100", attribution: {},
     });
-    return payload({ formVariant: "quiz_calendar", source: "quiz_result", lastName: "", quizSubmissionToken: "quiz-calendar-verified-token-1234567890", consultationDate: "2026-09-08", consultationTime: "9:00 AM", consentLanguage: QUIZ_BOOKING_CONSENT_TEXT, consentVersion: QUIZ_BOOKING_CONSENT_VERSION, ...overrides });
+    return payload({ formVariant: "quiz_calendar", source: "quiz_result", lastName: "", quizSubmissionToken: "quiz-calendar-verified-token-1234567890", consultationDate: "2026-09-11", consultationTime: "9:00 AM", consentLanguage: QUIZ_BOOKING_CONSENT_TEXT, consentVersion: QUIZ_BOOKING_CONSENT_VERSION, ...overrides });
   }
 
   it("books a quiz slot using verified saved contact details and sends the appointment email once", async () => {
     const input = quizBooking();
     const response = await POST(request(input));
     expect(response.status).toBe(200);
-    expect(flowMocks.upsertConsultationLead).toHaveBeenCalledWith(expect.objectContaining({ quizReferenceId: "VQ-CALENDAR1", preferredTime: "Tuesday, September 8 at 9:00 AM, 2026 (Toronto time)", consentVersion: QUIZ_BOOKING_CONSENT_VERSION }));
-    expect(flowMocks.claimConsultationSlot).toHaveBeenCalledWith(expect.objectContaining({ date: "2026-09-08", time: "9:00 AM", source: "quiz_calendar" }));
+    expect(flowMocks.upsertConsultationLead).toHaveBeenCalledWith(expect.objectContaining({ quizReferenceId: "VQ-CALENDAR1", preferredTime: "Friday, September 11 at 9:00 AM, 2026 (Toronto time)", consentVersion: QUIZ_BOOKING_CONSENT_VERSION }));
+    expect(flowMocks.claimConsultationSlot).toHaveBeenCalledWith(expect.objectContaining({ date: "2026-09-11", time: "9:00 AM", source: "quiz_calendar" }));
     expect(flowMocks.markConsultationSlotBooked).toHaveBeenCalledOnce();
     expect(flowMocks.sendMail).toHaveBeenCalledTimes(2);
-    expect(flowMocks.sendMail).toHaveBeenLastCalledWith(expect.objectContaining({ to: "alex@example.com", subject: "Your 20-minute consultation is booked | Valisen", text: expect.stringContaining("Tuesday, September 8 at 9:00 AM, 2026 (Toronto time)") }));
+    expect(flowMocks.sendMail).toHaveBeenLastCalledWith(expect.objectContaining({ to: "alex@example.com", subject: "Your 20-minute consultation is booked | Valisen", text: expect.stringContaining("Friday, September 11 at 9:00 AM, 2026 (Toronto time)") }));
     expect(flowMocks.sendMail.mock.calls[0][0]).toEqual(expect.objectContaining({
       priority: "high",
       headers: { Importance: "high", "X-Priority": "1" },
@@ -390,7 +412,6 @@ describe("consultation submission boundary", () => {
 
   it.each([
     ["ryann-simpson", "2026-09-08", "5:00 PM"],
-    ["meryem-ibrahim", "2026-09-08", "9:20 AM"],
     ["tim-kahtava", "2026-09-08", "10:00 AM"],
     ["dayong-quan", "2026-09-11", "9:00 AM"],
   ])("books the quiz visitor's actual matched therapist %s", async (slug, date, time) => {
@@ -407,18 +428,18 @@ describe("consultation submission boundary", () => {
   it("records a quiz visitor's chosen therapist only when it is one of their saved matches", async () => {
     const savedLead = {
       referenceId: "VQ-CALENDAR1", firstName: "Alex", email: "alex@example.com", phone: "416-555-0100", attribution: {},
-      match: { status: "match", therapistSlug: "tim-kahtava", reasons: [], alternative: { therapistSlug: "meryem-ibrahim", reasons: [] } },
+      match: { status: "match", therapistSlug: "tim-kahtava", reasons: [], alternative: { therapistSlug: "dayong-quan", reasons: [] } },
     };
-    const chosen = quizBooking({ preferredTherapist: "meryem-ibrahim" });
+    const chosen = quizBooking({ preferredTherapist: "dayong-quan" });
     flowMocks.findBySubmissionTokenHash.mockResolvedValue(savedLead);
     expect((await POST(request(chosen))).status).toBe(200);
-    expect(flowMocks.upsertConsultationLead).toHaveBeenLastCalledWith(expect.objectContaining({ preferredTherapist: "Meryem Ibrahim" }));
+    expect(flowMocks.upsertConsultationLead).toHaveBeenLastCalledWith(expect.objectContaining({ preferredTherapist: "Dayong Quan" }));
 
-    const other = quizBooking({ preferredTherapist: "dayong-quan", clientSubmissionId: "quiz-calendar-other-choice-0001", consultationTime: "9:20 AM" });
+    const other = quizBooking({ preferredTherapist: "ryann-simpson", clientSubmissionId: "quiz-calendar-other-choice-0001", consultationDate: "2026-09-08", consultationTime: "5:00 PM" });
     flowMocks.findBySubmissionTokenHash.mockResolvedValue(savedLead);
     expect((await POST(request(other))).status).toBe(400);
     expect(flowMocks.upsertConsultationLead).toHaveBeenCalledTimes(1);
-    expect(flowMocks.claimConsultationSlot).toHaveBeenCalledWith(expect.objectContaining({ pool: ["meryem-ibrahim"] }));
+    expect(flowMocks.claimConsultationSlot).toHaveBeenCalledWith(expect.objectContaining({ pool: ["dayong-quan"] }));
   });
 
   it("books a /welcome slot through the same claim and high-priority notification path", async () => {
@@ -427,14 +448,14 @@ describe("consultation submission boundary", () => {
     const response = await POST(request(payload({
       formVariant: "welcome",
       source: "google_ads",
-      consultationDate: "2026-09-08",
+      consultationDate: "2026-09-11",
       consultationTime: "9:40 AM",
-      preferredSlotLabel: "Tuesday, September 8 at 9:40 AM",
+      preferredSlotLabel: "Friday, September 11 at 9:40 AM",
     })));
 
     expect(response.status).toBe(200);
     expect(flowMocks.claimConsultationSlot).toHaveBeenCalledWith(expect.objectContaining({
-      date: "2026-09-08",
+      date: "2026-09-11",
       time: "9:40 AM",
       source: "welcome",
     }));

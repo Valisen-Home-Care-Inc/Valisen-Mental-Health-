@@ -11,7 +11,7 @@ const meryem: TherapistFit = {
 };
 const locationFaq = {
   question: "Can I work with Meryem from Ottawa or Toronto?",
-  answer: "Yes. Meryem offers online therapy for adults across Ontario, including Ottawa and Toronto. These are virtual appointments; this page does not offer an in-person office visit. Your free consultation is a phone call with Meryem at the time you select.",
+  answer: "Yes. Meryem offers online therapy for adults across Ontario, including Ottawa and Toronto. These are virtual appointments; this page does not offer an in-person office visit. Your free consultation is a phone call with Meryem. We contact you within 24 hours to set a time that suits you.",
 };
 const faithFaq = {
   question: "How is Islam included in therapy?",
@@ -19,7 +19,7 @@ const faithFaq = {
 };
 const languageFaq = {
   question: "Can I speak in Arabic or English?",
-  answer: "Yes. Arabic is Meryem's first language, and she provides therapy in Arabic and English. Choose your preferred consultation language when booking. You do not need to speak Arabic to work with her.",
+  answer: "Yes. Arabic is Meryem's first language, and she provides therapy in Arabic and English. Choose your preferred consultation language on the form. You do not need to speak Arabic to work with her.",
 };
 
 export const meryemPaidSearchConcepts: PaidSearchConcept[] = [
@@ -59,7 +59,7 @@ export const meryemPaidSearchConcepts: PaidSearchConcept[] = [
     ],
     therapists: [{ ...meryem, heading: "Meryem Ibrahim. A real person you can get to know.", reasons: ["Female Muslim therapist who wears hijab", "Faith-integrated care at your pace", "Arabic is her first language · English also offered"] }],
     proof: ["Speak directly with Meryem", "Free 20-minute phone consultation"],
-    faqs: [{ question: "Will I speak with Meryem herself?", answer: "Yes. The date and time you choose are for a free 20-minute phone call directly with Meryem Ibrahim. You can ask about her approach before deciding whether to begin therapy." }, { question: "Do I need to wear hijab or practise in a particular way?", answer: "No. Choosing a hijabi therapist does not create an expectation about your clothing or religious practice. Meryem makes room for your individual experiences and what matters to you." }, faithFaq, languageFaq, locationFaq],
+    faqs: [{ question: "Will I speak with Meryem herself?", answer: "Yes. Your free 20-minute phone call is directly with Meryem Ibrahim. We contact you within 24 hours to set a time that suits you. You can ask about her approach before deciding whether to begin therapy." }, { question: "Do I need to wear hijab or practise in a particular way?", answer: "No. Choosing a hijabi therapist does not create an expectation about your clothing or religious practice. Meryem makes room for your individual experiences and what matters to you." }, faithFaq, languageFaq, locationFaq],
     bookingHeading: "See how it feels to talk with Meryem.",
   },
   {

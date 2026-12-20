@@ -3,6 +3,7 @@ import {
   CONSULTATION_BOOKING_WINDOW_DAYS,
   consultationDateKey,
 } from "@/lib/consultation";
+import { isRequestOnlyTherapist } from "@/lib/consultationSchedules";
 import { torontoCalendarToday } from "@/lib/quizConsultation";
 import { getBookedConsultationSlots } from "@/lib/server/consultationBookingRepository";
 import { consultationPoolForConcept } from "@/lib/paidSearchConcepts";
@@ -14,7 +15,8 @@ export async function GET(request: Request) {
   const selected = request ? new URL(request.url).searchParams.get("therapist") : null;
   const eligible = consultationPoolForConcept(concept);
   if (selected !== null && !eligible?.some((slug) => slug === selected)) return NextResponse.json({ error: "Invalid therapist." }, { status: 400 });
-  const pool = selected ? eligible?.filter((slug) => slug === selected) : eligible;
+  // Request-only therapists have no bookable times to list.
+  const pool = eligible?.filter((slug) => !isRequestOnlyTherapist(slug) && (!selected || slug === selected));
   if (!pool?.length) return NextResponse.json({ error: "Invalid calendar." }, { status: 400 });
   const today = torontoCalendarToday();
   const end = new Date(today);

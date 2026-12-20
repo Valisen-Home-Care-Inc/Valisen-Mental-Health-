@@ -26,9 +26,13 @@ export async function POST(request: NextRequest) {
   if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) return fail("Contact requests are temporarily unavailable. Please call 613-707-0333.",503);
   const referenceId = `VC-${createHash("sha256").update(`checkpoint-free-call-v3:${payload.clientSubmissionId}`).digest("hex").slice(0,24).toUpperCase()}`;
   const payloadHash = createHash("sha256").update(JSON.stringify([payload.checkpointCode,payload.sessionId,payload.firstName,payload.phone,payload.therapist,payload.language,payload.service])).digest("hex");
+  // The database function does not list Salima yet and rejects the whole request
+  // when she is named. Store those as a team request; the clinic email below
+  // still names her.
+  const storedTherapist = payload.therapist === "salima-chehardine" ? "team-help" : payload.therapist;
   let saved: { accepted: boolean; created: boolean; leadId: string; referenceId: string };
   try {
-    saved = await callSupabaseRpc("save_checkpoint_call_request", { p_checkpoint_code: payload.checkpointCode,p_session_key: payload.sessionId,p_client_submission_id: payload.clientSubmissionId,p_reference_id: referenceId,p_payload_hash: payloadHash,p_first_name: payload.firstName,p_phone: payload.phone,p_therapist: payload.therapist,p_language: payload.language,p_service: payload.service });
+    saved = await callSupabaseRpc("save_checkpoint_call_request", { p_checkpoint_code: payload.checkpointCode,p_session_key: payload.sessionId,p_client_submission_id: payload.clientSubmissionId,p_reference_id: referenceId,p_payload_hash: payloadHash,p_first_name: payload.firstName,p_phone: payload.phone,p_therapist: storedTherapist,p_language: payload.language,p_service: payload.service });
     if (!saved.accepted || saved.referenceId !== referenceId || !saved.leadId) throw new Error("Not accepted");
   } catch { return fail("We couldn’t securely save these details. Please retry with the same details or call 613-707-0333.",503); }
   const success = (pending = false) => NextResponse.json({ ok: true, referenceId, requestSaved: true, appointmentBooked: false, pending }, { status: pending ? 202 : 200, headers: { "Cache-Control": "no-store" } });
