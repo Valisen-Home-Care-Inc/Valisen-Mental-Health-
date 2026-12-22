@@ -14,6 +14,7 @@ import {
   CONSULTATION_DAYS,
   CONSULTATION_DAYS_LABEL,
   isConsultationAvailability,
+  isInsurerOption,
   isValidConsultationPhone,
   type ConsultationAvailability,
 } from "@/lib/consultation";
@@ -147,6 +148,7 @@ const ALLOWED_KEYS = new Set([
   "reason",
   "preferredTherapist",
   "notes",
+  "insurer",
   "preferredSlotLabel",
   "days",
   "timeOfDay",
@@ -316,7 +318,14 @@ function parsePayload(body: unknown): { payload?: IntakePayload; error?: string 
     ? verifyConsultationContinuation(input.continuationToken, { firstName, lastName, email, phone, landingConcept: landingConcept as string | undefined }) : null;
   if (bookingStage === "booking" && !previousContactReference) return { error: "Your saved details could not be verified. Please send your details again." };
   const reason = cleanSingleLine(input.reason, 80);
-  const notes = cleanNotes(input.notes);
+  if (input.insurer !== undefined && !isInsurerOption(input.insurer)) {
+    return { error: "Please choose an insurer from the list, or leave it blank." };
+  }
+  // Carried with the notes so it reaches the CRM, sheet and staff email together.
+  const notes = [input.insurer ? `Insurer: ${input.insurer}` : "", cleanNotes(input.notes)]
+    .filter(Boolean)
+    .join("\n")
+    .slice(0, 1500);
   // Keep the legacy preferred-slot label for flexible /welcome requests.
   // Confirmed appointments use the validated structured date/time above.
   const preferredSlotLabel = cleanSingleLine(input.preferredSlotLabel, 80);

@@ -253,6 +253,19 @@ describe("consultation submission boundary", () => {
     expect(flowMocks.sendMail).toHaveBeenCalledTimes(before);
   });
 
+  it("passes the insurer and the insurance-page source to staff, and refuses anything off the list", async () => {
+    const contact = payload({ formVariant: "website", bookingStage: "contact", timeOfDay: "flexible", source: "insurance", insurer: "Canada Life", notes: "Evenings please" });
+    expect((await POST(request(contact))).status).toBe(200);
+    expect(flowMocks.upsertConsultationLead).toHaveBeenCalledWith(expect.objectContaining({
+      sourceKind: "website", sourceDetail: "insurance",
+      coordinationDetails: expect.stringContaining("Insurer: Canada Life\nEvenings please"),
+    }));
+    const clinic = flowMocks.sendMail.mock.calls.map(([mail]) => mail).find((mail) => mail.to === "info@valisenmentalhealth.com");
+    expect(clinic.text).toContain("Insurer: Canada Life");
+    const refused = await POST(request({ ...contact, clientSubmissionId: "33333333-3333-4333-8333-333333333333", insurer: "Policy 12345" }));
+    expect(refused.status).toBe(400);
+  });
+
   it.each([
     ["meryem-ibrahim", "Meryem Ibrahim", "2026-09-08"],
     ["salima-chehardine", "Salima Chehardine", "2026-09-11"],

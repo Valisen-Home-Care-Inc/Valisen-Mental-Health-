@@ -52,6 +52,7 @@ import {
 } from "@/lib/checkpoints/session";
 import {
   CONSULTATION_DAYS,
+  INSURER_OPTIONS,
   confirmedConsultationReferenceFromResponse,
   consumeConsultationPrefill,
   isValidConsultationPhone,
@@ -94,6 +95,7 @@ type ConsultationFormData = {
   phone: string;
   therapyType: string;
   preferredTherapist: string;
+  insurer: string;
   preferredTimes: string;
   additionalInfo: string;
   consent: boolean;
@@ -109,6 +111,7 @@ const INITIAL: ConsultationFormData = {
   phone: "",
   therapyType: "",
   preferredTherapist: "",
+  insurer: "",
   preferredTimes: "",
   additionalInfo: "",
   consent: false,
@@ -633,6 +636,7 @@ export default function ConsultationPage() {
           email: data.email.trim(), phone: data.phone.trim(), reason: data.therapyType,
           preferredTherapist: therapistForRequest(data.therapyType, data.preferredTherapist),
           preferredSlotLabel: data.preferredTimes.trim() || undefined,
+          insurer: data.insurer || undefined,
           notes: data.additionalInfo.trim() || undefined, days: CONSULTATION_DAYS, timeOfDay: "flexible",
           consent: data.consent, consentLanguage: CONSENT_TEXT, consentVersion: CONSENT_VERSION, source,
           ...privatePayAcknowledgementFields(),
@@ -954,6 +958,16 @@ export default function ConsultationPage() {
                             don&apos;t need to give your child&apos;s name here. Their age is helpful.
                           </p>
                         ) : null}
+                        <Field id="insurer" label="Who is your insurer? (optional)">
+                          <select id="insurer" value={data.insurer} onChange={(event) => set("insurer", event.target.value)} className={`${inputClass} cursor-pointer appearance-none`} aria-describedby="insurer-help">
+                            <option value="">Please select…</option>
+                            {INSURER_OPTIONS.map((option) => <option key={option} value={option}>{option}</option>)}
+                          </select>
+                          <p id="insurer-help" className="mt-1.5 text-[12px] leading-5 text-ink-secondary">
+                            This helps us tell you whether direct billing is an option. Please don&apos;t send your policy
+                            or member number here.
+                          </p>
+                        </Field>
                         <Field id="preferred-times" label="What days and times work best for you? (optional)">
                           <input id="preferred-times" type="text" autoComplete="off" maxLength={80} value={data.preferredTimes} onChange={(event) => set("preferredTimes", event.target.value)} className={inputClass} placeholder="For example: weekday evenings, or Sunday afternoon" />
                         </Field>

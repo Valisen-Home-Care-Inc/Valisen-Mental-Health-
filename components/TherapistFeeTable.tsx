@@ -1,4 +1,7 @@
 import Link from "next/link";
+import TrackedLink from "@/components/TrackedLink";
+import type { ConsultationSourceDetail } from "@/lib/consultationCrm";
+import { getConsultationRequestUrl } from "@/lib/intake";
 import {
   THERAPY_SESSION_DURATION_MINUTES,
   getActiveTherapists,
@@ -12,9 +15,12 @@ import {
 export default function TherapistFeeTable({
   caption = `Valisen individual session fees, ${THERAPY_SESSION_DURATION_MINUTES} minutes, in Canadian dollars`,
   showCollege = false,
+  bookingSource,
 }: {
   caption?: string;
   showCollege?: boolean;
+  /** Adds a free-call link to each row, labelled with this lead source. */
+  bookingSource?: ConsultationSourceDetail;
 }) {
   return (
     <div className="overflow-hidden rounded-[18px] border border-hairline bg-white">
@@ -50,6 +56,19 @@ export default function TherapistFeeTable({
                 <td className="hidden px-4 py-3 text-ink-secondary sm:table-cell">{designation}</td>
                 <td className="whitespace-nowrap px-4 py-3 text-right font-semibold text-ink sm:px-6">
                   ${therapist.therapySessionPriceMaximum}
+                  {bookingSource ? (
+                    <TrackedLink
+                      href={getConsultationRequestUrl(therapist.slug, bookingSource)}
+                      event="consultation_request_clicked"
+                      page="sitewide"
+                      placement="comparison"
+                      therapistId={therapist.slug}
+                      ariaLabel={`Book free call with ${therapist.name}`}
+                      className="block py-1.5 text-[13px] font-semibold text-teal-dark underline underline-offset-2 hover:text-teal"
+                    >
+                      Book free call
+                    </TrackedLink>
+                  ) : null}
                 </td>
               </tr>
             );

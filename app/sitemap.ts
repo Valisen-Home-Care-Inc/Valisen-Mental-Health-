@@ -12,11 +12,14 @@ import { SITE_URL as BASE_URL } from "@/lib/siteConfig";
 const CONTENT_UPDATED = new Date("2026-12-05T00:00:00Z");
 /** Pages whose content changed in the December 20, 2026 SEO update. */
 const SEO_UPDATE = new Date("2026-12-20T00:00:00Z");
+/** Later single-page updates. */
+const LATER_UPDATES: Record<string, Date> = {
+  "/insurance": new Date("2026-12-22T00:00:00Z"),
+};
 const UPDATED_IN_SEO_UPDATE = new Set([
   "/",
   "/services",
   "/therapists",
-  "/insurance",
   "/faq",
   "/faq/therapy-cost-ottawa",
   "/faq/rp-vs-rsw",
@@ -103,6 +106,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entry = ([path, changeFrequency, priority]: Entry) => ({
     url: path === "/" ? BASE_URL : `${BASE_URL}${path}`,
     lastModified:
+      LATER_UPDATES[path] ??
       FIRST_PUBLISHED[path] ??
       (UPDATED_IN_SEO_UPDATE.has(path) ||
       path.startsWith("/therapists/") ||

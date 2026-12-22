@@ -4,7 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { DIRECT_BILLING_CONDITIONS, DIRECT_BILLING_PROVIDERS, directBillingProviderNames } from "@/lib/insuranceProviders";
 
 const STEPS = [
-  { title: "Share your plan details", body: "Tell us your insurer and plan information when you book." },
+  { title: "Share your plan details", body: "Tell us your insurer when you book." },
   { title: "We submit the claim", body: "For eligible services, Valisen bills your insurer directly after each session." },
   { title: "You pay any remaining balance", body: "Only the portion your plan doesn’t cover, if any." },
 ];
@@ -17,10 +17,13 @@ export default function InsuranceDirectBilling({
   headingLevel = 2,
   showGuideLink = true,
   id = "insurance",
+  guide = false,
 }: {
   headingLevel?: 2 | 3;
   showGuideLink?: boolean;
   id?: string;
+  /** Insurance page version: no scroll animation, and the limits are labelled as limits. */
+  guide?: boolean;
 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   // Keep each insurer name on one line (e.g. "Sun Life").
@@ -28,7 +31,7 @@ export default function InsuranceDirectBilling({
   return (
     <section id={id} className="scroll-mt-24 bg-white py-16 md:py-24" aria-labelledby={`${id}-heading`}>
       <div className="container-v">
-        <div data-reveal className="grid overflow-hidden rounded-[28px] border border-black/[0.07] bg-[#F4F1EA] lg:grid-cols-[1.05fr_0.95fr]">
+        <div data-reveal={guide ? undefined : true} className="grid overflow-hidden rounded-[28px] border border-black/[0.07] bg-[#F4F1EA] lg:grid-cols-[1.05fr_0.95fr]">
           <div className="p-7 sm:p-10 lg:p-12">
             <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal-dark">Insurance &amp; direct billing</p>
             <Heading id={`${id}-heading`} className="mt-3 font-serif text-[34px] font-medium leading-[1.08] text-ink md:text-[46px]">
@@ -61,10 +64,15 @@ export default function InsuranceDirectBilling({
                 </span>
               ))}
             </div>
-            <ul className="mt-7 space-y-3">
+            {guide ? <p className="mt-7 text-[14px] font-semibold text-ink">Good to know</p> : null}
+            <ul className={guide ? "mt-3 space-y-3" : "mt-7 space-y-3"}>
               {DIRECT_BILLING_CONDITIONS.map((condition) => (
                 <li key={condition} className="flex gap-3 text-[13.5px] leading-6 text-ink-secondary">
-                  <Check size={15} className="mt-1 shrink-0 text-teal" aria-hidden="true" />
+                  {guide ? (
+                    <span className="mt-[10px] h-1 w-1 shrink-0 rounded-full bg-ink-secondary" aria-hidden="true" />
+                  ) : (
+                    <Check size={15} className="mt-1 shrink-0 text-teal" aria-hidden="true" />
+                  )}
                   {condition}
                 </li>
               ))}

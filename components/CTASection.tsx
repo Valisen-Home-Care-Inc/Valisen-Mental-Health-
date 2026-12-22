@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import BookingNote from "@/components/BookingNote";
 import { MATCHING_CTA_LABEL, MATCHING_FORM_URL } from "@/lib/intake";
@@ -10,6 +11,8 @@ type CTASectionProps = {
   className?: string;
   href?: string;
   buttonLabel?: string;
+  /** Replaces the standard booking note. */
+  note?: ReactNode;
 };
 
 export default function CTASection({
@@ -20,6 +23,7 @@ export default function CTASection({
   className = "",
   href = MATCHING_FORM_URL,
   buttonLabel = MATCHING_CTA_LABEL,
+  note,
 }: CTASectionProps) {
   const isExternal = href.startsWith("http");
 
@@ -62,7 +66,7 @@ export default function CTASection({
             </a>
           ) : null}
         </div>
-        <BookingNote dark={dark} className="mx-auto mt-4 max-w-[520px]" />
+        {note ?? <BookingNote dark={dark} className="mx-auto mt-4 max-w-[520px]" />}
       </div>
     </section>
   );

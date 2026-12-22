@@ -3,15 +3,18 @@ import Link from "next/link";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
-import BookingNote from "@/components/BookingNote";
 import InsuranceDirectBilling from "@/components/InsuranceDirectBilling";
 import TherapistFeeTable from "@/components/TherapistFeeTable";
-import { MATCHING_CTA_LABEL, MATCHING_FORM_URL } from "@/lib/intake";
+import TrackedLink from "@/components/TrackedLink";
+import { JANE_BOOKING_URL, MATCHING_CTA_LABEL, getConsultationRequestUrl } from "@/lib/intake";
 import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
 import { CURRENT_THERAPIST_SESSION_PRICE, THERAPY_PRICE_RANGE } from "@/lib/therapists";
 
 const DIRECT_BILLERS = directBillingProviderNames();
+
+/** Labels every request from this page, so the CRM can count them. */
+const BOOKING_URL = getConsultationRequestUrl(null, "insurance");
 
 export const metadata: Metadata = pageMetadata({
   path: "/insurance",
@@ -33,7 +36,7 @@ const STEPS = [
   },
   {
     title: "Have your session and pay",
-    body: "You'll know the fee before you book. After the session, we give you an official receipt with your therapist's name and designation.",
+    body: "You'll know the fee before you book. After the session, we give you an official receipt with your therapist's full name, designation and registration number, plus the session date and amount.",
   },
   {
     title: "Send in your claim",
@@ -45,14 +48,16 @@ const QUESTIONS = [
   "Does my plan cover Registered Psychotherapists (RP), Registered Social Workers (RSW), or both?",
   "If my therapist is an RP (Qualifying), are they covered too?",
   "What is my yearly maximum, and how much of it is left?",
+  "When does my benefit year restart?",
   "Do you pay a percentage of each session, or up to a set amount?",
   "Do I need a doctor's referral or pre-approval before you'll reimburse me?",
   "Are online sessions covered the same way as in-person ones?",
   "For couples therapy, whose plan does the claim go through?",
+  "If I'm also on a partner's plan, can I claim the rest there, and which plan do I use first?",
   `If I'm with ${DIRECT_BILLERS}, does my plan allow my therapist to bill you directly?`,
 ];
 
-const FAQS = [
+const FAQS: { q: string; a: string; link?: { before: string; href: string; label: string } }[] = [
   {
     q: "Is therapy covered by insurance in Ottawa?",
     a: "Often, at least in part. Many extended health plans in Ontario cover sessions with a Registered Psychotherapist or Registered Social Worker, but each plan sets its own rules and limits. Only your insurer can confirm what yours includes.",
@@ -68,6 +73,7 @@ const FAQS = [
   {
     q: "What if my plan doesn't cover the full fee?",
     a: "You pay the difference. That includes anything above your plan's yearly maximum or per-session limit, and any claim your insurer declines.",
+    link: { before: "You may also be able to", href: "/faq/tax-deductible-therapy", label: "claim therapy as a medical expense" },
   },
   {
     q: "Do I need a doctor's referral?",
@@ -101,12 +107,31 @@ const BREADCRUMBS = breadcrumbSchema([
 const H2 = "font-serif text-[32px] font-medium leading-[1.1] tracking-[-0.8px] text-ink md:text-[42px]";
 const INLINE_LINK = "font-semibold text-teal-dark underline underline-offset-2 hover:text-teal";
 
+function RequestNote({ dark = false, className = "" }: { dark?: boolean; className?: string }) {
+  return (
+    <p className={`text-[13px] leading-[1.6] ${dark ? "text-canvas/75" : "text-ink-secondary"} ${className}`}>
+      Free 20-minute phone call. Send a short request, then choose a time or let us contact you. Already a client?{" "}
+      <TrackedLink
+        href={JANE_BOOKING_URL}
+        event="jane_booking_clicked"
+        page="sitewide"
+        placement="consultation_secondary"
+        newTab
+        className={`font-semibold underline underline-offset-2 ${dark ? "text-canvas" : "text-teal-dark hover:text-teal"}`}
+      >
+        Book on Jane
+      </TrackedLink>
+      .
+    </p>
+  );
+}
+
 export default function InsurancePage() {
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(INSURANCE_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(BREADCRUMBS) }} />
-      <NavBar />
+      <NavBar bookingHref={BOOKING_URL} />
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-canvas">
@@ -126,22 +151,32 @@ export default function InsurancePage() {
               {DIRECT_BILLERS} plan, we can bill your insurer for you.
             </p>
             <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-              <Link href={MATCHING_FORM_URL} className="btn-primary">
+              <Link href={BOOKING_URL} className="btn-primary">
                 {MATCHING_CTA_LABEL} <span aria-hidden="true" className="ml-1.5">&rarr;</span>
               </Link>
-              <a href="tel:613-707-0333" className="btn-outline">
+              <TrackedLink
+                href="tel:613-707-0333"
+                event="phone_clicked"
+                page="sitewide"
+                placement="hero_phone"
+                className="btn-outline"
+              >
                 Call 613-707-0333
-              </a>
+              </TrackedLink>
             </div>
-            <BookingNote className="mt-4 max-w-[520px]" />
+            <RequestNote className="mt-4 max-w-[520px]" />
+            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-1 text-[15px]">
+              <a href="#direct-billing" className={`${INLINE_LINK} py-2`}>I have {DIRECT_BILLERS}</a>
+              <a href="#other-insurers" className={`${INLINE_LINK} py-2`}>I have another insurer</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <InsuranceDirectBilling id="direct-billing" showGuideLink={false} />
+      <InsuranceDirectBilling id="direct-billing" showGuideLink={false} guide />
 
       {/* Reimbursement */}
-      <section className="bg-canvas py-16 md:py-24" aria-labelledby="reimbursement-heading">
+      <section id="other-insurers" className="scroll-mt-20 bg-canvas py-16 md:py-24" aria-labelledby="reimbursement-heading">
         <div className="container-v">
           <div className="max-w-[680px]">
             <h2 id="reimbursement-heading" className={H2}>
@@ -149,6 +184,10 @@ export default function InsurancePage() {
             </h2>
             <p className="mt-4 text-[15.5px] leading-7 text-ink-secondary">
               If we can&apos;t bill your insurer directly, you pay for the session and claim it back.
+            </p>
+            <p className="mt-4 text-[15.5px] leading-7 text-ink-secondary">
+              This is how it works if you&apos;re with Canada Life, Manulife, Green Shield or another insurer we
+              don&apos;t bill directly. Whether you&apos;re covered depends on your own plan, not only the insurer.
             </p>
           </div>
           <ol className="mt-10 grid gap-5 md:grid-cols-3">
@@ -168,6 +207,41 @@ export default function InsurancePage() {
         </div>
       </section>
 
+      {/* Federal public service plan. Recheck these figures against the two linked pages every six months. */}
+      <section className="bg-canvas pb-16 md:pb-24" aria-labelledby="pshcp-heading">
+        <div className="container-v">
+          <div className="max-w-[680px] space-y-4 text-[15.5px] leading-7 text-ink-secondary">
+            <h2 id="pshcp-heading" className={H2}>
+              Using the Public Service Health Care Plan
+            </h2>
+            <p>
+              The Public Service Health Care Plan (PSHCP) lists psychotherapists and social workers as eligible
+              providers for psychological services. It pays 80% of eligible costs, on up to $5,000 of combined
+              expenses per calendar year. You don&apos;t need a prescription.
+            </p>
+            <p>
+              For example, if a ${EXAMPLE_FEE} session is fully eligible, the plan would pay ${EXAMPLE_PAID} and you
+              would pay ${EXAMPLE_FEE - EXAMPLE_PAID}, until you reach the yearly limit.
+            </p>
+            <p>
+              You pay Valisen first, then send your receipt to the plan. Confirm your own coverage with the plan
+              before you book, especially if your therapist is an RP (Qualifying).
+            </p>
+            <p className="text-[13.5px] leading-6">
+              Plan details checked December 2026. Sources:{" "}
+              <a href="https://www.canada.ca/en/treasury-board-secretariat/services/benefit-plans/health-care-plan/information-notices/improvements-changes-public-service-health-care-plan.html" className={INLINE_LINK}>
+                Treasury Board
+              </a>{" "}
+              and{" "}
+              <a href="https://pshcp.ca/benefits/extended-health-provision/medical-practitioners-benefit/" className={INLINE_LINK}>
+                PSHCP
+              </a>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Designations and fees */}
       <section className="bg-white py-16 md:py-24" aria-labelledby="designation-heading">
         <div className="container-v grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
@@ -178,6 +252,8 @@ export default function InsurancePage() {
             <p className="mt-4 text-[15.5px] leading-7 text-ink-secondary">
               Insurers pay based on your therapist&apos;s designation. If your plan lists only social workers or only
               psychotherapists, choose a therapist with that designation before you book.
+              Not sure what the letters mean? See{" "}
+              <Link href="/faq/rp-vs-rsw" className={INLINE_LINK}>the difference between an RP and an RSW</Link>.
             </p>
             <p className="mt-4 text-[15.5px] leading-7 text-ink-secondary">
               Individual sessions are {THERAPY_PRICE_RANGE}. See{" "}
@@ -185,7 +261,22 @@ export default function InsurancePage() {
               or <Link href="/therapists" className={INLINE_LINK}>compare therapists</Link> by specialty and language.
             </p>
           </div>
-          <TherapistFeeTable showCollege />
+          <div>
+            <TherapistFeeTable showCollege bookingSource="insurance" />
+            <p className="mt-4 text-[13.5px] leading-6 text-ink-secondary">
+              Every therapist listed is registered with CRPO or OCSWSSW. You can look them up on their
+              college&apos;s public register.
+            </p>
+            <div className="mt-6 rounded-card border border-teal/20 bg-teal/[0.06] p-6 sm:p-7">
+              <p className="font-serif text-[22px] font-medium leading-tight text-ink">
+                Found someone your plan may cover?
+              </p>
+              <p className="mt-2 text-[15px] leading-7 text-ink-secondary">
+                Start with a free 20-minute call. You can ask about fit, fees and receipts before you pay for anything.
+              </p>
+              <Link href={BOOKING_URL} className="btn-primary mt-5">{MATCHING_CTA_LABEL}</Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -197,7 +288,10 @@ export default function InsurancePage() {
               What to ask your insurer
             </h2>
             <p className="mt-4 text-[15.5px] leading-7 text-ink-secondary">
-              A five-minute call before your first paid session can save you from a surprise bill.
+              A five-minute call before your first paid session can save you from a surprise bill. Read more about{" "}
+              <Link href="/faq/does-insurance-cover-therapy" className={INLINE_LINK}>what to check in your benefits plan</Link>{" "}
+              and{" "}
+              <Link href="/faq/which-plans-cover-rps" className={INLINE_LINK}>which plans cover Registered Psychotherapists</Link>.
             </p>
           </div>
           <ul className="mt-8 grid gap-x-12 md:grid-cols-2">
@@ -226,6 +320,11 @@ export default function InsurancePage() {
                   </span>
                 </summary>
                 <p className="mt-4 text-[15px] leading-[1.7] text-ink-secondary">{faq.a}</p>
+                {faq.link ? (
+                  <p className="mt-2 text-[15px] leading-[1.7] text-ink-secondary">
+                    {faq.link.before} <Link href={faq.link.href} className={INLINE_LINK}>{faq.link.label}</Link>.
+                  </p>
+                ) : null}
               </details>
             ))}
           </div>
@@ -238,6 +337,8 @@ export default function InsurancePage() {
 
       <CTASection
         dark
+        href={BOOKING_URL}
+        note={<RequestNote dark className="mx-auto mt-4 max-w-[520px]" />}
         headline="Talk to a therapist first, for free"
         subtext="The 20-minute phone consultation costs nothing and doesn't use your benefits. Bring your insurance questions."
       />

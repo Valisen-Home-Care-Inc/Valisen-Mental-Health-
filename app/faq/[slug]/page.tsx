@@ -849,6 +849,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         paragraphs: [
           "We provide itemized receipts after every session that include your therapist's full name, professional registration number, credential designation, and the session date and amount — the documentation typically required to support a medical expense claim. Retain these receipts for your tax filing.",
         ],
+        internalLinks: [{ href: "/insurance", label: "How insurance and receipts work at Valisen" }],
       },
     ],
     sources: [

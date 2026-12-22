@@ -25,9 +25,12 @@ const FAQ_CATEGORIES = [
 
 export default function NavBar({
   hideBookingCta = false,
+  bookingHref = MATCHING_FORM_URL,
 }: {
   /** Quiz/results pages provide their own personalized consultation action. */
   hideBookingCta?: boolean;
+  /** Lets a page label the requests its menu button brings in. */
+  bookingHref?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [faqOpen, setFaqOpen] = useState(false);
@@ -72,7 +75,7 @@ export default function NavBar({
           {!hideBookingCta ? (
             <li>
               <TrackedLink
-                href={MATCHING_FORM_URL}
+                href={bookingHref}
                 event="consultation_request_clicked"
                 page="sitewide"
                 placement="navigation"
@@ -150,7 +153,7 @@ export default function NavBar({
             {!hideBookingCta ? (
               <li className="pt-2">
                 <TrackedLink
-                  href={MATCHING_FORM_URL}
+                  href={bookingHref}
                   event="consultation_request_clicked"
                   page="sitewide"
                   placement="navigation"

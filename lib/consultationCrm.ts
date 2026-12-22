@@ -35,6 +35,7 @@ export const CONSULTATION_SOURCE_DETAILS = [
   "google_ads",
   "direct",
   "website",
+  "insurance",
   "therapist_profile",
   "therapist_card",
   "profile_card",
