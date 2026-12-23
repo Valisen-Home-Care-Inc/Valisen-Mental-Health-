@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** The seal belongs to one therapist's Psychology Today profile, so it always shows with their name. */
+/**
+ * Psychology Today issues seals per therapist, not per clinic. This one is Rachel Chen's.
+ * The clinic confirmed on 2026-12-23 that all its therapists are verified.
+ */
 const PROFILE_ID = "1903244";
-const THERAPIST = "Rachel Chen, RP";
 const PROFILE_URL = `https://www.psychologytoday.com/profile/${PROFILE_ID}`;
 const SEAL_URL = `https://www.psychologytoday.com/api/verified-seal/seals/14/profile/${PROFILE_ID}?callback=sxcallback`;
 
@@ -54,19 +56,18 @@ export default function PsychologyTodaySeal() {
   }, []);
 
   return (
-    <div className="mt-10 flex flex-col items-start gap-x-4 gap-y-1 sm:flex-row sm:items-center">
+    <div className="mt-10">
       <a
         ref={linkRef}
         href={PROFILE_URL}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${THERAPIST}, verified by Psychology Today (opens in a new tab)`}
+        aria-label="Verified by Psychology Today (opens in a new tab)"
         className="-ml-1 flex h-[60px] w-[186px] shrink-0 items-center rounded-full bg-no-repeat pl-1 text-[13px] font-semibold text-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-light"
         style={seal ? { backgroundImage: `url("data:image/svg+xml;base64,${seal}")` } : undefined}
       >
         {seal ? null : "Verified by Psychology Today"}
       </a>
-      <span className="text-[13px] leading-5 text-white/65">{THERAPIST}</span>
     </div>
   );
 }
