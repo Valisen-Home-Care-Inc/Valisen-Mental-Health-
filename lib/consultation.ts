@@ -410,7 +410,6 @@ export const INSURER_OPTIONS = [
   "Canada Life",
   "Manulife",
   "Green Shield",
-  "Blue Cross",
   "Another insurer",
   "I'm not sure",
   "I'm paying myself",

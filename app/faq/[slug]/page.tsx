@@ -788,7 +788,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
       {
         h2: "Why the insurer's name isn't enough",
         paragraphs: [
-          "Insurers such as Manulife, Sun Life, Canada Life, GreenShield, Equitable and Blue Cross sell many different plans, and employers choose what each one includes. Knowing your insurer tells you who to call, not what you're covered for.",
+          "Insurers such as Manulife, Sun Life, Canada Life, GreenShield and Equitable sell many different plans, and employers choose what each one includes. Knowing your insurer tells you who to call, not what you're covered for.",
           "Whether your specific plan covers RPs depends on how your employer's plan was structured when it was set up. Older plans, particularly those designed before Ontario began registering psychotherapists in 2015, may list only psychologists and social workers as eligible. These plans are increasingly being updated, but not all have been.",
         ],
       },
