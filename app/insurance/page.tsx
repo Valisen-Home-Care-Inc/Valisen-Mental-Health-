@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
@@ -9,7 +10,7 @@ import TrackedLink from "@/components/TrackedLink";
 import { JANE_BOOKING_URL, MATCHING_CTA_LABEL, getConsultationRequestUrl } from "@/lib/intake";
 import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
-import { CURRENT_THERAPIST_SESSION_PRICE, THERAPY_PRICE_RANGE } from "@/lib/therapists";
+import { CURRENT_THERAPIST_SESSION_PRICE, THERAPY_PRICE_RANGE, formatTherapySession, getAcceptingTherapists } from "@/lib/therapists";
 
 const DIRECT_BILLERS = directBillingProviderNames();
 
@@ -127,6 +128,8 @@ function RequestNote({ dark = false, className = "" }: { dark?: boolean; classNa
 }
 
 export default function InsurancePage() {
+  const acceptingTherapists = getAcceptingTherapists().filter((therapist) => therapist.jurisdictions.includes("Ontario"));
+
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(INSURANCE_SCHEMA) }} />
@@ -168,12 +171,87 @@ export default function InsurancePage() {
             <div className="mt-7 flex flex-wrap gap-x-6 gap-y-1 text-[15px]">
               <a href="#direct-billing" className={`${INLINE_LINK} py-2`}>I have {DIRECT_BILLERS}</a>
               <a href="#other-insurers" className={`${INLINE_LINK} py-2`}>I have another insurer</a>
+              {acceptingTherapists.length > 0 && (
+                <a href="#insurance-therapists" className={`${INLINE_LINK} py-2`}>Meet our therapists</a>
+              )}
             </div>
           </div>
         </div>
       </section>
 
       <InsuranceDirectBilling id="direct-billing" showGuideLink={false} guide />
+
+      {acceptingTherapists.length > 0 && (
+        <section id="insurance-therapists" className="scroll-mt-20 border-y border-hairline bg-white py-12 md:py-16" aria-labelledby="insurance-therapists-heading">
+          <div className="container-v">
+            <div className="max-w-[720px]">
+              <h2 id="insurance-therapists-heading" className={H2}>
+                Find a therapist who fits your benefits
+              </h2>
+              <p className="mt-4 text-[15.5px] leading-7 text-ink-secondary">
+                Meet our therapists accepting new clients for virtual therapy across Ontario.
+                Compare their professional designations with the providers your plan covers.
+                Coverage and direct billing depend on your individual plan and therapist.
+              </p>
+            </div>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {acceptingTherapists.map((therapist) => {
+                const portrait = therapist.avatar || therapist.photo;
+                return (
+                  <li key={therapist.slug} className="flex flex-col rounded-card border border-hairline bg-canvas/40 p-5">
+                    <div className="flex items-start gap-3">
+                      <div className="relative grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-2xl bg-teal-xlight">
+                        {portrait ? (
+                          <Image
+                            src={portrait}
+                            alt=""
+                            fill
+                            sizes="80px"
+                            className="object-cover object-top"
+                            style={!therapist.avatar && therapist.photoPosition ? { objectPosition: therapist.photoPosition } : undefined}
+                          />
+                        ) : (
+                          <span className="text-xl font-semibold text-teal-dark" aria-hidden="true">{therapist.initials}</span>
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="font-serif text-[21px] font-medium leading-tight text-ink">
+                          <Link href={therapist.profileUrl} className="hover:text-teal-dark">{therapist.name}</Link>
+                        </h3>
+                        <p className="mt-1 text-[13px] leading-5 text-ink-secondary">{therapist.credentialSummary}</p>
+                        <p className="mt-1 text-[12px] font-medium text-teal-dark">{therapist.languages.join(" · ")}</p>
+                      </div>
+                    </div>
+                    <p className="mt-4 text-[13.5px] leading-6 text-ink-secondary">
+                      {therapist.specialties.slice(0, 3).join(" · ")}
+                    </p>
+                    <p className="mt-3 text-[14px] font-semibold text-ink">Individual session: {formatTherapySession(therapist)}</p>
+                    <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5">
+                      <TrackedLink
+                        href={getConsultationRequestUrl(therapist.slug, "insurance")}
+                        event="consultation_request_clicked"
+                        page="sitewide"
+                        placement="comparison"
+                        therapistId={therapist.slug}
+                        ariaLabel={`Book a free consultation with ${therapist.name}`}
+                        className="btn-primary justify-center px-4 py-3 text-[13px]"
+                      >
+                        Book free consultation
+                      </TrackedLink>
+                      <Link href={therapist.profileUrl} className={`${INLINE_LINK} py-2 text-[13px]`}>
+                        View profile
+                      </Link>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-5 text-[13.5px] leading-6 text-ink-secondary">
+              All consultations are free 20-minute phone calls. If your plan only covers certain designations, confirm eligibility with your insurer before your first paid session.
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* Reimbursement */}
       <section id="other-insurers" className="scroll-mt-20 bg-canvas py-16 md:py-24" aria-labelledby="reimbursement-heading">
