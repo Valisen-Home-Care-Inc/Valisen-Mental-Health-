@@ -1,7 +1,7 @@
-import { BadgeCheck } from "lucide-react";
 import Link from "next/link";
 import CrisisNote from "./CrisisNote";
 import Logo from "./Logo";
+import PsychologyTodaySeal from "./PsychologyTodaySeal";
 import { getLiveLanguagePages } from "@/lib/languagePages";
 import { getLiveSpecialties } from "@/lib/specialties";
 import { CLINIC_CONTACT } from "@/lib/siteConfig";
@@ -82,10 +82,7 @@ export default function Footer({ tone = "default" }: { tone?: "default" | "brand
           </div>
         </div>
 
-        <p className="mt-12 flex items-center gap-2 text-[13px] font-semibold text-white/90">
-          <BadgeCheck size={18} className="shrink-0 text-teal-light" aria-hidden="true" />
-          Verified by Psychology Today
-        </p>
+        <PsychologyTodaySeal />
 
         <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 md:flex-row md:items-center">
           <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-6">
