@@ -196,7 +196,16 @@ export default function InsurancePage() {
             </div>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {acceptingTherapists.map((therapist) => {
-                const portrait = therapist.avatar || therapist.photo;
+                // The existing square avatars cut off part of these two faces.
+                // Reframe their original portraits locally without changing other pages.
+                const portraitStyle = therapist.slug === "ryann-simpson"
+                  ? { objectPosition: "center top", transform: "scale(1.5)", transformOrigin: "50% 28%" }
+                  : therapist.slug === "tim-kahtava"
+                    ? { objectPosition: "center", transform: "scale(1.35)", transformOrigin: "58% 73%" }
+                    : undefined;
+                const portrait = portraitStyle
+                  ? therapist.photo || therapist.avatar
+                  : therapist.avatar || therapist.photo;
                 return (
                   <li key={therapist.slug} className="flex flex-col rounded-card border border-hairline bg-canvas/40 p-5">
                     <div className="flex items-start gap-3">
@@ -208,7 +217,7 @@ export default function InsurancePage() {
                             fill
                             sizes="80px"
                             className="object-cover object-top"
-                            style={!therapist.avatar && therapist.photoPosition ? { objectPosition: therapist.photoPosition } : undefined}
+                            style={portraitStyle ?? (!therapist.avatar && therapist.photoPosition ? { objectPosition: therapist.photoPosition } : undefined)}
                           />
                         ) : (
                           <span className="text-xl font-semibold text-teal-dark" aria-hidden="true">{therapist.initials}</span>
