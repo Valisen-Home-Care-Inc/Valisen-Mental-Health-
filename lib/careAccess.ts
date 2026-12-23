@@ -1,3 +1,4 @@
+import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import { getVerifiedLanguages, joinList } from "@/lib/therapists";
 
 /**
@@ -37,7 +38,7 @@ export const CARE_ACCESS_ITEMS: readonly CareAccessItem[] = [
   },
   {
     id: "direct-billing",
-    title: "Direct billing with Sun Life",
+    title: `Direct billing with ${directBillingProviderNames()}`,
     detail: "For eligible private psychotherapy services, subject to your plan.",
   },
   {

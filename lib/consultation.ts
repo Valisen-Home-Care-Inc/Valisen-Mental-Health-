@@ -1,3 +1,4 @@
+import { INSURERS } from "@/lib/insuranceProviders";
 import { ALL_CONSULTATION_THERAPISTS, consultationTimeLabel, scheduledConsultationMinutes, type ConsultationTherapist } from "@/lib/consultationSchedules";
 
 export const CONSULTATION_AVAILABILITY_WINDOWS = {
@@ -405,16 +406,24 @@ export function consumeConsultationPrefill(
  * which insurer to discuss; it says nothing about coverage, and policy or
  * member numbers are never asked for.
  */
-export const INSURER_OPTIONS = [
-  "Sun Life",
-  "Canada Life",
-  "Manulife",
-  "Green Shield",
+export const INSURER_OPTIONS: readonly string[] = [
+  ...INSURERS.filter((insurer) => insurer.priority).map((insurer) => insurer.displayName),
+  "GreenShield",
   "Another insurer",
   "I'm not sure",
   "I'm paying myself",
-] as const;
+];
 
-export function isInsurerOption(value: unknown): value is (typeof INSURER_OPTIONS)[number] {
-  return typeof value === "string" && (INSURER_OPTIONS as readonly string[]).includes(value);
+/**
+ * Also accepts the less common insurers, which the insurance page can fill in,
+ * and "Green Shield" from forms opened before that label changed.
+ */
+const ACCEPTED_INSURERS = new Set([
+  ...INSURER_OPTIONS,
+  ...INSURERS.map((insurer) => insurer.displayName),
+  "Green Shield",
+]);
+
+export function isInsurerOption(value: unknown): value is string {
+  return typeof value === "string" && ACCEPTED_INSURERS.has(value);
 }

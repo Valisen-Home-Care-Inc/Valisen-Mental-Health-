@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowDownToLine, ArrowUpRight, Check, ExternalLink, FileText, Phone, Printer, Stethoscope } from "lucide-react";
 import ReferralForm from "@/components/ReferralForm";
 import ReferralAnalytics from "@/components/ReferralAnalytics";
+import { directBillingProviderNames, directBillingShortLabel } from "@/lib/insuranceProviders";
 import { getActiveTherapists, getVerifiedLanguages } from "@/lib/therapists";
 import { REFERRAL_GUIDE_URL, REFERRAL_REASONS } from "@/lib/referrals";
 import { CLINIC_CONTACT, OCEAN_PSYCHOTHERAPY_EREFERRAL_URL } from "@/lib/siteConfig";
@@ -35,7 +36,7 @@ const faqs = [
   ["Do you accept patients from anywhere in Ontario?", "Valisen offers virtual therapy across Ontario. Patients should have a private place for their appointment; the clinician will confirm location and suitability for virtual care."],
   ["What types of professionals provide care at Valisen?", "Our current team includes Registered Psychotherapists, a Registered Psychotherapist (Qualifying), and Registered Social Workers. Individual credentials and clinical backgrounds are listed on each profile."],
   ["How quickly can a patient get an appointment?", "The profiles below identify clinicians currently listed as accepting new clients. Appointment times vary by clinician and are confirmed during coordination. Submitting a referral does not reserve an appointment."],
-  ["Can patients use insurance benefits?", "Valisen offers direct billing with Sun Life for eligible private psychotherapy services and provides itemized receipts for other insurers. Coverage depends on the patient’s plan, the clinician’s designation and insurer requirements; patients remain responsible for any amount not covered."],
+  ["Can patients use insurance benefits?", `Valisen offers direct billing with ${directBillingProviderNames()} for eligible private psychotherapy services and provides itemized receipts for other insurers. Coverage depends on the patient’s plan, the clinician’s designation and insurer requirements; patients remain responsible for any amount not covered.`],
   ["Is psychotherapy at Valisen covered by OHIP?", "Current services are private psychotherapy with Registered Psychotherapists and Registered Social Workers, which OHIP does not cover. Valisen is preparing a separate physician-provided psychotherapy pathway that can be OHIP-insured for eligible patients; patients can join its waitlist now, and referrals for it are accepted by fax."],
   ["Which referral method should I use?", "For private psychotherapy, OceanMD eReferral is the most secure and direct option. Fax is also accepted. Please don’t send patient information by regular email."],
   ["Can I refer a patient to a specific therapist?", "Yes. Indicate a therapist preference in the referral form. Our team will discuss suitability and current availability with the patient; a preference does not guarantee a booking."],
@@ -110,7 +111,7 @@ export default async function ReferralsPage({ searchParams }: { searchParams: Pr
             <h3>Private psychotherapy <span>Available now</span></h3>
             <dl>
               <div><dt>Provided by</dt><dd>Registered Psychotherapists and Registered Social Workers</dd></div>
-              <div><dt>Funding</dt><dd>Private fee; not covered by OHIP. Sun Life direct billing for eligible services; receipts for other insurers.</dd></div>
+              <div><dt>Funding</dt><dd>Private fee; not covered by OHIP. {directBillingShortLabel()} for eligible services; receipts for other insurers.</dd></div>
               <div><dt>Access</dt><dd>No waitlist. Clinicians are accepting new clients.</dd></div>
               <div><dt>How to refer</dt><dd>OceanMD eReferral, fax or the online form</dd></div>
             </dl>
@@ -129,7 +130,7 @@ export default async function ReferralsPage({ searchParams }: { searchParams: Pr
       </div></section>
 
       <section className={styles.quickBand} aria-label="Referral essentials"><div className={`container-v ${styles.quickGrid}`}>
-        <div><strong>Current availability</strong><p>Clinicians accepting new clients.</p></div><div><strong>Virtual across Ontario</strong><p>Care from a private space.</p></div><div><strong>Multiple languages</strong><p>{languages.join(", ")}.</p></div><div><strong>Sun Life direct billing</strong><p>Eligible services; coverage varies by plan.</p></div>
+        <div><strong>Current availability</strong><p>Clinicians accepting new clients.</p></div><div><strong>Virtual across Ontario</strong><p>Care from a private space.</p></div><div><strong>Multiple languages</strong><p>{languages.join(", ")}.</p></div><div><strong>{directBillingShortLabel()}</strong><p>Eligible services; coverage varies by plan.</p></div>
       </div></section>
 
       <section className={`container-v ${styles.section} ${styles.supportGrid}`}>

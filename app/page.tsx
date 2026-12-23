@@ -12,6 +12,7 @@ import FAQ from "@/components/FAQ";
 import CareAccess from "@/components/home/CareAccess";
 import HealthcareCommunity from "@/components/HealthcareCommunity";
 import InsuranceDirectBilling from "@/components/InsuranceDirectBilling";
+import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import Footer from "@/components/Footer";
 import FunnelPageAnalytics from "@/components/FunnelPageAnalytics";
 import HeroSection from "@/components/HeroSection";
@@ -69,7 +70,7 @@ const FAQ_SCHEMA = {
       name: "Will my insurance reimburse therapy?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Valisen offers direct billing with Sun Life for eligible private psychotherapy services, and provides official receipts for other extended health plans. Coverage depends on your plan, your therapist’s professional designation and your insurer’s requirements. Private psychotherapy is not covered by OHIP.",
+        text: `Valisen offers direct billing with ${directBillingProviderNames()} for eligible private psychotherapy services, and provides official receipts for other extended health plans. Coverage depends on your plan, your therapist’s professional designation and your insurer’s requirements. Private psychotherapy is not covered by OHIP.`,
       },
     },
   ],
@@ -271,7 +272,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex gap-2.5">
                   <Check size={15} className="mt-1 shrink-0 text-teal" aria-hidden="true" />
-                  Direct billing with Sun Life is available for eligible
+                  Direct billing with {directBillingProviderNames()} is available for eligible
                   services; you pay any amount your plan doesn&apos;t cover.
                 </li>
                 <li className="flex gap-2.5">

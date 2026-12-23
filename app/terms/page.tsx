@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import { directBillingProviderNames } from "@/lib/insuranceProviders";
 
 export const metadata: Metadata = {
   title: { absolute: "Terms of Service | Valisen Mental Health" },
@@ -115,7 +116,7 @@ export default function TermsPage() {
                 communicated before your first session.
               </p>
               <p>
-                Valisen offers direct billing with Sun Life for eligible private psychotherapy services.
+                Valisen offers direct billing with {directBillingProviderNames()} for eligible private psychotherapy services.
                 Eligibility and coverage depend on your plan, the treating clinician and the insurer&apos;s
                 requirements, and you remain responsible for any amount not covered. For other insurers, we
                 provide receipts suitable for reimbursement that you submit directly to your provider.

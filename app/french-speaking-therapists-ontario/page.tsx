@@ -271,7 +271,7 @@ export default function FrenchTherapyPage() {
                 dépend de votre régime : les professionnels admissibles, le montant par séance et le maximum annuel.
               </p>
               <p>
-                Nous pouvons facturer directement {directBillingProviderNames()} pour les services admissibles. Vous
+                Nous pouvons facturer directement {directBillingProviderNames("fr")} pour les services admissibles. Vous
                 payez alors seulement ce que votre régime ne couvre pas. Pour les autres assureurs, nous vous remettons
                 un reçu officiel.
               </p>

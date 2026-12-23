@@ -1,3 +1,5 @@
+import { directBillingShortLabel } from "@/lib/insuranceProviders";
+
 /**
  * Every item is verified against the current therapist profiles in
  * lib/therapists.ts or the clinic's confirmed access details. Do not add a
@@ -22,7 +24,7 @@ export const MARQUEE_ITEMS = [
   "Therapy in Mandarin",
   "Therapy in French",
   "Virtual across Ontario",
-  "Sun Life direct billing",
+  directBillingShortLabel(),
 ] as const;
 
 function Sparkle() {

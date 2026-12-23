@@ -14,7 +14,7 @@ const CONTENT_UPDATED = new Date("2026-12-05T00:00:00Z");
 const SEO_UPDATE = new Date("2026-12-20T00:00:00Z");
 /** Later single-page updates. */
 const LATER_UPDATES: Record<string, Date> = {
-  "/insurance": new Date("2026-12-22T00:00:00Z"),
+  "/insurance": new Date("2026-12-23T00:00:00Z"),
 };
 const UPDATED_IN_SEO_UPDATE = new Set([
   "/",

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
+import TrackedLink from "@/components/TrackedLink";
 import { DIRECT_BILLING_CONDITIONS, DIRECT_BILLING_PROVIDERS, directBillingProviderNames } from "@/lib/insuranceProviders";
 
 const STEPS = [
@@ -11,19 +12,22 @@ const STEPS = [
 
 /**
  * Reusable insurance / direct-billing section. Insurers come from
- * lib/insuranceProviders.ts — add a provider there, not here.
+ * lib/insuranceProviders.ts. Turn one on there, not here.
  */
 export default function InsuranceDirectBilling({
   headingLevel = 2,
   showGuideLink = true,
   id = "insurance",
   guide = false,
+  bookingHref,
 }: {
   headingLevel?: 2 | 3;
   showGuideLink?: boolean;
   id?: string;
   /** Insurance page version: no scroll animation, and the limits are labelled as limits. */
   guide?: boolean;
+  /** Adds a booking button to the insurance page version. */
+  bookingHref?: string;
 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   // Keep each insurer name on one line (e.g. "Sun Life").
@@ -50,17 +54,19 @@ export default function InsuranceDirectBilling({
                   {provider.logo?.permissionOn ? (
                     <Image
                       src={provider.logo.src}
-                      alt={provider.name}
+                      alt={provider.displayName}
                       width={provider.logo.width}
                       height={provider.logo.height}
                       className="h-7 w-auto"
                     />
                   ) : (
-                    <span className="whitespace-nowrap">{provider.name}</span>
+                    <span className="whitespace-nowrap">{provider.displayName}</span>
                   )}
-                  <span className="text-[12px] font-medium text-ink-secondary sm:border-l sm:border-black/10 sm:pl-3">
-                    {provider.appliesTo}
-                  </span>
+                  {DIRECT_BILLING_PROVIDERS.length === 1 ? (
+                    <span className="text-[12px] font-medium text-ink-secondary sm:border-l sm:border-black/10 sm:pl-3">
+                      Eligible private psychotherapy services
+                    </span>
+                  ) : null}
                 </span>
               ))}
             </div>
@@ -77,6 +83,17 @@ export default function InsuranceDirectBilling({
                 </li>
               ))}
             </ul>
+            {bookingHref ? (
+              <TrackedLink
+                href={bookingHref}
+                event="consultation_request_clicked"
+                page="sitewide"
+                placement="consultation_primary"
+                className="btn-primary mt-7"
+              >
+                Book a free 20-minute consultation
+              </TrackedLink>
+            ) : null}
             {showGuideLink ? (
               <Link href="/insurance" className="mt-7 inline-flex min-h-11 items-center gap-2 text-[14px] font-semibold text-teal-dark no-underline hover:underline">
                 Read the insurance guide

@@ -27,6 +27,7 @@ import NavBar from "@/components/NavBar";
 import TrackedLink from "@/components/TrackedLink";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { trackFunnelEvent } from "@/lib/analytics";
+import { consumeInsurerChoice } from "@/lib/insurerHandoff";
 import {
   captureCampaignAttribution,
   type CampaignAttribution,
@@ -53,6 +54,7 @@ import {
 import {
   CONSULTATION_DAYS,
   INSURER_OPTIONS,
+  isInsurerOption,
   confirmedConsultationReferenceFromResponse,
   consumeConsultationPrefill,
   isValidConsultationPhone,
@@ -406,6 +408,7 @@ export default function ConsultationPage() {
     } catch {
       // The form remains fully usable when browser storage is unavailable.
     }
+    const insurerChoice = sessionStorage ? consumeInsurerChoice(sessionStorage, isInsurerOption) : null;
     const checkpointSession = googleAdsJourney
       ? null
       : readCheckpointSession(sessionStorage);
@@ -425,6 +428,7 @@ export default function ConsultationPage() {
       ...current,
       preferredTherapist: preferredTherapist || current.preferredTherapist,
       therapyType: params.get("service") === "child-youth" ? YOUTH_THERAPY : current.therapyType,
+      insurer: insurerChoice || current.insurer,
       fullName: prefill?.firstName || current.fullName,
       email: prefill?.email || current.email,
       phone: prefill?.phone || current.phone,
@@ -961,6 +965,7 @@ export default function ConsultationPage() {
                         <Field id="insurer" label="Who is your insurer? (optional)">
                           <select id="insurer" value={data.insurer} onChange={(event) => set("insurer", event.target.value)} className={`${inputClass} cursor-pointer appearance-none`} aria-describedby="insurer-help">
                             <option value="">Please select…</option>
+                            {data.insurer && !INSURER_OPTIONS.includes(data.insurer) ? <option value={data.insurer}>{data.insurer}</option> : null}
                             {INSURER_OPTIONS.map((option) => <option key={option} value={option}>{option}</option>)}
                           </select>
                           <p id="insurer-help" className="mt-1.5 text-[12px] leading-5 text-ink-secondary">

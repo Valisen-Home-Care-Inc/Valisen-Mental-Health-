@@ -5,10 +5,11 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import InsuranceDirectBilling from "@/components/InsuranceDirectBilling";
+import InsuranceDirectory from "@/components/InsuranceDirectory";
 import TherapistFeeTable from "@/components/TherapistFeeTable";
 import TrackedLink from "@/components/TrackedLink";
 import { JANE_BOOKING_URL, MATCHING_CTA_LABEL, getConsultationRequestUrl } from "@/lib/intake";
-import { directBillingProviderNames } from "@/lib/insuranceProviders";
+import { DIRECT_BILLING_PROVIDERS, directBillingProviderNames, directBillingSentence, getInsurer } from "@/lib/insuranceProviders";
 import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
 import { CURRENT_THERAPIST_SESSION_PRICE, THERAPY_PRICE_RANGE, formatTherapySession, getAcceptingTherapists } from "@/lib/therapists";
 
@@ -45,6 +46,19 @@ const STEPS = [
   },
 ];
 
+/** Yearly PSHCP limit on combined psychological services, before the 80% is applied. */
+const PSHCP_LIMIT = 5000;
+const PSHCP_FACTS = [
+  { label: "Eligible providers", value: "Psychologists, psychotherapists, social workers, and counsellors the plan accepts" },
+  { label: "What it pays", value: "80% of reasonable and customary charges" },
+  {
+    label: "Yearly limit",
+    value: `$${PSHCP_LIMIT.toLocaleString("en-CA")} in combined expenses, so up to $${((PSHCP_LIMIT * 80) / 100).toLocaleString("en-CA")} back. At $${EXAMPLE_FEE} a session, that's about ${Math.floor(PSHCP_LIMIT / EXAMPLE_FEE)} sessions.`,
+  },
+  { label: "Prescription", value: "Not needed" },
+  { label: "Claim deadline", value: "December 31 of the year after your session" },
+];
+
 const QUESTIONS = [
   "Does my plan cover Registered Psychotherapists (RP), Registered Social Workers (RSW), or both?",
   "If my therapist is an RP (Qualifying), are they covered too?",
@@ -55,8 +69,16 @@ const QUESTIONS = [
   "Are online sessions covered the same way as in-person ones?",
   "For couples therapy, whose plan does the claim go through?",
   "If I'm also on a partner's plan, can I claim the rest there, and which plan do I use first?",
-  `If I'm with ${DIRECT_BILLERS}, does my plan allow my therapist to bill you directly?`,
+  "Does my plan let my therapist bill you directly and be paid by you?",
 ];
+
+const CANADA_LIFE = getInsurer("canada-life");
+const PSHCP = getInsurer("canada-life-pshcp");
+const MANULIFE = getInsurer("manulife");
+const GREENSHIELD = getInsurer("greenshield");
+const UNCONFIRMED_NAMES = [CANADA_LIFE, MANULIFE, GREENSHIELD]
+  .filter((insurer) => insurer.status !== "active")
+  .map((insurer) => insurer.displayName);
 
 const FAQS: { q: string; a: string; link?: { before: string; href: string; label: string } }[] = [
   {
@@ -65,16 +87,44 @@ const FAQS: { q: string; a: string; link?: { before: string; href: string; label
   },
   {
     q: "Do you bill insurance companies directly?",
-    a: `Valisen offers direct billing with ${DIRECT_BILLERS} for eligible private psychotherapy services. Eligibility depends on your plan, your therapist's designation and the insurer's requirements, and you pay any amount that isn't covered. For other insurers, we provide official receipts you can submit yourself.`,
+    a: `Valisen offers direct billing with ${DIRECT_BILLERS} for eligible private psychotherapy services. Eligibility depends on your plan, your therapist's designation and the insurer's requirements, and you pay any amount that isn't covered. We also have access to TELUS Health eClaims and are confirming more insurers one at a time. For any insurer we can't bill yet, we provide official receipts you can submit yourself.`,
   },
   {
     q: "Can I use direct billing with every Valisen therapist?",
     a: "Not necessarily. It depends on your therapist's designation and on what your plan allows. Tell us your insurer when you book and we'll let you know whether direct billing is an option.",
   },
   {
+    q: "Can I use Canada Life for online therapy?",
+    a: `Yes, if your Canada Life plan covers online sessions with a Registered Psychotherapist or Registered Social Worker. Canada Life plans differ from one employer to the next, so check yours first. ${directBillingSentence(CANADA_LIFE)}`,
+  },
+  {
+    q: "Do you offer direct billing for federal government employees?",
+    a: `Many federal public servants have the Public Service Health Care Plan (PSHCP), which Canada Life runs. ${directBillingSentence(PSHCP)} Either way, the plan pays 80% of eligible costs and you pay the rest.`,
+  },
+  {
+    q: "Can I use Manulife benefits for psychotherapy?",
+    a: `Yes, if your Manulife plan covers your therapist's designation. Ask Manulife about Registered Psychotherapists and Registered Social Workers separately, because a plan can include one and not the other. ${directBillingSentence(MANULIFE)}`,
+  },
+  {
+    q: "Can I use my insurance for virtual therapy in Ontario?",
+    a: "Often, if your plan covers your therapist's designation, but some plans have their own rules for online care. All Valisen sessions are online, so ask your insurer whether virtual sessions are covered the same way as in-person ones.",
+  },
+  {
+    q: "Does my insurance cover an RP (Qualifying)?",
+    a: "It depends on your plan. An RP (Qualifying) is registered with the College of Registered Psychotherapists of Ontario and practises under clinical supervision. Some plans cover them and others only cover a fully registered RP, so use the exact title when you ask. Ask us about direct billing too, because it may not be the same as for an RP.",
+  },
+  {
     q: "What if my plan doesn't cover the full fee?",
     a: "You pay the difference. That includes anything above your plan's yearly maximum or per-session limit, and any claim your insurer declines.",
     link: { before: "You may also be able to", href: "/faq/tax-deductible-therapy", label: "claim therapy as a medical expense" },
+  },
+  {
+    q: "What happens if my insurer declines a claim?",
+    a: "You're responsible for the session fee. Ask your insurer for the reason, since it may be something you can fix, such as a missing detail. If something on our receipt or claim needs correcting, tell us and we'll look into it.",
+  },
+  {
+    q: "What if my insurance company isn't listed?",
+    a: "You can still see a Valisen therapist. If your plan covers their designation, pay for your session and send in our official receipt. Tell us your insurer when you book and we'll check whether direct billing is possible.",
   },
   {
     q: "Do I need a doctor's referral?",
@@ -96,7 +146,8 @@ const INSURANCE_SCHEMA = {
   mainEntity: FAQS.map((faq) => ({
     "@type": "Question",
     name: faq.q,
-    acceptedAnswer: { "@type": "Answer", text: faq.a },
+    // Includes the follow-up link sentence, so this matches the visible answer word for word.
+    acceptedAnswer: { "@type": "Answer", text: faq.link ? `${faq.a} ${faq.link.before} ${faq.link.label}.` : faq.a },
   })),
 };
 
@@ -150,8 +201,9 @@ export default function InsurancePage() {
             </h1>
             <p className="max-w-[640px] text-[16px] leading-[1.7] text-ink-secondary">
               Many extended health plans pay for part or all of a session with a Registered Psychotherapist or
-              Registered Social Worker. You can claim it back with our receipt, or, with an eligible{" "}
-              {DIRECT_BILLERS} plan, we can bill your insurer for you.
+              Registered Social Worker. You can claim it back with our receipt, or, if you have an
+              eligible plan with {DIRECT_BILLERS}, we can bill your insurer for you.
+              We&apos;re also confirming direct billing with more insurers, so ask us about yours.
             </p>
             <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <Link href={BOOKING_URL} className="btn-primary">
@@ -169,8 +221,9 @@ export default function InsurancePage() {
             </div>
             <RequestNote className="mt-4 max-w-[520px]" />
             <div className="mt-7 flex flex-wrap gap-x-6 gap-y-1 text-[15px]">
-              <a href="#direct-billing" className={`${INLINE_LINK} py-2`}>I have {DIRECT_BILLERS}</a>
-              <a href="#other-insurers" className={`${INLINE_LINK} py-2`}>I have another insurer</a>
+              <a href="#find-your-insurer" className={`${INLINE_LINK} py-2`}>Find my insurer</a>
+              <a href="#direct-billing" className={`${INLINE_LINK} py-2`}>{DIRECT_BILLING_PROVIDERS.length === 1 ? `I have ${DIRECT_BILLERS}` : "Direct billing"}</a>
+              <a href="#pshcp" className={`${INLINE_LINK} py-2`}>I&apos;m a federal employee</a>
               {acceptingTherapists.length > 0 && (
                 <a href="#insurance-therapists" className={`${INLINE_LINK} py-2`}>Meet our therapists</a>
               )}
@@ -179,7 +232,9 @@ export default function InsurancePage() {
         </div>
       </section>
 
-      <InsuranceDirectBilling id="direct-billing" showGuideLink={false} guide />
+      <InsuranceDirectory bookingHref={BOOKING_URL} />
+
+      <InsuranceDirectBilling id="direct-billing" showGuideLink={false} guide bookingHref={BOOKING_URL} />
 
       {acceptingTherapists.length > 0 && (
         <section id="insurance-therapists" className="scroll-mt-20 border-y border-hairline bg-white py-12 md:py-16" aria-labelledby="insurance-therapists-heading">
@@ -273,8 +328,8 @@ export default function InsurancePage() {
               If we can&apos;t bill your insurer directly, you pay for the session and claim it back.
             </p>
             <p className="mt-4 text-[15.5px] leading-7 text-ink-secondary">
-              This is how it works if you&apos;re with Canada Life, Manulife, Green Shield or another insurer we
-              don&apos;t bill directly. Whether you&apos;re covered depends on your own plan, not only the insurer.
+              For now, this is how it works if you&apos;re with {[...UNCONFIRMED_NAMES, "any other insurer"].join(", ").replace(/, (?=[^,]*$)/, " or ")} we
+              haven&apos;t confirmed for direct billing. Whether you&apos;re covered depends on your own plan, not only the insurer.
             </p>
           </div>
           <ol className="mt-10 grid gap-5 md:grid-cols-3">
@@ -294,36 +349,83 @@ export default function InsurancePage() {
         </div>
       </section>
 
-      {/* Federal public service plan. Recheck these figures against the two linked pages every six months. */}
-      <section className="bg-canvas pb-16 md:pb-24" aria-labelledby="pshcp-heading">
-        <div className="container-v">
+      {/* Federal public service plan. Recheck these figures against the linked pages every six months. */}
+      <section id="pshcp" className="scroll-mt-20 bg-canvas pb-16 md:pb-24" aria-labelledby="pshcp-heading">
+        <div className="container-v grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
           <div className="max-w-[680px] space-y-4 text-[15.5px] leading-7 text-ink-secondary">
             <h2 id="pshcp-heading" className={H2}>
               Using the Public Service Health Care Plan
             </h2>
             <p>
-              The Public Service Health Care Plan (PSHCP) lists psychotherapists and social workers as eligible
-              providers for psychological services. It pays 80% of eligible costs, on up to $5,000 of combined
-              expenses per calendar year. You don&apos;t need a prescription.
+              Many federal employees in Ottawa have the Public Service Health Care Plan (PSHCP), which Canada Life
+              runs. It lists psychotherapists and social workers as eligible providers for psychological services. It
+              pays 80% of eligible costs, on up to $5,000 of combined expenses per calendar year. You don&apos;t need
+              a prescription.
             </p>
             <p>
               For example, if a ${EXAMPLE_FEE} session is fully eligible, the plan would pay ${EXAMPLE_PAID} and you
-              would pay ${EXAMPLE_FEE - EXAMPLE_PAID}, until you reach the yearly limit.
+              would pay ${EXAMPLE_FEE - EXAMPLE_PAID}, until you reach the yearly limit. Canada Life decides what it
+              considers a reasonable charge. If a fee is higher than that, you pay the difference.
             </p>
             <p>
-              You pay Valisen first, then send your receipt to the plan. Confirm your own coverage with the plan
+              {PSHCP.status === "active" ? (
+                <>
+                  We can send eligible PSHCP claims to Canada Life for you, so you pay your share of the fee.
+                  Canada Life sometimes pays the member instead of the clinic. If that happens, you pay us the full
+                  fee and keep the reimbursement.
+                </>
+              ) : (
+                <>
+                  For now, plan to pay Valisen first, then send your receipt to the plan. Canada Life accepts PSHCP
+                  claims from psychotherapists and social workers through TELUS Health eClaims, but we haven&apos;t
+                  confirmed this for our clinic yet. Ask us when you book.
+                </>
+              )}
+            </p>
+            <p>
+              All our sessions are online. The plan says some virtual services are eligible, so confirm your own
+              coverage with Canada Life at <a href="tel:1-855-415-4414" className={INLINE_LINK}>1-855-415-4414</a>{" "}
               before you book, especially if your therapist is an RP (Qualifying).
             </p>
-            <p className="text-[13.5px] leading-6">
+            <div className="flex flex-col items-start gap-x-6 gap-y-3 pt-2 sm:flex-row sm:items-center">
+              <TrackedLink
+                href={BOOKING_URL}
+                event="consultation_request_clicked"
+                page="sitewide"
+                placement="consultation_primary"
+                className="btn-primary"
+              >
+                Book a free 20-minute consultation
+              </TrackedLink>
+              {acceptingTherapists.length > 0 && (
+                <a href="#insurance-therapists" className={`${INLINE_LINK} py-2 text-[15px]`}>See therapists and designations</a>
+              )}
+            </div>
+          </div>
+          <div className="rounded-card border-[0.5px] border-hairline bg-white p-7 sm:p-8">
+            <h3 className="font-serif text-[22px] font-medium leading-tight text-ink">PSHCP psychological services</h3>
+            <dl className="mt-4">
+              {PSHCP_FACTS.map((fact) => (
+                <div key={fact.label} className="grid gap-1 border-t border-black/[0.08] py-3.5 sm:grid-cols-[150px_1fr] sm:gap-5">
+                  <dt className="text-[14px] font-semibold leading-6 text-teal-dark">{fact.label}</dt>
+                  <dd className="text-[14.5px] leading-6 text-ink">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="border-t border-black/[0.08] pt-4 text-[13.5px] leading-6 text-ink-secondary">
               Plan details checked December 2026. Sources:{" "}
               <a href="https://www.canada.ca/en/treasury-board-secretariat/services/benefit-plans/health-care-plan/information-notices/improvements-changes-public-service-health-care-plan.html" className={INLINE_LINK}>
                 Treasury Board
-              </a>{" "}
-              and{" "}
+              </a>
+              ,{" "}
               <a href="https://pshcp.ca/benefits/extended-health-provision/medical-practitioners-benefit/" className={INLINE_LINK}>
                 PSHCP
+              </a>{" "}
+              and the{" "}
+              <a href="https://www.canadalife.com/content/dam/rfp/welcome-sites/pshcp/PSHCP-member-booklet.pdf" className={INLINE_LINK}>
+                member booklet
               </a>
-              .
+              . Valisen isn&apos;t affiliated with the Government of Canada, the PSHCP or Canada Life.
             </p>
           </div>
         </div>
@@ -414,6 +516,22 @@ export default function InsurancePage() {
                 ) : null}
               </details>
             ))}
+          </div>
+          <div className="mt-8 rounded-card border border-teal/20 bg-teal/[0.06] p-6 sm:p-7">
+            <p className="font-serif text-[22px] font-medium leading-tight text-ink">Still not sure about your benefits?</p>
+            <p className="mt-2 text-[15px] leading-7 text-ink-secondary">
+              Tell us your insurer on the request form and we&apos;ll go over your options on the call. Please leave out
+              policy and member numbers.
+            </p>
+            <TrackedLink
+              href={BOOKING_URL}
+              event="consultation_request_clicked"
+              page="sitewide"
+              placement="final_primary"
+              className="btn-primary mt-5"
+            >
+              Find out how to use your insurance
+            </TrackedLink>
           </div>
           <p className="mt-8 text-[15px] leading-7 text-ink-secondary">
             Looking for OHIP-covered care?{" "}

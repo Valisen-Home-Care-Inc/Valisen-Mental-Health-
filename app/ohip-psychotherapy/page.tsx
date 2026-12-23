@@ -6,6 +6,7 @@ import NavBar from "@/components/NavBar";
 import OhipWaitlistForm from "@/components/ohip/OhipWaitlistForm";
 import PrivateWhileYouWait, { privateTherapyAvailability } from "@/components/ohip/PrivateWhileYouWait";
 import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
+import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import { MATCHING_FORM_URL } from "@/lib/intake";
 import { CLINIC_CONTACT, OHIP_PATHWAY_PATH } from "@/lib/siteConfig";
 import { THERAPY_PRICE_RANGE } from "@/lib/therapists";
@@ -58,7 +59,7 @@ const COMPARISON: Array<{ label: string; ohip: string; private: string }> = [
   {
     label: "Cost to you",
     ohip: "Insured by OHIP for eligible Ontario residents when requirements are met",
-    private: `Private fee (${THERAPY_PRICE_RANGE}); may be covered by extended health benefits, with Sun Life direct billing for eligible services`,
+    private: `Private fee (${THERAPY_PRICE_RANGE}); may be covered by extended health benefits, with direct billing to ${directBillingProviderNames()} for eligible services`,
   },
   {
     label: "Referral",
