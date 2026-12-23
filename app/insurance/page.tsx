@@ -91,7 +91,7 @@ const FAQS: { q: string; a: string; link?: { before: string; href: string; label
   },
   {
     q: "Can I use direct billing with every Valisen therapist?",
-    a: "Not necessarily. It depends on your therapist's designation and on what your plan allows. Tell us your insurer when you book and we'll let you know whether direct billing is an option.",
+    a: `Not necessarily. It depends on your therapist's designation and on what your plan allows.${DIRECT_BILLING_PROVIDERS.some((insurer) => insurer.awaitingTherapists.length > 0) ? " Some of our newer therapists are still being added to insurers' provider lists." : ""} Tell us your insurer when you book and we'll let you know whether direct billing is an option.`,
   },
   {
     q: "Can I use Canada Life for online therapy?",

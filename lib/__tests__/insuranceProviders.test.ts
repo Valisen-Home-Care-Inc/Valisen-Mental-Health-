@@ -11,6 +11,7 @@ import {
   resolveInsurers,
   type InsurerId,
 } from "@/lib/insuranceProviders";
+import { getTherapistBySlug } from "@/lib/therapists";
 
 const idsWith = (status: string) => INSURERS.filter((insurer) => insurer.status === status).map((insurer) => insurer.id);
 
@@ -57,6 +58,17 @@ describe("insurer configuration", () => {
     expect(manulife.status).toBe("active");
     expect(insurerAnswer(manulife).claim).toMatch(/^Yes/);
     expect(insurerAnswer(manulife).therapists).toContain("If your therapist is an RP (Qualifying), ask us first.");
+  });
+
+  it("tells patients to check while some therapists are still being added", () => {
+    for (const activation of Object.values(CLINIC_ACTIVATIONS)) {
+      for (const slug of activation.awaitingTherapists ?? []) expect(getTherapistBySlug(slug), slug).toBeDefined();
+    }
+    const sunLife = resolveInsurers({
+      "sun-life": { verifiedAt: "2026-12-20", designations: ["RP", "RSW"], awaitingTherapists: ["rachel-chen"] },
+    })[0];
+    expect(insurerAnswer(sunLife).therapists).toContain("check with us about yours");
+    expect(insurerAnswer({ ...sunLife, awaitingTherapists: [] }).therapists).not.toContain("check with us about yours");
   });
 
   it("keeps sentences readable as more insurers are activated", () => {

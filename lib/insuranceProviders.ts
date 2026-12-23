@@ -25,6 +25,11 @@ export type ClinicActivation = {
   verifiedAt: string;
   /** Only the designations actually confirmed. RP (Qualifying) is never implied by RP. */
   designations: readonly Designation[];
+  /**
+   * Therapist slugs still being added to this insurer's provider list. Patients
+   * are told to ask first. Remove a slug once the insurer confirms that therapist.
+   */
+  awaitingTherapists?: readonly string[];
 };
 
 export type Insurer = {
@@ -52,9 +57,10 @@ export type Insurer = {
   status: ActivationStatus;
   verifiedAt: string | null;
   activeDesignations: readonly Designation[];
+  awaitingTherapists: readonly string[];
 };
 
-type InsurerRecord = Omit<Insurer, "id" | "status" | "verifiedAt" | "activeDesignations">;
+type InsurerRecord = Omit<Insurer, "id" | "status" | "verifiedAt" | "activeDesignations" | "awaitingTherapists">;
 
 export const TELUS_CHART_URL =
   "https://plus.telushealth.co/page/eclaims/help/insurer_coverage_html/index.html";
@@ -197,7 +203,11 @@ export type InsurerId = keyof typeof RECORDS;
  * an insurer off again, delete its line.
  */
 export const CLINIC_ACTIVATIONS: Partial<Record<InsurerId, ClinicActivation>> = {
-  "sun-life": { verifiedAt: "2026-12-20", designations: ["RP", "RSW"] },
+  "sun-life": {
+    verifiedAt: "2026-12-20",
+    designations: ["RP", "RSW"],
+    awaitingTherapists: ["rachel-chen", "salima-chehardine"],
+  },
 };
 
 /** Applies the clinic's confirmations to the insurer list. */
@@ -219,6 +229,7 @@ export function resolveInsurers(
       status,
       verifiedAt: activation?.verifiedAt ?? null,
       activeDesignations: activation?.designations ?? [],
+      awaitingTherapists: activation?.awaitingTherapists ?? [],
     };
   });
 }
@@ -322,11 +333,14 @@ export function insurerAnswer(insurer: Insurer): InsurerAnswer {
     const qualifying = insurer.activeDesignations.includes("RP (Qualifying)")
       ? ""
       : " If your therapist is an RP (Qualifying), ask us first.";
+    const awaiting = insurer.awaitingTherapists.length > 0
+      ? ` We're still adding some therapists to ${name}'s list, so check with us about yours.`
+      : "";
     return {
       headline: `We can bill ${name} directly for eligible plans`,
       use: PLAN_DECIDES,
       claim: "Yes, if your plan allows it. We send the claim after each session and you pay whatever your plan doesn't cover.",
-      therapists: `${designationNames(insurer.activeDesignations)}, if your plan lists them.${qualifying}`,
+      therapists: `${designationNames(insurer.activeDesignations)}, if your plan lists them.${awaiting}${qualifying}`,
       next: "Book a free call and tell us your insurer. We'll confirm direct billing before your first paid session.",
       ctaLabel: BOOK,
     };
