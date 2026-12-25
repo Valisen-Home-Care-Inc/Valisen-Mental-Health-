@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { ADHD_ARTICLE_SLUGS } from "@/lib/adhdArticles";
 import { getLiveCouplesPages } from "@/lib/couplesPages";
 import { getLiveLanguagePages } from "@/lib/languagePages";
 import { getLiveSpecialties } from "@/lib/specialties";
@@ -13,7 +14,7 @@ import { SITE_URL as BASE_URL } from "@/lib/siteConfig";
 const CONTENT_UPDATED = new Date("2026-12-05T00:00:00Z");
 /** Pages whose content changed in the December 20, 2026 SEO update. */
 const SEO_UPDATE = new Date("2026-12-20T00:00:00Z");
-/** Couples pages and articles, first published together. */
+/** Couples and ADHD pages and articles, first published together. */
 const COUPLES_LAUNCH = new Date("2026-12-25T00:00:00Z");
 /** Later single-page updates. */
 const LATER_UPDATES: Record<string, Date> = {
@@ -25,6 +26,8 @@ const LATER_UPDATES: Record<string, Date> = {
   "/faq/partner-wont-go-to-couples-therapy": COUPLES_LAUNCH,
   "/faq/after-discovering-an-affair": COUPLES_LAUNCH,
   "/faq/couples-therapy-cost-ontario": COUPLES_LAUNCH,
+  "/adhd-therapy-ottawa": COUPLES_LAUNCH,
+  ...Object.fromEntries(ADHD_ARTICLE_SLUGS.map((slug) => [`/faq/${slug}`, COUPLES_LAUNCH])),
   ...Object.fromEntries(getLiveCouplesPages().map(({ slug }) => [`/${slug}`, COUPLES_LAUNCH])),
   "/insurance": new Date("2026-12-23T00:00:00Z"),
 };
@@ -73,6 +76,8 @@ const FAQ_SLUGS = [
   "trauma-signs",
   "is-my-grief-normal",
   "does-my-child-need-therapy",
+  // ADHD and focus
+  ...ADHD_ARTICLE_SLUGS,
   // Relationships
   "same-fight-over-and-over",
   "partner-wont-go-to-couples-therapy",

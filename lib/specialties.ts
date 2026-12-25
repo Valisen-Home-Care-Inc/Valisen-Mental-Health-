@@ -48,6 +48,17 @@ export type SpecialtyPageData = {
   reasons?: { heading: string; items: string[] };
   /** What sessions can work on. Never promise an outcome here. */
   focus?: { heading: string; items: Array<{ title: string; body: string }> };
+  /** Articles for this topic, led by how someone might say it. */
+  guides?: { heading: string; items: Array<{ quote: string; label: string; href: string }> };
+  /** Longer reading for pages that anchor a set of articles. */
+  details?: Array<{
+    heading: string;
+    paragraphs: string[];
+    link?: { href: string; label: string };
+    source?: { href: string; label: string };
+  }>;
+  /** Ends the page with the booking form instead of a link to it. */
+  booking?: { audience: "adhd"; heading: string; intro: string };
   therapistIntro: string;
   faqs?: Array<{ question: string; answer: string }>;
   reading?: Array<{ href: string; label: string }>;
@@ -114,6 +125,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     reading: [
       { href: "/faq/do-i-have-anxiety", label: "Do I have anxiety? Signs of an anxiety disorder" },
       { href: "/faq/stress-vs-anxiety", label: "Stress or anxiety: what's the difference?" },
+      { href: "/faq/could-it-be-adhd", label: "Can't focus: is it anxiety or ADHD?" },
     ],
   },
   {
@@ -397,6 +409,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
       "The therapist below lists self-esteem, perfectionism and people-pleasing among the concerns they work with, and is accepting new clients.",
     reading: [
       { href: "/resources/five-signs-of-perfectionism", label: "Five signs of perfectionism" },
+      { href: "/faq/why-do-i-feel-lazy", label: "Why do I feel lazy, and so far behind everyone else?" },
       { href: "/faq/how-long-therapy", label: "How long does therapy take?" },
     ],
   },
@@ -738,6 +751,47 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     },
     therapistIntro:
       "These therapists list ADHD among the concerns they work with and are accepting new clients. Each card shows the ages they see.",
+    guides: {
+      heading: "Start with what sounds like you",
+      items: [
+        { quote: "I know what to do and I still can't start.", label: "Why starting is so hard, and what to try", href: "/faq/why-cant-i-start-tasks" },
+        { quote: "Is this ADHD, anxiety, or just me?", label: "Look-alikes, and how to get assessed in Ontario", href: "/faq/could-it-be-adhd" },
+        { quote: "Everyone else has it together.", label: "Feeling lazy, ashamed or behind in life", href: "/faq/why-do-i-feel-lazy" },
+        { quote: "I go from zero to a hundred.", label: "Big emotions, anger and fear of rejection", href: "/faq/adhd-emotional-regulation" },
+        { quote: "My partner says I never listen.", label: "How ADHD affects relationships", href: "/faq/adhd-and-relationships" },
+        { quote: "They're going to find out I'm faking it.", label: "Mistakes, burnout and accommodations at work", href: "/faq/adhd-at-work" },
+      ],
+    },
+    details: [
+      {
+        heading: "What therapy can and can't do",
+        paragraphs: [
+          "Therapy can help you start and finish things, handle strong feelings, deal with anxiety or low mood, and stop treating every slip as a character flaw. It can also help the people around you understand what's going on.",
+          "It can't cure ADHD, and we don't diagnose it or prescribe medication. A 2023 review of randomized trials found that Cognitive Behavioural Therapy (CBT) reduced ADHD symptoms, anxiety and low mood in adults with ADHD. The authors called their support for it cautiously optimistic, and that's how we'd put it too.",
+        ],
+        source: { href: "https://pubmed.ncbi.nlm.nih.gov/36794797/", label: "Liu et al., Psychology and Psychotherapy, 2023" },
+      },
+      {
+        heading: "If you don't have a diagnosis",
+        paragraphs: [
+          "You can start therapy without one. If you want to be assessed, your family doctor or nurse practitioner is usually the first stop. Psychiatrists are covered by OHIP with a referral. Psychologists don't need a referral, but you or your benefits plan pay.",
+          "Plenty of other things can look like ADHD, including anxiety, depression, burnout and poor sleep, so it's worth getting a proper assessment instead of relying on an online quiz.",
+        ],
+        link: { href: "/faq/could-it-be-adhd", label: "Could it be ADHD? Look-alikes, costs and what to bring" },
+      },
+      {
+        heading: "ADHD with anxiety or depression",
+        paragraphs: [
+          "They often come together. In one large US survey, close to half of adults with ADHD also had an anxiety disorder that year, and more than a third had a mood disorder such as depression. You don't have to work out which came first. Tell your therapist about all of it.",
+        ],
+        source: { href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2859678/", label: "Kessler et al., American Journal of Psychiatry, 2006" },
+      },
+    ],
+    booking: {
+      audience: "adhd",
+      heading: "Book your free ADHD consultation",
+      intro: "Ask about fit, fees and what sessions would look like. You don't need a diagnosis or a referral.",
+    },
     faqs: [
       {
         question: "Do you assess or diagnose ADHD?",

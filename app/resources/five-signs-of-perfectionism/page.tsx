@@ -390,6 +390,13 @@ export default function FiveSignsOfPerfectionismPage() {
                       Read Ryann’s profile <ChevronRight size={14} aria-hidden="true" />
                     </span>
                   </Link>
+                  <p className="mt-6 text-[15px] leading-7 text-ink-secondary">
+                    Stuck before you even begin? Read{" "}
+                    <Link href="/faq/why-cant-i-start-tasks" className="font-semibold text-teal-dark underline underline-offset-2">
+                      why you can&apos;t start tasks, even when you want to
+                    </Link>
+                    .
+                  </p>
                 </section>
 
                 <section id="sources" className="mt-12 scroll-mt-28 border-t border-hairline pt-10">

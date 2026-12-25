@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import sitemap from "@/app/sitemap";
 import { LANGUAGE_PAGES, getLiveLanguagePages } from "@/lib/languagePages";
+import { ADHD_ARTICLES, ADHD_ARTICLE_SLUGS } from "@/lib/adhdArticles";
 import { COUPLES_PAGES, getLiveCouplesPages, therapistsForCouplesPage } from "@/lib/couplesPages";
 import { SPECIALTIES, getLiveSpecialties, therapistsForSpecialty } from "@/lib/specialties";
 import {
@@ -127,6 +128,32 @@ describe("couples pages", () => {
     expect(online?.metaDescription).toContain(`$${COUPLES_SESSIONS[0].price} for ${COUPLES_SESSIONS[0].minutes} minutes`);
     const consent = (file: string) => /const CONSENT_TEXT =\s*"([^"]+)";\s*const CONSENT_VERSION = "([^"]+)"/.exec(readFileSync(join(root, file), "utf8"))!.slice(1);
     expect(consent("components/EmbeddedConsultationForm.tsx")).toEqual(consent("app/consultation/page.tsx"));
+  });
+});
+
+describe("ADHD articles", () => {
+  const paths = ADHD_ARTICLE_SLUGS.map((slug) => `/faq/${slug}`);
+  it("are in the sitemap and the FAQ hub, and linked from the ADHD page", () => {
+    const hub = readFileSync(join(root, "app/faq/page.tsx"), "utf8");
+    const guides = getLiveSpecialties().find((item) => item.slug === "adhd-therapy-ottawa")?.guides?.items.map((item) => item.href);
+    for (const slug of ADHD_ARTICLE_SLUGS) {
+      expect(urls).toContain(`https://valisenmentalhealth.com/faq/${slug}`);
+      expect(hub).toContain(`slug: "${slug}"`);
+    }
+    expect(guides?.slice().sort()).toEqual(paths.slice().sort());
+  });
+
+  it("have snippets that fit, links that exist, sources, and no review claim without a reviewer", () => {
+    for (const article of Object.values(ADHD_ARTICLES)) {
+      expect(article.metaTitle.length).toBeLessThanOrEqual(65);
+      expect(article.metaDescription.length).toBeLessThanOrEqual(165);
+      expect(article.sources?.length).toBeGreaterThan(0);
+      expect(article.clinicalReview).toBeUndefined();
+      for (const link of article.sections.flatMap((section) => section.internalLinks ?? [])) {
+        expect(urls, link.href).toContain(`https://valisenmentalhealth.com${link.href}`);
+      }
+      for (const slug of article.relatedSlugs) expect(urls, slug).toContain(`https://valisenmentalhealth.com/faq/${slug}`);
+    }
   });
 });
 

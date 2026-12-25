@@ -1,7 +1,13 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import EmbeddedConsultationForm from "@/components/EmbeddedConsultationForm";
+import FeaturedTherapists from "@/components/FeaturedTherapists";
 import NavBar from "@/components/NavBar";
+import StickyBookingBar from "@/components/StickyBookingBar";
+import { ADHD_ARTICLES } from "@/lib/adhdArticles";
+import type { FAQPageEntry } from "@/lib/faqTypes";
+import { getSpecialty, therapistsForSpecialty } from "@/lib/specialties";
 import Footer from "@/components/Footer";
 import { ChevronRight, ArrowLeft } from "lucide-react";
 import { MATCHING_FORM_URL } from "@/lib/intake";
@@ -35,45 +41,13 @@ const WHO_SPEAKS_WHAT = LANGUAGES.filter((language) => language !== "English")
   })
   .join(" ");
 
-// ─── Data types ──────────────────────────────────────────────────────────────
-
-type PageSection = {
-  h2?: string;
-  paragraphs: string[];
-  callout?: string; // highlighted note block
-  /** Live fee and comparison tables, rendered after the paragraphs. */
-  table?: "valisen-fees" | "provider-comparison" | "benefits-examples";
-  internalLinks?: Array<{ href: string; label: string }>;
-};
-
-type FAQPageEntry = {
-  question: string;
-  category: string;
-  categorySlug: string;
-  metaTitle: string;
-  metaDescription: string;
-  intro: string;
-  sections: PageSection[];
-  relatedSlugs: string[];
-  updatedDate: string;
-  /** Only for articles added after the first set. */
-  publishedDate?: string;
-  /** Short extra questions shown at the end of the article. */
-  faqs?: Array<{ question: string; answer: string }>;
-  sources?: Array<{ label: string; href: string }>;
-  /**
-   * Set only after a named, registered clinician has actually reviewed the
-   * page. Without it the page shows "Last updated" and makes no review claim.
-   */
-  clinicalReview?: { name: string; credentials: string; date: string; profileHref?: string };
-};
-
 /** Articles without their own publishedDate first went live together on this date (Git history). */
 const PUBLISHED_DATE = "2026-06-03";
 
 // ─── Page Content ─────────────────────────────────────────────────────────────
 
 const FAQ_PAGES: Record<string, FAQPageEntry> = {
+  ...ADHD_ARTICLES,
 
   "am-i-depressed": {
     question: "Am I depressed? How do I know if what I'm feeling is depression?",
@@ -166,6 +140,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         internalLinks: [
           { href: "/anxiety-therapy-ottawa", label: "Learn about anxiety therapy at Valisen" },
           { href: "/faq/stress-vs-anxiety", label: "What is the difference between stress and an anxiety disorder?" },
+          { href: "/faq/could-it-be-adhd", label: "Can't focus? How to tell anxiety from ADHD" },
         ],
       },
     ],
@@ -263,6 +238,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         internalLinks: [
           { href: "/depression-therapy-ottawa", label: "Depression therapy at Valisen" },
           { href: "/faq/am-i-depressed", label: "How do I know if what I'm feeling is depression?" },
+          { href: "/faq/adhd-at-work", label: "Why do I struggle at work when I know I'm capable?" },
         ],
       },
     ],
@@ -610,6 +586,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         ],
         internalLinks: [
           { href: "/trauma-therapy-ottawa", label: "Trauma therapy and EMDR at Valisen" },
+          { href: "/adhd-therapy-ottawa", label: "How therapy is used for ADHD" },
           { href: "/faq/first-therapy-session", label: "What to expect in a first therapy session" },
         ],
       },
@@ -1174,6 +1151,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         internalLinks: [
           { href: "/online-couples-therapy-ontario", label: "How online couples therapy works" },
           { href: "/new-parents-couples-therapy-ontario", label: "Couples therapy for new parents" },
+          { href: "/faq/adhd-and-relationships", label: "When ADHD is part of the fight" },
         ],
       },
     ],
@@ -1366,6 +1344,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
 const CATEGORY_LABELS: Record<string, string> = {
   "mental-health-signs": "Mental Health Signs",
   relationships: "Relationships",
+  "adhd-focus": "ADHD and Focus",
   "finding-a-therapist": "Finding a Therapist",
   "cost-insurance": "Cost and Insurance",
   sessions: "About Sessions",
@@ -1412,7 +1391,7 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
         name: page.question,
         acceptedAnswer: {
           "@type": "Answer",
-          text: page.intro + " " + page.sections.map((s) => s.paragraphs.join(" ")).join(" "),
+          text: page.intro + " " + page.sections.map((s) => [...s.paragraphs, ...(s.points ?? []).map((point) => `${point.title}: ${point.body}`)].join(" ")).join(" "),
         },
       },
       ...(page.faqs ?? []).map((faq) => ({
@@ -1441,6 +1420,7 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
     { name: "FAQ", path: "/faq" },
     { name: page.question, path: `/faq/${slug}` },
   ]);
+  const therapists = page.booking ? therapistsForSpecialty(getSpecialty("adhd-therapy-ottawa")!) : [];
   const shownDate = page.clinicalReview?.date ?? page.updatedDate;
   const wasUpdated = page.updatedDate > (page.publishedDate ?? PUBLISHED_DATE);
 
@@ -1458,7 +1438,7 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs) }}
       />
-      <NavBar />
+      <NavBar bookingHref={page.booking ? "#book" : undefined} />
 
       <main>
         {/* ── Breadcrumb ── */}
@@ -1576,6 +1556,35 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
                     ))}
                   </div>
 
+                  {section.points ? (
+                    <dl className={section.paragraphs.length > 0 ? "mt-6" : ""}>
+                      {section.points.map((point) => (
+                        <div key={point.title} className="border-t border-black/10 py-4 last:border-b">
+                          <dt className="text-[17px] font-semibold leading-7 text-ink">{point.title}</dt>
+                          <dd className="mt-1 text-[16px] leading-[1.75] text-ink-secondary">{point.body}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : null}
+                  {section.lookalikes ? (
+                    <div className="mt-6">
+                      {section.lookalikes.map((item) => (
+                        <div key={item.name} className="border-t border-black/10 py-5 last:border-b">
+                          <h3 className="text-[17px] font-semibold leading-7 text-ink">{item.name}</h3>
+                          <dl className="mt-2 grid gap-3 text-[16px] leading-7 sm:grid-cols-2 sm:gap-8">
+                            <div>
+                              <dt className="text-[14px] text-ink-secondary">How it can look like ADHD</dt>
+                              <dd className="text-ink">{item.overlap}</dd>
+                            </div>
+                            <div>
+                              <dt className="text-[14px] text-ink-secondary">A clue it could be this</dt>
+                              <dd className="text-ink">{item.clue}</dd>
+                            </div>
+                          </dl>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
                   {section.table === "valisen-fees" ? (
                     <div className="mt-6"><TherapistFeeTable /></div>
                   ) : null}
@@ -1687,6 +1696,33 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
         )}
 
         {/* ── CTA ── */}
+        {page.booking ? (
+          <>
+            <section className="bg-[#E7EFE9] py-16 md:py-20" aria-labelledby="article-therapists">
+              <div className="container-v">
+                <h2 id="article-therapists" className="font-serif text-[30px] font-medium leading-[1.12] tracking-[-0.8px] text-ink md:text-[42px]">
+                  Therapists who work with ADHD
+                </h2>
+                <p className="mb-9 mt-4 max-w-[640px] text-[16px] leading-[1.75] text-ink-secondary">
+                  Online across Ontario, with or without a diagnosis. We don&apos;t assess ADHD or prescribe medication.
+                </p>
+                <FeaturedTherapists
+                  therapists={therapists}
+                  display={(therapist) => ({
+                    focus: ["ADHD", ...therapist.specialties.filter((item) => item !== "ADHD")].slice(0, 4).join(", "),
+                  })}
+                />
+              </div>
+            </section>
+            <EmbeddedConsultationForm
+              audience={page.booking.audience}
+              heading={page.booking.heading}
+              intro={page.booking.intro}
+              therapists={therapists.map(({ slug: id, name, languages }) => ({ slug: id, name, languages }))}
+            />
+            <StickyBookingBar label="Book a free call" />
+          </>
+        ) : (
         <section className="bg-teal-dark py-20">
           <div className="container-v max-w-[680px] text-center">
             <span className="badge-outline-white mb-5">READY TO START?</span>
@@ -1710,6 +1746,7 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
             </div>
           </div>
         </section>
+        )}
       </main>
 
       <Footer />

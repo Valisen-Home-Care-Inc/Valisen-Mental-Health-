@@ -16,7 +16,14 @@ import {
 } from "@/lib/consultation";
 import { getFirstPartyFunnelSessionId } from "@/lib/funnelTracking";
 import { isGoogleAdsJourneyActive } from "@/lib/googleAdsJourney";
-import { COUPLES_REQUEST_URL, COUPLES_THERAPY, type SpecificTherapistSlug } from "@/lib/intake";
+import {
+  COUPLES_REQUEST_URL,
+  COUPLES_THERAPY,
+  MATCHING_FORM_URL,
+  YOUTH_THERAPY,
+  therapistForRequest,
+  type SpecificTherapistSlug,
+} from "@/lib/intake";
 import { formatReferralPhone } from "@/lib/phoneFormatting";
 import { PRIVATE_PAY_ACKNOWLEDGEMENT_ERROR, privatePayAcknowledgementFields } from "@/lib/privatePayAcknowledgement";
 import { CLINIC_CONTACT } from "@/lib/siteConfig";
@@ -26,11 +33,33 @@ const CONSENT_TEXT =
   "I consent to Valisen Mental Health using the name, email address, and phone number I have provided to contact me regarding my consultation request and to coordinate a consultation within my preferred availability.";
 const CONSENT_VERSION = "consultation-coordination-v1";
 
+/** Who can come, for each kind of page. The first option is the default. */
+const AUDIENCES = {
+  couples: {
+    fullPageUrl: COUPLES_REQUEST_URL,
+    options: [
+      [COUPLES_THERAPY, "Both of us (couples therapy)"],
+      ["Individual Therapy", "Just me (individual therapy)"],
+      ["Not Sure", "Not sure yet"],
+    ],
+  },
+  adhd: {
+    fullPageUrl: MATCHING_FORM_URL,
+    options: [
+      ["Individual Therapy", "Me"],
+      [COUPLES_THERAPY, "My partner and me"],
+      [YOUTH_THERAPY, "My child or teen"],
+      ["Not Sure", "Not sure yet"],
+    ],
+  },
+} as const;
+
 const INITIAL = {
   fullName: "",
   email: "",
   phone: "",
-  therapyType: COUPLES_THERAPY as string,
+  therapyType: "",
+  therapist: "flexible",
   notes: "",
   consent: false,
   privatePayAck: false,
@@ -52,13 +81,19 @@ export default function EmbeddedConsultationForm({
   intro,
   privacyNote,
   therapistSlug,
+  audience = "couples",
+  therapists = [],
 }: {
   heading: string;
   intro: string;
   privacyNote?: string;
   therapistSlug?: SpecificTherapistSlug;
+  audience?: keyof typeof AUDIENCES;
+  /** The therapists this page is about. The form and calendar offer only them. */
+  therapists?: Array<{ slug: string; name: string; languages: string[] }>;
 }) {
-  const [data, setData] = useState<Data>(INITIAL);
+  const { options, fullPageUrl } = AUDIENCES[audience];
+  const [data, setData] = useState<Data>({ ...INITIAL, therapyType: options[0][0], therapist: therapistSlug ?? "flexible" });
   const [errors, setErrors] = useState<Errors>({});
   const [useFullPage, setUseFullPage] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -146,7 +181,7 @@ export default function EmbeddedConsultationForm({
       email: data.email.trim(),
       phone: data.phone.trim(),
       reason: data.therapyType,
-      preferredTherapist: therapistSlug ?? "flexible",
+      preferredTherapist: therapistForRequest(data.therapyType, data.therapist),
       notes: data.notes.trim() || undefined,
       days: CONSULTATION_DAYS,
       timeOfDay: "flexible",
@@ -245,7 +280,7 @@ export default function EmbeddedConsultationForm({
             <div>
               <h3 className="font-serif text-[26px] font-medium text-ink">Request your free call</h3>
               <p className="mt-2 text-[15px] leading-7 text-ink-secondary">The form opens on the next page and takes about two minutes.</p>
-              <Link href={COUPLES_REQUEST_URL} className="btn-primary mt-6 min-h-[54px] w-full justify-center">
+              <Link href={fullPageUrl} className="btn-primary mt-6 min-h-[54px] w-full justify-center">
                 Book a free consultation
                 <ArrowRight size={17} className="ml-2" aria-hidden="true" />
               </Link>
@@ -255,6 +290,7 @@ export default function EmbeddedConsultationForm({
               contact={saved.contact}
               contactReference={saved.reference}
               continuationToken={saved.token}
+              therapistPool={therapists.map(({ slug }) => slug)}
               onBooked={(reference) =>
                 trackFunnelEvent("consultation_request_submitted", { ...STEP, funnelStep: 2, submissionReference: reference })
               }
@@ -306,11 +342,25 @@ export default function EmbeddedConsultationForm({
                 {privacyNote ? <p className="text-[14px] leading-6 text-ink-secondary">{privacyNote}</p> : null}
                 <Field id="book-type" label="Who is coming?">
                   <select id="book-type" className="form-input cursor-pointer" value={data.therapyType} onChange={(event) => set("therapyType", event.target.value)}>
-                    <option value={COUPLES_THERAPY}>Both of us (couples therapy)</option>
-                    <option value="Individual Therapy">Just me (individual therapy)</option>
-                    <option value="Not Sure">Not sure yet</option>
+                    {options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                   </select>
                 </Field>
+                {data.therapyType === YOUTH_THERAPY ? (
+                  <p className="rounded-xl bg-[#edf6f1] p-4 text-[14px] leading-6 text-ink">
+                    Use your own name, phone and email. You don&apos;t need to give your child&apos;s name here. Their age is helpful.
+                  </p>
+                ) : therapists.length > 1 ? (
+                  <Field id="book-therapist" label="Who would you like to talk to?">
+                    <select id="book-therapist" className="form-input cursor-pointer" value={data.therapist} onChange={(event) => set("therapist", event.target.value)}>
+                      <option value="flexible">No preference</option>
+                      {therapists.map((therapist) => (
+                        <option key={therapist.slug} value={therapist.slug}>
+                          {therapist.name} ({therapist.languages.join(", ")})
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                ) : null}
                 <Field id="book-notes" label="Anything we should know? (optional)">
                   <textarea id="book-notes" rows={2} maxLength={1500} className="form-input" value={data.notes} onChange={(event) => set("notes", event.target.value)} placeholder="Good times to call, preferred language, or your insurer" />
                 </Field>

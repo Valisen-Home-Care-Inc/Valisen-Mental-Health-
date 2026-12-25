@@ -18,12 +18,15 @@ const COUPLES_THERAPISTS = ALL_CONSULTATION_THERAPISTS.filter((slug) => {
 });
 
 /** Continue a saved website request without collecting contact details again. */
-export default function WebsiteConsultationCalendar({ contact, contactReference, continuationToken, onBooked }: {
+export default function WebsiteConsultationCalendar({ contact, contactReference, continuationToken, onBooked, therapistPool = [] }: {
   contact: Record<string, unknown>;
   contactReference: string;
   continuationToken: string;
   onBooked: (reference: string, conversionReceipt?: string) => void;
+  /** Therapists a topic page is about. Visitors who came from it are only offered them. */
+  therapistPool?: readonly string[];
 }) {
+  const bookablePool = ALL_CONSULTATION_THERAPISTS.filter((slug) => therapistPool.includes(slug));
   const panelRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     // This panel mounts only after the visitor's successful submission.
@@ -36,7 +39,7 @@ export default function WebsiteConsultationCalendar({ contact, contactReference,
       const chosen = hasConsultationSchedule(requested) ? getTherapistBySlug(requested) : undefined;
       return chosen && seesCouples(chosen) ? (requested as ConsultationTherapist) : COUPLES_THERAPISTS[0];
     }
-    return hasConsultationSchedule(requested) ? requested : "flexible";
+    return hasConsultationSchedule(requested) ? requested : bookablePool[0] ?? "flexible";
   });
   const therapist = therapistSlug === "flexible" ? undefined : getTherapistBySlug(therapistSlug);
   const requestOnly = isRequestOnlyTherapist(therapistSlug);
@@ -44,6 +47,7 @@ export default function WebsiteConsultationCalendar({ contact, contactReference,
   // already names them; switching to one here would not reach the clinic.
   const forYouth = contact.reason === YOUTH_THERAPY;
   const forCouples = contact.reason === COUPLES_THERAPY && COUPLES_THERAPISTS.length > 0;
+  const usePool = !forYouth && !forCouples && bookablePool.length > 0;
   const [selectable] = useState<readonly ConsultationTherapist[]>(() => {
     const requested = String(contact.preferredTherapist ?? "");
     // Only offer a child or teen the therapists who see under-18s.
@@ -54,6 +58,9 @@ export default function WebsiteConsultationCalendar({ contact, contactReference,
       return chosen && seesCouples(chosen) && !COUPLES_THERAPISTS.includes(requested as ConsultationTherapist)
         ? [requested as ConsultationTherapist, ...COUPLES_THERAPISTS]
         : COUPLES_THERAPISTS;
+    }
+    if (usePool) {
+      return hasConsultationSchedule(requested) && !bookablePool.includes(requested) ? [requested, ...bookablePool] : bookablePool;
     }
     return hasConsultationSchedule(requested) && isRequestOnlyTherapist(requested) ? [requested, ...ALL_CONSULTATION_THERAPISTS] : ALL_CONSULTATION_THERAPISTS;
   });
@@ -139,7 +146,7 @@ export default function WebsiteConsultationCalendar({ contact, contactReference,
     <fieldset disabled={busy || locked} className="min-w-0 space-y-4">
       <label className="block text-sm font-medium" htmlFor="website-booking-therapist">Choose your therapist</label>
       <select id="website-booking-therapist" value={therapistSlug} onChange={(event) => { setTherapistSlug(event.target.value as ConsultationTherapist | "flexible"); setSelection(null); setError(""); }} className="form-input w-full">
-        {forCouples || (forYouth && selectable.length === 1) ? null : <option value="flexible">Flexible — any therapist</option>}
+        {forCouples || usePool || (forYouth && selectable.length === 1) ? null : <option value="flexible">Flexible — any therapist</option>}
         {selectable.map((slug) => <option key={slug} value={slug}>{getTherapistBySlug(slug)?.name}</option>)}
       </select>
       <div className="flex items-center gap-3">

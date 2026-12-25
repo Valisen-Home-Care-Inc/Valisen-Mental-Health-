@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
-import { ChevronDown, ChevronRight, Brain, Heart, Users, DollarSign, Calendar } from "lucide-react";
+import { ChevronDown, ChevronRight, Brain, Compass, Heart, Users, DollarSign, Calendar } from "lucide-react";
 import { MATCHING_FORM_URL } from "@/lib/intake";
 import { COUPLES_PRICE_TEXT, THERAPY_PRICE_RANGE, getVerifiedLanguages, joinList } from "@/lib/therapists";
 
@@ -106,6 +106,50 @@ const CATEGORIES: FAQCategory[] = [
         question: "What is the difference between CBT, DBT, and EMDR?",
         shortAnswer:
           "CBT is a structured, skills-based approach with strong evidence for anxiety and depression. EMDR is a trauma-specific protocol that helps the brain reprocess stored traumatic memories. DBT was developed for emotional dysregulation and is used broadly for self-harm, eating disorders, and interpersonal difficulties.",
+      },
+    ],
+  },
+  {
+    id: "adhd-focus",
+    label: "ADHD and Focus",
+    icon: <Compass size={18} />,
+    description: "Trouble starting, focusing, coping and keeping up",
+    faqs: [
+      {
+        slug: "why-cant-i-start-tasks",
+        question: "Why can't I start tasks, even when I want to?",
+        shortAnswer:
+          "Wanting to do something and being able to begin are different. ADHD, anxiety, perfectionism, depression, burnout and poor sleep can all get in the way. Making the first step smaller, and having someone nearby, often helps more than trying harder.",
+      },
+      {
+        slug: "could-it-be-adhd",
+        question: "Could it be ADHD, or is it something else?",
+        shortAnswer:
+          "It could be, but anxiety, depression, burnout and poor sleep can look very similar. ADHD starts in childhood and affects more than one part of life. In Ontario, a doctor or psychologist can assess you. Valisen offers therapy, not assessments.",
+      },
+      {
+        slug: "why-do-i-feel-lazy",
+        question: "Why do I feel lazy, and so far behind everyone else?",
+        shortAnswer:
+          "If you keep trying and feel bad about falling short, lazy probably isn't the right word. Depression, burnout, anxiety, ADHD, a health problem or too much on your plate could be getting in the way.",
+      },
+      {
+        slug: "adhd-emotional-regulation",
+        question: "Why are my emotions so intense, and is it ADHD?",
+        shortAnswer:
+          "Many adults with ADHD have feelings that come on fast and take time to settle. Anxiety, depression, trauma, bipolar disorder and lack of sleep can cause this too. Therapy can help you notice it earlier and choose what to do next.",
+      },
+      {
+        slug: "adhd-and-relationships",
+        question: "How does ADHD affect relationships?",
+        shortAnswer:
+          "One partner can feel ignored while the other feels constantly criticized, and couples can slide into parent and child roles. Giving each person whole jobs, using shared reminders and a weekly check-in can help. So can couples therapy.",
+      },
+      {
+        slug: "adhd-at-work",
+        question: "Why do I struggle so much at work when I know I'm capable?",
+        shortAnswer:
+          "Email, deadlines and details lean on attention and planning, which ADHD, anxiety, burnout or poor sleep can all affect. In Ontario you can ask for accommodations, usually without sharing your diagnosis.",
       },
     ],
   },

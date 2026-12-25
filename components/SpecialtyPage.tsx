@@ -4,6 +4,8 @@ import BookingNote from "./BookingNote";
 import EmbeddedConsultationForm from "./EmbeddedConsultationForm";
 import Footer from "./Footer";
 import InsuranceBand from "./InsuranceBand";
+import StickyBookingBar from "./StickyBookingBar";
+import TrackedLink from "./TrackedLink";
 import NavBar from "./NavBar";
 import { MATCHING_CTA_LABEL, MATCHING_FORM_URL, YOUTH_REQUEST_URL } from "@/lib/intake";
 import { getLiveSpecialties, therapistsForSpecialty, type SpecialtyPageData } from "@/lib/specialties";
@@ -97,6 +99,7 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
     })),
   };
   const forCouples = specialty.concernTags.includes("couples-therapy");
+  const endsWithForm = forCouples || Boolean(specialty.booking);
   const related = getLiveSpecialties().filter((item) => item.slug !== specialty.slug);
   return (
     <main>
@@ -112,18 +115,20 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
           ])),
         }}
       />
-      <NavBar />
-      <Hero specialty={specialty} requestUrl={requestUrl} />
+      <NavBar bookingHref={specialty.booking ? "#book" : undefined} />
+      <Hero specialty={specialty} requestUrl={specialty.booking ? "#book" : requestUrl} />
       <WhatItIs specialty={specialty} />
       {specialty.reasons ? <Reasons reasons={specialty.reasons} /> : null}
+      {specialty.guides ? <Guides guides={specialty.guides} /> : null}
       <Therapists specialty={specialty} therapists={therapists} />
       {specialty.focus ? <Focus focus={specialty.focus} /> : null}
       {forCouples ? <CouplesLinks /> : null}
+      {specialty.details ? <Details details={specialty.details} /> : null}
       <WhatToExpect steps={specialty.steps} />
       {forYouth ? <YouthCrisisLines /> : null}
       <CareAccess />
       {/* This page ends with the booking form itself. */}
-      {forCouples ? null : <DarkCta requestUrl={requestUrl} />}
+      {endsWithForm ? null : <DarkCta requestUrl={requestUrl} />}
       <InsuranceBand />
       <FAQ faqs={faqs} reading={specialty.reading} />
       <nav aria-labelledby="related-services-heading" className="border-t border-hairline bg-canvas py-14">
@@ -148,6 +153,15 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
           heading="Book your free consultation"
           intro="Come with your partner or on your own. Send your details, then pick a time for your call."
         />
+      ) : null}
+      {specialty.booking ? (
+        <>
+          <EmbeddedConsultationForm
+            {...specialty.booking}
+            therapists={therapists.map(({ slug, name, languages }) => ({ slug, name, languages }))}
+          />
+          <StickyBookingBar label="Book a free call" />
+        </>
       ) : null}
       <Footer />
     </main>
@@ -302,6 +316,60 @@ function Focus({ focus }: { focus: NonNullable<SpecialtyPageData["focus"]> }) {
   );
 }
 
+/** Articles grouped by what the visitor is going through. */
+function Guides({ guides }: { guides: NonNullable<SpecialtyPageData["guides"]> }) {
+  return (
+    <section className="bg-white py-16 md:py-24" aria-labelledby="guides-heading">
+      <div className="container-v">
+        <h2 id="guides-heading" className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-1px] text-ink md:text-v2xl">
+          {guides.heading}
+        </h2>
+        <ul className="mt-8 grid gap-x-12 md:grid-cols-2">
+          {guides.items.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className="group flex h-full items-start justify-between gap-5 border-t border-black/10 py-6 no-underline">
+                <span>
+                  <span className="block font-serif text-[21px] font-medium leading-[1.3] text-ink group-hover:text-teal-dark">{item.quote}</span>
+                  <span className="mt-1.5 block text-[15.5px] leading-6 text-ink-secondary">{item.label}</span>
+                </span>
+                <ArrowRight size={17} className="mt-1.5 shrink-0 text-teal" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Details({ details }: { details: NonNullable<SpecialtyPageData["details"]> }) {
+  return (
+    <section className="bg-white pt-16 md:pt-24">
+      <div className="container-v space-y-14">
+        {details.map((item) => (
+          <div key={item.heading} className="grid gap-5 lg:grid-cols-[0.7fr_1.3fr] lg:gap-10">
+            <h2 className="font-serif text-[28px] font-medium leading-[1.15] tracking-[-0.6px] text-ink md:text-[34px]">{item.heading}</h2>
+            <div className="max-w-[700px] space-y-4 text-[16.5px] leading-[1.75] text-ink-secondary">
+              {item.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {item.link ? (
+                <p>
+                  <Link href={item.link.href} className="font-semibold text-teal-dark underline underline-offset-2 hover:text-teal">{item.link.label}</Link>
+                </p>
+              ) : null}
+              {item.source ? (
+                <p className="text-[14.5px]">
+                  Source:{" "}
+                  <a href={item.source.href} target="_blank" rel="noopener noreferrer" className="text-teal-dark underline underline-offset-2">{item.source.label}</a>
+                </p>
+              ) : null}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function CouplesLinks() {
   return (
     <section className="bg-white pt-16 md:pt-24" aria-labelledby="couples-links-heading">
@@ -428,10 +496,10 @@ function ConsultationPanel({ requestUrl }: { requestUrl: string }) {
           </div>
         ))}
       </div>
-      <Link href={requestUrl} className="btn-primary mt-6 w-full justify-center">
+      <TrackedLink href={requestUrl} event="consultation_request_clicked" page="sitewide" placement="consultation_primary" className="btn-primary mt-6 w-full justify-center">
         <CalendarDays size={16} className="mr-2" aria-hidden="true" />
         {MATCHING_CTA_LABEL}
-      </Link>
+      </TrackedLink>
       <BookingNote className="mt-4" />
     </div>
   );
