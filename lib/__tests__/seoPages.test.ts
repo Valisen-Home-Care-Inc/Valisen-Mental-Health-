@@ -3,9 +3,12 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import sitemap from "@/app/sitemap";
 import { LANGUAGE_PAGES, getLiveLanguagePages } from "@/lib/languagePages";
+import { COUPLES_PAGES, getLiveCouplesPages, therapistsForCouplesPage } from "@/lib/couplesPages";
 import { SPECIALTIES, getLiveSpecialties, therapistsForSpecialty } from "@/lib/specialties";
 import {
   COUPLES_PRICE_TEXT,
+  COUPLES_SESSIONS,
+  seesCouples,
   CURRENT_THERAPIST_SESSION_PRICE,
   THERAPY_SESSION_PRICE_MAXIMUM,
   THERAPY_SESSION_PRICE_MINIMUM,
@@ -97,12 +100,42 @@ describe("child, teen and ADHD pages", () => {
   });
 });
 
+describe("couples pages", () => {
+  it("are live, in the sitemap, and list only therapists who see couples", () => {
+    expect(getLiveCouplesPages()).toHaveLength(COUPLES_PAGES.length);
+    for (const page of COUPLES_PAGES) {
+      expect(existsSync(join(root, "app", page.slug, "page.tsx"))).toBe(true);
+      expect(urls).toContain(`https://valisenmentalhealth.com/${page.slug}`);
+      for (const therapist of therapistsForCouplesPage(page)) {
+        expect(seesCouples(therapist)).toBe(true);
+        if (page.language) expect(therapist.languages).toContain(page.language);
+      }
+    }
+  });
+
+  it("have distinct search snippets that fit, and links that exist", () => {
+    for (const page of COUPLES_PAGES) {
+      expect(page.title.length).toBeLessThanOrEqual(65);
+      expect(page.metaDescription.length).toBeLessThanOrEqual(165);
+      for (const link of page.reading) expect(urls).toContain(`https://valisenmentalhealth.com${link.href}`);
+    }
+    expect(new Set(COUPLES_PAGES.map((page) => page.title)).size).toBe(COUPLES_PAGES.length);
+  });
+
+  it("state the clinic-confirmed fee and keep the shared consent wording", () => {
+    const online = COUPLES_PAGES.find((page) => page.slug === "online-couples-therapy-ontario");
+    expect(online?.metaDescription).toContain(`$${COUPLES_SESSIONS[0].price} for ${COUPLES_SESSIONS[0].minutes} minutes`);
+    const consent = (file: string) => /const CONSENT_TEXT =\s*"([^"]+)";\s*const CONSENT_VERSION = "([^"]+)"/.exec(readFileSync(join(root, file), "utf8"))!.slice(1);
+    expect(consent("components/EmbeddedConsultationForm.tsx")).toEqual(consent("app/consultation/page.tsx"));
+  });
+});
+
 describe("article dates", () => {
   const source = readFileSync(join(process.cwd(), "app/faq/[slug]/page.tsx"), "utf8");
   it("never claims an update from before the articles were published", () => {
     const published = /const PUBLISHED_DATE = "([\d-]+)"/.exec(source)![1];
     const updated = [...source.matchAll(/updatedDate: "([\d-]+)"/g)].map((match) => match[1]);
-    expect(updated).toHaveLength(22);
+    expect(updated).toHaveLength(26);
     for (const date of updated) expect(date >= published).toBe(true);
   });
 });

@@ -51,9 +51,9 @@ const SERVICES = [
   {
     title: "Couples Therapy",
     description:
-      "Sessions for two - for partners working on communication, repair, or major life transitions. Compare therapists who see couples and request a free consultation.",
-    href: MATCHING_FORM_URL,
-    linkLabel: MATCHING_CTA_LABEL,
+      "Sessions for two - for partners working on communication, repair, or major life transitions. By video, anywhere in Ontario.",
+    href: "/online-couples-therapy-ontario",
+    linkLabel: "Learn about couples therapy",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <circle cx="8" cy="9" r="3" stroke="currentColor" strokeWidth="2" />

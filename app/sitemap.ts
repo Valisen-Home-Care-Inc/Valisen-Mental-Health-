@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getLiveCouplesPages } from "@/lib/couplesPages";
 import { getLiveLanguagePages } from "@/lib/languagePages";
 import { getLiveSpecialties } from "@/lib/specialties";
 import { getActiveTherapists } from "@/lib/therapists";
@@ -12,8 +13,19 @@ import { SITE_URL as BASE_URL } from "@/lib/siteConfig";
 const CONTENT_UPDATED = new Date("2026-12-05T00:00:00Z");
 /** Pages whose content changed in the December 20, 2026 SEO update. */
 const SEO_UPDATE = new Date("2026-12-20T00:00:00Z");
+/** Couples pages and articles, first published together. */
+const COUPLES_LAUNCH = new Date("2026-12-25T00:00:00Z");
 /** Later single-page updates. */
 const LATER_UPDATES: Record<string, Date> = {
+  "/relationship-counselling-ottawa": COUPLES_LAUNCH,
+  "/mandarin-speaking-therapists-ontario": COUPLES_LAUNCH,
+  "/services": COUPLES_LAUNCH,
+  "/faq": COUPLES_LAUNCH,
+  "/faq/same-fight-over-and-over": COUPLES_LAUNCH,
+  "/faq/partner-wont-go-to-couples-therapy": COUPLES_LAUNCH,
+  "/faq/after-discovering-an-affair": COUPLES_LAUNCH,
+  "/faq/couples-therapy-cost-ontario": COUPLES_LAUNCH,
+  ...Object.fromEntries(getLiveCouplesPages().map(({ slug }) => [`/${slug}`, COUPLES_LAUNCH])),
   "/insurance": new Date("2026-12-23T00:00:00Z"),
 };
 const UPDATED_IN_SEO_UPDATE = new Set([
@@ -61,6 +73,11 @@ const FAQ_SLUGS = [
   "trauma-signs",
   "is-my-grief-normal",
   "does-my-child-need-therapy",
+  // Relationships
+  "same-fight-over-and-over",
+  "partner-wont-go-to-couples-therapy",
+  "after-discovering-an-affair",
+  "couples-therapy-cost-ontario",
   // Finding a therapist
   "how-to-find-therapist",
   "rp-vs-rsw",
@@ -122,6 +139,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...STATIC_PAGES.map(entry),
     ...getLiveLanguagePages().map((page) => entry([page.path, "monthly", 0.9])),
     ...getLiveSpecialties().map(({ slug }) => entry([`/${slug}`, "monthly", 0.9])),
+    ...getLiveCouplesPages().map(({ slug }) => entry([`/${slug}`, "monthly", 0.9])),
     ...FAQ_SLUGS.map((slug) => entry([`/faq/${slug}`, "monthly", 0.7])),
     ...getActiveTherapists().map((therapist) =>
       entry([`/therapists/${therapist.slug}`, "monthly", 0.8]),

@@ -13,6 +13,7 @@ import {
   faqSchema,
 } from "@/components/LanguagePageParts";
 import NavBar from "@/components/NavBar";
+import { getLiveCouplesPages } from "@/lib/couplesPages";
 import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
 import {
@@ -22,6 +23,7 @@ import {
 } from "@/lib/therapists";
 
 const PATH = "/mandarin-speaking-therapists-ontario";
+const COUPLES_PATH = "/mandarin-couples-therapy-ontario";
 const therapists = getTherapistsByLanguage("Mandarin");
 const onlyTherapist = therapists.length === 1 ? therapists[0].slug : undefined;
 
@@ -190,6 +192,15 @@ export default function MandarinTherapyPage() {
                   <dd className="mt-2 text-[15.5px] leading-7 text-ink-secondary">{topic.body}</dd>
                 </div>
               ))}
+              {getLiveCouplesPages().some((page) => `/${page.slug}` === COUPLES_PATH) ? (
+                <div className="border-t border-black/[0.08] py-5">
+                  <dt className="font-serif text-[21px] font-medium text-ink">Your relationship</dt>
+                  <dd className="mt-2 text-[15.5px] leading-7 text-ink-secondary">
+                    Repeated arguments, distance, or in-laws and family decisions.{" "}
+                    <Link href={COUPLES_PATH} className={TEXT_LINK}>Couples therapy in Mandarin</Link>
+                  </dd>
+                </div>
+              ) : null}
             </dl>
           </div>
         </section>

@@ -6,7 +6,7 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { ChevronDown, ChevronRight, Brain, Heart, Users, DollarSign, Calendar } from "lucide-react";
 import { MATCHING_FORM_URL } from "@/lib/intake";
-import { THERAPY_PRICE_RANGE, getVerifiedLanguages, joinList } from "@/lib/therapists";
+import { COUPLES_PRICE_TEXT, THERAPY_PRICE_RANGE, getVerifiedLanguages, joinList } from "@/lib/therapists";
 
 // --- Types -------------------------------------------------------------------
 
@@ -106,6 +106,38 @@ const CATEGORIES: FAQCategory[] = [
         question: "What is the difference between CBT, DBT, and EMDR?",
         shortAnswer:
           "CBT is a structured, skills-based approach with strong evidence for anxiety and depression. EMDR is a trauma-specific protocol that helps the brain reprocess stored traumatic memories. DBT was developed for emotional dysregulation and is used broadly for self-harm, eating disorders, and interpersonal difficulties.",
+      },
+    ],
+  },
+  {
+    id: "relationships",
+    label: "Relationships",
+    icon: <Heart size={18} />,
+    description: "Arguments, trust, and getting help as a couple",
+    faqs: [
+      {
+        slug: "same-fight-over-and-over",
+        question: "Why do we keep having the same fight?",
+        shortAnswer:
+          "Usually because the topic changes but the pattern doesn't. One person pushes to talk, the other pulls away, and both end up feeling alone. Learning to spot the pattern early, pause, and say what's underneath gives you a way to do it differently.",
+      },
+      {
+        slug: "partner-wont-go-to-couples-therapy",
+        question: "What if my partner won't go to couples therapy?",
+        shortAnswer:
+          "Ask what worries them about it, suggest one free call instead of a commitment, and avoid ultimatums. You can also start on your own. Working on your side of the relationship is useful whether or not they join later.",
+      },
+      {
+        slug: "after-discovering-an-affair",
+        question: "What should I do after discovering an affair?",
+        shortAnswer:
+          "Look after sleep, food and safety first, tell one person you trust, and hold off on permanent decisions while you're in shock. You don't have to decide whether to stay right away. Support is available on your own or as a couple.",
+      },
+      {
+        slug: "couples-therapy-cost-ontario",
+        question: "How much does couples therapy cost in Ontario?",
+        shortAnswer:
+          `Fees are set by each clinic. At Valisen, couples sessions are ${COUPLES_PRICE_TEXT}, total for both partners. OHIP doesn't cover private couples therapy, and only some benefits plans do, so ask your insurer first.`,
       },
     ],
   },

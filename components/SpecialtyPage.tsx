@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays, CheckCircle } from "lucide-react";
 import BookingNote from "./BookingNote";
+import EmbeddedConsultationForm from "./EmbeddedConsultationForm";
 import Footer from "./Footer";
 import InsuranceBand from "./InsuranceBand";
 import NavBar from "./NavBar";
 import { MATCHING_CTA_LABEL, MATCHING_FORM_URL, YOUTH_REQUEST_URL } from "@/lib/intake";
 import { getLiveSpecialties, therapistsForSpecialty, type SpecialtyPageData } from "@/lib/specialties";
+import { getLiveCouplesPages } from "@/lib/couplesPages";
 import CareAccess from "./home/CareAccess";
 import { breadcrumbSchema, jsonLd } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/siteConfig";
@@ -94,6 +96,7 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
       acceptedAnswer: { "@type": "Answer", text: faq.answer },
     })),
   };
+  const forCouples = specialty.concernTags.includes("couples-therapy");
   const related = getLiveSpecialties().filter((item) => item.slug !== specialty.slug);
   return (
     <main>
@@ -115,10 +118,12 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
       {specialty.reasons ? <Reasons reasons={specialty.reasons} /> : null}
       <Therapists specialty={specialty} therapists={therapists} />
       {specialty.focus ? <Focus focus={specialty.focus} /> : null}
+      {forCouples ? <CouplesLinks /> : null}
       <WhatToExpect steps={specialty.steps} />
       {forYouth ? <YouthCrisisLines /> : null}
       <CareAccess />
-      <DarkCta requestUrl={requestUrl} />
+      {/* This page ends with the booking form itself. */}
+      {forCouples ? null : <DarkCta requestUrl={requestUrl} />}
       <InsuranceBand />
       <FAQ faqs={faqs} reading={specialty.reading} />
       <nav aria-labelledby="related-services-heading" className="border-t border-hairline bg-canvas py-14">
@@ -138,6 +143,12 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
           </ul>
         </div>
       </nav>
+      {forCouples ? (
+        <EmbeddedConsultationForm
+          heading="Book your free consultation"
+          intro="Come with your partner or on your own. Send your details, then pick a time for your call."
+        />
+      ) : null}
       <Footer />
     </main>
   );
@@ -286,6 +297,28 @@ function Focus({ focus }: { focus: NonNullable<SpecialtyPageData["focus"]> }) {
             </div>
           ))}
         </dl>
+      </div>
+    </section>
+  );
+}
+
+function CouplesLinks() {
+  return (
+    <section className="bg-white pt-16 md:pt-24" aria-labelledby="couples-links-heading">
+      <div className="container-v">
+        <h2 id="couples-links-heading" className="font-serif text-[28px] font-medium leading-[1.15] text-ink md:text-[36px]">
+          Looking for something specific?
+        </h2>
+        <ul className="mt-6 grid gap-x-10 md:grid-cols-2">
+          {getLiveCouplesPages().map((page) => (
+            <li key={page.slug}>
+              <Link href={`/${page.slug}`} className="flex min-h-[60px] items-center justify-between gap-4 border-b border-black/10 text-[17px] font-medium text-ink no-underline hover:text-teal-dark">
+                {page.linkText}
+                <ArrowRight size={16} className="shrink-0 text-teal" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

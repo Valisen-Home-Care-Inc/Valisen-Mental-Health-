@@ -1126,12 +1126,246 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
     ],
     relatedSlugs: ["rp-vs-rsw", "what-is-valisen", "does-insurance-cover-therapy"],
   },
+
+  "same-fight-over-and-over": {
+    question: "Why do we keep having the same fight?",
+    category: "Relationships",
+    categorySlug: "relationships",
+    metaTitle: "Why Do We Keep Having the Same Fight? | Valisen",
+    metaDescription:
+      "Same argument, different day? Why couples repeat the same fight, what's usually underneath it, and what to try the next time it starts.",
+    publishedDate: "2026-12-25",
+    updatedDate: "2026-12-25",
+    intro:
+      "Usually because the topic changes but the pattern doesn't. One of you pushes to sort it out now, the other shuts down or leaves the room, and each of those reactions sets off the other. By the end you're both hurt, nothing is settled, and it's waiting for next time.",
+    sections: [
+      {
+        h2: "It's rarely about the dishes",
+        paragraphs: [
+          "The dishes are real, and someone does have to wash them. But if the same fight keeps coming back after you've agreed on a chore chart, there's probably a second conversation under the first.",
+          "\"You never help\" might mean \"I feel like I'm doing this alone.\" \"Nothing I do is good enough\" might mean \"I've stopped trying because I expect to get it wrong.\" Those are harder to say, so the dishes get the argument instead.",
+        ],
+      },
+      {
+        h2: "The push and pull pattern",
+        paragraphs: [
+          "Therapists often call this pursue and withdraw. One person moves toward the problem: asking, repeating, raising their voice. The other moves away from it: going quiet, looking at their phone, saying \"I'm not doing this right now.\"",
+          "From the inside, each reaction makes sense. The person pushing thinks silence means you don't care. The person pulling away thinks talking will make it worse. So one gets louder, the other gets quieter, and both feel proven right.",
+          "You can also swap roles. You might chase when it's about time together and shut down when it's about money.",
+        ],
+      },
+      {
+        h2: "What to try next time",
+        paragraphs: [
+          "Name it early. Something like \"We're doing the thing again\" puts the two of you on the same side of it.",
+          "Take a real break. If either of you is too worked up to listen, stop, and say when you'll come back to it. Twenty or thirty minutes doing something else is often enough. Leaving without a time to return can feel like walking out.",
+          "Start with one specific thing. \"When I came home to the mess on Tuesday, I felt like I was on my own\" is easier to answer than \"You're so selfish.\"",
+          "Say back what you heard before you reply. It feels awkward, and it slows things down, which is the point.",
+        ],
+        callout:
+          "If arguments include hitting, threats, or one person controlling the other, these tips aren't the right tool. Call the Assaulted Women's Helpline at 1-866-863-0511, or 211 to find local support. If you're in immediate danger, call 911.",
+      },
+      {
+        h2: "When to get help with it",
+        paragraphs: [
+          "Think about talking to someone if you've started avoiding whole subjects, if you say things you can't take back, if your kids are hearing it, or if one of you has stopped trying. You don't have to wait until it's that bad, either.",
+          "In couples therapy, the pattern usually shows up in the room. Your therapist can stop it partway through and help each of you say the part that normally gets lost.",
+        ],
+        internalLinks: [
+          { href: "/online-couples-therapy-ontario", label: "How online couples therapy works" },
+          { href: "/new-parents-couples-therapy-ontario", label: "Couples therapy for new parents" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is it normal to have the same argument for years?",
+        answer:
+          "Yes, many couples have a few disagreements that never fully go away. What matters more is whether you can talk about them without hurting each other.",
+      },
+      {
+        question: "Does arguing mean we should break up?",
+        answer:
+          "Not on its own. Look at how you argue, whether you can make up afterward, and whether you both feel safe and respected the rest of the time.",
+      },
+    ],
+    relatedSlugs: ["partner-wont-go-to-couples-therapy", "couples-therapy-cost-ontario", "after-discovering-an-affair"],
+  },
+
+  "partner-wont-go-to-couples-therapy": {
+    question: "What if my partner won't go to couples therapy?",
+    category: "Relationships",
+    categorySlug: "relationships",
+    metaTitle: "My Partner Won't Go to Couples Therapy: What Now? | Valisen",
+    metaDescription:
+      "Your partner says no to couples therapy. How to bring it up without a fight, what might be behind the no, and what you can do on your own.",
+    publishedDate: "2026-12-25",
+    updatedDate: "2026-12-25",
+    intro:
+      "You can't make someone go, but a no today isn't always a no forever. Find out what worries them about it, ask for one short call instead of a commitment, and know that you can start on your own if they still say no.",
+    sections: [
+      {
+        h2: "What might be behind the no",
+        paragraphs: [
+          "Your partner may expect to be blamed for an hour while a stranger takes notes. They may think therapy is for couples who are about to split up. They may worry about the cost, not want to talk about private things, or have had a bad experience before.",
+          "They may also be unsure about the relationship and afraid therapy will force a decision. Asking \"What do you picture happening there?\" will tell you more than listing reasons they should go.",
+        ],
+      },
+      {
+        h2: "How to bring it up",
+        paragraphs: [
+          "Pick a calm moment, not the end of a fight. Talk about yourself: \"I miss how we used to be, and I don't know how to fix it by myself.\"",
+          "Make the ask small. A free 20-minute phone call is easier to agree to than \"therapy.\" Offer to let them pick the therapist, or the time.",
+          "Say what it isn't. A couples therapist doesn't pick a winner, and going doesn't mean you've failed.",
+          "Leave room for an answer. Pressing for a yes on the spot, or threatening to leave to get one, tends to get you someone who sits in the session and says nothing.",
+        ],
+        callout:
+          "If your partner stops you from getting help, checks your phone, or frightens you, don't push for couples therapy. Get support on your own first. The Assaulted Women's Helpline is open day and night at 1-866-863-0511.",
+      },
+      {
+        h2: "Starting on your own",
+        paragraphs: [
+          "Individual sessions can still be about the relationship. You can look at how you react when things get tense, what you need and haven't said, where your limits are, and what you'd do if nothing changed.",
+          "If your partner decides to join later, ask your therapist how that would work. Some will suggest a different therapist for the couples sessions, so neither of you feels outnumbered.",
+        ],
+        internalLinks: [
+          { href: "/relationship-counselling-ottawa", label: "Relationship counselling, alone or together" },
+          { href: "/online-couples-therapy-ontario", label: "What happens in online couples therapy" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can couples therapy work if one person doesn't want to be there?",
+        answer:
+          "It's harder, but being unsure is a fine place to start. Tell the therapist at the beginning, so the first sessions can be about whether and how you want to do this.",
+      },
+      {
+        question: "What if my partner says it's too late?",
+        answer:
+          "Take it seriously and ask what they mean. Some people want help separating well, and some are worn out and not sure. A session can be a place to find out which, without promising to fix things.",
+      },
+    ],
+    relatedSlugs: ["same-fight-over-and-over", "couples-therapy-cost-ontario", "first-therapy-session"],
+  },
+
+  "after-discovering-an-affair": {
+    question: "What should I do after discovering an affair?",
+    category: "Relationships",
+    categorySlug: "relationships",
+    metaTitle: "What to Do After Discovering an Affair | Valisen",
+    metaDescription:
+      "Just found out about an affair? What to do in the first days and weeks, what can wait, and where to get support in Ontario, alone or together.",
+    publishedDate: "2026-12-25",
+    updatedDate: "2026-12-25",
+    intro:
+      "Look after the basics first: sleep, food, safety, and one person you trust. You don't have to decide whether to stay or leave while you're in shock. Most big decisions can wait a few weeks, and you'll make them with a clearer head.",
+    sections: [
+      {
+        h2: "The first few days",
+        paragraphs: [
+          "Your body may react before your mind catches up. Shaking, not sleeping, losing your appetite, or going completely numb can all happen after a shock.",
+          "Keep things small. Eat something plain, drink water, and ask for help with the kids or a day off if you can. Tell one steady person who will listen without taking over. It's hard to take back what you tell everyone, or post, on the first night.",
+          "Some space can help. That might mean separate rooms, or a night at a friend's.",
+        ],
+        callout:
+          "If you're thinking about suicide, call or text 9-8-8 any time. If you're afraid of what your partner might do, or of what you might do, call 911.",
+      },
+      {
+        h2: "What to sort out now, and what can wait",
+        paragraphs: [
+          "Sort out soon: whether contact with the other person has stopped, whether you need sexual health testing (a doctor, walk-in clinic or public health clinic can arrange it), and what the children will be told, if anything.",
+          "Let wait if you can: whether the relationship is over, whether you forgive them, and what the whole family should know. If you need to know your options about housing, money or parenting, a family lawyer can explain them without you having to act on anything.",
+        ],
+      },
+      {
+        h2: "Asking questions without going in circles",
+        paragraphs: [
+          "Wanting every detail is a normal reaction. Some answers help you understand what happened. Others, often the graphic ones, can be hard to stop picturing.",
+          "Try setting a time to talk and a time to stop, and write your questions down in between. Before you ask one, check with yourself: will knowing this help me decide something?",
+        ],
+      },
+      {
+        h2: "Getting support",
+        paragraphs: [
+          "You can see a therapist alone, together, or alone first and together later. Therapy can't promise to save the relationship. It can give you both a steadier place to work out what happened and what you want.",
+        ],
+        internalLinks: [
+          { href: "/affair-recovery-counselling-ontario", label: "Counselling after an affair, online in Ontario" },
+          { href: "/trauma-therapy-ottawa", label: "Individual trauma therapy" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can a relationship recover after an affair?",
+        answer:
+          "Some do and some don't. It usually takes honesty, an end to the affair, and time from both people. Nobody can tell you in the first weeks which way yours will go.",
+      },
+      {
+        question: "Should we tell the kids?",
+        answer:
+          "Children notice tension, but they don't need adult details. A simple, true line such as \"We're going through a hard time, and it's not because of you\" is often enough at first.",
+      },
+    ],
+    relatedSlugs: ["partner-wont-go-to-couples-therapy", "same-fight-over-and-over", "couples-therapy-cost-ontario"],
+  },
+
+  "couples-therapy-cost-ontario": {
+    question: "How much does couples therapy cost in Ontario, and does insurance cover it?",
+    category: "Relationships",
+    categorySlug: "relationships",
+    metaTitle: "Couples Therapy Cost in Ontario: Fees & Insurance | Valisen",
+    metaDescription:
+      "What couples therapy costs in Ontario, why it's priced differently from individual sessions, whether insurance or OHIP covers it, and what to ask your plan.",
+    publishedDate: "2026-12-25",
+    updatedDate: "2026-12-25",
+    intro:
+      `There's no set price in Ontario. Each clinic decides its own fees. At Valisen, couples sessions are ${COUPLES_PRICE_TEXT}, and that's the total for both of you. OHIP doesn't cover private couples therapy, and only some benefits plans do.`,
+    sections: [
+      {
+        h2: "What changes the price",
+        paragraphs: [
+          "Fees vary with the therapist's profession and training, the length of the session, and the clinic. Couples sessions often cost more than individual ones, because two people are taking part and sessions can run longer.",
+          "When you compare clinics, check three things: how long the session is, whether the price is for both of you, and what happens if you have to cancel late.",
+        ],
+      },
+      {
+        h2: "Does insurance cover couples therapy?",
+        paragraphs: [
+          "Sometimes. A plan that covers individual sessions with a Registered Psychotherapist or Registered Social Worker may still leave out couples sessions, or treat them differently. The only way to know is to ask your own plan.",
+          "Here's what to ask: Do you cover couples or relationship therapy? Which types of provider? Whose plan does the claim go through? Can the rest be claimed on my partner's plan? Is there a yearly limit, and do I need a doctor's note?",
+          "Ask before your first paid session, and write down the name of the person you spoke with. If your plan needs the receipt set up a certain way, tell us before the session. A receipt has to show the service you actually received, so couples therapy can't be billed as individual therapy.",
+        ],
+        internalLinks: [{ href: "/insurance", label: "Insurance and direct billing at Valisen" }],
+      },
+      {
+        h2: "Is a 50 or 75-minute session better value?",
+        paragraphs: [
+          "Fifty minutes suits regular check-ins and couples working on one thing at a time. Seventy-five gives you longer to settle in, get into something hard and finish it. You can ask your therapist what they'd suggest, and you can switch.",
+        ],
+      },
+      {
+        h2: "Ways to manage the cost",
+        paragraphs: [
+          "Use both partners' benefits if your plans allow it. Ask about meeting every two weeks instead of weekly. You may also be able to claim therapy as a medical expense at tax time.",
+          "If private fees are out of reach, call 211 to ask about lower-cost counselling near you.",
+        ],
+        internalLinks: [
+          { href: "/faq/tax-deductible-therapy", label: "Claiming therapy on your taxes" },
+          { href: "/online-couples-therapy-ontario", label: "Online couples therapy in Ontario" },
+        ],
+      },
+    ],
+    relatedSlugs: ["therapy-cost-ottawa", "does-insurance-cover-therapy", "partner-wont-go-to-couples-therapy"],
+  },
 };
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 const CATEGORY_LABELS: Record<string, string> = {
   "mental-health-signs": "Mental Health Signs",
+  relationships: "Relationships",
   "finding-a-therapist": "Finding a Therapist",
   "cost-insurance": "Cost and Insurance",
   sessions: "About Sessions",

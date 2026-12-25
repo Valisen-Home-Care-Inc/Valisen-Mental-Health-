@@ -74,6 +74,12 @@ export function therapistForRequest(therapyType: string, chosen: string): string
   return getTherapistsByPopulation("teens")[0]?.slug ?? "flexible";
 }
 
+/** The form's therapy type for two partners attending together. */
+export const COUPLES_THERAPY = "Couples Therapy";
+
+/** Opens the request form with "Couples Therapy" already chosen. */
+export const COUPLES_REQUEST_URL = "/consultation?source=website&service=couples";
+
 /** Opens the request form with "Child and Youth Therapy" already chosen. */
 export const YOUTH_REQUEST_URL = "/consultation?source=website&service=child-youth";
 

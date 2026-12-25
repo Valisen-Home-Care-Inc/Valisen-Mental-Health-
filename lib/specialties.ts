@@ -469,8 +469,10 @@ export const SPECIALTIES: SpecialtyPageData[] = [
       },
     ],
     reading: [
+      { href: "/faq/same-fight-over-and-over", label: "Why do we keep having the same fight?" },
+      { href: "/faq/partner-wont-go-to-couples-therapy", label: "What if my partner won't go to couples therapy?" },
+      { href: "/faq/couples-therapy-cost-ontario", label: "What couples therapy costs in Ontario" },
       { href: "/faq/first-therapy-session", label: "What happens in a first session" },
-      { href: "/insurance", label: "Using your insurance for therapy" },
     ],
   },
   {

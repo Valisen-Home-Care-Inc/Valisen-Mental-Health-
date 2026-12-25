@@ -62,6 +62,7 @@ import {
 } from "@/lib/consultation";
 import {
   SPECIFIC_THERAPIST_VALUES,
+  COUPLES_THERAPY,
   YOUTH_THERAPY,
   getSecondaryJaneUrl,
   therapistForRequest,
@@ -427,7 +428,12 @@ export default function ConsultationPage() {
     setData((current) => ({
       ...current,
       preferredTherapist: preferredTherapist || current.preferredTherapist,
-      therapyType: params.get("service") === "child-youth" ? YOUTH_THERAPY : current.therapyType,
+      therapyType:
+        params.get("service") === "child-youth"
+          ? YOUTH_THERAPY
+          : params.get("service") === "couples"
+            ? COUPLES_THERAPY
+            : current.therapyType,
       insurer: insurerChoice || current.insurer,
       fullName: prefill?.firstName || current.fullName,
       email: prefill?.email || current.email,

@@ -54,10 +54,13 @@ export default function FeaturedTherapists({
   therapists,
   copy = ENGLISH_COPY,
   display,
+  forCouples = false,
 }: {
   therapists: Therapist[];
   copy?: FeaturedTherapistCopy;
   display?: (therapist: Therapist) => Partial<TherapistDisplay>;
+  /** Opens the request form with couples therapy already chosen. */
+  forCouples?: boolean;
 }) {
   return (
     <ul className={`grid gap-5 ${therapists.length > 1 ? "lg:grid-cols-2" : "max-w-[720px]"}`}>
@@ -106,7 +109,7 @@ export default function FeaturedTherapists({
 
             <div className="mt-auto flex flex-col gap-2.5 pt-5 sm:flex-row">
               <TrackedLink
-                href={getConsultationRequestUrl(therapist.slug, "therapist_card")}
+                href={`${getConsultationRequestUrl(therapist.slug, "therapist_card")}${forCouples ? "&service=couples" : ""}`}
                 event="consultation_request_clicked"
                 page="sitewide"
                 placement="therapist_card"

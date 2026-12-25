@@ -2,6 +2,7 @@ import Link from "next/link";
 import CrisisNote from "./CrisisNote";
 import Logo from "./Logo";
 import PsychologyTodaySeal from "./PsychologyTodaySeal";
+import { getLiveCouplesPages } from "@/lib/couplesPages";
 import { getLiveLanguagePages } from "@/lib/languagePages";
 import { getLiveSpecialties } from "@/lib/specialties";
 import { CLINIC_CONTACT } from "@/lib/siteConfig";
@@ -14,7 +15,7 @@ const YOUTH_AND_ADHD_LINKS = [
 
 const COL_SERVICES = [
   { href: "/services", label: "Individual therapy" },
-  { href: "/services", label: "Couples therapy" },
+  ...getLiveCouplesPages().map((page) => ({ href: `/${page.slug}`, label: page.linkText })),
   { href: "/anxiety-therapy-ottawa", label: "Anxiety Therapy" },
   { href: "/depression-therapy-ottawa", label: "Depression Therapy" },
   { href: "/trauma-therapy-ottawa", label: "Trauma Therapy" },
