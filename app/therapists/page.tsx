@@ -13,6 +13,7 @@ import FunnelPageAnalytics from "@/components/FunnelPageAnalytics";
 import NavBar from "@/components/NavBar";
 import TherapistDirectoryExperience from "@/components/TherapistDirectoryExperience";
 import TrackedLink from "@/components/TrackedLink";
+import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import { MATCHING_FORM_URL } from "@/lib/intake";
 import { getLiveLanguagePages } from "@/lib/languagePages";
 import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
@@ -78,14 +79,14 @@ export default function TherapistsPage() {
       <FunnelPageAnalytics page="therapist_directory" />
       <NavBar />
 
-      <section className="relative overflow-hidden bg-[#F4F0E8] py-16 md:py-24">
+      <section className="relative overflow-hidden bg-[#E6F2EE] py-16 md:py-24">
         <div
           aria-hidden="true"
           className="absolute -right-56 -top-56 h-[600px] w-[600px] rounded-full bg-teal/10 blur-3xl"
         />
         <div className="container-v relative grid gap-12 lg:grid-cols-[1fr_0.82fr] lg:items-center">
           <div>
-            <span className="inline-flex max-w-full flex-wrap rounded-2xl border border-teal/25 bg-white/55 px-4 py-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-teal-dark sm:rounded-full sm:tracking-[0.15em]">
+            <span className="inline-flex max-w-full flex-wrap rounded-2xl border border-teal/25 bg-white/55 px-4 py-2 text-[13px] font-semibold text-teal-dark sm:rounded-full">
               {therapists.length} regulated therapists · Virtual across Ontario
             </span>
             <h1 className="mt-7 max-w-[720px] font-serif text-[46px] font-medium leading-[1.02] tracking-[-1.5px] text-ink md:text-[64px]">
@@ -124,7 +125,7 @@ export default function TherapistsPage() {
               {[
                 `Free ${CONSULTATION_DURATION_MINUTES}-minute consultation`,
                 getTherapyPriceSummary(therapists),
-                "Official receipts for possible reimbursement",
+                `Direct billing with ${directBillingProviderNames()}`,
                 `${acceptingTherapists.length} currently accepting new clients`,
               ].map((fact) => (
                 <li key={fact} className="flex items-start gap-2.5">
@@ -138,7 +139,7 @@ export default function TherapistsPage() {
           <div className="rounded-[28px] border border-white/70 bg-white/80 p-4 shadow-[0_24px_70px_rgba(25,58,56,0.12)] backdrop-blur">
             <div className="flex items-center justify-between px-2 pb-4">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-teal">
+                <p className="text-[14px] font-semibold text-teal">
                   One team · clearly compared
                 </p>
                 <p className="mt-1 text-[13px] text-ink-secondary">
@@ -254,7 +255,7 @@ export default function TherapistsPage() {
         </div>
       </section>
 
-      <section className="bg-[#123F40] py-20 text-center text-white">
+      <section className="bg-[#0C3B3D] py-20 text-center text-white">
         <div className="container-v">
           <h2 className="mx-auto max-w-[720px] font-serif text-[38px] font-medium leading-tight md:text-[52px]">
             Still deciding between therapists?

@@ -326,7 +326,7 @@ function ProgressBar({ current, total }: { current: number; total: number }) {
   const pct = Math.round((current / total) * 100);
   return (
     <div>
-      <div className="mb-2 flex items-center justify-between text-vxs uppercase tracking-[1.2px] text-ink-secondary">
+      <div className="mb-2 flex items-center justify-between text-[14px] text-ink-secondary">
         <span>
           STEP {current} OF {total}
         </span>
@@ -373,7 +373,7 @@ function Field({
 }) {
   return (
     <label className={`block ${className}`}>
-      <span className="mb-2 block text-vxs uppercase tracking-[1.2px] text-ink-secondary">
+      <span className="mb-2 block text-[14px] text-ink-secondary">
         {label}
       </span>
       {children}

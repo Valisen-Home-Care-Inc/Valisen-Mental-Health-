@@ -1,227 +1,161 @@
 import Image from "next/image";
-import { ArrowRight, Check, Phone, Sparkles } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
+import TherapistWall from "@/components/home/TherapistWall";
 import TrackedLink from "@/components/TrackedLink";
 import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import { MATCHING_FORM_URL } from "@/lib/intake";
 import {
   CONSULTATION_DURATION_MINUTES,
-  getActiveTherapists,
-  getTherapyPriceSummary,
+  THERAPY_PRICE_RANGE,
   THERAPY_PRICE_RANGE_SHORT,
+  getActiveTherapists,
+  getVerifiedLanguages,
+  joinList,
 } from "@/lib/therapists";
 
 const activeTherapists = getActiveTherapists();
+/** Faces that fit beside the text on a small phone. */
+const MOBILE_FACES = 6;
+const extraFaces = Math.max(0, activeTherapists.length - MOBILE_FACES);
+
+const FACTS = [
+  { label: "First call", value: `Free, ${CONSULTATION_DURATION_MINUTES} minutes by phone` },
+  { label: "Sessions", value: THERAPY_PRICE_RANGE },
+  { label: "Languages", value: joinList(getVerifiedLanguages(activeTherapists)) },
+  { label: "Direct billing", value: directBillingProviderNames() },
+];
 
 export default function HeroSection() {
   return (
-    <section
-      data-home-hero
-      className="relative overflow-hidden bg-[#F4F0E8]"
-    >
-      <div
-        aria-hidden="true"
-        className="absolute -right-48 -top-56 h-[620px] w-[620px] rounded-full bg-teal/10 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-44 -left-44 h-[500px] w-[500px] rounded-full bg-sage/20 blur-3xl"
-      />
-
+    <section data-home-hero className="relative overflow-hidden bg-teal-xlight">
       {/* Mobile: hero plus the services band fill the first screen exactly. */}
-      <div className="container-v relative grid min-h-[calc(100svh-65px-44px)] content-center gap-8 py-9 sm:py-12 lg:min-h-[calc(100vh-77px)] lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-12 lg:py-20">
-        <div className="max-w-[720px]">
-          <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-teal/25 bg-white/65 px-3.5 py-2 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-teal-dark backdrop-blur sm:px-4 sm:text-[10.5px] sm:tracking-[0.15em]">
-            <Sparkles size={13} aria-hidden="true" />
-            <span className="lg:hidden">
-              Ontario therapists · Free {CONSULTATION_DURATION_MINUTES}-minute consult
-            </span>
-            <span className="hidden lg:inline">
-              Virtual therapy across Ontario · Free {CONSULTATION_DURATION_MINUTES}-minute consultation
-            </span>
+      <div className="container-v relative grid min-h-[calc(100svh-65px-44px)] content-center py-9 sm:py-12 lg:min-h-0 lg:pb-8 lg:pt-12">
+        <div className="lg:grid lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-12">
+          <div>
+            <p className="text-[14px] font-semibold text-teal-dark lg:hidden">
+              Online therapy across Ontario
+            </p>
+            <h1 className="mt-3 font-serif text-[43px] font-medium leading-[1] tracking-[-0.03em] text-pine sm:text-[58px] lg:mt-0 lg:text-[clamp(42px,4vw,57px)]">
+              <span className="lg:hidden">Find the therapist who feels right, without the endless search.</span>
+              <span className="hidden lg:inline">
+                Finding the right therapist shouldn&apos;t feel like another problem to solve.
+              </span>
+            </h1>
           </div>
 
-          <h1 className="mt-4 font-serif text-[39px] font-medium leading-[1.02] tracking-[-1.3px] text-ink sm:mt-6 sm:text-[55px] lg:mt-7 lg:text-[66px] lg:tracking-[-1.6px]">
-            <span className="lg:hidden">
-              Find the therapist who feels right—
-              <em className="font-normal italic text-teal-dark">
-                without the endless search.
-              </em>
-            </span>
-            <span className="hidden lg:inline">
-              Finding the right therapist shouldn&apos;t feel like{" "}
-              <em className="font-normal italic text-teal-dark">
-                another problem to solve.
-              </em>
-            </span>
-          </h1>
-          <p className="mt-4 max-w-[630px] text-[15px] leading-6 text-ink-secondary sm:text-[16px] lg:mt-6 lg:text-[17px] lg:leading-[1.75]">
-            <span className="lg:hidden">
-              Start with what&apos;s been hard. We&apos;ll narrow the team, show
-              fees upfront, and take you straight to a free consultation.
-            </span>
-            <span className="hidden lg:inline">
-              Start with what has been feeling difficult. We&apos;ll narrow the
-              options, show you the price upfront, and help you book a free
-              20-minute consultation with a regulated therapist.
-            </span>
-          </p>
+          <div>
+            <p className="mt-4 max-w-[560px] text-[16px] leading-[1.6] text-ink-secondary lg:mt-0 lg:text-[17px]">
+              <span className="lg:hidden">
+                Tell us what&apos;s been hard. We&apos;ll narrow the team, show fees upfront and book your free call.
+              </span>
+              <span className="hidden lg:inline">
+                Tell us what&apos;s been difficult. We&apos;ll narrow the options, show you the price upfront and book a
+                free {CONSULTATION_DURATION_MINUTES}-minute call. Every session is online, anywhere in Ontario.
+              </span>
+            </p>
 
-          <div className="mt-5 flex items-center gap-3 lg:hidden">
-            <div className="flex shrink-0 -space-x-3">
-              {activeTherapists.map((therapist, index) =>
-                therapist.avatar ? (
-                  <span
-                    key={therapist.slug}
-                    className="avatar-in relative h-[38px] w-[38px] overflow-hidden rounded-full bg-teal-xlight shadow-[0_4px_12px_rgba(24,63,61,0.18)] ring-2 ring-[#F4F0E8] sm:h-11 sm:w-11"
-                    style={{ animationDelay: `${0.15 + index * 0.09}s`, zIndex: activeTherapists.length - index }}
-                  >
-                    <Image
-                      src={therapist.avatar}
-                      alt=""
-                      fill
-                      sizes="(min-width: 640px) 44px, 38px"
-                      className="object-cover"
-                    />
+            <div className="mt-5 flex items-center gap-3 lg:hidden">
+              <div className="flex shrink-0 -space-x-3">
+                {activeTherapists.slice(0, MOBILE_FACES).map((therapist, index) =>
+                  therapist.avatar ? (
+                    <span
+                      key={therapist.slug}
+                      className="avatar-in relative h-10 w-10 overflow-hidden rounded-full bg-teal-light ring-2 ring-teal-xlight sm:h-11 sm:w-11"
+                      style={{ animationDelay: `${0.15 + index * 0.09}s`, zIndex: activeTherapists.length - index }}
+                    >
+                      <Image src={therapist.avatar} alt="" fill sizes="56px" className="object-cover" />
+                    </span>
+                  ) : null,
+                )}
+                {extraFaces > 0 ? (
+                  <span className="relative grid h-10 w-10 place-items-center rounded-full bg-pine text-[13px] font-semibold text-white ring-2 ring-teal-xlight">
+                    +{extraFaces}
                   </span>
-                ) : null,
-              )}
-            </div>
-            <div className="min-w-0">
-              <p className="text-[13.5px] font-semibold leading-5 text-ink sm:text-[15px]">
-                Trusted Licensed Therapists
-              </p>
-              <p className="text-[12.5px] leading-[18px] text-ink-secondary sm:text-[13.5px]">
+                ) : null}
+              </div>
+              <p className="min-w-0 text-[14px] leading-5 text-ink-secondary">
+                <span className="block font-semibold text-ink">Trusted Licensed Therapists</span>
                 Supporting the Ontario community
               </p>
             </div>
-          </div>
 
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-8">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-7">
+              <TrackedLink
+                href={MATCHING_FORM_URL}
+                event="consultation_request_clicked"
+                page="homepage"
+                placement="hero_primary"
+                className="btn-primary min-h-[54px] w-full whitespace-nowrap px-6 sm:w-auto"
+              >
+                Book Free Consultation
+                <ArrowRight size={17} className="ml-2" aria-hidden="true" />
+              </TrackedLink>
+              <TrackedLink
+                href="#therapist-comparison"
+                event="hero_compare_clicked"
+                page="homepage"
+                placement="hero_secondary"
+                className="btn-outline min-h-[50px] whitespace-nowrap px-6 lg:min-h-[54px]"
+              >
+                <span className="lg:hidden">See all therapists and fees</span>
+                <span className="hidden lg:inline">Compare therapists</span>
+              </TrackedLink>
+            </div>
+
             <TrackedLink
-              href={MATCHING_FORM_URL}
-              event="consultation_request_clicked"
+              href="tel:613-707-0333"
+              event="hero_phone_clicked"
+              secondaryEvent="phone_clicked"
               page="homepage"
-              placement="hero_primary"
-              className="btn-primary min-h-[50px] w-full justify-center px-6 sm:w-auto lg:min-h-[52px] lg:px-7"
+              placement="hero_phone"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 text-[14px] font-semibold text-ink no-underline hover:text-teal"
             >
-              Book Free Consultation
-              <ArrowRight size={17} className="ml-2" aria-hidden="true" />
-            </TrackedLink>
-            <TrackedLink
-              href="#therapist-comparison"
-              event="hero_compare_clicked"
-              page="homepage"
-              placement="hero_secondary"
-              className="btn-outline hidden min-h-[52px] justify-center border-black/25 bg-white/50 px-7 lg:inline-flex"
-            >
-              Compare Therapists &amp; Fees
+              <Phone size={15} className="text-teal" aria-hidden="true" />
+              Prefer to talk? Call 613-707-0333
             </TrackedLink>
           </div>
-
-          <TrackedLink
-            href="#therapist-comparison"
-            event="hero_compare_clicked"
-            page="homepage"
-            placement="hero_secondary"
-            className="mt-2 inline-flex min-h-10 items-center text-[12.5px] font-semibold text-teal no-underline lg:hidden"
-          >
-            View All Therapists &amp; Fees
-            <ArrowRight size={14} className="ml-1.5" aria-hidden="true" />
-          </TrackedLink>
-
-          <div className="mt-4 grid grid-cols-3 divide-x divide-black/10 rounded-2xl border border-black/10 bg-white/65 px-2 py-3 text-center shadow-sm backdrop-blur lg:hidden">
-            <div className="px-1">
-              <p className="text-[9px] uppercase tracking-[0.08em] text-ink-hint">
-                Consult
-              </p>
-              <p className="mt-1 text-[11px] font-bold text-ink">
-                Free · {CONSULTATION_DURATION_MINUTES} min
-              </p>
-            </div>
-            <div className="px-1">
-              <p className="text-[9px] uppercase tracking-[0.08em] text-ink-hint">
-                Sessions
-              </p>
-              <p className="mt-1 text-[11px] font-bold text-ink">{THERAPY_PRICE_RANGE_SHORT}</p>
-            </div>
-            <div className="px-1">
-              <p className="text-[9px] uppercase tracking-[0.08em] text-ink-hint">
-                Access
-              </p>
-              <p className="mt-1 text-[11px] font-bold text-ink">Ontario-wide</p>
-            </div>
-          </div>
-
-          <ul className="mt-8 hidden gap-x-7 gap-y-3 border-t border-black/10 pt-6 text-[13px] leading-5 text-ink-secondary sm:grid-cols-2 lg:grid">
-            {[
-              `Free ${CONSULTATION_DURATION_MINUTES}-minute consultation`,
-              getTherapyPriceSummary(activeTherapists),
-              "Virtual across Ontario · evenings and weekends",
-              `Direct billing with ${directBillingProviderNames()} for eligible services`,
-            ].map((fact) => (
-              <li key={fact} className="flex items-start gap-2.5">
-                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-teal-xlight text-teal-dark">
-                  <Check size={12} aria-hidden="true" />
-                </span>
-                <span>{fact}</span>
-              </li>
-            ))}
-          </ul>
-
-          <TrackedLink
-            href="tel:613-707-0333"
-            event="hero_phone_clicked"
-            secondaryEvent="phone_clicked"
-            page="homepage"
-            placement="hero_phone"
-            className="mt-2 inline-flex min-h-10 items-center gap-2 text-[12px] font-semibold text-ink no-underline hover:text-teal lg:mt-6 lg:min-h-11 lg:text-[13px]"
-          >
-            <Phone size={15} className="text-teal" aria-hidden="true" />
-            Prefer to talk? Call 613-707-0333
-          </TrackedLink>
         </div>
 
-        <div className="relative mx-auto hidden w-full max-w-[520px] lg:block">
-          <div className="grid grid-cols-2 gap-3">
-            {activeTherapists.map((therapist, index) => (
-              <div key={therapist.slug} className={index % 2 === 1 ? "translate-y-7" : undefined}>
-              <div
-                className="hero-rise group relative overflow-hidden rounded-[24px] bg-teal-xlight shadow-[0_18px_50px_rgba(24,63,61,0.13)]"
-                style={{ animationDelay: `${0.1 + index * 0.12}s` }}
-              >
-                <div className="relative aspect-[4/5]">
-                  {therapist.photo ? (
-                    <Image
-                      src={therapist.photo}
-                      alt={`${therapist.name}, ${therapist.credentialSummary}`}
-                      fill
-                      priority={index < 2}
-                      className="object-cover object-top transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                      sizes="(max-width: 1024px) 45vw, 240px"
-                    />
-                  ) : null}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0C2F30]/90 via-[#0C2F30]/45 to-transparent px-4 pb-4 pt-14 text-white">
-                    <p className="font-serif text-[18px] font-medium leading-tight">
-                      {therapist.name}
-                    </p>
-                    <p className="mt-1 text-[10.5px] text-white/75">
-                      {therapist.credentialSummary}
-                    </p>
-                  </div>
-                </div>
-              </div>
+        <dl className="mt-3 grid grid-cols-3 gap-3 border-t border-pine/15 pt-4 lg:hidden">
+          <div>
+            <dt className="text-[13px] text-ink-secondary">First call</dt>
+            <dd className="text-[15px] font-semibold text-ink">Free, {CONSULTATION_DURATION_MINUTES} min</dd>
+          </div>
+          <div>
+            <dt className="text-[13px] text-ink-secondary">Sessions</dt>
+            <dd className="text-[15px] font-semibold text-ink">{THERAPY_PRICE_RANGE_SHORT}</dd>
+          </div>
+          <div>
+            <dt className="text-[13px] text-ink-secondary">Insurance</dt>
+            <dd className="text-[15px] font-semibold text-ink">Direct billing</dd>
+          </div>
+        </dl>
+      </div>
+
+      {/* Desktop: the whole team, then the practical facts. Fits any team size. */}
+      <div className="relative hidden lg:block">
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 top-[42%] bg-pine" />
+        <div className="container-v relative">
+          <TherapistWall
+            team={activeTherapists.map((therapist) => ({
+              slug: therapist.slug,
+              name: therapist.name,
+              credential: therapist.credentialSummary,
+              photo: therapist.photo,
+              initials: therapist.initials,
+              focus: therapist.specialties.slice(0, 3).join(", "),
+              languages: therapist.languages.join(", "),
+              profileUrl: therapist.profileUrl,
+            }))}
+          />
+          <dl className="grid grid-cols-4 gap-8 py-8 text-white">
+            {FACTS.map((fact) => (
+              <div key={fact.label}>
+                <dt className="text-[14px] text-teal-light">{fact.label}</dt>
+                <dd className="mt-0.5 text-[16px] font-semibold leading-6">{fact.value}</dd>
               </div>
             ))}
-          </div>
-          <div className="hero-rise absolute inset-x-[6%] -bottom-3 rounded-2xl border border-white/70 bg-white/95 p-4 shadow-xl backdrop-blur sm:-bottom-8" style={{ animationDelay: "0.6s" }}>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-teal">
-              A focused team, clearly compared
-            </p>
-            <p className="mt-1 text-[13px] leading-5 text-ink-secondary">
-              See areas of practice, language, availability, and the current fee range
-              before you choose.
-            </p>
-          </div>
+          </dl>
         </div>
       </div>
     </section>

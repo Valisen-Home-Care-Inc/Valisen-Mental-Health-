@@ -23,9 +23,9 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])) }}
       />
       <NavBar />
-      <section className="border-b border-hairline bg-[#F2F0EA] py-14 md:py-20">
+      <section className="border-b border-hairline bg-[#E6F2EE] py-14 md:py-20">
         <div className="container-v max-w-[860px]">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal-dark">Contact</p>
+          <p className="text-[14px] font-semibold text-teal-dark">Contact</p>
           <h1 className="mt-3 font-serif text-[40px] font-medium leading-[1.05] text-ink md:text-[56px]">How to reach us.</h1>
           <p className="mt-5 max-w-[620px] text-[17px] leading-8 text-ink-secondary">
             The quickest way to start is a free 20-minute consultation request, which you can submit online at any hour.
@@ -66,8 +66,8 @@ export default function ContactPage() {
           </dl>
 
           <div className="space-y-5">
-            <div className="rounded-[22px] bg-[#123F40] p-6 text-white md:p-8">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-teal-light">Healthcare providers</p>
+            <div className="rounded-[22px] bg-[#0C3B3D] p-6 text-white md:p-8">
+              <p className="text-[14px] font-semibold text-teal-light">Healthcare providers</p>
               <p className="mt-2 font-serif text-[26px] leading-tight">Referring a patient?</p>
               <p className="mt-3 text-[14.5px] leading-6 text-white/75">
                 Use our secure OceanMD eReferral or fax {CLINIC_CONTACT.faxDisplay}.
@@ -100,7 +100,7 @@ function Row({ icon, label, children }: { icon: React.ReactNode; label: string; 
   return (
     <div className="grid grid-cols-[28px_1fr] gap-4 py-6 sm:grid-cols-[28px_120px_1fr]">
       <span className="mt-0.5 text-teal">{icon}</span>
-      <dt className="text-[13px] font-semibold uppercase tracking-[0.12em] text-ink-hint sm:pt-0.5">{label}</dt>
+      <dt className="text-[13px] font-semibold text-ink-hint sm:pt-0.5">{label}</dt>
       <dd className="col-start-2 text-[15.5px] leading-6 sm:col-start-3">{children}</dd>
     </div>
   );

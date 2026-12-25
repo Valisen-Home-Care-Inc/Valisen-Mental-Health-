@@ -12,8 +12,11 @@ import {
 } from "@/lib/insuranceProviders";
 
 const UNLISTED = "unlisted";
-const COMMON = INSURERS.filter((insurer) => insurer.priority);
-const MORE = INSURERS.filter((insurer) => !insurer.priority).sort((a, b) => a.listName.localeCompare(b.listName, "en"));
+const DIRECT = INSURERS.filter((insurer) => insurer.status === "active");
+const COMMON = DIRECT.filter((insurer) => insurer.priority);
+const byName = (a: (typeof INSURERS)[number], b: (typeof INSURERS)[number]) => a.listName.localeCompare(b.listName, "en");
+const MORE = DIRECT.filter((insurer) => !insurer.priority).sort(byName);
+const OTHERS = INSURERS.filter((insurer) => insurer.status !== "active").sort(byName);
 
 /**
  * A native select on purpose: it works with a keyboard, screen reader or phone
@@ -49,7 +52,7 @@ export default function InsurerFinder({ bookingHref }: { bookingHref: string }) 
   ];
 
   return (
-    <div className="overflow-hidden rounded-[28px] border border-black/[0.07] bg-[#F4F1EA]">
+    <div className="overflow-hidden rounded-[28px] border border-black/[0.07] bg-[#E6F2EE]">
       <div className="border-b border-black/[0.07] p-6 sm:p-8">
         <label htmlFor="insurer-finder" className="block text-[15px] font-semibold text-ink">
           Your insurance company
@@ -60,15 +63,18 @@ export default function InsurerFinder({ bookingHref }: { bookingHref: string }) 
             value={choice}
             onChange={(event) => choose(event.target.value)}
             autoComplete="off"
-            className="min-h-[52px] w-full cursor-pointer appearance-none rounded-xl border border-black/20 bg-white py-3 pl-4 pr-11 text-[16px] text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F1EA]"
+            className="min-h-[52px] w-full cursor-pointer appearance-none rounded-xl border border-black/20 bg-white py-3 pl-4 pr-11 text-[16px] text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-[#E6F2EE]"
           >
             <option value="">Choose your insurer</option>
             <option value={UNLISTED}>My insurer isn&apos;t listed</option>
-            <optgroup label="Common insurers">
+            <optgroup label="Direct billing: major insurers">
               {COMMON.map((item) => <option key={item.id} value={item.id}>{item.listName}</option>)}
             </optgroup>
-            <optgroup label="Other plans and administrators">
+            <optgroup label="Direct billing: more plans and administrators">
               {MORE.map((item) => <option key={item.id} value={item.id}>{item.listName}</option>)}
+            </optgroup>
+            <optgroup label="Claim with our receipt">
+              {OTHERS.map((item) => <option key={item.id} value={item.id}>{item.listName}</option>)}
             </optgroup>
           </select>
           <ChevronDown size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ink-secondary" aria-hidden="true" />

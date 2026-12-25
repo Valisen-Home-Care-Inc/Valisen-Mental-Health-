@@ -8,14 +8,10 @@ import { CLINIC_CONTACT, PROVIDER_REFERRALS_PATH } from "@/lib/siteConfig";
  */
 export default function HealthcareCommunity() {
   return (
-    <section className="relative overflow-hidden bg-[#0F3536] py-16 text-white md:py-24" aria-labelledby="community-heading">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:radial-gradient(circle_at_1px_1px,#fff_1px,transparent_0)] [background-size:22px_22px]"
-      />
+    <section className="relative overflow-hidden bg-[#0C3B3D] py-16 text-white md:py-24" aria-labelledby="community-heading">
       <div className="container-v relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
         <div data-reveal>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal-light">The physician’s choice in Ottawa</p>
+          <p className="text-[14px] font-semibold text-teal-light">The physician’s choice in Ottawa</p>
           <h2 id="community-heading" className="mt-3 max-w-[640px] font-serif text-[38px] font-medium leading-[1.05] md:text-[56px]">
             Trusted by physicians across Ottawa.
           </h2>
@@ -26,7 +22,7 @@ export default function HealthcareCommunity() {
           {/* Plain anchor: /referrals has its own layout and security headers. */}
           <a
             href={PROVIDER_REFERRALS_PATH}
-            className="mt-8 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-white px-7 text-[15px] font-semibold text-[#0F3536] no-underline shadow-lg transition hover:-translate-y-px"
+            className="mt-8 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-white px-7 text-[15px] font-semibold text-[#0C3B3D] no-underline shadow-lg transition hover:-translate-y-px"
           >
             Information for healthcare providers
             <ArrowRight size={16} aria-hidden="true" />

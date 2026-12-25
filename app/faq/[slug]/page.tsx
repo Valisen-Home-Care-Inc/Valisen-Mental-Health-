@@ -671,7 +671,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         h2: "Using your insurance",
         paragraphs: [
           "Many extended health plans, including plans through work or school, pay for part or all of a therapy session. What you get back depends on your own plan: which designations it covers, how much it pays per visit, and its yearly maximum.",
-          `With most insurers, you pay for the session and then send in your receipt to be reimbursed. Valisen also offers direct billing with ${DIRECT_BILLERS} for eligible services, which means we send the claim for you and you pay whatever your plan doesn't cover. Direct billing isn't available for every plan, service or therapist.`,
+          `Valisen offers direct billing with ${DIRECT_BILLERS} for eligible services, which means we send the claim for you and you pay whatever your plan doesn't cover. Direct billing isn't available for every plan, service or therapist. When it isn't, you pay for the session and send in your receipt to be reimbursed.`,
         ],
         table: "benefits-examples",
         internalLinks: [
@@ -1279,7 +1279,7 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
             </Link>
 
             {/* Category tag */}
-            <span className="badge-outline-teal mb-6 inline-block text-[11px] uppercase tracking-[0.08em]">
+            <span className="badge-outline-teal mb-6 inline-block text-[13px]">
               {page.category}
             </span>
 
@@ -1428,9 +1428,9 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
                   <Link
                     key={r.question}
                     href={`/faq/${Object.keys(FAQ_PAGES).find((k) => FAQ_PAGES[k] === r)}`}
-                    className="group rounded-[14px] border border-hairline bg-[#FAFAF8] p-5 transition-all duration-200 hover:border-teal/30 hover:shadow-sm"
+                    className="group rounded-[14px] border border-hairline bg-[#F6FAF9] p-5 transition-all duration-200 hover:border-teal/30 hover:shadow-sm"
                   >
-                    <span className="mb-2 block text-[11px] font-medium uppercase tracking-[0.08em] text-teal">
+                    <span className="mb-2 block text-[13px] font-medium text-teal">
                       {r.category}
                     </span>
                     <p className="text-[14px] font-medium leading-[1.4] text-ink group-hover:text-teal">
@@ -1455,7 +1455,7 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
         {/* ── CTA ── */}
         <section className="bg-teal-dark py-20">
           <div className="container-v max-w-[680px] text-center">
-            <span className="badge-outline-white mb-5">READY TO START?</span>
+            <span className="badge-outline-white mb-5">Ready to start?</span>
             <h2 className="font-serif text-[30px] font-medium leading-[1.1] tracking-[-0.8px] text-canvas md:text-[36px]">
               Still have questions? Let&apos;s talk.
             </h2>

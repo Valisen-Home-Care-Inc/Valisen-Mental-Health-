@@ -9,21 +9,29 @@ const config: Config = {
     extend: {
       colors: {
         teal: {
-          DEFAULT: "#2A7F7F",
-          dark: "#1E6B6B",
-          light: "#B5D4D4",
-          xlight: "#DCEAE4",
+          DEFAULT: "#1D7673",
+          dark: "#135C5B",
+          light: "#A9D6D0",
+          xlight: "#DDEFEA",
+        },
+        pine: {
+          DEFAULT: "#0C3B3D",
+          dark: "#082C2E",
+        },
+        apricot: {
+          DEFAULT: "#FFB787",
+          light: "#FFD0AE",
         },
         sage: {
           DEFAULT: "#8BB5A0",
           light: "#C5D9CB",
         },
-        canvas: "#F7F4EF",
+        canvas: "#F1F7F5",
         white: "#FFFFFF",
         ink: {
-          DEFAULT: "#2C2C2C",
-          secondary: "#5F5E5A",
-          hint: "#888780",
+          DEFAULT: "#142B2C",
+          secondary: "#4B5F5E",
+          hint: "#657775",
         },
         border: "rgba(0,0,0,0.08)",
         "border-light": "rgba(0,0,0,0.06)",
@@ -38,8 +46,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ["Georgia", "Times New Roman", "serif"],
+        serif: ["var(--font-serif)", "Georgia", "Times New Roman", "serif"],
         sans: [
+          "var(--font-sans)",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",

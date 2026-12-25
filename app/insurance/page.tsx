@@ -22,7 +22,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/insurance",
   title: "Insurance & Extended Benefits for Therapy in Ottawa | Valisen",
   description:
-    `How extended health benefits cover therapy with psychotherapists and social workers, when we can bill ${DIRECT_BILLERS} directly, and what to ask your insurer.`,
+    `How extended health benefits cover therapy with psychotherapists and social workers, direct billing with ${DIRECT_BILLERS}, and what to ask your insurer.`,
   absoluteTitle: true,
 });
 
@@ -76,7 +76,8 @@ const CANADA_LIFE = getInsurer("canada-life");
 const PSHCP = getInsurer("canada-life-pshcp");
 const MANULIFE = getInsurer("manulife");
 const GREENSHIELD = getInsurer("greenshield");
-const UNCONFIRMED_NAMES = [CANADA_LIFE, MANULIFE, GREENSHIELD]
+const MEDAVIE = getInsurer("medavie-blue-cross");
+const RECEIPT_NAMES = [GREENSHIELD, MEDAVIE]
   .filter((insurer) => insurer.status !== "active")
   .map((insurer) => insurer.displayName);
 
@@ -87,11 +88,11 @@ const FAQS: { q: string; a: string; link?: { before: string; href: string; label
   },
   {
     q: "Do you bill insurance companies directly?",
-    a: `Valisen offers direct billing with ${DIRECT_BILLERS} for eligible private psychotherapy services. Eligibility depends on your plan, your therapist's designation and the insurer's requirements, and you pay any amount that isn't covered. We also have access to TELUS Health eClaims and are confirming more insurers one at a time. For any insurer we can't bill yet, we provide official receipts you can submit yourself.`,
+    a: `Valisen offers direct billing with ${DIRECT_BILLERS} for eligible private psychotherapy services. Eligibility depends on your plan, your therapist's designation and the insurer's requirements, and you pay any amount that isn't covered. We bill Sun Life through its own system and the other insurers through TELUS Health eClaims. For any insurer we can't bill, we provide official receipts you can submit yourself.`,
   },
   {
     q: "Can I use direct billing with every Valisen therapist?",
-    a: `Not necessarily. It depends on your therapist's designation and on what your plan allows.${DIRECT_BILLING_PROVIDERS.some((insurer) => insurer.awaitingTherapists.length > 0) ? " Some of our newer therapists are still being added to insurers' provider lists." : ""} Tell us your insurer when you book and we'll let you know whether direct billing is an option.`,
+    a: `Not necessarily. It depends on your therapist's designation and on what your plan allows.${DIRECT_BILLING_PROVIDERS.some((insurer) => insurer.awaitingTherapists.length > 0) ? " Some of our newer therapists are still being added to Sun Life's provider list." : ""} Tell us your insurer when you book and we'll let you know whether direct billing is an option.`,
   },
   {
     q: "Can I use Canada Life for online therapy?",
@@ -201,9 +202,8 @@ export default function InsurancePage() {
             </h1>
             <p className="max-w-[640px] text-[16px] leading-[1.7] text-ink-secondary">
               Many extended health plans pay for part or all of a session with a Registered Psychotherapist or
-              Registered Social Worker. You can claim it back with our receipt, or, if you have an
-              eligible plan with {DIRECT_BILLERS}, we can bill your insurer for you.
-              We&apos;re also confirming direct billing with more insurers, so ask us about yours.
+              Registered Social Worker. We bill {DIRECT_BILLERS} directly for eligible plans, so you
+              only pay what your plan doesn&apos;t cover. For anyone else, you can claim it back with our receipt.
             </p>
             <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <Link href={BOOKING_URL} className="btn-primary">
@@ -234,7 +234,7 @@ export default function InsurancePage() {
 
       <InsuranceDirectory bookingHref={BOOKING_URL} />
 
-      <InsuranceDirectBilling id="direct-billing" showGuideLink={false} guide bookingHref={BOOKING_URL} />
+      <InsuranceDirectBilling id="direct-billing" guide bookingHref={BOOKING_URL} />
 
       {acceptingTherapists.length > 0 && (
         <section id="insurance-therapists" className="scroll-mt-20 border-y border-hairline bg-white py-12 md:py-16" aria-labelledby="insurance-therapists-heading">
@@ -328,8 +328,8 @@ export default function InsurancePage() {
               If we can&apos;t bill your insurer directly, you pay for the session and claim it back.
             </p>
             <p className="mt-4 text-[15.5px] leading-7 text-ink-secondary">
-              For now, this is how it works if you&apos;re with {[...UNCONFIRMED_NAMES, "any other insurer"].join(", ").replace(/, (?=[^,]*$)/, " or ")} we
-              haven&apos;t confirmed for direct billing. Whether you&apos;re covered depends on your own plan, not only the insurer.
+              This is how it works {RECEIPT_NAMES.length > 0 ? <>if you&apos;re with {RECEIPT_NAMES.join(" or ")}, or </> : null}if your
+              plan doesn&apos;t allow direct billing. Whether you&apos;re covered depends on your own plan, not only the insurer.
             </p>
           </div>
           <ol className="mt-10 grid gap-5 md:grid-cols-3">

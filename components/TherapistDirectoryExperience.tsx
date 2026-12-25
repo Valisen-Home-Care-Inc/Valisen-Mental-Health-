@@ -8,10 +8,11 @@ import {
   Scale,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
+import TeamCarousel from "@/components/home/TeamCarousel";
 import TrackedLink from "@/components/TrackedLink";
 import { trackFunnelEvent } from "@/lib/analytics";
-import { getConsultationRequestUrl } from "@/lib/intake";
+import { MATCHING_FORM_URL, getConsultationRequestUrl } from "@/lib/intake";
 import {
   FINDER_CONCERNS,
   therapistMatchesConcern,
@@ -21,6 +22,7 @@ import {
   formatConsultation,
   formatTherapySession,
   getActiveTherapists,
+  joinList,
   type Therapist,
 } from "@/lib/therapists";
 import { getDirectoryMobileAction } from "@/lib/mobileTherapistAction";
@@ -132,7 +134,7 @@ export default function TherapistDirectoryExperience() {
       >
         <div className="container-v">
           <div className="max-w-[700px]">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
+            <span className="text-[14px] font-semibold text-teal">
               Start with what’s on your mind
             </span>
             <h2
@@ -177,7 +179,7 @@ export default function TherapistDirectoryExperience() {
         <div className="container-v">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div className="max-w-[680px]">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
+              <span className="text-[14px] font-semibold text-teal">
                 Compare the full team
               </span>
               <h2
@@ -205,7 +207,7 @@ export default function TherapistDirectoryExperience() {
             ) : null}
           </div>
 
-          <div className="mt-10 grid gap-6 xl:grid-cols-2">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {orderedTherapists.map((therapist, index) => {
               const relevant = therapistMatchesConcern(therapist, concern);
               const firstNonMatch =
@@ -214,9 +216,9 @@ export default function TherapistDirectoryExperience() {
                 (index === 0 ||
                   therapistMatchesConcern(orderedTherapists[index - 1], concern));
               return (
-                <div key={therapist.slug}>
+                <Fragment key={therapist.slug}>
                   {firstNonMatch ? (
-                    <p className="mb-4 mt-4 border-t border-hairline pt-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink-hint md:col-span-2">
+                    <p className="col-span-full mt-4 border-t border-pine/15 pt-6 font-serif text-[24px] font-medium text-ink">
                       Other therapists you can still consider
                     </p>
                   ) : null}
@@ -230,7 +232,7 @@ export default function TherapistDirectoryExperience() {
                     }
                     onToggleCompare={() => toggleCompare(therapist.slug)}
                   />
-                </div>
+                </Fragment>
               );
             })}
           </div>
@@ -306,35 +308,46 @@ export default function TherapistDirectoryExperience() {
   );
 }
 
+/** Spaces left in the last row: two columns on tablets, three on desktops. */
+const TABLET_GAP = activeTherapists.length % 2;
+const DESKTOP_GAP = (3 - (activeTherapists.length % 3)) % 3;
+
 export function TherapistPreviewGrid({
   page = "homepage",
 }: {
   page?: "homepage" | "therapist_directory";
 }) {
   return (
-    <>
-      <div
-        className="mb-4 flex items-center justify-between rounded-full border border-teal/15 bg-white/75 px-4 py-2.5 text-[11px] font-semibold text-teal-dark shadow-sm md:hidden"
-        aria-hidden="true"
-      >
-        <span>Swipe to meet the team</span>
-        <span className="therapist-swipe-cue flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-teal/25" />
-          <span className="h-1.5 w-1.5 rounded-full bg-teal/45" />
-          <ArrowRight size={17} />
-        </span>
-      </div>
-      <div className="flex w-full snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain pb-4 md:grid md:grid-cols-1 md:overflow-visible md:pb-0 xl:grid-cols-2">
-        {activeTherapists.map((therapist) => (
-          <DirectoryCard
-            key={therapist.slug}
-            therapist={therapist}
-            relevant
-            page={page}
-          />
-        ))}
-      </div>
-    </>
+    <TeamCarousel
+      therapists={activeTherapists}
+      gridClassName="md:grid-cols-2 xl:grid-cols-3"
+      renderCard={(therapist, eager) => (
+        <DirectoryCard therapist={therapist} relevant page={page} eager={eager} />
+      )}
+      after={
+        TABLET_GAP || DESKTOP_GAP ? (
+          <li
+            className={`hidden flex-col justify-center rounded-[22px] bg-pine p-8 text-white ${TABLET_GAP ? "md:flex" : ""} ${
+              DESKTOP_GAP ? "xl:flex" : "xl:hidden"
+            } ${DESKTOP_GAP === 2 ? "xl:col-span-2 xl:p-14" : ""}`}
+          >
+            <p className="font-serif text-[32px] font-medium leading-[1.1]">Not sure who to choose?</p>
+            <p className="mt-3 max-w-[440px] text-[16px] leading-7 text-white/80">
+              Tell us what you&apos;re looking for and we&apos;ll suggest someone. The first call is free.
+            </p>
+            <TrackedLink
+              href={MATCHING_FORM_URL}
+              event="consultation_request_clicked"
+              page={page}
+              placement="comparison"
+              className="btn mt-6 self-start bg-apricot text-pine hover:bg-apricot-light"
+            >
+              Help me choose
+            </TrackedLink>
+          </li>
+        ) : null
+      }
+    />
   );
 }
 
@@ -345,6 +358,7 @@ function DirectoryCard({
   compareDisabled = false,
   onToggleCompare,
   page = "therapist_directory",
+  eager = false,
 }: {
   therapist: Therapist;
   relevant: boolean;
@@ -352,119 +366,98 @@ function DirectoryCard({
   compareDisabled?: boolean;
   onToggleCompare?: () => void;
   page?: "homepage" | "therapist_directory";
+  eager?: boolean;
 }) {
   return (
     <article
       data-directory-card={
         page === "therapist_directory" ? therapist.slug : undefined
       }
-      className={`relative h-full overflow-hidden rounded-[22px] border bg-white shadow-[0_1px_2px_rgba(16,57,58,0.04),0_14px_34px_rgba(16,57,58,0.06)] transition-shadow duration-300 hover:shadow-[0_1px_2px_rgba(16,57,58,0.05),0_20px_44px_rgba(16,57,58,0.10)] ${
-        page === "homepage"
-          ? "w-full shrink-0 snap-start md:w-auto"
-          : ""
-      } ${relevant ? "border-black/[0.08]" : "border-hairline opacity-80"}`}
+      className="relative flex h-full flex-col overflow-hidden rounded-[22px] bg-white ring-1 ring-pine/10"
     >
-      <div className="grid h-full sm:grid-cols-[200px_minmax(0,1fr)] lg:grid-cols-[230px_minmax(0,1fr)]">
-        <div className="flex flex-col bg-[#EDF1EE] p-3 sm:justify-center">
-          {/* Same frame ratio and top anchoring as before: no extra zoom or crop. */}
-          <div className="relative mx-auto aspect-[41/50] w-[min(64vw,220px)] overflow-hidden rounded-[16px] bg-[#DCE5E0] sm:w-full">
-            {therapist.photo ? (
-              <Image
-                src={therapist.photo}
-                alt={`${therapist.name}, ${therapist.credentialSummary}`}
-                fill
-                className="object-cover object-top"
-                style={therapist.photoPosition ? { objectPosition: therapist.photoPosition } : undefined}
-                sizes="(max-width: 639px) 220px, 230px"
-              />
-            ) : (
-              <span className="absolute inset-0 grid place-items-center font-serif text-[34px] text-teal-dark" aria-hidden="true">
-                {therapist.initials}
-              </span>
-            )}
-          </div>
-          <p className="mt-3 flex items-center justify-center gap-2 px-1 text-[12px] font-semibold text-teal-dark sm:justify-start">
-            <span
-              className={`h-2 w-2 shrink-0 rounded-full ${therapist.acceptingNewClients ? "bg-emerald-500" : "bg-ink-hint"}`}
-              aria-hidden="true"
-            />
-            {therapist.availability}
-          </p>
-        </div>
+      <div className="relative aspect-square bg-teal-light md:aspect-[4/5]">
+        {therapist.photo ? (
+          <Image
+            src={therapist.photo}
+            alt={`${therapist.name}, ${therapist.credentialSummary}`}
+            fill
+            loading={eager ? "eager" : "lazy"}
+            decoding={eager ? "sync" : "async"}
+            className="object-cover object-top"
+            style={therapist.photoPosition ? { objectPosition: therapist.photoPosition } : undefined}
+            sizes="(max-width: 767px) 86vw, (max-width: 1279px) 46vw, 360px"
+          />
+        ) : (
+          <span className="absolute inset-0 grid place-items-center font-serif text-[44px] text-pine" aria-hidden="true">
+            {therapist.initials}
+          </span>
+        )}
+        <p className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-pine">
+          <span
+            className={`h-2 w-2 shrink-0 rounded-full ${therapist.acceptingNewClients ? "bg-emerald-600" : "bg-ink-hint"}`}
+            aria-hidden="true"
+          />
+          {therapist.availability}
+        </p>
+      </div>
 
-        <div className="flex h-full min-w-0 flex-col p-5 md:p-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-teal">
-            {therapist.credentials}
-          </p>
-          <h3 className="mt-1.5 font-serif text-[26px] font-medium leading-tight text-ink md:text-[28px]">
-            {therapist.name}
-          </h3>
-          <p className="mt-1.5 text-[13px] leading-6 text-ink-secondary">
-            {therapist.populationsServed.join(" · ")}
-          </p>
-          <p className="mt-4 text-[13.5px] leading-6 text-ink">
-            <span className="mr-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-hint">Focus</span>
-            {therapist.specialties.slice(0, 5).join(" · ")}
-          </p>
-          <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3.5 border-y border-hairline py-4 text-[12px]">
-            <CardFact label="Languages" value={therapist.languages.join(" · ")} />
-            <CardFact
-              label="Format"
-              value={`${therapist.formats.join(" · ")} · ${therapist.jurisdictions.join(" · ")}`}
-            />
-            <CardFact
-              label="Therapy session"
-              value={formatTherapySession(therapist)}
-            />
-            <CardFact
-              label="First step"
-              value={`${formatConsultation(therapist)} · phone`}
-            />
-          </dl>
+      <div className="flex flex-1 flex-col p-5 md:p-6">
+        <h3 className="font-serif text-[29px] font-medium leading-tight tracking-[-0.01em] text-ink">
+          {therapist.name}
+        </h3>
+        <p className="mt-0.5 text-[15px] leading-6 text-teal-dark">{therapist.credentials}</p>
+        <p className="mt-3 text-[15px] leading-6 text-ink">
+          {therapist.specialties.slice(0, 5).join(", ")}
+        </p>
+        <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 border-t border-hairline pt-4 text-[14px] leading-6">
+          <CardFact label="Sees" value={therapist.populationsServed.join(", ")} />
+          <CardFact label="Languages" value={therapist.languages.join(", ")} />
+          <CardFact label="Format" value={`${therapist.formats.join(", ")} in ${joinList(therapist.jurisdictions)}`} />
+          <CardFact label="Fee" value={formatTherapySession(therapist)} />
+        </dl>
 
-          {onToggleCompare ? (
-            <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 text-[12.5px] font-semibold text-ink-secondary md:mt-4">
-              <input
-                type="checkbox"
-                checked={compareSelected}
-                disabled={compareDisabled}
-                onChange={onToggleCompare}
-                className="h-5 w-5 accent-teal"
-              />
-              {compareDisabled
-                ? "Remove a therapist to compare this one"
-                : "Add to comparison"}
-            </label>
-          ) : null}
+        {onToggleCompare ? (
+          <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 text-[14px] font-semibold text-ink-secondary">
+            <input
+              type="checkbox"
+              checked={compareSelected}
+              disabled={compareDisabled}
+              onChange={onToggleCompare}
+              className="h-5 w-5 accent-teal"
+            />
+            {compareDisabled
+              ? "Remove a therapist to compare this one"
+              : "Add to comparison"}
+          </label>
+        ) : null}
 
-          <div className={`mt-5 grid gap-2.5 sm:grid-cols-2 lg:mt-auto lg:pt-5 ${page === "homepage" ? "xl:grid-cols-1" : ""}`}>
-            {therapist.acceptingNewClients ? (
-              <TrackedLink
-                href={getConsultationRequestUrl(therapist.slug, "therapist_card")}
-                event="consultation_request_clicked"
-                page={page}
-                placement="therapist_card"
-                className="btn-primary min-h-12 justify-center px-4 text-[13.5px]"
-              >
-                <CalendarDays size={15} className="mr-2" aria-hidden="true" />
-                Book Free Consultation
-              </TrackedLink>
-            ) : (
-              <span className="inline-flex min-h-12 items-center justify-center rounded-full bg-black/5 px-4 text-[13px] font-semibold text-ink-secondary">
-                Not currently accepting
-              </span>
-            )}
+        <div className="mt-auto grid gap-2.5 pt-5">
+          {therapist.acceptingNewClients ? (
             <TrackedLink
-              href={therapist.profileUrl}
-              event="therapist_profile_clicked"
+              href={getConsultationRequestUrl(therapist.slug, "therapist_card")}
+              event="consultation_request_clicked"
               page={page}
               placement="therapist_card"
-              className="btn-outline min-h-12 justify-center px-4 text-[13.5px]"
+              className="btn-primary min-h-12 px-4"
             >
-              View Full Profile
-              <span className="sr-only"> for {therapist.name}</span>
+              <CalendarDays size={16} className="mr-2" aria-hidden="true" />
+              Book Free Consultation
             </TrackedLink>
-          </div>
+          ) : (
+            <span className="inline-flex min-h-12 items-center justify-center rounded-full bg-black/5 px-4 text-[14px] font-semibold text-ink-secondary">
+              Not currently accepting
+            </span>
+          )}
+          <TrackedLink
+            href={therapist.profileUrl}
+            event="therapist_profile_clicked"
+            page={page}
+            placement="therapist_card"
+            className="btn-outline min-h-12 px-4"
+          >
+            View Full Profile
+            <span className="sr-only"> for {therapist.name}</span>
+          </TrackedLink>
         </div>
       </div>
     </article>
@@ -473,10 +466,10 @@ function DirectoryCard({
 
 function CardFact({ label, value }: { label: string; value: string }) {
   return (
-    <div className="min-w-0">
-      <dt className="text-ink-hint">{label}</dt>
-      <dd className="mt-0.5 font-semibold leading-5 text-ink">{value}</dd>
-    </div>
+    <>
+      <dt className="text-ink-secondary">{label}</dt>
+      <dd className="min-w-0 font-semibold text-ink">{value}</dd>
+    </>
   );
 }
 
@@ -490,11 +483,11 @@ function ComparisonResults({
   return (
     <section
       id="comparison-results"
-      className="mt-14 scroll-mt-24 rounded-[28px] bg-[#123F40] p-5 text-white md:p-8"
+      className="mt-14 scroll-mt-24 rounded-[28px] bg-[#0C3B3D] p-5 text-white md:p-8"
       aria-labelledby="comparison-heading"
     >
       <div className="max-w-[620px]">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-light">
+        <span className="text-[14px] font-semibold text-teal-light">
           Side-by-side essentials
         </span>
         <h3
@@ -522,7 +515,7 @@ function ComparisonResults({
             >
               <X size={17} aria-hidden="true" />
             </button>
-            <p className="pr-10 text-[11px] font-semibold uppercase tracking-[0.12em] text-teal">
+            <p className="pr-10 text-[14px] font-semibold text-teal">
               {therapist.credentials}
             </p>
             <h4 className="mt-2 font-serif text-[25px] font-medium">

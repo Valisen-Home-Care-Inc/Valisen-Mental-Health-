@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Video,
 } from "lucide-react";
+import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import Image from "next/image";
 import CrisisNote from "@/components/CrisisNote";
 import ConsultationCta from "@/components/paid-search/ConsultationCta";
@@ -90,7 +91,7 @@ function getFaqs(config: PaidSearchLandingPageConfig, pricingSentence: string): 
     },
     {
       question: "Can I use insurance?",
-      answer: "Official receipts are provided. Reimbursement depends on your plan and the therapist's professional designation, so confirm coverage with your insurer.",
+      answer: `Often, yes. We offer direct billing with ${directBillingProviderNames()} for eligible services, and official receipts for other insurers. Coverage depends on your plan and the therapist's professional designation, so confirm it with your insurer.`,
     },
     config.specificFaqs[0],
   ].filter(Boolean) as LandingFaq[];
@@ -241,7 +242,7 @@ function LandingHero({
             <Clock3 size={14} className="text-teal" aria-hidden="true" /> Free {CONSULTATION_DURATION_MINUTES}-minute call · Reply within 24 hours · No obligation
           </p>
           <div className="mt-4 grid grid-cols-3 gap-1.5 sm:mt-7 sm:gap-2.5">
-            {["Reply within 24 hours", price, "Receipts for insurance"].map((fact) => (
+            {["Reply within 24 hours", price, "Direct insurance billing"].map((fact) => (
               <div key={fact} className="flex min-h-14 items-center gap-1.5 rounded-[14px] border border-teal/15 bg-white/75 px-2 text-center text-[10.5px] font-semibold leading-tight text-ink shadow-sm sm:min-h-12 sm:gap-2 sm:px-3 sm:text-left sm:text-[12px] sm:leading-normal">
                 <Check size={13} className="mx-auto hidden shrink-0 text-teal sm:mx-0 sm:block" aria-hidden="true" /> {fact}
               </div>
@@ -288,7 +289,7 @@ function ServicesSection({ price }: { price: string }) {
     { icon: Video, title: "Online therapy", body: "Private virtual sessions from anywhere in Ontario.", id: undefined },
     { icon: MessageCircle, title: "Free consultation", body: `A ${CONSULTATION_DURATION_MINUTES}-minute call to ask questions and see if therapy feels right.`, id: undefined },
     { icon: DollarSign, title: "Clear pricing", body: `${price}. Your exact fee is confirmed before your first paid session.`, id: "pricing" },
-    { icon: ReceiptText, title: "Insurance receipts", body: "Official receipts are provided for possible reimbursement through your plan.", id: "insurance" },
+    { icon: ReceiptText, title: "Direct billing", body: "We bill many insurers directly for eligible plans, and give receipts for the rest.", id: "insurance" },
   ];
   return (
     <section id="services" className="scroll-mt-28 bg-canvas py-11 md:scroll-mt-24 md:py-20" aria-labelledby="services-heading">

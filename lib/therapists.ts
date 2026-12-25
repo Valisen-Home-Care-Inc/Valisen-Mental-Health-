@@ -167,13 +167,14 @@ function standardLogistics(
   ];
 }
 
+/** The clinic's chosen order, used everywhere the team is listed. */
 const THERAPIST_DISPLAY_ORDER = [
+  "rachel-chen",
+  "salima-chehardine",
   "ryann-simpson",
-  "meryem-ibrahim",
   "tim-kahtava",
   "dayong-quan",
-  "salima-chehardine",
-  "rachel-chen",
+  "meryem-ibrahim",
 ];
 
 export const therapists: Therapist[] = [

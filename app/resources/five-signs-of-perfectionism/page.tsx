@@ -178,7 +178,7 @@ export default function FiveSignsOfPerfectionismPage() {
                 Back to resources
               </Link>
               <div className="flex flex-wrap items-center gap-3">
-                <span className="badge-outline-teal">PERFECTIONISM</span>
+                <span className="badge-outline-teal">Perfectionism</span>
                 <span className="inline-flex items-center gap-1.5 text-[12px] text-ink-hint">
                   <Clock3 size={13} aria-hidden="true" /> 8 minute read
                 </span>
@@ -202,7 +202,7 @@ export default function FiveSignsOfPerfectionismPage() {
             <div className="container-v grid max-w-[1080px] gap-12 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-16">
               <div className="min-w-0">
                 <section id="what-is-perfectionism" className="scroll-mt-28">
-                  <span className="text-[11px] font-semibold uppercase tracking-[1.3px] text-teal">
+                  <span className="text-[14px] font-semibold text-teal">
                     First, a useful distinction
                   </span>
                   <h2 className="mt-3 font-serif text-[30px] font-medium leading-tight tracking-[-0.7px] text-ink md:text-[38px]">
@@ -234,7 +234,7 @@ export default function FiveSignsOfPerfectionismPage() {
                 <div className="my-12 h-px bg-hairline" />
 
                 <section id="five-signs" className="scroll-mt-28">
-                  <span className="text-[11px] font-semibold uppercase tracking-[1.3px] text-teal">
+                  <span className="text-[14px] font-semibold text-teal">
                     Five patterns to notice
                   </span>
                   <h2 className="mt-3 font-serif text-[30px] font-medium leading-tight tracking-[-0.7px] text-ink md:text-[38px]">
@@ -287,7 +287,7 @@ export default function FiveSignsOfPerfectionismPage() {
                 <div className="my-12 h-px bg-hairline" />
 
                 <section id="high-standards" className="scroll-mt-28">
-                  <span className="text-[11px] font-semibold uppercase tracking-[1.3px] text-teal">
+                  <span className="text-[14px] font-semibold text-teal">
                     Keep the ambition, add flexibility
                   </span>
                   <h2 className="mt-3 font-serif text-[30px] font-medium leading-tight tracking-[-0.7px] text-ink md:text-[38px]">
@@ -322,7 +322,7 @@ export default function FiveSignsOfPerfectionismPage() {
                 <div className="my-12 h-px bg-hairline" />
 
                 <section id="what-helps" className="scroll-mt-28">
-                  <span className="text-[11px] font-semibold uppercase tracking-[1.3px] text-teal">
+                  <span className="text-[14px] font-semibold text-teal">
                     A different way to practise
                   </span>
                   <h2 className="mt-3 font-serif text-[30px] font-medium leading-tight tracking-[-0.7px] text-ink md:text-[38px]">
@@ -375,7 +375,7 @@ export default function FiveSignsOfPerfectionismPage() {
                     href="/therapists/ryann-simpson"
                     className="group mt-7 block rounded-[16px] border border-teal/20 bg-white p-5 transition-colors hover:border-teal/40"
                   >
-                    <span className="text-[10.5px] font-semibold uppercase tracking-[1.2px] text-teal">
+                    <span className="text-[14px] font-semibold text-teal">
                       Related therapist
                     </span>
                     <span className="mt-2 block font-serif text-[22px] font-medium text-ink group-hover:text-teal-dark">
@@ -426,7 +426,7 @@ export default function FiveSignsOfPerfectionismPage() {
 
               <aside className="hidden lg:block">
                 <div className="sticky top-28 rounded-[18px] border border-hairline bg-canvas p-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[1.1px] text-teal-dark">
+                  <p className="text-[14px] font-semibold text-teal-dark">
                     In this article
                   </p>
                   <nav className="mt-4" aria-label="Article sections">

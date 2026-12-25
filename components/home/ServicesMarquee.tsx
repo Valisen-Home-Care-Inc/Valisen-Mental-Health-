@@ -29,7 +29,7 @@ export const MARQUEE_ITEMS = [
 
 function Sparkle() {
   return (
-    <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" className="shrink-0 text-gold">
+    <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" className="shrink-0 text-apricot">
       <path fill="currentColor" d="M8 0c.5 4.2 3.8 7.5 8 8-4.2.5-7.5 3.8-8 8-.5-4.2-3.8-7.5-8-8 4.2-.5 7.5-3.8 8-8Z" />
     </svg>
   );
@@ -45,9 +45,9 @@ export default function ServicesMarquee() {
     <section
       data-marquee
       aria-label="What we help with"
-      className="marquee relative overflow-hidden bg-[#123F40] text-white"
+      className="marquee relative overflow-hidden bg-[#146563] text-white"
     >
-      <div className="marquee-track flex w-max py-3.5 md:py-[18px]">
+      <div className="marquee-track flex w-max py-2.5 md:py-[18px]">
         {[0, 1].map((copy) => (
           <ul
             key={copy}
@@ -57,7 +57,7 @@ export default function ServicesMarquee() {
             {MARQUEE_ITEMS.map((item) => (
               <li
                 key={item}
-                className="flex items-center gap-6 whitespace-nowrap pr-6 text-[11.5px] font-semibold uppercase tracking-[0.17em] text-white/90 md:gap-8 md:pr-8 md:text-[12.5px]"
+                className="flex items-center gap-6 whitespace-nowrap pr-6 font-serif text-[18px] font-medium text-white md:gap-8 md:pr-8 md:text-[22px]"
               >
                 <span>{item}</span>
                 <Sparkle />
@@ -67,8 +67,8 @@ export default function ServicesMarquee() {
         ))}
       </div>
 
-      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#123F40] to-transparent md:w-24" />
-      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#123F40] to-transparent md:w-24" />
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#146563] to-transparent md:w-24" />
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#146563] to-transparent md:w-24" />
     </section>
   );
 }

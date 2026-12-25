@@ -58,7 +58,7 @@ export default function TherapistCard({ therapist }: { therapist: Therapist }) {
         {/* Name overlay */}
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-5 pb-4 pt-14">
           {therapist.featureLabel ? (
-            <p className="mb-1 text-[10.5px] font-semibold uppercase tracking-[1.4px] text-teal-light">
+            <p className="mb-1 text-[14px] font-semibold text-teal-light">
               {therapist.featureLabel}
             </p>
           ) : null}
@@ -80,7 +80,7 @@ export default function TherapistCard({ therapist }: { therapist: Therapist }) {
         </p>
 
         <div className="mt-5">
-          <div className="mb-2 text-[10.5px] font-semibold uppercase tracking-[1.1px] text-ink-hint">
+          <div className="mb-2 text-[14px] font-semibold text-ink-hint">
             Specialties
           </div>
           <div className="flex flex-wrap gap-1.5">

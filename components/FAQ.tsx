@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import {
   CONSULTATION_DURATION_MINUTES,
@@ -55,24 +57,25 @@ const FAQS = [
 
 export default function FAQ() {
   return (
-    <section className="bg-white py-20 md:py-28" aria-labelledby="faq-heading">
-      <div className="container-v max-w-[860px]">
-        <div data-reveal className="mb-9">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
-            Focused FAQ
-          </span>
+    <section className="bg-white py-16 md:py-28" aria-labelledby="faq-heading">
+      <div className="container-v grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+        <div data-reveal className="lg:sticky lg:top-28 lg:self-start">
           <h2
             id="faq-heading"
-            className="mt-3 font-serif text-[34px] font-medium leading-tight text-ink md:text-[46px]"
+            className="font-serif text-[38px] font-medium leading-[1.04] tracking-[-0.02em] text-ink md:text-[56px]"
           >
-            The practical questions, answered first.
+            Good questions to ask first.
           </h2>
+          <Link href="/faq" className="mt-5 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-teal-dark no-underline hover:underline">
+            See all questions
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
         <div data-reveal data-reveal-delay="1" className="divide-y divide-hairline border-y border-hairline">
           {FAQS.map((faq, index) => (
             <details key={faq.question} className="group py-2" open={index === 0}>
               <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-5 py-3 text-left [&::-webkit-details-marker]:hidden">
-                <span className="font-serif text-[19px] font-medium text-ink md:text-[21px]">
+                <span className="text-[17px] font-semibold leading-6 text-ink md:text-[19px]">
                   {faq.question}
                 </span>
                 <span
@@ -82,7 +85,7 @@ export default function FAQ() {
                   +
                 </span>
               </summary>
-              <p className="max-w-[760px] pb-5 pr-12 text-[14px] leading-7 text-ink-secondary">
+              <p className="max-w-[760px] pb-5 pr-6 text-[16px] leading-7 text-ink-secondary">
                 {faq.answer}
               </p>
             </details>

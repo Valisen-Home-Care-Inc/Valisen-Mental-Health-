@@ -99,7 +99,7 @@ function ConsultationCard() {
       <div className="relative z-10 p-8 md:p-9">
         {/* Header block */}
         <div className="mb-7 border-b border-white/[0.13] pb-7">
-          <p className="mb-3 text-vxs font-semibold uppercase tracking-[1.8px] text-canvas/45">
+          <p className="mb-3 text-[14px] font-semibold text-canvas/45">
             Free · No commitment · Usually within days
           </p>
           <h3 className="font-serif text-[30px] font-medium leading-[1.12] tracking-[-0.5px] text-canvas">

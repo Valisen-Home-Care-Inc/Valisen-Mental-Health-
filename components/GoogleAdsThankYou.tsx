@@ -266,7 +266,7 @@ export default function GoogleAdsThankYou() {
             <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-teal text-white">
               <Check size={32} strokeWidth={2.5} aria-hidden="true" />
             </div>
-            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[1.5px] text-teal-dark">
+            <p className="mt-6 text-[14px] font-semibold text-teal-dark">
               {handoff?.slotLabel ? "Consultation booked" : "Request received"}
             </p>
             <h1 className="mt-3 font-serif text-[38px] font-medium leading-[1.08] tracking-[-1.3px] text-ink sm:text-[48px]">

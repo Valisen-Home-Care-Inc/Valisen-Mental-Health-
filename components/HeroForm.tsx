@@ -60,7 +60,7 @@ export default function HeroForm() {
       className="rounded-card border-[0.5px] border-hairline bg-white p-6 shadow-card md:p-8"
     >
       <div className="mb-6">
-        <div className="mb-1.5 text-vxs font-semibold uppercase tracking-[1.5px] text-teal">
+        <div className="mb-1.5 text-[14px] font-semibold text-teal">
           Free Matching Intake
         </div>
         <p className="text-[13px] leading-[1.5] text-ink-secondary">
@@ -159,7 +159,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-vxs uppercase tracking-[1.2px] text-ink-secondary">
+      <span className="mb-2 block text-[14px] text-ink-secondary">
         {label}
       </span>
       {children}

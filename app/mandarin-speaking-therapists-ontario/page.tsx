@@ -194,7 +194,7 @@ export default function MandarinTherapyPage() {
           </div>
         </section>
 
-        <section id="chinese" lang="zh-Hans" className="scroll-mt-24 bg-[#E7EFE9] py-16 md:py-24" aria-labelledby="chinese-heading">
+        <section id="chinese" lang="zh-Hans" className="scroll-mt-24 bg-[#E2F0EB] py-16 md:py-24" aria-labelledby="chinese-heading">
           <div className="container-v max-w-[900px]">
             <h2 id="chinese-heading" className="text-[30px] font-semibold leading-[1.4] text-ink md:text-[40px]">
               用普通话谈心里的事
@@ -259,7 +259,7 @@ export default function MandarinTherapyPage() {
           </div>
         </section>
 
-        <section className="bg-[#123F40] py-16 text-white md:py-20">
+        <section className="bg-[#0C3B3D] py-16 text-white md:py-20">
           <div className="container-v flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
             <h2 className="max-w-[560px] font-serif text-[32px] font-medium leading-tight md:text-[42px]">
               Start with a free 20-minute call
