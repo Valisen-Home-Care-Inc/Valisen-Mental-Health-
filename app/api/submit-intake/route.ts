@@ -1085,11 +1085,28 @@ export async function POST(request: NextRequest) {
       503,
     );
   }
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD },
+  // Gmail app passwords are often copied as four space-separated groups.
+  const sender = process.env.GMAIL_USER!.trim();
+  const gmailTransport = (port: 465 | 587) => nodemailer.createTransport({
+    host: "smtp.gmail.com",
+    port,
+    secure: port === 465,
+    requireTLS: true,
+    connectionTimeout: 5000,
+    greetingTimeout: 5000,
+    socketTimeout: 10000,
+    auth: { user: sender, pass: process.env.GMAIL_APP_PASSWORD!.replace(/\s/g, "") },
     tls: ALLOW_SELF_SIGNED_SMTP_CERT ? { rejectUnauthorized: false } : undefined,
   });
+  let transporter = gmailTransport(465);
+  function smtpStatus(error: unknown) {
+    const e = (error ?? {}) as { code?: string; responseCode?: number; command?: string };
+    const code = typeof e.code === "string" && /^E[A-Z0-9_]{1,24}$/.test(e.code) ? e.code : "UNKNOWN";
+    const status = typeof e.responseCode === "number" ? e.responseCode : 0;
+    const beforeDelivery = e.command === "CONN" &&
+      ["ETIMEDOUT", "ECONNECTION", "ESOCKET", "ECONNREFUSED", "ECONNRESET"].includes(code);
+    return { code, status, retry: beforeDelivery || (status >= 400 && status < 500) };
+  }
 
   const clinicEmailBody = `${payload.bookingStage === "contact" ? "CONTACT DETAILS RECEIVED — NOT YET BOOKED" : payload.previousContactReference ? "FOLLOW-UP — CONSULTATION NOW BOOKED" : "New consultation request"} received at ${timestamp}.
 ${payload.previousContactReference ? `Original contact reference: ${payload.previousContactReference}\nThis confirms the time for the earlier contact request; it is the same lead.` : ""}
@@ -1119,8 +1136,8 @@ Language: ${PRIVATE_PAY_ACKNOWLEDGEMENT}
 ${payload.bookedSlot ? "OFFICIAL CONSULTATION BOOKING: This date and time is confirmed, and capacity has been reserved in the shared website calendar. Add the 20-minute call to the clinic's operational calendar using the internal coverage note above. Other eligible therapists may still be available at the same time." : "This is a consultation request, not a confirmed appointment. Please coordinate and confirm directly with the client."}`;
 
   try {
-    await transporter.sendMail({
-      from: `"Valisen Mental Health" <${process.env.GMAIL_USER}>`,
+    const clinicMessage = {
+      from: `"Valisen Mental Health" <${sender}>`,
       to: CLINIC_EMAIL,
       subject: payload.bookedSlot
         ? `${payload.previousContactReference ? "FOLLOW-UP BOOKED" : "ACTION REQUIRED: Consultation Booked"} - ${payload.bookedSlot.label} - ${payload.firstName} ${payload.lastName}`.trim()
@@ -1134,7 +1151,18 @@ ${payload.bookedSlot ? "OFFICIAL CONSULTATION BOOKING: This date and time is con
             headers: { Importance: "high", "X-Priority": "1" },
           }
         : {}),
-    });
+    };
+    try {
+      await transporter.sendMail(clinicMessage);
+    } catch (firstError) {
+      // Never resend after an ambiguous DATA timeout. Keep the same claim
+      // and Message-ID on a connection failure or explicit temporary rejection.
+      const failure = smtpStatus(firstError);
+      if (!failure.retry) throw firstError;
+      console.warn("submit-intake: retrying clinic SMTP", failure.code, failure.status);
+      transporter = gmailTransport(587);
+      await transporter.sendMail(clinicMessage);
+    }
   } catch (error) {
     await completeConsultationNotificationClaim(
       crmLead.leadId,
@@ -1146,9 +1174,9 @@ ${payload.bookedSlot ? "OFFICIAL CONSULTATION BOOKING: This date and time is con
     );
     console.error(
       `submit-intake: clinic notification failed ${referenceId}`,
-      error instanceof Error ? error.name : "unknown",
+      smtpStatus(error),
     );
-    return badRequest("We couldn't send your request. Please try again or call us.", 503);
+    return badRequest("Your details were saved, but we couldn't notify our team. Please call 613-707-0333 to confirm your request.", 503);
   }
 
   if (payload.formVariant === "welcome" || payload.formVariant === "website" || payload.bookedSlot) {
@@ -1163,7 +1191,7 @@ ${payload.bookedSlot ? "OFFICIAL CONSULTATION BOOKING: This date and time is con
     });
     try {
       await transporter.sendMail({
-        from: `"Valisen Mental Health" <${process.env.GMAIL_USER}>`,
+        from: `"Valisen Mental Health" <${sender}>`,
         to: payload.email,
         replyTo: CLINIC_EMAIL,
         ...confirmation,
@@ -1182,7 +1210,7 @@ ${payload.bookedSlot ? "OFFICIAL CONSULTATION BOOKING: This date and time is con
     if (therapistEmail) {
       try {
         await transporter.sendMail({
-          from: `"Valisen Mental Health" <${process.env.GMAIL_USER}>`,
+          from: `"Valisen Mental Health" <${sender}>`,
           to: therapistEmail,
           subject: `${payload.bookingStage === "contact" ? "Valisen details received — time not selected" : payload.previousContactReference ? "Valisen follow-up consultation booked" : "New Valisen Consultation Request"} - ${referenceId}`,
           text: `${clinicEmailBody}\n\nPlease follow Valisen's intake process before discussing clinical details.`,
