@@ -765,7 +765,7 @@ export default function ConsultationPage() {
 
       <section className="bg-canvas py-11 md:py-16">
         <div className="container-v max-w-[820px] text-center">
-          <span className="badge-outline-teal mb-4">Free 20-minute consultation</span>
+          <span className="badge-outline-teal mb-4">FREE 20-MINUTE CONSULTATION</span>
           <h1 className="font-serif text-[38px] font-medium leading-[1.05] tracking-[-1.5px] text-ink md:text-v2xl">
             Request Your Free Consultation
           </h1>
@@ -779,7 +779,7 @@ export default function ConsultationPage() {
       <section className="bg-canvas pb-20">
         <div className="container-v max-w-[980px]">
           <div className="overflow-hidden rounded-[20px] shadow-[0_4px_40px_rgba(0,0,0,0.09)] md:flex">
-            <aside className="hidden flex-col gap-6 bg-gradient-to-br from-teal-dark to-[#0C3B3D] p-8 md:flex md:w-[320px] md:shrink-0 md:p-10">
+            <aside className="hidden flex-col gap-6 bg-gradient-to-br from-teal-dark to-[#123f40] p-8 md:flex md:w-[320px] md:shrink-0 md:p-10">
               <div>
                 <h2 className="font-serif text-[22px] font-medium leading-[1.2] text-white">
                   What to expect
@@ -1065,7 +1065,7 @@ export default function ConsultationPage() {
         </div>
       </section>
 
-      <CrisisNote className="px-6 pb-8 text-center" />
+      <CrisisNote />
       <Footer />
     </main>
   );

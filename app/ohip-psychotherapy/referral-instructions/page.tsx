@@ -34,7 +34,7 @@ export default function ReferralInstructionsPage() {
             </div>
           </header>
 
-          <p className="mt-8 text-[14px] font-semibold text-teal-dark">For the referring physician</p>
+          <p className="mt-8 text-[12px] font-semibold uppercase tracking-[0.16em] text-teal-dark">For the referring physician</p>
           <h1 className="mt-2 font-serif text-[32px] leading-tight">Referral to OHIP physician psychotherapy</h1>
           <p className="mt-4 text-[15px] leading-7 text-ink-secondary">
             Your patient has joined Valisen Mental Health’s waitlist for physician-provided psychotherapy. Valisen’s

@@ -148,7 +148,7 @@ function Hero({ specialty, requestUrl }: { specialty: SpecialtyPageData; request
     <section className="flex min-h-[88vh] flex-col justify-center bg-canvas">
       <div className="container-v grid w-full grid-cols-1 items-center gap-12 py-20 md:grid-cols-[1.02fr_0.98fr] md:py-28">
         <div>
-          <span className="badge-outline-teal mb-6">Ottawa and Ontario</span>
+          <span className="badge-outline-teal mb-6">OTTAWA AND ONTARIO</span>
           <h1 className="mb-6 font-serif text-[40px] font-medium leading-[1.05] tracking-[-1.5px] text-ink md:text-v3xl">
             {specialty.headline}
           </h1>
@@ -174,7 +174,7 @@ function WhatItIs({ specialty }: { specialty: SpecialtyPageData }) {
     <section className="bg-white py-16 md:py-24">
       <div className="container-v grid grid-cols-1 gap-10 md:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <span className="badge-outline-teal mb-5">What it is</span>
+          <span className="badge-outline-teal mb-5">WHAT IT IS</span>
           <h2 className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-1px] text-ink md:text-v2xl">
             {specialty.headings?.whatItIs ?? `Understanding ${specialty.topic}`}
           </h2>
@@ -242,7 +242,7 @@ function Therapists({ specialty, therapists }: { specialty: SpecialtyPageData; t
   const languages = getVerifiedLanguages(therapists);
   const couples = therapists.filter(seesCouples).map((therapist) => therapist.name.split(" ")[0]);
   return (
-    <section id="therapists" className="scroll-mt-24 bg-[#E2F0EB] py-16 md:py-24" aria-labelledby="specialty-therapists-heading">
+    <section id="therapists" className="scroll-mt-24 bg-[#E7EFE9] py-16 md:py-24" aria-labelledby="specialty-therapists-heading">
       <div className="container-v">
         <div className="max-w-[720px]">
           <h2 id="specialty-therapists-heading" className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-1px] text-ink md:text-v2xl">
@@ -316,7 +316,7 @@ function WhatToExpect({ steps }: { steps?: SpecialtyPageData["steps"] }) {
     <section className="bg-white py-16 md:py-24">
       <div className="container-v">
         <div className="mb-12 max-w-[660px]">
-          <span className="badge-outline-teal mb-5">What to expect</span>
+          <span className="badge-outline-teal mb-5">WHAT TO EXPECT</span>
           <h2 className="font-serif text-[34px] font-medium leading-[1.1] tracking-[-1px] text-ink md:text-v2xl">
             From first session to feeling supported
           </h2>
@@ -371,7 +371,7 @@ function ConsultationPanel({ requestUrl }: { requestUrl: string }) {
   return (
     <div className="rounded-card border-[0.5px] border-hairline bg-white p-6 shadow-card md:p-8">
       <div className="mb-6">
-        <div className="mb-1.5 text-[14px] font-semibold text-teal">
+        <div className="mb-1.5 text-vxs font-semibold uppercase tracking-[1.5px] text-teal">
           Free Consultation
         </div>
         <h2 className="font-serif text-[30px] font-medium leading-[1.12] tracking-[-0.6px] text-ink">

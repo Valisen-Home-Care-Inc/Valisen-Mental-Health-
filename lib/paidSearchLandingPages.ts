@@ -32,12 +32,12 @@ export const paidSearchLandingPage: PaidSearchLandingPageConfig = {
   description:
     "Start online therapy with a regulated Ontario therapist. Support is available for anxiety, depression, relationships, stress, trauma, grief, and more, beginning with a free consultation.",
   therapistPriority: [
-    "rachel-chen",
-    "salima-chehardine",
     "ryann-simpson",
-    "tim-kahtava",
-    "dayong-quan",
     "meryem-ibrahim",
+    "dayong-quan",
+    "tim-kahtava",
+    "salima-chehardine",
+    "rachel-chen",
   ],
   specialtyKeywords: [
     "anxiety",

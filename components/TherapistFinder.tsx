@@ -87,14 +87,14 @@ export default function TherapistFinder({
   return (
     <section
       id="therapist-finder"
-      className="scroll-mt-24 bg-[#0C3B3D] py-20 text-white md:py-28"
+      className="scroll-mt-24 bg-[#123F40] py-20 text-white md:py-28"
       aria-labelledby="finder-heading"
     >
       <div className="container-v">
         <div className="mx-auto max-w-[900px]">
           <div className="flex flex-col gap-4 border-b border-white/15 pb-7 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span className="text-[14px] font-semibold text-teal-light">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-light">
                 30–45 second therapist finder
               </span>
               <h2
@@ -211,7 +211,7 @@ export default function TherapistFinder({
               ) : (
                 <>
                   <div className="max-w-[720px]">
-                    <p className="text-[14px] font-semibold text-teal-light">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-light">
                       A therapist you may want to meet
                     </p>
                     <h3 className="mt-3 font-serif text-[30px] font-medium leading-tight text-white">
@@ -377,7 +377,7 @@ function StepActions({
         type="button"
         disabled={nextDisabled}
         onClick={onNext}
-        className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-[#0C3B3D] shadow-lg transition hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-40"
+        className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-[#123F40] shadow-lg transition hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-40"
       >
         {nextLabel}
         <ArrowRight size={16} className="ml-2" aria-hidden="true" />
@@ -415,7 +415,7 @@ function RecommendationCard({
             <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-800">
               {therapist.availability}
             </span>
-            <span className="text-[14px] font-semibold text-ink-hint">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-hint">
               {therapist.credentials}
             </span>
           </div>
@@ -496,7 +496,7 @@ function RecommendationCard({
 function NoMatchResult({ page }: { page: FinderPage }) {
   return (
     <div className="mx-auto max-w-[680px] rounded-[24px] border border-white/15 bg-white/[0.07] p-7 text-center md:p-10">
-      <p className="text-[14px] font-semibold text-teal-light">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-light">
         A human next step
       </p>
       <h3 className="mt-3 font-serif text-[30px] font-medium text-white">
@@ -512,7 +512,7 @@ function NoMatchResult({ page }: { page: FinderPage }) {
         page={page}
         placement="finder_help"
         finderUsed
-        className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-[#0C3B3D]"
+        className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-[#123F40]"
       >
         Let Valisen Help Me Choose
         <ArrowRight size={16} className="ml-2" aria-hidden="true" />

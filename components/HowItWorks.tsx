@@ -25,7 +25,7 @@ export default function HowItWorks() {
     <section className="bg-canvas py-24 md:py-32">
       <div className="container-v">
         <div className="mb-12 max-w-[640px]">
-          <span className="badge-outline-teal mb-5">How it works</span>
+          <span className="badge-outline-teal mb-5">HOW IT WORKS</span>
           <h2 className="font-serif text-[34px] font-medium leading-[1.1] tracking-[-1px] text-ink md:text-v2xl">
             Three steps from <span className="italic text-teal">stuck</span> to{" "}
             <span className="italic text-teal">supported</span>
@@ -40,7 +40,7 @@ export default function HowItWorks() {
             >
               <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-teal-xlight font-serif text-[19px] font-semibold text-teal">{step.n}</div>
               <h3 className="mb-1 font-serif text-vlg font-medium text-ink">{step.title}</h3>
-              <div className="mb-4 text-[14px] text-ink-secondary">
+              <div className="mb-4 text-vxs uppercase tracking-[0.5px] text-ink-secondary">
                 {step.duration}
               </div>
               <p className="text-[14px] leading-[1.6] text-ink-secondary">{step.body}</p>

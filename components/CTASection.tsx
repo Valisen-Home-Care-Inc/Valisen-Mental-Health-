@@ -28,10 +28,10 @@ export default function CTASection({
   const isExternal = href.startsWith("http");
 
   return (
-    <section className={`${dark ? "bg-pine" : "bg-teal-xlight"} py-20 md:py-28 ${className}`}>
+    <section className={`${dark ? "bg-teal-dark" : "bg-canvas"} py-24 md:py-32 ${className}`}>
       <div className="container-v text-center">
         <h2
-          className={`mx-auto max-w-[680px] font-serif text-[38px] font-medium leading-[1.04] tracking-[-0.02em] md:text-[56px] ${
+          className={`mx-auto max-w-[680px] font-serif text-[32px] font-medium leading-[1.1] tracking-[-1px] md:text-v2xl ${
             dark ? "text-canvas" : "text-ink"
           }`}
         >
@@ -39,7 +39,7 @@ export default function CTASection({
         </h2>
         {subtext ? (
           <p
-            className={`mx-auto mt-4 max-w-[560px] text-[17px] leading-7 ${
+            className={`mx-auto mt-4 max-w-[520px] text-[15px] leading-[1.6] ${
               dark ? "text-canvas/80" : "text-ink-secondary"
             }`}
           >
@@ -53,8 +53,8 @@ export default function CTASection({
             rel={isExternal ? "noopener noreferrer" : undefined}
             className={
               dark
-                ? "btn min-h-[54px] bg-apricot px-7 text-pine hover:bg-apricot-light"
-                : "btn-primary min-h-[54px] px-7"
+                ? "btn border border-canvas/80 bg-transparent text-canvas hover:bg-canvas hover:text-ink"
+                : "btn-primary"
             }
           >
             {buttonLabel}

@@ -29,7 +29,7 @@ export default function TherapistFeeTable({
           {caption}
         </caption>
         <thead>
-          <tr className="border-y border-hairline bg-[#F6FAF9] text-[12px] text-ink-secondary">
+          <tr className="border-y border-hairline bg-[#FAFAF8] text-[12px] text-ink-secondary">
             <th scope="col" className="px-4 py-2.5 font-semibold sm:px-6">Therapist</th>
             <th scope="col" className="hidden px-4 py-2.5 font-semibold sm:table-cell">
               {showCollege ? "Designation and college" : "Designation"}

@@ -29,7 +29,7 @@ export function LanguageHero({
   therapistSlug?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-[#E6F2EE] py-14 md:py-24">
+    <section className="relative overflow-hidden bg-[#F4F0E8] py-14 md:py-24">
       <div
         aria-hidden="true"
         className="absolute -right-56 -top-56 h-[600px] w-[600px] rounded-full bg-teal/10 blur-3xl"
@@ -78,7 +78,7 @@ export function LanguageActions({
         event="consultation_request_clicked"
         page="sitewide"
         placement="hero_primary"
-        className={dark ? "btn min-h-[52px] justify-center bg-white px-7 text-center !font-semibold text-[#0C3B3D]" : "btn-primary min-h-[52px] justify-center px-7 text-center"}
+        className={dark ? "btn min-h-[52px] justify-center bg-white px-7 text-center !font-semibold text-[#123F40]" : "btn-primary min-h-[52px] justify-center px-7 text-center"}
       >
         {bookLabel}
         <ArrowRight size={16} className="ms-2 shrink-0 rtl:rotate-180" aria-hidden="true" />

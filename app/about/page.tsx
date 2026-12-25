@@ -61,7 +61,7 @@ export default function AboutPage() {
 
       <section className="bg-canvas py-16 md:py-24">
         <div className="container-v max-w-[820px]">
-          <span className="badge-outline-teal mb-5">Our mission</span>
+          <span className="badge-outline-teal mb-5">OUR MISSION</span>
           <h1 className="font-serif text-[40px] font-medium leading-[1.05] tracking-[-1.5px] text-ink md:text-v3xl">
             Making therapy <span className="italic text-teal">actually accessible</span> in Ottawa and Ontario
           </h1>
@@ -76,7 +76,7 @@ export default function AboutPage() {
       <section className="bg-teal-dark py-16 md:py-20">
         <div className="container-v grid grid-cols-1 gap-12 md:grid-cols-2 md:items-start">
           <div>
-            <span className="badge-outline-white mb-5">How we work</span>
+            <span className="badge-outline-white mb-5">HOW WE WORK</span>
             <h2 className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-1px] text-canvas md:text-v2xl">
               We provide.
               <br />
@@ -104,7 +104,7 @@ export default function AboutPage() {
       <section className="bg-canvas py-16 md:py-24">
         <div className="container-v">
           <div className="mb-12 max-w-[640px]">
-            <span className="badge-outline-teal mb-5">Our values</span>
+            <span className="badge-outline-teal mb-5">OUR VALUES</span>
             <h2 className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-1px] text-ink md:text-v2xl">
               What we hold ourselves to
             </h2>
@@ -144,7 +144,7 @@ export default function AboutPage() {
               href={MATCHING_FORM_URL}
               className="btn-primary justify-center"
             >
-              {MATCHING_CTA_LABEL} <span aria-hidden="true" className="ml-1.5">&rarr;</span>
+              {MATCHING_CTA_LABEL} <span aria-hidden="true">&rarr;</span>
             </Link>
             <a href="tel:613-707-0333" className="btn-outline justify-center">
               Call 613-707-0333

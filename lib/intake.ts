@@ -16,12 +16,12 @@ export const INTAKE_NOTE =
 export const YOUTH_THERAPY = "Child and Youth Therapy";
 
 export const SPECIFIC_THERAPIST_VALUES = [
-  "rachel-chen",
-  "salima-chehardine",
   "ryann-simpson",
+  "meryem-ibrahim",
   "tim-kahtava",
   "dayong-quan",
-  "meryem-ibrahim",
+  "salima-chehardine",
+  "rachel-chen",
 ] as const;
 
 export type SpecificTherapistSlug = (typeof SPECIFIC_THERAPIST_VALUES)[number];

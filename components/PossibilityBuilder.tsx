@@ -246,7 +246,7 @@ function BuilderProgress({ stage }: { stage: BuilderStage }) {
   return (
     <nav aria-label="Possibility builder progress">
       <div className="md:hidden">
-        <div className="flex items-center justify-between text-[14px] font-semibold">
+        <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.14em]">
           <span>Step {stage} of 3</span>
           <span className="opacity-60">About 45 seconds</span>
         </div>
@@ -289,7 +289,8 @@ function BuilderProgress({ stage }: { stage: BuilderStage }) {
                   {completed ? <Check size={14} /> : item.number}
                 </span>
                 <span
-                  className={`mt-2 max-w-[130px] text-[14px] font-semibold ${ active ? "opacity-100" : "opacity-55"
+                  className={`mt-2 max-w-[130px] text-[10px] font-semibold uppercase tracking-[0.1em] sm:text-[11px] ${
+                    active ? "opacity-100" : "opacity-55"
                   }`}
                 >
                   {item.label}
@@ -315,7 +316,7 @@ function StageOne({
   return (
     <div aria-live="polite">
       <div className="max-w-[780px]">
-        <span className="hidden items-center gap-2 text-[13px] font-semibold text-teal-light md:inline-flex">
+        <span className="hidden items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-light md:inline-flex">
           <Sparkles size={14} aria-hidden="true" />
           A 45-second possibility builder
         </span>
@@ -432,7 +433,7 @@ function StageTwo({
   return (
     <div aria-live="polite">
       <div className="max-w-[790px]">
-        <span className="hidden text-[14px] font-semibold text-teal-dark md:inline">
+        <span className="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-dark md:inline">
           From weight toward possibility
         </span>
         <h2 className="font-serif text-[30px] font-medium leading-[1.05] tracking-[-0.6px] text-ink md:mt-4 md:text-[54px] md:leading-[1.07] md:tracking-[-0.8px]">
@@ -576,11 +577,11 @@ function CompletedPossibility({
               aria-hidden="true"
               className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full border-[45px] border-white/[0.035]"
             />
-            <p className="relative text-[14px] font-semibold text-teal-light">
+            <p className="relative text-[10.5px] font-semibold uppercase tracking-[0.17em] text-teal-light">
               What you selected
             </p>
             <div className="relative mt-7">
-              <p className="text-[13px] text-white/45">
+              <p className="text-[11px] uppercase tracking-[0.12em] text-white/45">
                 Taking up space
               </p>
               <p className="mt-2 font-serif text-[22px] leading-tight">
@@ -591,7 +592,7 @@ function CompletedPossibility({
                 <ArrowRight size={18} aria-hidden="true" />
                 <span className="h-px flex-1 bg-teal-light/30" />
               </div>
-              <p className="text-[13px] text-white/45">
+              <p className="text-[11px] uppercase tracking-[0.12em] text-white/45">
                 Making room for
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -608,7 +609,7 @@ function CompletedPossibility({
           </div>
 
           <div className="p-7 md:p-10">
-            <span className="text-[14px] font-semibold text-teal-dark">
+            <span className="text-[10.5px] font-semibold uppercase tracking-[0.17em] text-teal-dark">
               A grounded possibility reflection
             </span>
             <h2 className="mt-3 font-serif text-[33px] font-medium leading-[1.1] text-ink md:text-[44px]">
@@ -636,7 +637,7 @@ function CompletedPossibility({
 
       <div className="mt-14">
         <div className="max-w-[760px]">
-          <span className="text-[14px] font-semibold text-teal-dark">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.17em] text-teal-dark">
             Connect the direction to a person
           </span>
           <h2 className="mt-3 font-serif text-[36px] font-medium leading-tight text-ink md:text-[48px]">
@@ -692,7 +693,7 @@ function Recommendation({
             </span>
           </div>
           <div className="p-7 md:p-9">
-            <p className="text-[14px] font-semibold text-teal">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-teal">
               {therapist.credentials}
             </p>
             <h3 className="mt-2 font-serif text-[35px] font-medium text-ink">
@@ -743,7 +744,7 @@ function Recommendation({
             </dl>
 
             <div className="mt-6 rounded-2xl bg-canvas p-4">
-              <p className="text-[14px] font-semibold text-ink-hint">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-hint">
                 What you can ask during the consultation
               </p>
               <p className="mt-2 text-[12.5px] leading-5 text-ink-secondary">
@@ -830,7 +831,7 @@ function AlternativeRecommendation({ therapist }: { therapist: Therapist }) {
           ) : null}
         </div>
         <div>
-          <p className="text-[14px] font-semibold text-ink-hint">
+          <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-hint">
             Another therapist you may consider
           </p>
           <p className="mt-1 font-serif text-[20px] font-medium text-ink">

@@ -41,7 +41,7 @@ export default function ResourcesPage() {
           aria-hidden="true"
         />
         <div className="container-v relative max-w-[900px] text-center">
-          <span className="badge-outline-white mb-6">Resources</span>
+          <span className="badge-outline-white mb-6">RESOURCES</span>
           <h1 className="font-serif text-[43px] font-medium leading-[1.02] tracking-[-1.5px] text-canvas md:text-[64px]">
             Useful language for what you may be feeling
           </h1>
@@ -56,7 +56,7 @@ export default function ResourcesPage() {
         <div className="container-v">
           <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span className="text-[14px] font-semibold text-teal">
+              <span className="text-[11px] font-semibold uppercase tracking-[1.3px] text-teal">
                 Featured guide
               </span>
               <h2 className="mt-2 font-serif text-[32px] font-medium tracking-[-0.8px] text-ink md:text-[42px]">
@@ -74,7 +74,7 @@ export default function ResourcesPage() {
             className="group grid overflow-hidden rounded-[26px] border border-hairline bg-white shadow-[0_18px_60px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-teal/25 hover:shadow-[0_24px_70px_rgba(0,0,0,0.10)] lg:grid-cols-[1.08fr_0.92fr]"
           >
             <div className="p-7 md:p-11 lg:p-14">
-              <div className="flex flex-wrap items-center gap-3 text-[14px] font-semibold text-teal-dark">
+              <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold uppercase tracking-[1px] text-teal-dark">
                 <span className="rounded-pill bg-teal-xlight px-3 py-1.5">
                   Perfectionism
                 </span>

@@ -136,10 +136,10 @@ export default function OhipPsychotherapyPage() {
       <NavBar />
 
       {/* ── Hero ───────────────────────────────────────── */}
-      <section className="relative border-b border-hairline bg-[#E6F2EE]">
+      <section className="relative border-b border-hairline bg-[#F2F0EA]">
         <div className="container-v grid gap-10 py-14 md:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16">
           <div className="reveal-up">
-            <p className="text-[14px] font-semibold text-teal-dark">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
               OHIP-covered psychotherapy · Ontario
             </p>
             <h1 className="mt-4 max-w-[680px] font-serif text-[40px] font-medium leading-[1.05] tracking-[-0.01em] text-ink md:text-[60px]">
@@ -162,7 +162,7 @@ export default function OhipPsychotherapyPage() {
           </div>
 
           <aside className="reveal-up rounded-[24px] border border-black/[0.07] bg-white p-6 shadow-[0_18px_50px_rgba(16,57,58,0.07)] md:p-7" aria-label="Current status">
-            <p className="text-[14px] font-semibold text-ink-hint">Where things stand</p>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ink-hint">Where things stand</p>
             <dl className="mt-4 divide-y divide-hairline">
               <StatusRow label="Waitlist" value="Open for registration" tone="positive" />
               <StatusRow label="Appointments" value="Not yet available" />
@@ -180,7 +180,7 @@ export default function OhipPsychotherapyPage() {
       <section className="py-16 md:py-24" aria-labelledby="compare-heading">
         <div className="container-v">
           <div className="max-w-[720px]">
-            <p className="text-[14px] font-semibold text-teal">Two different services</p>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal">Two different services</p>
             <h2 id="compare-heading" className="mt-3 font-serif text-[34px] font-medium leading-[1.1] text-ink md:text-[46px]">
               OHIP physician psychotherapy is not the same as private therapy.
             </h2>
@@ -190,7 +190,7 @@ export default function OhipPsychotherapyPage() {
           </div>
 
           <div className="mt-10 overflow-hidden rounded-[22px] border border-black/[0.08] bg-white">
-            <div className="hidden grid-cols-[0.8fr_1fr_1fr] border-b border-hairline bg-[#E6F2EE] text-[13px] font-semibold text-ink-hint md:grid">
+            <div className="hidden grid-cols-[0.8fr_1fr_1fr] border-b border-hairline bg-[#F7F6F2] text-[12px] font-semibold uppercase tracking-[0.12em] text-ink-hint md:grid">
               <span className="px-6 py-4" />
               <span className="flex items-center gap-2 px-6 py-4 text-teal-dark">
                 <Stethoscope size={15} aria-hidden="true" /> OHIP physician psychotherapy
@@ -201,11 +201,11 @@ export default function OhipPsychotherapyPage() {
               <div key={row.label} className="grid border-b border-hairline last:border-b-0 md:grid-cols-[0.8fr_1fr_1fr]">
                 <p className="px-5 pt-5 text-[13px] font-semibold text-ink md:px-6 md:py-5">{row.label}</p>
                 <p className="px-5 pt-2 text-[14.5px] leading-6 text-ink md:px-6 md:py-5">
-                  <span className="mb-1 block text-[14px] font-semibold text-teal-dark md:hidden">OHIP physician</span>
+                  <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-dark md:hidden">OHIP physician</span>
                   {row.ohip}
                 </p>
                 <p className="px-5 pb-5 pt-3 text-[14.5px] leading-6 text-ink-secondary md:px-6 md:py-5">
-                  <span className="mb-1 block text-[14px] font-semibold text-ink-hint md:hidden">Private</span>
+                  <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-hint md:hidden">Private</span>
                   {row.private}
                 </p>
               </div>
@@ -222,7 +222,7 @@ export default function OhipPsychotherapyPage() {
       <section className="border-y border-hairline bg-white py-16 md:py-24" aria-labelledby="journey-heading">
         <div className="container-v grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="text-[14px] font-semibold text-teal">The pathway</p>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal">The pathway</p>
             <h2 id="journey-heading" className="mt-3 font-serif text-[34px] font-medium leading-[1.1] text-ink md:text-[44px]">
               From waitlist to first appointment.
             </h2>
@@ -261,7 +261,7 @@ export default function OhipPsychotherapyPage() {
       <section id="waitlist" className="scroll-mt-24 py-16 md:py-24" aria-labelledby="waitlist-heading">
         <div className="container-v grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
-            <p className="text-[14px] font-semibold text-teal">Waitlist registration</p>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal">Waitlist registration</p>
             <h2 id="waitlist-heading" className="mt-3 font-serif text-[34px] font-medium leading-[1.1] text-ink md:text-[44px]">
               Join the OHIP psychotherapy waitlist.
             </h2>
@@ -297,10 +297,10 @@ export default function OhipPsychotherapyPage() {
       </section>
 
       {/* ── Referral instructions ─────────────────────── */}
-      <section id="referral" className="scroll-mt-24 bg-[#0C3B3D] py-16 text-white md:py-24" aria-labelledby="referral-heading">
+      <section id="referral" className="scroll-mt-24 bg-[#123F40] py-16 text-white md:py-24" aria-labelledby="referral-heading">
         <div className="container-v grid gap-12 lg:grid-cols-2">
           <div>
-            <p className="text-[14px] font-semibold text-teal-light">Physician referral</p>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal-light">Physician referral</p>
             <h2 id="referral-heading" className="mt-3 font-serif text-[34px] font-medium leading-[1.1] md:text-[44px]">
               What to ask your physician.
             </h2>
@@ -310,7 +310,7 @@ export default function OhipPsychotherapyPage() {
             </p>
             <Link
               href="/ohip-psychotherapy/referral-instructions"
-              className="mt-8 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-white px-7 text-[15px] font-semibold text-[#0C3B3D] no-underline shadow-lg transition hover:-translate-y-px"
+              className="mt-8 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-white px-7 text-[15px] font-semibold text-[#123F40] no-underline shadow-lg transition hover:-translate-y-px"
             >
               <FileText size={17} aria-hidden="true" />
               Open printable instructions
@@ -347,7 +347,7 @@ export default function OhipPsychotherapyPage() {
       <section className="py-16 md:py-24" aria-labelledby="no-physician-heading">
         <div className="container-v">
           <div className="max-w-[720px]">
-            <p className="text-[14px] font-semibold text-teal">No family physician?</p>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal">No family physician?</p>
             <h2 id="no-physician-heading" className="mt-3 font-serif text-[34px] font-medium leading-[1.1] text-ink md:text-[44px]">
               You still have options.
             </h2>

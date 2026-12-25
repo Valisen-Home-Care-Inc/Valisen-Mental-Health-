@@ -10,7 +10,7 @@ export default function InsuranceBand() {
           <span className="font-semibold">Direct billing with {directBillingProviderNames()}</span>
           <span className="text-ink-secondary"> for eligible private psychotherapy. Official receipts for other extended health plans.</span>
         </p>
-        <Link href="/insurance" className="inline-flex min-h-11 shrink-0 items-center text-[14px] font-semibold text-teal-dark no-underline hover:underline">
+        <Link href="/insurance" className="inline-flex min-h-11 items-center text-[13px] font-semibold text-teal-dark no-underline hover:underline">
           Coverage details →
         </Link>
       </div>

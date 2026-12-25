@@ -125,7 +125,7 @@ export default function OhipWaitlistForm({ privateConsultationHref = null }: { p
           We’ll contact you by your preferred method when appointments become available.
         </p>
         <div className="mt-6 rounded-2xl bg-canvas p-5">
-          <p className="text-[13px] font-semibold text-teal-dark">Your next step</p>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-teal-dark">Your next step</p>
           <p className="mt-2 text-[15px] leading-7 text-ink">
             Ask a physician to send Valisen a referral. Our intake process for this pathway requires one.
           </p>

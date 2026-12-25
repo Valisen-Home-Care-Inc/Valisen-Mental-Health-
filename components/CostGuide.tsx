@@ -85,7 +85,7 @@ export function BenefitsExamples() {
           covers 100% of the fee
         </caption>
         <thead>
-          <tr className="border-y border-hairline bg-[#F6FAF9] text-[12px] text-ink-secondary">
+          <tr className="border-y border-hairline bg-[#FAFAF8] text-[12px] text-ink-secondary">
             <th scope="col" className="px-4 py-2.5 font-semibold sm:px-6">Yearly maximum</th>
             {FEES.map((fee) => (
               <th key={fee} scope="col" className="px-4 py-2.5 text-right font-semibold sm:px-6">

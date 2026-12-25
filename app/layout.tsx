@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 import GoogleAdsJourneyBoundary from "@/components/GoogleAdsJourneyBoundary";
 import { GOOGLE_ADS_HOMEPAGE_ENTRY_BOOTSTRAP } from "@/lib/googleAdsHomepageEntry";
 import SiteAnalyticsBoundary from "@/components/SiteAnalyticsBoundary";
@@ -10,10 +10,8 @@ import { getVerifiedLanguages } from "@/lib/therapists";
 import { jsonLd } from "@/lib/seo";
 import "./globals.css";
 
-const newsreader = Newsreader({
-  subsets: ["latin", "latin-ext"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
+const playfair = Playfair_Display({
+  subsets: ["latin"],
   variable: "--font-serif",
   display: "swap",
 });
@@ -179,7 +177,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${inter.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <head>
         <script
           id="google-ads-homepage-entry"

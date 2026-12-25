@@ -36,11 +36,11 @@ export default function NavBar({
   const [faqOpen, setFaqOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-hairline-light bg-white">
-      <div className="mx-auto flex max-w-container items-center justify-between px-5 py-3 md:px-12 md:py-3.5">
+    <nav className="sticky top-0 z-50 border-b border-hairline-light bg-white/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-container items-center justify-between px-5 py-3 md:px-8 md:py-[18px]">
         <Logo />
 
-        <ul className="hidden items-center gap-[18px] text-[15px] font-medium text-ink xl:flex">
+        <ul className="hidden items-center gap-[18px] text-[14px] text-ink xl:flex">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               {link.href === "/referrals" ? <a href={link.href} className="text-inherit no-underline hover:text-teal">{link.label}</a> : <Link href={link.href} className="text-inherit no-underline hover:text-teal">{link.label}</Link>}
@@ -91,14 +91,14 @@ export default function NavBar({
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          className="grid h-11 w-11 place-items-center rounded-full bg-teal-xlight xl:hidden"
+          className="grid h-10 w-10 place-items-center rounded-full border border-black/10 xl:hidden"
           onClick={() => setOpen((current) => !current)}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             {open ? (
-              <path d="M6 6 L18 18 M18 6 L6 18" stroke="#0C3B3D" strokeWidth="2" strokeLinecap="round" />
+              <path d="M6 6 L18 18 M18 6 L6 18" stroke="#2C2C2C" strokeWidth="2" strokeLinecap="round" />
             ) : (
-              <path d="M4 7 H20 M4 12 H20 M4 17 H20" stroke="#0C3B3D" strokeWidth="2" strokeLinecap="round" />
+              <path d="M4 7 H20 M4 12 H20 M4 17 H20" stroke="#2C2C2C" strokeWidth="2" strokeLinecap="round" />
             )}
           </svg>
         </button>
@@ -106,7 +106,7 @@ export default function NavBar({
 
       {open ? (
         <div className="border-t border-hairline-light bg-white xl:hidden">
-          <ul className="flex flex-col gap-1 px-6 py-4 text-[17px]">
+          <ul className="flex flex-col gap-1 px-6 py-4 text-[15px]">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 {link.href === "/referrals" ? <a href={link.href} className="block py-2 text-ink no-underline" onClick={() => setOpen(false)}>{link.label}</a> : <Link

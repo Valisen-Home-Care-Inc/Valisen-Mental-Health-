@@ -7,7 +7,7 @@ export default function PrivacyPolicyContent({ homeHref = "/" }: { homeHref?: st
   return (
       <section className="bg-canvas py-16 md:py-24">
         <div className="container-v max-w-[760px]">
-          <span className="badge-outline-teal mb-6">Legal</span>
+          <span className="badge-outline-teal mb-6">LEGAL</span>
           <h1 className="font-serif text-[38px] font-medium leading-[1.1] tracking-[-1px] text-ink md:text-v2xl">
             Privacy Policy
           </h1>

@@ -1,9 +1,11 @@
 /**
  * Every insurer the website mentions, and what Valisen can do with each one.
  *
- * The clinic bills Sun Life through Sun Life Connect and every other insurer
- * through TELUS Health eClaims. CLINIC_ACTIVATIONS below decides which ones are
- * on. Every page, list, answer and FAQ follows from it.
+ * TO TURN ON DIRECT BILLING FOR AN INSURER, add one line to CLINIC_ACTIVATIONS
+ * below. Every page, list, answer and FAQ follows from that line.
+ *
+ * TELUS accepting a profession is not the same as Valisen being set up. An
+ * insurer stays "pending" until the clinic has confirmed it.
  */
 
 export type Designation = "RP" | "RP (Qualifying)" | "RSW";
@@ -63,7 +65,7 @@ type InsurerRecord = Omit<Insurer, "id" | "status" | "verifiedAt" | "activeDesig
 export const TELUS_CHART_URL =
   "https://plus.telushealth.co/page/eclaims/help/insurer_coverage_html/index.html";
 /** Last time the TELUS chart was checked row by row. */
-const TELUS_CHECKED_AT = "2026-12-25";
+const TELUS_CHECKED_AT = "2026-12-23";
 const BOTH: readonly Designation[] = ["RP", "RSW"];
 
 function telus(
@@ -192,32 +194,15 @@ const RECORDS = {
 
 export type InsurerId = keyof typeof RECORDS;
 
-/** The day the clinic confirmed it direct bills through TELUS Health eClaims. */
-const TELUS_CONFIRMED_AT = "2026-12-25";
-
 /**
- * TELUS insurers to leave off even though the chart lists them. GPM's row
- * carries a blanket restriction in TELUS's own data, so ask TELUS first.
- */
-const TELUS_ON_HOLD: readonly InsurerId[] = ["gpm"];
-
-/** Every TELUS insurer that takes claims from our professions, for those professions only. */
-function telusActivations(): Partial<Record<InsurerId, ClinicActivation>> {
-  return Object.fromEntries(
-    (Object.entries(RECORDS) as [InsurerId, InsurerRecord][])
-      .filter(([id, record]) =>
-        record.platform === "telus-eclaims" && record.platformDesignations.length > 0 && !TELUS_ON_HOLD.includes(id))
-      .map(([id, record]) => [id, { verifiedAt: TELUS_CONFIRMED_AT, designations: record.platformDesignations }]),
-  );
-}
-
-/**
- * THE ONE PLACE TO EDIT. To turn a TELUS insurer off, add it to TELUS_ON_HOLD.
- * To note something about one insurer, add its own line under telusActivations().
- * List "RP (Qualifying)" only if the insurer confirmed it separately.
+ * THE ONE PLACE TO EDIT. Add a line once the clinic has confirmed an insurer:
+ *
+ *   manulife: { verifiedAt: "YYYY-MM-DD", designations: ["RP", "RSW"] },
+ *
+ * List "RP (Qualifying)" only if the insurer confirmed it separately. To turn
+ * an insurer off again, delete its line.
  */
 export const CLINIC_ACTIVATIONS: Partial<Record<InsurerId, ClinicActivation>> = {
-  ...telusActivations(),
   "sun-life": {
     verifiedAt: "2026-12-20",
     designations: ["RP", "RSW"],
@@ -322,7 +307,7 @@ export function generalInsuranceAnswer(): InsurerAnswer {
   return {
     headline: "The short answers",
     use: "Often, yes. Many plans cover Registered Psychotherapists, Registered Social Workers or both. Your own plan has the final say.",
-    claim: `${names ? `Yes, for eligible plans with ${names}. ` : ""}Choose yours above to check. If we can't bill it directly, ${RECEIPT_STEPS}.`,
+    claim: `${names ? `Yes, for eligible plans with ${names}. ` : ""}For other insurers, ask us first. If we can't bill yours directly, ${RECEIPT_STEPS}.`,
     therapists: "One whose designation is on your plan. Each therapist's designation is listed below.",
     next: "Book a free call and tell us your insurer. We'll let you know your options before you pay for anything.",
     ctaLabel: BOOK,

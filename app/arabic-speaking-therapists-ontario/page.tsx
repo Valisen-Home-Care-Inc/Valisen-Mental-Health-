@@ -159,7 +159,7 @@ export default function ArabicTherapyPage() {
           </div>
         </section>
 
-        <section className="bg-[#E2F0EB] py-16 md:py-24" aria-labelledby="arabic-privacy">
+        <section className="bg-[#E7EFE9] py-16 md:py-24" aria-labelledby="arabic-privacy">
           <div className="container-v grid gap-10 md:grid-cols-2">
             <div>
               <h2 id="arabic-privacy" className={SECTION_HEADING}>If you&apos;re worried about privacy</h2>
@@ -245,7 +245,7 @@ export default function ArabicTherapyPage() {
           </div>
         </section>
 
-        <section className="bg-[#0C3B3D] py-16 text-white md:py-20">
+        <section className="bg-[#123F40] py-16 text-white md:py-20">
           <div className="container-v flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
             <h2 className="max-w-[560px] font-serif text-[32px] font-medium leading-tight md:text-[42px]">
               Start with a free 20-minute call

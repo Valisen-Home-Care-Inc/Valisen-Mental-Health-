@@ -26,14 +26,15 @@ describe("lightweight therapist finder", () => {
     }
   });
 
-  it("lists both Mandarin-speaking therapists, in the clinic's order when they tie", () => {
+  it("uses verified language and concern metadata to focus on Dayong", () => {
     const recommendations = recommendTherapists("transitions-culture", [
       "mandarin",
     ]);
 
-    expect(recommendations.map(({ therapist }) => therapist.slug)).toEqual(["rachel-chen", "dayong-quan"]);
     expect(recommendations.every(({ therapist }) => therapist.languages.includes("Mandarin"))).toBe(true);
-    expect(recommendations[1].therapist.consultationBookingUrl).toBe(
+    expect(recommendations[0].therapist.slug).toBe("dayong-quan");
+    expect(recommendations[0].therapist.languages).toContain("Mandarin");
+    expect(recommendations[0].therapist.consultationBookingUrl).toBe(
       "https://valisenmentalhealth.janeapp.com/#/staff_member/7",
     );
   });

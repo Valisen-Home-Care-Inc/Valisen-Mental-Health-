@@ -40,19 +40,6 @@ describe("insurer configuration", () => {
     expect(getInsurer("sun-life").platform).toBe("sun-life-connect");
   });
 
-  it("bills every TELUS insurer that accepts our professions, and no others", () => {
-    const telus = INSURERS.filter((insurer) => insurer.platform === "telus-eclaims");
-    for (const insurer of telus) {
-      const expected = insurer.platformDesignations.length > 0 && insurer.id !== "gpm";
-      expect(insurer.status === "active", insurer.id).toBe(expected);
-      if (expected) expect(insurer.activeDesignations, insurer.id).toEqual(insurer.platformDesignations);
-    }
-    expect(telus.filter((insurer) => insurer.status === "active")).toHaveLength(35);
-    expect(insurerAnswer(getInsurer("manulife")).claim).toMatch(/^Yes/);
-    expect(idsWith("pending")).toEqual(["gpm"]);
-    expect(directBillingProviderNames()).toBe("Sun Life, Canada Life, Manulife and other insurers");
-  });
-
   it("never claims direct billing for an unconfirmed insurer", () => {
     for (const insurer of INSURERS.filter((item) => item.status !== "active")) {
       const answer = insurerAnswer(insurer);

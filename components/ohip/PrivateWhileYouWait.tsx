@@ -32,12 +32,12 @@ export default function PrivateWhileYouWait() {
     <aside
       data-reveal
       aria-labelledby="private-while-waiting-heading"
-      className="relative mt-8 overflow-hidden rounded-[26px] bg-[#0C3B3D] text-white shadow-[0_24px_60px_rgba(18,63,64,0.18)]"
+      className="relative mt-8 overflow-hidden rounded-[26px] bg-[#123F40] text-white shadow-[0_24px_60px_rgba(18,63,64,0.18)]"
     >
       <div aria-hidden="true" className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal/30 blur-3xl" />
       <div className="relative grid gap-7 p-6 sm:p-8 md:grid-cols-[1.25fr_0.75fr] md:items-center md:gap-10 md:p-10">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 whitespace-nowrap px-3 py-1.5 text-[13px] font-semibold text-white/90 sm:px-3.5">
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 whitespace-nowrap px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white/90 sm:px-3.5 sm:text-[11.5px] sm:tracking-[0.14em]">
             <span className="live-dot h-2 w-2 shrink-0 rounded-full bg-[#4CC38A]" aria-hidden="true" />
             No waitlist for private therapy
           </p>
@@ -52,7 +52,7 @@ export default function PrivateWhileYouWait() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link
               href={MATCHING_FORM_URL}
-              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-white px-6 text-[14.5px] font-semibold text-[#0C3B3D] no-underline shadow-lg transition hover:-translate-y-px"
+              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-white px-6 text-[14.5px] font-semibold text-[#123F40] no-underline shadow-lg transition hover:-translate-y-px"
             >
               <span className="sm:hidden">Book a free consultation</span>
               <span className="hidden sm:inline">Book a free {CONSULTATION_DURATION_MINUTES}-minute consultation</span>
@@ -72,7 +72,7 @@ export default function PrivateWhileYouWait() {
             {accepting.map((therapist, index) => (
               <span
                 key={therapist.slug}
-                className="relative h-10 w-10 overflow-hidden rounded-full bg-teal-xlight ring-2 ring-[#0C3B3D]"
+                className="relative h-10 w-10 overflow-hidden rounded-full bg-teal-xlight ring-2 ring-[#123F40]"
                 style={{ zIndex: accepting.length - index }}
               >
                 {therapist.avatar ? (

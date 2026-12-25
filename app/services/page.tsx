@@ -168,7 +168,7 @@ export default function ServicesPage() {
 
       <section className="bg-canvas py-16 md:py-24">
         <div className="container-v max-w-[820px] text-center">
-          <span className="badge-outline-teal mb-5">Children, teens, adults and couples</span>
+          <span className="badge-outline-teal mb-5">CHILDREN, TEENS, ADULTS AND COUPLES</span>
           <h1 className="font-serif text-[40px] font-medium leading-[1.05] tracking-[-1.5px] text-ink md:text-v3xl">
             Therapy that <span className="italic text-teal">fits your life</span>
           </h1>
@@ -196,7 +196,7 @@ export default function ServicesPage() {
       <section className="bg-canvas pb-16 md:pb-24">
         <div className="container-v">
           <div className="mb-10 max-w-[700px]">
-            <span className="badge-outline-teal mb-5">Areas we specialise in</span>
+            <span className="badge-outline-teal mb-5">AREAS WE SPECIALISE IN</span>
             <h2 className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-1px] text-ink md:text-v2xl">
               Specialised therapy support
             </h2>
@@ -240,7 +240,7 @@ export default function ServicesPage() {
           <div className="rounded-card border-[0.5px] border-hairline bg-white p-8 md:p-12">
             <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.2fr] md:items-center">
               <div>
-                <span className="badge-outline-teal mb-4">Insurance coverage</span>
+                <span className="badge-outline-teal mb-4">INSURANCE COVERAGE</span>
                 <h2 className="font-serif text-[28px] font-medium leading-[1.15] tracking-[-0.5px] text-ink md:text-[34px]">
                   Many extended health plans may cover your sessions
                 </h2>
@@ -270,7 +270,7 @@ export default function ServicesPage() {
               href={MATCHING_FORM_URL}
               className="btn border border-canvas/80 bg-transparent text-canvas hover:bg-canvas hover:text-ink"
             >
-              {MATCHING_CTA_LABEL} <span aria-hidden="true" className="ml-1.5">&rarr;</span>
+              {MATCHING_CTA_LABEL} <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
         </div>

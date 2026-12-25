@@ -57,7 +57,7 @@ export default function WithdrawPanel() {
 
   return (
     <div className="rounded-[24px] border border-black/[0.07] bg-white p-6 shadow-sm sm:p-8" aria-live="polite">
-      <p className="text-[14px] font-semibold text-teal-dark">OHIP psychotherapy waitlist</p>
+      <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-teal-dark">OHIP psychotherapy waitlist</p>
       <h1 className="mt-2 font-serif text-[32px] leading-tight text-ink">Manage your registration</h1>
 
       {state.kind === "loading" ? <p className="mt-4 text-ink-secondary">Loading…</p> : null}

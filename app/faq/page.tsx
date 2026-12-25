@@ -245,7 +245,7 @@ export default function FAQPage() {
           aria-hidden="true"
         />
         <div className="container-v relative z-10 max-w-[760px] text-center">
-          <span className="badge-outline-teal mb-6">Frequently asked questions</span>
+          <span className="badge-outline-teal mb-6">FREQUENTLY ASKED QUESTIONS</span>
           <h1 className="font-serif text-[42px] font-medium leading-[1.05] tracking-[-1.5px] text-ink md:text-v3xl">
             Honest answers to the{" "}
             <span className="italic text-teal">questions we hear most</span>
@@ -275,7 +275,7 @@ export default function FAQPage() {
                   className={`flex items-center gap-1.5 rounded-pill px-4 py-2 text-[13px] font-medium transition-all duration-200 ${
                     active
                       ? "bg-teal text-white shadow-sm"
-                      : "border border-black/10 bg-[#F6FAF9] text-ink-secondary hover:border-teal/30 hover:text-teal"
+                      : "border border-black/10 bg-[#FAFAF8] text-ink-secondary hover:border-teal/30 hover:text-teal"
                   }`}
                 >
                   {cat.icon}
@@ -309,7 +309,7 @@ export default function FAQPage() {
                   className={`rounded-[16px] border transition-all duration-200 ${
                     isOpen
                       ? "border-teal/40 bg-white shadow-md"
-                      : "border-hairline bg-[#F6FAF9] hover:border-teal/20"
+                      : "border-hairline bg-[#FAFAF8] hover:border-teal/20"
                   }`}
                 >
                   <button
@@ -359,7 +359,7 @@ export default function FAQPage() {
       <section className="bg-canvas py-16">
         <div className="container-v max-w-[900px]">
           <div className="mb-8">
-            <span className="badge-outline-teal mb-3 inline-block text-[13px]">In-depth guides</span>
+            <span className="badge-outline-teal mb-3 inline-block text-[11px] uppercase tracking-[0.08em]">IN-DEPTH GUIDES</span>
             <h2 className="font-serif text-[26px] font-medium tracking-[-0.5px] text-ink">
               Browse all topics
             </h2>
@@ -374,7 +374,7 @@ export default function FAQPage() {
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal/10 text-teal">
                     {cat.icon}
                   </span>
-                  <h3 className="text-[13px] font-semibold text-ink-secondary">
+                  <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
                     {cat.label}
                   </h3>
                 </div>
@@ -401,7 +401,7 @@ export default function FAQPage() {
       {/* -- CTA strip -- */}
       <section className="bg-teal-dark py-20">
         <div className="container-v max-w-[700px] text-center">
-          <span className="badge-outline-white mb-5">Ready to start?</span>
+          <span className="badge-outline-white mb-5">READY TO START?</span>
           <h2 className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-0.8px] text-canvas md:text-[38px]">
             Still have questions? Let&apos;s talk.
           </h2>

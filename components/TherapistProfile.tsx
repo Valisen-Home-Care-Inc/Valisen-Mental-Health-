@@ -198,7 +198,7 @@ function HumanIntroduction({ therapist }: { therapist: Therapist }) {
     <section className="bg-white py-20 md:py-28">
       <div className="container-v grid grid-cols-1 gap-9 md:grid-cols-[0.8fr_1.2fr]">
         <div>
-          <span className="badge-outline-teal mb-5">Introduction</span>
+          <span className="badge-outline-teal mb-5">INTRODUCTION</span>
           <h2 className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-0.8px] text-ink md:text-v2xl">
             A grounded place to begin
           </h2>
@@ -248,7 +248,7 @@ function AreasOfSupport({ therapist }: { therapist: Therapist }) {
     <section className="bg-canvas py-20 md:py-28">
       <div className="container-v">
         <div className="mb-10 max-w-[680px]">
-          <span className="badge-outline-teal mb-5">Areas of support</span>
+          <span className="badge-outline-teal mb-5">AREAS OF SUPPORT</span>
           <h2 className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-0.8px] text-ink md:text-v2xl">
             Therapy for {therapist.primaryConcerns}
           </h2>
@@ -275,7 +275,7 @@ function TherapyStyle({ therapist }: { therapist: Therapist }) {
     <section className="bg-white py-20 md:py-28">
       <div className="container-v grid grid-cols-1 gap-9 md:grid-cols-[0.85fr_1.15fr]">
         <div>
-          <span className="badge-outline-teal mb-5">Therapy style</span>
+          <span className="badge-outline-teal mb-5">THERAPY STYLE</span>
           <h2 className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-0.8px] text-ink md:text-v2xl">
             What sessions feel like
           </h2>
@@ -357,7 +357,7 @@ function DetailPanel({
           {icon}
         </div>
         <div>
-          <span className="text-[14px] font-semibold text-teal">
+          <span className="text-vxs font-semibold uppercase tracking-[1.2px] text-teal">
             {eyebrow}
           </span>
           <h2 className="mt-1 font-serif text-[27px] font-medium leading-[1.15] tracking-[-0.5px] text-ink">
@@ -368,7 +368,7 @@ function DetailPanel({
       <dl className="space-y-4">
         {items.map((item) => (
           <div key={item.label} className="border-t border-hairline pt-4">
-            <dt className="text-[14px] font-semibold text-ink-hint">
+            <dt className="text-[12px] font-semibold uppercase tracking-[1.1px] text-ink-hint">
               {item.label}
             </dt>
             <dd className="mt-1 text-[14px] leading-[1.6] text-ink-secondary">{item.value}</dd>
@@ -452,7 +452,7 @@ function Fact({ icon, label, value }: { icon: ReactNode; label: string; value: s
   return (
     <div className="rounded-[16px] border border-hairline bg-canvas p-4">
       <div className="mb-3 text-teal">{icon}</div>
-      <p className="text-[14px] font-semibold text-ink-hint">
+      <p className="text-[11px] font-semibold uppercase tracking-[1.1px] text-ink-hint">
         {label}
       </p>
       <p className="mt-1 text-[13px] font-medium leading-[1.4] text-ink">{value}</p>
