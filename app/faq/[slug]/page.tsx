@@ -648,7 +648,7 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
         h2: "Using your insurance",
         paragraphs: [
           "Many extended health plans, including plans through work or school, pay for part or all of a therapy session. What you get back depends on your own plan: which designations it covers, how much it pays per visit, and its yearly maximum.",
-          `With most insurers, you pay for the session and then send in your receipt to be reimbursed. Valisen also offers direct billing with ${DIRECT_BILLERS} for eligible services, which means we send the claim for you and you pay whatever your plan doesn't cover. Direct billing isn't available for every plan, service or therapist.`,
+          `Valisen offers direct billing with ${DIRECT_BILLERS} for eligible services, which means we send the claim for you and you pay whatever your plan doesn't cover. Direct billing isn't available for every plan, service or therapist. When it isn't, you pay for the session and send in your receipt to be reimbursed.`,
         ],
         table: "benefits-examples",
         internalLinks: [
