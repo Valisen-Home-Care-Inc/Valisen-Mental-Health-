@@ -45,14 +45,14 @@ const EXPECTED_DESTINATIONS = [
 ] as const;
 
 describe("central therapist booking configuration", () => {
-  it("keeps Meryem third in the active public roster", () => {
+  it("lists the team in the clinic's chosen order", () => {
     expect(therapists.map(({ slug }) => slug)).toEqual([
-      "ryann-simpson",
-      "meryem-ibrahim",
-      "tim-kahtava",
-      "dayong-quan",
-      "salima-chehardine",
       "rachel-chen",
+      "salima-chehardine",
+      "ryann-simpson",
+      "tim-kahtava",
+      "meryem-ibrahim",
+      "dayong-quan",
     ]);
   });
 

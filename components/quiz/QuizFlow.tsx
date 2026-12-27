@@ -793,7 +793,7 @@ function QuizHeading() {
 }
 
 function QuizIntro() {
-  const team = getActiveTherapists().filter((therapist) => therapist.photo).slice(0, 5);
+  const team = getActiveTherapists().filter((therapist) => therapist.photo).slice(0, 6);
   return (
     <div id="quiz-intro" className={styles.intro}>
       <p className={styles.introPill}>

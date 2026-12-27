@@ -28,7 +28,7 @@ export default function HeroSection() {
       />
 
       {/* Mobile: hero plus the services band fill the first screen exactly. */}
-      <div className="container-v relative grid min-h-[calc(100svh-65px-44px)] content-center gap-8 py-9 sm:py-12 lg:min-h-[calc(100vh-77px)] lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-12 lg:py-20">
+      <div className="container-v relative grid min-h-[calc(100svh-65px-44px)] content-center gap-8 py-9 sm:py-12 lg:min-h-[calc(100vh-77px)] lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-12 lg:pb-[188px] lg:pt-20">
         <div className="max-w-[720px]">
           <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-teal/25 bg-white/65 px-3.5 py-2 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-teal-dark backdrop-blur sm:px-4 sm:text-[10.5px] sm:tracking-[0.15em]">
             <Sparkles size={13} aria-hidden="true" />
@@ -213,7 +213,7 @@ export default function HeroSection() {
               </div>
             ))}
           </div>
-          <div className="hero-rise absolute inset-x-[6%] -bottom-3 rounded-2xl border border-white/70 bg-white/95 p-4 shadow-xl backdrop-blur sm:-bottom-8" style={{ animationDelay: "0.6s" }}>
+          <div className="hero-rise absolute inset-x-[6%] top-full mt-[52px] rounded-2xl border border-white/70 bg-white/95 p-4 shadow-xl" style={{ animationDelay: "0.6s" }}>
             <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-teal">
               A focused team, clearly compared
             </p>
