@@ -4,13 +4,25 @@ import { getLiveLanguagePages } from "@/lib/languagePages";
 import { getLiveSpecialties } from "@/lib/specialties";
 
 export type HelpLink = { href: string; label: string };
-export type HelpGroup = { key: string; title: string; line: string; photo?: string; links: HelpLink[]; more: HelpLink[] };
+export type HelpPhoto = { src: string; position: string };
+export type HelpGroup = { key: string; title: string; line: string; photo?: HelpPhoto; links: HelpLink[]; more: HelpLink[] };
 
 /** Links shown before "Show more", so no section turns into a wall of buttons. */
 const SHOWN = 8;
 
-/** Photos for the sections, in public/help. Leave one out and the section uses the site's colour. */
-const PHOTOS: Partial<Record<string, string>> = {};
+const pexels = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
+
+/**
+ * Section photos, free to use from Pexels. Being tried out: once chosen, save
+ * them in public/help and point here, so visitors never load them from another site.
+ * Leave one out and the section uses the site's colour.
+ */
+const PHOTOS: Partial<Record<string, HelpPhoto>> = {
+  feel: { src: pexels(3967022), position: "50% 25%" },
+  partner: { src: pexels(7507124), position: "50% 42%" },
+  young: { src: pexels(8457622), position: "50% 78%" },
+  you: { src: pexels(8640250), position: "50% 40%" },
+};
 
 /** Every page about a problem, a person or a language, grouped the way a visitor would look for it. */
 const GROUPS: Array<{ key: string; title: string; line: string; topics: string[] }> = [

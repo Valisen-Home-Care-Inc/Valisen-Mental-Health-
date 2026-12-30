@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { HelpGroup, HelpLink } from "@/components/site/helpGroups";
 import { Arrow } from "@/components/site/ui";
 
@@ -23,35 +23,37 @@ export function HelpList({ group }: { group: HelpGroup }) {
   );
 }
 
-function Photo({ group, sizes }: { group: HelpGroup; sizes: string }) {
-  return group.photo ? <Image src={group.photo} alt="" fill sizes={sizes} /> : null;
+function Card({ group, open, children }: { group: HelpGroup; open: boolean; children: ReactNode }) {
+  return (
+    <div className={`cd ${open ? "on" : ""}`}>
+      <div className="ph">
+        {group.photo ? <Image src={group.photo.src} alt="" fill unoptimized style={{ objectPosition: group.photo.position }} /> : null}
+        {children}
+      </div>
+      <div className="body" id={`help-${group.key}`}><p className="vs-p">{group.line}</p><HelpList group={group} /></div>
+    </div>
+  );
 }
 
+/** One row, like the therapist cards. The first section never closes. The others open beside it. */
 export default function HelpPanels({ groups }: { groups: HelpGroup[] }) {
   const [first, ...rest] = groups;
   const [active, setActive] = useState("");
   return (
-    <div className="vs-op">
-      <div className="top">
-        <div className="ph"><Photo group={first} sizes="(max-width: 900px) 100vw, 440px" /><h3>{first.title}</h3></div>
-        <div className="body"><p className="vs-p">{first.line}</p><HelpList group={first} /></div>
-      </div>
-      <div className="row">
-        {rest.map((group) => {
-          const on = group.key === active;
-          return (
-            <div key={group.key} className={`cd ${on ? "on" : ""}`}>
-              <Photo group={group} sizes="(max-width: 900px) 100vw, 620px" />
-              <h3>
-                <button type="button" aria-expanded={on} aria-controls={`help-${group.key}`} onClick={() => setActive(on ? "" : group.key)}>
-                  <span>{group.title}</span><span className="tg">{on ? "Close" : "Open"}</span>
-                </button>
-              </h3>
-              <div className="body" id={`help-${group.key}`}><p className="vs-p">{group.line}</p><HelpList group={group} /></div>
-            </div>
-          );
-        })}
-      </div>
+    <div className={`vs-op ${active ? "two" : ""}`}>
+      <Card group={first} open><h3>{first.title}</h3></Card>
+      {rest.map((group) => {
+        const open = group.key === active;
+        return (
+          <Card key={group.key} group={group} open={open}>
+            <h3>
+              <button type="button" aria-expanded={open} aria-controls={`help-${group.key}`} onClick={() => setActive(open ? "" : group.key)}>
+                <span>{group.title}</span><span className="tg">{open ? "Close" : "Open"}</span>
+              </button>
+            </h3>
+          </Card>
+        );
+      })}
     </div>
   );
 }

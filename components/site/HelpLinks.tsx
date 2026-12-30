@@ -63,4 +63,4 @@ export function HelpMoving() {
   );
 }
 
-export default HelpPills;
+export default HelpOpen;
