@@ -1,22 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import FeaturedTherapists, {
-  type FeaturedTherapistCopy,
-  type TherapistDisplay,
-} from "@/components/FeaturedTherapists";
-import Footer from "@/components/Footer";
-import {
-  BODY_TEXT,
-  LanguageActions,
-  LanguageHero,
-  QuestionList,
-  SECTION_HEADING,
-  TEXT_LINK,
-  faqSchema,
-} from "@/components/LanguagePageParts";
+import { LanguageActions, LanguageHero, Say, faqSchema } from "@/components/LanguagePageParts";
 import HtmlLang from "@/components/HtmlLang";
-import NavBar from "@/components/NavBar";
+import SiteShell from "@/components/site/SiteShell";
+import StickyBook from "@/components/site/StickyBook";
+import TherapistStrip from "@/components/site/TherapistStrip";
+import { stripPeople } from "@/components/site/team";
+import { Closing, Dropdowns } from "@/components/site/ui";
+import { MATCHING_FORM_URL, getConsultationRequestUrl } from "@/lib/intake";
 import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
 import {
@@ -41,24 +33,12 @@ export const metadata: Metadata = pageMetadata({
   locale: "fr_CA",
 });
 
-const COPY: FeaturedTherapistCopy = {
-  languages: "Langues",
-  sees: "Clientèle",
-  focus: "Domaines",
-  session: "Tarif",
-  book: "Consultation gratuite",
-  profile: "Voir le profil (en anglais)",
-  accepting: "Accepte de nouveaux clients",
-};
-
 /** French wording for each French-speaking therapist. Add one per new clinician. */
-const DISPLAY: Record<string, Omit<TherapistDisplay, "session">> = {
+const DISPLAY: Record<string, { title: string; languages: string; works: string }> = {
   "salima-chehardine": {
-    credentials: "Travailleuse sociale inscrite (RSW), maîtrise en service social",
-    languages: "Français, arabe, anglais",
-    sees: "Adultes de 18 ans et plus, en individuel",
-    focus: "Anxiété, dépression, deuil, trauma et TSPT, épuisement professionnel",
-    note: "Salima compte plus de 10 ans d’expérience en santé mentale. Elle s’appuie entre autres sur la thérapie cognitivo-comportementale (TCC), la thérapie d’acceptation et d’engagement (ACT) et une approche sensible aux traumatismes.",
+    title: "Travailleuse sociale inscrite (RSW)",
+    languages: "Français, arabe et anglais",
+    works: "Adultes, en individuel. Plus de 10 ans d’expérience. Anxiété, deuil, trauma, épuisement.",
   },
 };
 
@@ -139,7 +119,7 @@ export default function FrenchTherapyPage() {
   const fees = Array.from(new Set(therapists.map(priceFr)));
 
   return (
-    <>
+    <SiteShell lang="fr-CA" sticky={<StickyBook lang="fr-CA" label="Consultation gratuite" href={onlyTherapist ? getConsultationRequestUrl(onlyTherapist, "website") : MATCHING_FORM_URL} />}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(PAGE_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema(FAQS, "fr-CA")) }} />
       <script
@@ -153,157 +133,90 @@ export default function FrenchTherapyPage() {
         }}
       />
       <HtmlLang lang="fr-CA" />
-      <NavBar />
-      <main lang="fr-CA">
-        <LanguageHero
-          therapistSlug={onlyTherapist}
-          title={
-            <>
-              Thérapie en français à Ottawa et{" "}
-              <em className="font-normal italic text-teal-dark">partout en Ontario</em>
-            </>
-          }
-          lead={
-            <p>
-              Dire ce qu’on vit est plus facile dans sa langue. Rencontrez une thérapeute francophone en ligne, de
-              chez vous, et commencez par un appel gratuit de {CONSULTATION_DURATION_MINUTES} minutes.
-            </p>
-          }
-          bookLabel="Demander une consultation gratuite"
-          callLabel="Appeler le 613-707-0333"
-          aside={
-            <p lang="en">
-              Looking for this in English? <Link href="/therapists" className={TEXT_LINK}>See all our therapists</Link>.
-            </p>
-          }
-        />
+      <LanguageHero
+        therapistSlug={onlyTherapist}
+        title="Thérapie en français à Ottawa et partout en Ontario"
+        lead={<p>Dire ce qu’on vit est plus facile dans sa langue. Rencontrez une thérapeute francophone en ligne, de chez vous, et commencez par un appel gratuit de {CONSULTATION_DURATION_MINUTES} minutes.</p>}
+        bookLabel="Demander une consultation gratuite"
+        callLabel="Appeler le 613-707-0333"
+        aside={<p lang="en">Looking for this in English? <Link href="/therapists" className="vs-link">See all our therapists</Link>.</p>}
+      />
 
-        <section className="bg-canvas py-16 md:py-24" aria-labelledby="therapeutes">
-          <div className="container-v">
-            <h2 id="therapeutes" className={SECTION_HEADING}>Qui offre des séances en français</h2>
-            <div className="mt-8">
-              <FeaturedTherapists
-                therapists={therapists}
-                copy={COPY}
-                display={(therapist) => ({ ...DISPLAY[therapist.slug], session: priceFr(therapist) })}
-              />
-            </div>
-          </div>
-        </section>
+      <section className="vs-navy" aria-labelledby="therapeutes">
+        <div className="vs-sec" style={{ paddingBottom: 32 }}><h2 id="therapeutes" className="vs-h2">Qui offre des séances en français</h2></div>
+        <TherapistStrip people={stripPeople(therapists, (therapist) => ({ fee: `${therapist.therapySessionPriceMaximum}\u00a0$`, ...DISPLAY[therapist.slug] }))} book="Consultation gratuite avec" view="Voir le profil (en anglais)" label="Nos thérapeutes" />
+        <div style={{ height: 48 }} />
+      </section>
 
-        <section className="bg-white py-16 md:py-24" aria-labelledby="anxiete">
-          <div className="container-v grid gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-            <div>
-              <h2 id="anxiete" className={SECTION_HEADING}>Une thérapie pour l’anxiété, en français</h2>
-              <div className={`mt-5 space-y-4 ${BODY_TEXT}`}>
-                <p>
+      <Say heading="Une thérapie pour l’anxiété, en français">
+<p>
                   L’anxiété peut prendre la forme d’inquiétudes qui tournent en boucle, de crises de panique, de nuits
                   blanches ou de rendez-vous qu’on repousse sans cesse. On peut avoir l’air de bien s’en sortir et
                   trouver chaque journée épuisante.
                 </p>
-                <p>
+<p>
                   En thérapie, vous apprenez à reconnaître ce qui déclenche l’anxiété, à calmer votre corps quand elle
                   monte et à retrouver, petit à petit, ce que vous évitez. Vous n’avez pas besoin d’un diagnostic pour
                   commencer.
                 </p>
-              </div>
-            </div>
-            <div>
-              <h3 className="text-[17px] font-semibold text-ink">On peut aussi vous aider avec</h3>
-              <dl className="mt-3">
-                {CONCERNS.map((concern) => (
-                  <div key={concern.title} className="border-t border-black/[0.08] py-4">
-                    <dt className="font-serif text-[20px] font-medium text-ink">{concern.title}</dt>
-                    <dd className="mt-1 text-[15.5px] leading-7 text-ink-secondary">{concern.body}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-        </section>
+      </Say>
 
-        <section className="bg-canvas py-16 md:py-24" aria-labelledby="langue">
-          <div className="container-v max-w-[860px]">
-            <h2 id="langue" className={SECTION_HEADING}>Pourquoi consulter dans sa langue?</h2>
-            <div className={`mt-5 space-y-4 ${BODY_TEXT}`}>
-              <p>
+      <section className="vs-light">
+        <div className="vs-sec vs-stack">
+          <h2 className="vs-h2">On peut aussi vous aider avec</h2>
+          <div className="vs-rows">{CONCERNS.map((concern) => <div key={concern.title} className="vs-row"><h3>{concern.title}</h3><p>{concern.body}</p></div>)}</div>
+        </div>
+      </section>
+
+      <Say heading="Pourquoi consulter dans sa langue?">
+<p>
                 Beaucoup de francophones de l’Ontario travaillent, étudient et se font soigner en anglais. On s’y
                 habitue. Mais en thérapie, chercher ses mots peut couper l’élan juste au moment où on allait dire
                 quelque chose d’important.
               </p>
-              <p>
+<p>
                 Que votre français vienne de l’Ontario, du Québec, d’Afrique, d’Haïti, du Liban ou d’ailleurs, vous
                 n’avez pas à le changer. Et si un mot vous vient en anglais, dites-le en anglais.
               </p>
-            </div>
-          </div>
-        </section>
+      </Say>
 
-        <section className="bg-white py-16 md:py-24" aria-labelledby="etapes">
-          <div className="container-v">
-            <h2 id="etapes" className={SECTION_HEADING}>Comment ça se passe</h2>
-            <ol className="mt-9 grid gap-8 md:grid-cols-3">
-              {STEPS.map((step, index) => (
-                <li key={step.title} className="border-t-2 border-teal pt-5">
-                  <span className="font-serif text-[24px] text-teal" aria-hidden="true">{index + 1}</span>
-                  <h3 className="mt-2 text-[18px] font-semibold leading-7 text-ink">{step.title}</h3>
-                  <p className="mt-2 text-[15.5px] leading-7 text-ink-secondary">{step.body}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+      <section className="vs-navy" aria-labelledby="etapes">
+        <div className="vs-sec vs-stack">
+          <h2 id="etapes" className="vs-h2">Comment ça se passe</h2>
+          <ol className="vs-stp">{STEPS.map((step) => <li key={step.title}><h3 className="vs-h3">{step.title}</h3><p className="vs-p">{step.body}</p></li>)}</ol>
+        </div>
+      </section>
 
-        <section className="bg-[#E7EFE9] py-16 md:py-24" aria-labelledby="tarifs">
-          <div className="container-v grid gap-10 lg:grid-cols-2">
-            <div>
-              <h2 id="tarifs" className={SECTION_HEADING}>Tarifs et assurances</h2>
-              <p className="mt-5 font-serif text-[26px] font-medium leading-snug text-teal-dark">
-                {fees.join(" ou ")}
-              </p>
-              <p className="mt-2 text-[16px] text-ink-secondary">
-                Consultation de {CONSULTATION_DURATION_MINUTES} minutes : gratuite
-              </p>
-            </div>
-            <div className={`space-y-4 ${BODY_TEXT}`}>
-              <p>
+      <Say heading="Tarifs et assurances">
+        <p className="vs-h3">{fees.join(" ou ")}</p>
+        <p>Consultation de {CONSULTATION_DURATION_MINUTES} minutes : gratuite</p>
+<p>
                 De nombreux régimes d’assurance collective remboursent une partie ou la totalité des séances. Tout
                 dépend de votre régime : les professionnels admissibles, le montant par séance et le maximum annuel.
               </p>
-              <p>
+<p>
                 Nous pouvons facturer directement {directBillingProviderNames("fr")} pour les services admissibles. Vous
                 payez alors seulement ce que votre régime ne couvre pas. Pour les autres assureurs, nous vous remettons
                 un reçu officiel.
               </p>
-              <p>
+<p>
                 L’Assurance-santé de l’Ontario (OHIP) ne couvre pas ces séances privées.{" "}
-                <Link href="/insurance" className={TEXT_LINK}>En savoir plus sur les assurances (en anglais)</Link>
+                <Link href="/insurance" className="vs-link">En savoir plus sur les assurances (en anglais)</Link>
               </p>
-            </div>
-          </div>
-        </section>
+      </Say>
 
-        <section className="bg-canvas py-16 md:py-24" aria-labelledby="questions">
-          <div className="container-v">
-            <h2 id="questions" className={`mb-8 ${SECTION_HEADING}`}>Questions fréquentes</h2>
-            <QuestionList faqs={FAQS} />
-            <p className="mt-8 max-w-[760px] text-[15px] leading-7 text-ink-secondary">
-              Valisen n’est pas un service d’urgence. Si vous pensez au suicide ou si vous êtes en crise, appelez ou
-              textez le 9-8-8, jour et nuit, en français ou en anglais. En cas de danger immédiat, composez le 911.
-            </p>
-          </div>
-        </section>
+      <section className="vs-light" aria-labelledby="questions">
+        <div className="vs-sec vs-stack">
+          <h2 id="questions" className="vs-h2">Questions fréquentes</h2>
+          <Dropdowns items={FAQS} open="Lire" close="Fermer" />
+          <p className="vs-p s">
+            Valisen n’est pas un service d’urgence. Si vous pensez au suicide ou si vous êtes en crise, appelez ou
+            textez le 9-8-8, jour et nuit, en français ou en anglais. En cas de danger immédiat, composez le 911.
+          </p>
+        </div>
+      </section>
 
-        <section className="bg-[#123F40] py-16 text-white md:py-20">
-          <div className="container-v flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
-            <h2 className="max-w-[560px] font-serif text-[32px] font-medium leading-tight md:text-[42px]">
-              Prenez {CONSULTATION_DURATION_MINUTES} minutes pour en parler
-            </h2>
-            <LanguageActions dark therapistSlug={onlyTherapist} bookLabel="Demander une consultation gratuite" callLabel="Appeler le 613-707-0333" />
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+      <Closing title={`Prenez ${CONSULTATION_DURATION_MINUTES} minutes pour en parler`} actions={<LanguageActions therapistSlug={onlyTherapist} bookLabel="Demander une consultation gratuite" callLabel="Appeler le 613-707-0333" />} />
+    </SiteShell>
   );
 }

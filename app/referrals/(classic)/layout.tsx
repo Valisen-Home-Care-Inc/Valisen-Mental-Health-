@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import { ReferralsReturnLink } from "@/components/ReferralsReturn";
-import styles from "./referrals.module.css";
+import styles from "../referrals.module.css";
 
 export default function ReferralLayout({ children }: { children: React.ReactNode }) {
   return <div className={styles.page}>

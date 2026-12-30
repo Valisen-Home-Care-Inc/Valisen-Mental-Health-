@@ -21,9 +21,7 @@ import {
 import WebsiteConsultationCalendar from "@/components/WebsiteConsultationCalendar";
 import PrivatePayAcknowledgement from "@/components/PrivatePayAcknowledgement";
 import { PRIVATE_PAY_ACKNOWLEDGEMENT_ERROR, privatePayAcknowledgementFields } from "@/lib/privatePayAcknowledgement";
-import CrisisNote from "@/components/CrisisNote";
-import Footer from "@/components/Footer";
-import NavBar from "@/components/NavBar";
+import SiteShell from "@/components/site/SiteShell";
 import TrackedLink from "@/components/TrackedLink";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { trackFunnelEvent } from "@/lib/analytics";
@@ -197,14 +195,6 @@ async function retryGoogleAdsThankYouReceipt(
     }
   }
   return null;
-}
-
-function CircleCheck() {
-  return (
-    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-white/45 text-white/85">
-      <Check size={12} strokeWidth={2.5} aria-hidden="true" />
-    </span>
-  );
 }
 
 function Field({
@@ -766,59 +756,32 @@ export default function ConsultationPage() {
   const inputClass = "form-input";
 
   return (
-    <main>
-      <NavBar hideBookingCta />
+    <SiteShell skin hideBooking>
 
-      <section className="bg-canvas py-11 md:py-16">
-        <div className="container-v max-w-[820px] text-center">
-          <span className="badge-outline-teal mb-4">FREE 20-MINUTE CONSULTATION</span>
-          <h1 className="font-serif text-[38px] font-medium leading-[1.05] tracking-[-1.5px] text-ink md:text-v2xl">
-            Request Your Free Consultation
-          </h1>
-          <p className="mx-auto mt-4 max-w-[680px] text-vbase leading-[1.65] text-ink-secondary">
-            Tell us what you need. Our team will contact you within 24 hours to help arrange your free
-            consultation. After sending your details, you can also choose an available time right away.
+      <section className="vs-acc">
+        <div className="vs-sec hero" style={{ paddingBottom: 56 }}>
+          <h1 className="vs-h1 md">Book your free call</h1>
+          <p className="vs-lead">
+            Send your details, then pick a time for a 20-minute phone call. If you&apos;d rather not pick a time, we&apos;ll contact you within 24 hours.
           </p>
         </div>
       </section>
 
-      <section className="bg-canvas pb-20">
-        <div className="container-v max-w-[980px]">
-          <div className="overflow-hidden rounded-[20px] shadow-[0_4px_40px_rgba(0,0,0,0.09)] md:flex">
-            <aside className="hidden flex-col gap-6 bg-gradient-to-br from-teal-dark to-[#123f40] p-8 md:flex md:w-[320px] md:shrink-0 md:p-10">
-              <div>
-                <h2 className="font-serif text-[22px] font-medium leading-[1.2] text-white">
-                  What to expect
-                </h2>
-                <p className="mt-2 text-[13.5px] leading-[1.6] text-white/65">
-                  A brief, pressure-free conversation to understand your needs and help you move
-                  forward.
-                </p>
-              </div>
-              <ul className="space-y-4">
-                {[
-                  "A free 20-minute consultation",
-                  "Help choosing the therapist who best fits your needs",
-                  "Clear answers about services, fees, and insurance receipts",
-                  "Coordination around your preferred availability",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-[13.5px] leading-[1.55] text-white/85">
-                    <CircleCheck />
-                    {item}
-                  </li>
-                ))}
+      <section>
+        <div className="vs-sec" style={{ paddingTop: 72 }}>
+          <div className="vs-consult">
+            <aside>
+              <h2 className="vs-h2 s">What the call is for</h2>
+              <ul className="vs-feel">
+                <li>Ask about their approach, the fee and your insurance</li>
+                <li>See how it feels to talk to them</li>
+                <li>Decide after. There&apos;s no pressure</li>
               </ul>
-              <div className="border-t border-white/15 pt-6">
-                <p className="text-[13px] font-semibold text-white">Prefer to speak directly?</p>
-                <p className="mt-1 text-[12.5px] text-white/60">Call our intake line:</p>
-                <a href="tel:613-707-0333" className="mt-2 block text-[22px] font-bold tracking-[-0.5px] text-white no-underline hover:text-white/80">
-                  613-707-0333
-                </a>
-              </div>
+              <p className="vs-p s">Rather talk to someone now? Call <a href="tel:613-707-0333" className="vs-link" style={{ whiteSpace: "nowrap" }}>613-707-0333</a></p>
             </aside>
 
-            <div className="flex-1 bg-white">
-              <div className="p-6 sm:p-8 md:p-10">
+            <div className="card">
+              <div>
                 {submitted ? (
                   <div>
                     {savedRequest && continuationToken ? <WebsiteConsultationCalendar contact={savedRequest} contactReference={contactReference} continuationToken={continuationToken} onBooked={(reference, receipt) => {
@@ -933,11 +896,9 @@ export default function ConsultationPage() {
 
                       <div className="space-y-5">
                         <div>
-                          <h2 className="font-serif text-[28px] font-medium leading-tight text-ink">
-                            Let&apos;s start with the essentials
-                          </h2>
+                          <h2 className="vs-h3">Your details</h2>
                           <p className="mt-2 text-[13.5px] leading-6 text-ink-secondary">
-                            We&apos;ll only use this information to respond to your consultation request.
+                            We only use this to arrange your call.
                           </p>
                         </div>
                         <fieldset className="min-w-0 space-y-5" disabled={submitting || verifyingSubmission || contactLocked}>
@@ -985,7 +946,7 @@ export default function ConsultationPage() {
                         <Field id="additional-info" label="Anything else you'd like us to know? (optional)">
                           <textarea id="additional-info" data-google-ads-field-id="additional-info" rows={3} maxLength={1500} value={data.additionalInfo} onChange={(event) => set("additionalInfo", event.target.value)} className={inputClass} placeholder="Share only what feels useful for coordinating your consultation." />
                         </Field>
-                        <div data-error={errors.consent ? true : undefined} className="border border-black/10 bg-canvas p-4 sm:p-5">
+                        <div data-error={errors.consent ? true : undefined} className="">
                           <label className="flex cursor-pointer items-start gap-3">
                             <input type="checkbox" data-google-ads-field-id="consent" checked={data.consent} onChange={(event) => set("consent", event.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-teal" />
                             <span className="text-[12.5px] leading-[1.65] text-ink-secondary">
@@ -994,7 +955,7 @@ export default function ConsultationPage() {
                           </label>
                           {errors.consent ? <p role="alert" className="ml-8 mt-2 text-[12px] text-red-700">{errors.consent}</p> : null}
                         </div>
-                        <div data-error={errors.privatePayAck ? true : undefined} className="border border-black/10 bg-canvas p-4 sm:p-5">
+                        <div data-error={errors.privatePayAck ? true : undefined} className="">
                           <PrivatePayAcknowledgement
                             checked={data.privatePayAck}
                             onChange={(value) => set("privatePayAck", value)}
@@ -1038,7 +999,7 @@ export default function ConsultationPage() {
                 )}
               </div>
 
-              <div className="border-t border-black/10 bg-canvas/80 px-6 py-4 text-center sm:px-8">
+              <div className="mt-8">
                 <p className="text-[12px] leading-5 text-ink-secondary">
                   Already a client or don&apos;t want to wait?{" "}
                   <TrackedLink
@@ -1071,8 +1032,6 @@ export default function ConsultationPage() {
         </div>
       </section>
 
-      <CrisisNote />
-      <Footer />
-    </main>
+    </SiteShell>
   );
 }

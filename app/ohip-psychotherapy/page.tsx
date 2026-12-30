@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check, FileText, Minus, PhoneCall, ShieldCheck, Stethoscope, X } from "lucide-react";
 import CrisisNote from "@/components/CrisisNote";
-import Footer from "@/components/Footer";
-import NavBar from "@/components/NavBar";
+import SiteShell from "@/components/site/SiteShell";
 import OhipWaitlistForm from "@/components/ohip/OhipWaitlistForm";
 import PrivateWhileYouWait, { privateTherapyAvailability } from "@/components/ohip/PrivateWhileYouWait";
 import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
@@ -122,7 +121,7 @@ const FAQ_SCHEMA = {
 
 export default function OhipPsychotherapyPage() {
   return (
-    <main className="overflow-x-clip bg-canvas">
+    <SiteShell skin loud seal={false}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(FAQ_SCHEMA) }} />
       <script
         type="application/ld+json"
@@ -133,17 +132,13 @@ export default function OhipPsychotherapyPage() {
           ])),
         }}
       />
-      <NavBar />
 
       {/* ── Hero ───────────────────────────────────────── */}
       <section className="relative border-b border-hairline bg-[#F2F0EA]">
         <div className="container-v grid gap-10 py-14 md:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16">
           <div className="reveal-up">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal-dark">
-              OHIP-covered psychotherapy · Ontario
-            </p>
             <h1 className="mt-4 max-w-[680px] font-serif text-[40px] font-medium leading-[1.05] tracking-[-0.01em] text-ink md:text-[60px]">
-              Psychotherapy with a physician, insured by OHIP.
+              Therapy with a physician, covered by OHIP
             </h1>
             <p className="mt-6 max-w-[600px] text-[17px] leading-8 text-ink-secondary">
               Valisen is preparing to offer physician-provided psychotherapy, which can be covered by OHIP for eligible
@@ -180,9 +175,8 @@ export default function OhipPsychotherapyPage() {
       <section className="py-16 md:py-24" aria-labelledby="compare-heading">
         <div className="container-v">
           <div className="max-w-[720px]">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal">Two different services</p>
             <h2 id="compare-heading" className="mt-3 font-serif text-[34px] font-medium leading-[1.1] text-ink md:text-[46px]">
-              OHIP physician psychotherapy is not the same as private therapy.
+              Two different services
             </h2>
             <p className="mt-4 text-[16px] leading-7 text-ink-secondary">
               Both are psychotherapy. What differs is who provides it, how it’s paid for and how you get started.
@@ -214,7 +208,6 @@ export default function OhipPsychotherapyPage() {
           <p className="mt-4 text-[13px] leading-6 text-ink-hint">
             Private psychotherapy is not covered by OHIP and is a separate service from this waitlist.
           </p>
-          <PrivateWhileYouWait />
         </div>
       </section>
 
@@ -222,9 +215,8 @@ export default function OhipPsychotherapyPage() {
       <section className="border-y border-hairline bg-white py-16 md:py-24" aria-labelledby="journey-heading">
         <div className="container-v grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal">The pathway</p>
             <h2 id="journey-heading" className="mt-3 font-serif text-[34px] font-medium leading-[1.1] text-ink md:text-[44px]">
-              From waitlist to first appointment.
+              From waitlist to first appointment
             </h2>
             <div className="mt-8 rounded-[20px] bg-canvas p-6">
               <p className="text-[14px] font-semibold text-ink">Joining the waitlist is not:</p>
@@ -261,9 +253,8 @@ export default function OhipPsychotherapyPage() {
       <section id="waitlist" className="scroll-mt-24 py-16 md:py-24" aria-labelledby="waitlist-heading">
         <div className="container-v grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal">Waitlist registration</p>
             <h2 id="waitlist-heading" className="mt-3 font-serif text-[34px] font-medium leading-[1.1] text-ink md:text-[44px]">
-              Join the OHIP psychotherapy waitlist.
+              Join the waitlist
             </h2>
             <p className="mt-4 text-[16px] leading-7 text-ink-secondary">
               It takes about a minute. We only ask for what we need to keep your place and reach you.
@@ -296,15 +287,16 @@ export default function OhipPsychotherapyPage() {
         </div>
       </section>
 
+      <PrivateWhileYouWait />
+
       {/* ── Referral instructions ─────────────────────── */}
       <section id="referral" className="scroll-mt-24 bg-[#123F40] py-16 text-white md:py-24" aria-labelledby="referral-heading">
         <div className="container-v grid gap-12 lg:grid-cols-2">
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal-light">Physician referral</p>
             <h2 id="referral-heading" className="mt-3 font-serif text-[34px] font-medium leading-[1.1] md:text-[44px]">
-              What to ask your physician.
+              What to ask your physician
             </h2>
-            <p className="mt-4 max-w-[540px] text-[16px] leading-7 text-white/75">
+            <p className="mt-4 max-w-[540px] text-[16px] leading-7">
               Valisen’s intake process for this pathway requires a referral from a physician. Share the instructions
               below with your family physician or another physician you see.
             </p>
@@ -347,9 +339,8 @@ export default function OhipPsychotherapyPage() {
       <section className="py-16 md:py-24" aria-labelledby="no-physician-heading">
         <div className="container-v">
           <div className="max-w-[720px]">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-teal">No family physician?</p>
             <h2 id="no-physician-heading" className="mt-3 font-serif text-[34px] font-medium leading-[1.1] text-ink md:text-[44px]">
-              You still have options.
+              No family doctor? You still have options
             </h2>
           </div>
           <div className="mt-10 grid gap-px overflow-hidden rounded-[22px] border border-black/[0.08] bg-black/[0.08] md:grid-cols-2 lg:grid-cols-4">
@@ -414,8 +405,7 @@ export default function OhipPsychotherapyPage() {
         </div>
       </section>
 
-      <Footer />
-    </main>
+    </SiteShell>
   );
 }
 

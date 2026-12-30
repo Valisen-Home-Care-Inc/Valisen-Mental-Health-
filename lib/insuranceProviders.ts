@@ -44,6 +44,8 @@ export type Insurer = {
   /** Shown up front instead of in the expandable list. */
   priority: boolean;
   restrictions: readonly string[];
+  /** We can send the claim, but the insurer pays the patient, never the clinic. */
+  paysPatient: boolean;
   sourceUrl: string | null;
   /** ISO date the source was last read. Not a clinic confirmation. */
   sourceCheckedAt: string | null;
@@ -62,14 +64,18 @@ type InsurerRecord = Omit<Insurer, "id" | "status" | "verifiedAt" | "activeDesig
 
 export const TELUS_CHART_URL =
   "https://plus.telushealth.co/page/eclaims/help/insurer_coverage_html/index.html";
-/** Last time the TELUS chart was checked row by row. */
-const TELUS_CHECKED_AT = "2026-12-25";
+/**
+ * Last time the TELUS chart was checked row by row. Only insurers TELUS lists
+ * for psychotherapists or social workers in Ontario belong here, so Quikcard
+ * and PBAS/Drawbridge came off on December 29, 2026.
+ */
+const TELUS_CHECKED_AT = "2026-12-29";
 const BOTH: readonly Designation[] = ["RP", "RSW"];
 
 function telus(
   name: string,
   options: Partial<
-    Pick<InsurerRecord, "displayName" | "listName" | "platformDesignations" | "priority" | "restrictions" | "sourceUrl">
+    Pick<InsurerRecord, "displayName" | "listName" | "platformDesignations" | "priority" | "restrictions" | "paysPatient" | "sourceUrl">
   > = {},
 ): InsurerRecord {
   const displayName = options.displayName ?? name;
@@ -81,6 +87,7 @@ function telus(
     platformDesignations: options.platformDesignations ?? BOTH,
     priority: options.priority ?? false,
     restrictions: options.restrictions ?? [],
+    paysPatient: options.paysPatient ?? false,
     sourceUrl: options.sourceUrl ?? TELUS_CHART_URL,
     sourceCheckedAt: TELUS_CHECKED_AT,
   };
@@ -95,6 +102,7 @@ function receiptOnly(displayName: string): InsurerRecord {
     platformDesignations: [],
     priority: false,
     restrictions: [],
+    paysPatient: false,
     sourceUrl: null,
     sourceCheckedAt: null,
   };
@@ -110,6 +118,7 @@ const RECORDS = {
     platformDesignations: BOTH,
     priority: true,
     restrictions: ["Billed through the clinic's Sun Life Connect account, not TELUS Health eClaims."],
+    paysPatient: false,
     sourceUrl: null,
     sourceCheckedAt: null,
     logo: { src: "/logos/sun-life-cropped.png", width: 582, height: 161, permissionOn: null },
@@ -157,7 +166,7 @@ const RECORDS = {
   }),
   bpa: telus("BPA - Benefit Plan Administrators", { displayName: "Benefit Plan Administrators (BPA)" }),
   "canadian-benefit-providers": telus("Canadian Benefit Providers"),
-  ccwu: telus("Canadian Construction Workers Union"),
+  ccwu: telus("Canadian Construction Workers Union", { paysPatient: true }),
   "chambers-of-commerce": telus("Chambers of Commerce Group Insurance"),
   cinup: telus("CINUP"),
   coughlin: telus("Coughlin & Associates Ltd.", { displayName: "Coughlin & Associates" }),
@@ -172,13 +181,11 @@ const RECORDS = {
   }),
   groupsource: telus("GroupSource"),
   "johnston-group": telus("Johnston Group Inc.", { displayName: "Johnston Group" }),
-  "liuna-183": telus("LiUNA Local 183"),
-  "liuna-506": telus("LiUNA Local 506"),
-  manion: telus("Manion"),
+  "liuna-183": telus("LiUNA Local 183", { paysPatient: true }),
+  "liuna-506": telus("LiUNA Local 506", { paysPatient: true }),
+  manion: telus("Manion", { platformDesignations: ["RP"] }),
   "maximum-benefit": telus("Maximum Benefit"),
-  pbas: telus("PBAS/Drawbridge"),
   "people-corporation": telus("People Corporation", { platformDesignations: ["RSW"] }),
-  quikcard: telus("Quikcard"),
   "simply-benefits": telus("Simply Benefits"),
   "telus-adjudicare": telus("TELUS AdjudiCare"),
   "union-benefits": telus("Union Benefits"),
@@ -344,6 +351,17 @@ export function unlistedInsurerAnswer(): InsurerAnswer {
 export function insurerAnswer(insurer: Insurer): InsurerAnswer {
   const { displayName: name } = insurer;
 
+  if (insurer.status === "active" && insurer.paysPatient) {
+    return {
+      headline: `We can send your claim to ${name}, and they pay you back`,
+      use: PLAN_DECIDES,
+      claim: `Yes, if your plan allows it, but ${name} pays you, not us. You pay for the session, and they send you whatever your plan covers.`,
+      therapists: `${designationNames(insurer.activeDesignations)}, if your plan lists them. If your therapist is an RP (Qualifying), ask us first.`,
+      next: "Book a free call and tell us your insurer. We'll go over how the claim works before your first paid session.",
+      ctaLabel: BOOK,
+    };
+  }
+
   if (insurer.status === "active") {
     const qualifying = insurer.activeDesignations.includes("RP (Qualifying)")
       ? ""
@@ -392,6 +410,9 @@ export function insurerAnswer(insurer: Insurer): InsurerAnswer {
 
 /** One FAQ sentence on whether we bill an insurer, which stays true after activation. */
 export function directBillingSentence(insurer: Insurer): string {
+  if (insurer.status === "active" && insurer.paysPatient) {
+    return `We can send the claim to ${insurer.displayName}, but they pay you back, so you pay for your session first.`;
+  }
   if (insurer.status === "active") {
     return `We can bill ${insurer.displayName} directly for eligible plans, and you pay any amount that isn't covered.`;
   }

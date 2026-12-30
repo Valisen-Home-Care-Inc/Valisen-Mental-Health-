@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import PrivatePayAcknowledgement from "@/components/PrivatePayAcknowledgement";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import WebsiteConsultationCalendar from "@/components/WebsiteConsultationCalendar";
@@ -20,6 +20,7 @@ import {
   COUPLES_REQUEST_URL,
   COUPLES_THERAPY,
   MATCHING_FORM_URL,
+  YOUTH_REQUEST_URL,
   YOUTH_THERAPY,
   therapistForRequest,
   type SpecificTherapistSlug,
@@ -49,6 +50,23 @@ const AUDIENCES = {
       ["Individual Therapy", "Me"],
       [COUPLES_THERAPY, "My partner and me"],
       [YOUTH_THERAPY, "My child or teen"],
+      ["Not Sure", "Not sure yet"],
+    ],
+  },
+  general: {
+    fullPageUrl: MATCHING_FORM_URL,
+    options: [
+      ["Individual Therapy", "Me"],
+      [COUPLES_THERAPY, "My partner and me"],
+      [YOUTH_THERAPY, "My child or teen"],
+      ["Not Sure", "Not sure yet"],
+    ],
+  },
+  youth: {
+    fullPageUrl: YOUTH_REQUEST_URL,
+    options: [
+      [YOUTH_THERAPY, "My child or teen"],
+      ["Individual Therapy", "Me, as an adult"],
       ["Not Sure", "Not sure yet"],
     ],
   },
@@ -252,24 +270,23 @@ export default function EmbeddedConsultationForm({
   }, []);
 
   return (
-    <section id="book" aria-labelledby="book-heading" className="scroll-mt-20 bg-[#123F40] py-16 md:py-24">
+    <section id="book" aria-labelledby="book-heading" className="vs-book vs-skin">
       <div className="container-v grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div className="text-white">
+        <div>
           <h2 id="book-heading" className="font-serif text-[34px] font-medium leading-[1.1] tracking-[-0.8px] md:text-[46px]">
             {heading}
           </h2>
-          <p className="mt-4 max-w-[460px] text-[16.5px] leading-7 text-white/80">{intro}</p>
-          <ul className="mt-7 space-y-3 text-[15.5px] leading-6 text-white/90">
+          <p className="mt-4 max-w-[460px] text-[16.5px] leading-7 ">{intro}</p>
+          <ul className="mt-7 space-y-3 text-[15.5px] leading-6 ">
             {["20 minutes by phone, at no cost", "No doctor's referral needed", "Ask about fit, fees and insurance"].map((item) => (
               <li key={item} className="flex items-start gap-3">
-                <Check size={18} className="mt-0.5 shrink-0 text-[#9ED0C4]" aria-hidden="true" />
                 {item}
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-[15.5px] text-white/80">
+          <p className="mt-8 text-[15.5px]">
             Rather talk first? Call{" "}
-            <a href={CLINIC_CONTACT.phoneHref} className="whitespace-nowrap font-semibold text-white underline underline-offset-4">
+            <a href={CLINIC_CONTACT.phoneHref} className="whitespace-nowrap font-semibold underline underline-offset-4">
               {CLINIC_CONTACT.phoneDisplay}
             </a>
           </p>

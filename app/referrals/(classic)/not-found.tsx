@@ -1,5 +1,5 @@
 import Link from "next/link";
-import styles from "./referrals.module.css";
+import styles from "../referrals.module.css";
 
 export default function ReferralNotFound() {
   return <main className={`container-v ${styles.section}`}>

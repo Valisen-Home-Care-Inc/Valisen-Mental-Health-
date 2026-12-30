@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import NavBar from "@/components/NavBar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
 import { directBillingProviderNames } from "@/lib/insuranceProviders";
 
 export const metadata: Metadata = {
@@ -15,8 +14,7 @@ const EFFECTIVE_DATE = "December 20, 2026";
 
 export default function TermsPage() {
   return (
-    <main>
-      <NavBar />
+    <SiteShell skin>
       <section className="bg-canvas py-16 md:py-24">
         <div className="container-v max-w-[760px]">
           <span className="badge-outline-teal mb-6">LEGAL</span>
@@ -249,8 +247,7 @@ export default function TermsPage() {
           </div>
         </div>
       </section>
-      <Footer />
-    </main>
+    </SiteShell>
   );
 }
 

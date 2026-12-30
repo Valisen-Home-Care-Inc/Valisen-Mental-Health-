@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import PrivacyPolicyContent from "@/components/PrivacyPolicyContent";
-import NavBar from "@/components/NavBar";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/site/SiteShell";
 
 export const metadata: Metadata = {
   title: { absolute: "Privacy Policy | Valisen Mental Health" },
@@ -11,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPolicyPage() {
-  return <main><NavBar /><PrivacyPolicyContent /><Footer /></main>;
+  return <SiteShell skin><PrivacyPolicyContent /></SiteShell>;
 }
