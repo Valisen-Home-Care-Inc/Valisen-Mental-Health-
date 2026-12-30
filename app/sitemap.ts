@@ -39,7 +39,6 @@ const LATER_UPDATES: Record<string, Date> = {
   "/immigrant-therapy-ontario": new Date("2026-12-30T00:00:00Z"),
   "/muslim-therapy-ontario": new Date("2026-12-30T00:00:00Z"),
   "/anger-therapy-ontario": new Date("2026-12-30T00:00:00Z"),
-  "/lgbtq-therapy-ontario": new Date("2026-12-30T00:00:00Z"),
 };
 const UPDATED_IN_SEO_UPDATE = new Set([
   "/",

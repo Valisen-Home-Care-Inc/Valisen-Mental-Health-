@@ -69,6 +69,7 @@ export function Hero({ title, size = "", lead, actions, note, aside, children }:
       <section className="vs-acc">
         <div className="vs-sec vs-start">
           <div className="vs-stack m">
+            <Link href="/services" className="vs-back">Everything we help with</Link>
             <h1 className={`vs-h1 ${size}`}>{title}</h1>
             {lead ? <p className="vs-lead">{lead}</p> : null}
             <div>{actions ? <div className="vs-act">{actions}</div> : null}{note}</div>
@@ -105,7 +106,7 @@ export function Faces({ therapists }: { therapists: Therapist[] }) {
           <Image key={therapist.slug} src={therapist.avatar ?? therapist.photo ?? ""} alt="" width={104} height={104} sizes="52px" />
         ))}
       </span>
-      <span>{names.length === 1 ? `Meet ${names[0]}` : `Meet ${joinList(names)}`}</span>
+      <span>{names.length > 3 ? `Meet the ${names.length} people who can help` : `Meet ${joinList(names)}`}</span>
     </a>
   );
 }

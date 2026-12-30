@@ -42,7 +42,7 @@ const GROUPS: Array<{ key: string; title: string; line: string; topics: string[]
     key: "you",
     title: "Culture, faith and language",
     line: "Someone who gets where you're coming from.",
-    topics: ["muslim-therapy-ontario", "immigrant-therapy-ontario", "lgbtq-therapy-ontario"],
+    topics: ["muslim-therapy-ontario", "immigrant-therapy-ontario"],
   },
 ];
 
@@ -59,4 +59,32 @@ export function helpGroups(): HelpGroup[] {
     ];
     return { key: group.key, title: group.title, line: group.line, photo: PHOTOS[group.key], links: links.slice(0, SHOWN), more: links.slice(SHOWN) };
   });
+}
+
+/** What people often deal with at the same time, so nobody has to pick just one page. */
+const TOGETHER: Partial<Record<string, string[]>> = {
+  "anxiety-therapy-ottawa": ["depression-therapy-ottawa", "stress-therapy-ottawa", "panic-attack-therapy-ontario"],
+  "depression-therapy-ottawa": ["anxiety-therapy-ottawa", "stress-therapy-ottawa", "self-esteem-therapy-ottawa"],
+  "stress-therapy-ottawa": ["anxiety-therapy-ottawa", "depression-therapy-ottawa", "perfectionism-therapy-ontario"],
+  "trauma-therapy-ottawa": ["anxiety-therapy-ottawa", "depression-therapy-ottawa", "grief-counselling-ottawa"],
+  "grief-counselling-ottawa": ["depression-therapy-ottawa", "life-transitions-therapy-ottawa", "anxiety-therapy-ottawa"],
+  "adhd-therapy-ottawa": ["anxiety-therapy-ottawa", "self-esteem-therapy-ottawa", "stress-therapy-ottawa"],
+  "ocd-therapy-ontario": ["anxiety-therapy-ottawa", "perfectionism-therapy-ontario", "depression-therapy-ottawa"],
+  "panic-attack-therapy-ontario": ["anxiety-therapy-ottawa", "stress-therapy-ottawa", "social-anxiety-therapy-ontario"],
+  "social-anxiety-therapy-ontario": ["anxiety-therapy-ottawa", "self-esteem-therapy-ottawa", "depression-therapy-ottawa"],
+  "anger-therapy-ontario": ["stress-therapy-ottawa", "relationship-counselling-ottawa", "anxiety-therapy-ottawa"],
+  "addiction-counselling-ontario": ["depression-therapy-ottawa", "anxiety-therapy-ottawa", "stress-therapy-ottawa"],
+  "self-esteem-therapy-ottawa": ["perfectionism-therapy-ontario", "anxiety-therapy-ottawa", "depression-therapy-ottawa"],
+  "perfectionism-therapy-ontario": ["anxiety-therapy-ottawa", "stress-therapy-ottawa", "self-esteem-therapy-ottawa"],
+  "life-transitions-therapy-ottawa": ["stress-therapy-ottawa", "grief-counselling-ottawa", "anxiety-therapy-ottawa"],
+  "relationship-counselling-ottawa": ["stress-therapy-ottawa", "anxiety-therapy-ottawa", "anger-therapy-ontario"],
+  "child-therapy-ottawa": ["teen-therapy-ottawa", "adhd-therapy-ottawa", "anger-therapy-ontario"],
+  "teen-therapy-ottawa": ["child-therapy-ottawa", "adhd-therapy-ottawa", "self-esteem-therapy-ottawa"],
+  "immigrant-therapy-ontario": ["life-transitions-therapy-ottawa", "depression-therapy-ottawa", "muslim-therapy-ontario"],
+  "muslim-therapy-ontario": ["immigrant-therapy-ontario", "anxiety-therapy-ottawa", "relationship-counselling-ottawa"],
+};
+
+export function goesWith(slug: string): HelpLink[] {
+  const live = new Set<string>(getLiveSpecialties().map((page) => page.slug));
+  return (TOGETHER[slug] ?? []).filter((item) => live.has(item)).map((item) => ({ href: `/${item}`, label: topicFor(item)?.name ?? item }));
 }

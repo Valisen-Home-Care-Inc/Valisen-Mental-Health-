@@ -549,34 +549,6 @@ export const TOPICS: Topic[] = [
     "answer": "No. This is private therapy, not a court program.",
     "safety": "If anyone is in danger right now, call 911."
   },
-  {
-    "slug": "lgbtq-therapy-ontario",
-    "name": "LGBTQ2+",
-    "line": "I want to be myself without explaining it.",
-    "sounds": [
-      "I'm still figuring it out, and I don't want to be rushed.",
-      "My family doesn't know.",
-      "I came out, and it didn't go how I hoped.",
-      "I'm different at home than I am with friends.",
-      "I want help with anxiety, not a debate about who I am."
-    ],
-    "work": [
-      {
-        "title": "Go at your pace",
-        "body": "No label needed."
-      },
-      {
-        "title": "Think through family",
-        "body": "Who to tell, when, and whether you want to."
-      },
-      {
-        "title": "Work on the rest of life",
-        "body": "Dating, anxiety, confidence, work."
-      }
-    ],
-    "question": "What if I'm not sure?",
-    "answer": "That's fine. Nobody will push you toward an answer."
-  },
 ];
 
 export const topicFor = (slug: string) => TOPICS.find((topic) => topic.slug === slug);

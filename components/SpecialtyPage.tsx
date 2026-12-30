@@ -5,9 +5,10 @@ import SiteShell from "@/components/site/SiteShell";
 import StickyBook from "@/components/site/StickyBook";
 import TherapistStrip from "@/components/site/TherapistStrip";
 import TopicPanel from "@/components/site/TopicPanel";
+import { goesWith } from "@/components/site/helpGroups";
 import { siteProfile, stripPeople } from "@/components/site/team";
 import { liveTopics, topicFor } from "@/components/site/topics";
-import { BookPill, CallPill, Closing, Faces, GoList, Hero, InsuranceBand, PriceNote, Questions, type Faq } from "@/components/site/ui";
+import { Arrow, BookPill, CallPill, Closing, Faces, GoList, Hero, InsuranceBand, PriceNote, Questions, type Faq } from "@/components/site/ui";
 import { getLiveCouplesPages } from "@/lib/couplesPages";
 import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import { breadcrumbSchema, jsonLd } from "@/lib/seo";
@@ -88,6 +89,7 @@ function MoreAnswer({ paragraphs, link, source }: { paragraphs: string[]; link?:
 export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageData }) {
   const therapists = therapistsForSpecialty(specialty);
   const topic = topicFor(specialty.slug);
+  const together = goesWith(specialty.slug);
   const forYouth = specialty.population === "children-6-plus" || specialty.population === "teens";
   const forCouples = specialty.concernTags.includes("couples-therapy");
   const prices = therapists.map((therapist) => therapist.therapySessionPriceMaximum);
@@ -164,6 +166,7 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
         }
       >
         {therapists.length > 0 ? <Faces therapists={therapists} /> : null}
+        {together.length > 0 ? <p className="vs-price vs-lots"><strong>More going on than this?</strong> Most people have a few things at once. One call covers all of it.</p> : null}
       </Hero>
 
       {therapists.length > 0 ? (
@@ -185,6 +188,18 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
 
       {topic ? (
         <section className="vs-sec" aria-label="Does this sound like you?"><TopicPanel topic={topic} bookingHref="#book" /></section>
+      ) : null}
+
+      {together.length > 0 ? (
+        <section className="vs-light" aria-labelledby="together">
+          <div className="vs-sec tight vs-stack s">
+            <h2 id="together" className="vs-h2 s">Often comes with</h2>
+            <ul className="vs-with">
+              {together.map((link) => <li key={link.href}><Link href={link.href} className="vs-go2">{link.label}<Arrow /></Link></li>)}
+              <li><a href="#quiz" className="vs-link">Not sure? Take the one-minute quiz</a></li>
+            </ul>
+          </div>
+        </section>
       ) : null}
 
       <Quiz />

@@ -439,17 +439,25 @@ details[open]>summary .vs-tx .o{display:none}details[open]>summary .vs-tx .c{dis
 .vs-hl ul{display:flex;flex-wrap:wrap;gap:16px 14px}.vs-hl details{margin-top:16px}.vs-hl details>ul{padding-top:16px}
 .vs-hl summary{cursor:pointer;display:inline-block;list-style:none;padding:10px 0;font-size:18px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .vs-hl summary .c,.vs-hl details[open]>summary .o{display:none}.vs-hl details[open]>summary .c{display:inline}
-/* version 2: one row of photos, like the therapist cards. The first section never closes */
+/* version 2: one row of photos, like the therapist cards. One section open at a time */
 .vs-op{display:flex;gap:10px;min-height:600px}
 .vs-op .cd{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;background:var(--navy);color:#fff;border-radius:26px;overflow:hidden;transition:flex-grow .45s cubic-bezier(.2,.7,.2,1)}
-.vs-op .cd:first-child{flex-grow:3.7}.vs-op.two .cd:first-child{flex-grow:3.1}.vs-op .cd.on:not(:first-child){flex-grow:2.8}
+.vs-op .cd.on{flex-grow:3.8}
 .vs-op .ph{position:relative;flex:1;background:var(--hero)}.vs-op .on .ph{flex:0 0 210px}.vs-op .ph img{object-fit:cover}
 .vs-op .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,6,32,0) 40%,rgba(25,6,32,.85));pointer-events:none}
-.vs-op h3{position:absolute;inset:0;z-index:1;font-size:23px;line-height:1.14;letter-spacing:-.03em;font-weight:700;color:#fff}.vs-op .on h3{font-size:32px;line-height:1.05}.vs-op .cd:first-child h3{inset:auto 0 0 0;padding:0 28px 20px}
-.vs-op button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;height:100%;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:14px}.vs-op .on button{flex-direction:row;justify-content:space-between;align-items:flex-end;padding:20px 24px}.vs-op .on button>span:first-child{font-size:28px}
+.vs-op h3{position:absolute;inset:0;z-index:1;font-size:23px;line-height:1.14;letter-spacing:-.03em;font-weight:700;color:#fff}.vs-op .on h3{font-size:32px;line-height:1.05}
+.vs-op button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;height:100%;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:14px}.vs-op .on button{flex-direction:row;justify-content:space-between;align-items:flex-end;padding:20px 28px;cursor:default}
 .vs-op button:focus-visible{outline:4px solid #fff;outline-offset:-8px;border-radius:26px}.vs-op .tg{flex:none;background:var(--accent);color:var(--navy);border-radius:999px;font-size:16px;letter-spacing:0;line-height:1;font-weight:600;padding:11px 17px}
-.vs-op .body{display:none}.vs-op .on .body{display:block;padding:24px 28px 26px}.vs-op .cd.on:not(:first-child) .body{padding:24px 24px 26px}.vs-op .body .vs-p{font-size:19px;margin-bottom:20px}
+.vs-op .body{display:none}.vs-op .on .body{display:block;padding:24px 28px 26px}.vs-op .body .vs-p{font-size:19px;margin-bottom:20px}
 .vs-op .vs-hl ul{gap:11px 10px}.vs-op .vs-go2{font-size:17px;padding:12px 15px 12px 19px;gap:9px}.vs-op .vs-go2:hover{background:var(--accent);color:var(--navy)}
 @container (max-width:900px){.vs-hp>div{grid-template-columns:minmax(0,1fr);gap:20px;padding:30px 0}.vs-hl ul{gap:13px 10px}
-.vs-op{flex-direction:column;min-height:0}.vs-op .cd,.vs-op .cd:first-child{flex:none}.vs-op .ph,.vs-op .on .ph{flex:none;height:210px}.vs-op h3,.vs-op .on h3,.vs-op .on button>span:first-child{font-size:27px}.vs-op button,.vs-op .on button{flex-direction:row;justify-content:space-between;align-items:flex-end;padding:20px 22px}.vs-op .cd:first-child h3{font-size:31px;padding:0 22px 20px}
-.vs-op .on .body,.vs-op .cd.on:not(:first-child) .body{padding:22px 22px 26px}.vs-op .vs-go2{padding:13px 15px 13px 19px}}
+.vs-op{flex-direction:column;min-height:0}.vs-op .cd,.vs-op .cd.on{flex:none}.vs-op .ph,.vs-op .on .ph{flex:none;height:210px}.vs-op h3,.vs-op .on h3{font-size:28px}.vs-op button,.vs-op .on button{flex-direction:row;justify-content:space-between;align-items:flex-end;padding:20px 22px}
+.vs-op .on .body{padding:22px 22px 26px}.vs-op .vs-go2{padding:13px 15px 13px 19px}}
+
+/* more than one thing going on, and the way back to all topics */
+.vs-op .lots{margin-top:20px;font-size:18px;line-height:1.45}.vs-op .lots a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;white-space:nowrap}
+.vs-back{justify-self:start;font-size:17px;font-weight:600;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;padding:6px 0}.vs-back::before{content:"\2190";margin-right:9px;display:inline-block}
+.vs-lots{margin-top:0;max-width:27em}#quiz{scroll-margin-top:70px}
+.vs-with{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.vs-with li:last-child{padding-left:10px;font-size:18px}
+@container (max-width:900px){.vs-with li:last-child{padding:8px 0 0;width:100%}.vs-start .vs-lots{display:none}.vs-start .vs-back{margin-bottom:-6px}}
+@container (max-width:900px){.vs-who img{width:46px;height:46px}.vs-who{gap:13px;font-size:17px}}

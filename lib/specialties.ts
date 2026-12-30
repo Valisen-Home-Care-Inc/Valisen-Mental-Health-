@@ -27,8 +27,7 @@ export type SpecialtySlug =
   | "addiction-counselling-ontario"
   | "immigrant-therapy-ontario"
   | "muslim-therapy-ontario"
-  | "anger-therapy-ontario"
-  | "lgbtq-therapy-ontario";
+  | "anger-therapy-ontario";
 
 export type SpecialtyPageData = {
   slug: SpecialtySlug;
@@ -1105,41 +1104,6 @@ export const SPECIALTIES: SpecialtyPageData[] = [
       { href: "/child-therapy-ottawa", label: "Therapy for children from age 6" },
       { href: "/relationship-counselling-ottawa", label: "Relationship counselling" },
       { href: "/stress-therapy-ottawa", label: "Stress and burnout therapy" },
-    ],
-  },
-  {
-    slug: "lgbtq-therapy-ontario",
-    name: "LGBTQ2+ Therapy in Ontario",
-    title: "LGBTQ2+ Therapy Online in Ontario | Valisen",
-    metaDescription:
-      "A welcoming online space to explore identity, coming out, family and relationships, anywhere in Ontario. In English or Mandarin. Free first phone call.",
-    headline: "LGBTQ2+ therapy in Ontario",
-    subtext:
-      "You can come with questions, with certainty, or because of something else entirely. A welcoming online space to talk at your own pace, from anywhere in Ontario.",
-    topic: "LGBTQ2+ identity",
-    concernTags: [],
-    therapistSlugs: ["rachel-chen"],
-    headings: { whatItIs: "Room to be yourself", therapists: "Who you'll talk to" },
-    whatItIs: ["Working out who you are, or living as who you are, can bring up a lot: relief, fear, grief, joy, and a constant sense of checking whether it's safe. None of that means something is wrong with you.", "Sometimes identity is what you want to talk about. Sometimes you want help with anxiety or a breakup, with someone who won't make your identity the topic. Both are fine."],
-    reasons: { heading: "When people reach out", items: ["You're questioning, and you don't want to be rushed", "You're thinking about coming out, or it didn't go well", "You act differently with family than with friends", "Your culture or religion makes this harder to talk about", "You're tired of educating people", "Your teen has come out, and they want someone of their own to talk to"] },
-    focus: {
-      heading: "What you can work on in sessions",
-      items: [
-        { title: "Your own pace", body: "Exploring without having to pick a label or a deadline." },
-        { title: "Family and safety", body: "Thinking through who to tell, when, and what support you'd want around you." },
-        { title: "Everything else", body: "Anxiety, self-esteem, dating and work, with your whole self in the room." },
-      ],
-    },
-    therapistIntro: "These therapists list LGBTQ2+ identity among the concerns they work with and are accepting new clients.",
-    faqs: [
-      { question: "Do I need to be sure about my identity?", answer: "No. Not knowing is a good enough reason to talk. Nobody will push you toward an answer." },
-      { question: "Do you write letters for gender-affirming care?", answer: "This page is for therapy. If you need an assessment or a letter, ask on your free call before booking, so we can tell you whether we can help or who to ask instead." },
-      { question: "Will you tell my parents?", answer: "If you're a teen, your therapist explains what stays private and the limits before you start. Coming out is yours to do." },
-    ],
-    reading: [
-      { href: "/teen-therapy-ottawa", label: "Therapy for teens" },
-      { href: "/self-esteem-therapy-ottawa", label: "Self-esteem therapy" },
-      { href: "/mandarin-speaking-therapists-ontario", label: "Therapy in Mandarin" },
     ],
   },
 ];

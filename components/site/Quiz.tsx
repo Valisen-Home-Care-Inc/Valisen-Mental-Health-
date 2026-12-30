@@ -32,7 +32,7 @@ export default function Quiz({ page = "sitewide" }: { page?: FunnelPage }) {
   }, [answers, ref]);
 
   return (
-    <section className="vs-quiz" aria-label="One-minute quiz" data-private="true">
+    <section id="quiz" className="vs-quiz" aria-label="One-minute quiz" data-private="true">
       <div className="qi" ref={ref}>
         {question ? (
           <>

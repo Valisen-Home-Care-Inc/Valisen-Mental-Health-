@@ -23,7 +23,7 @@ export default function AboutPage() {
         actions={<><BookPill look="ink" placement="hero_primary" /><CallPill /></>}
       />
       <section className="vs-sec">
-        <p className="vs-big">Pick who feels right. Talk to us for free. Then meet by video from anywhere in Ontario, in English, French, Arabic or Mandarin.</p>
+        <p className="vs-big">Pick who feels right. Talk to us for free. Then meet by video from anywhere in Ontario, in English, French, Arabic or Mandarin. Everyone is welcome here.</p>
       </section>
       <section className="vs-navy">
         <div className="vs-sec vs-stack s" style={{ paddingBottom: 32 }}>
