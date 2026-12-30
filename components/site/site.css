@@ -429,7 +429,7 @@ details[open]>summary .vs-tx .o{display:none}details[open]>summary .vs-tx .c{dis
 .vs-head .in{position:relative}.vs-head .in>a:first-child{flex:none}
 .vs-nav .vs-mega{position:static}.vs-mega>.sub{left:var(--side,48px);right:var(--side,48px)}.vs-mega .box{display:grid;grid-template-columns:2.1fr 1.35fr .8fr 1.25fr;gap:0 36px;padding:26px 32px 30px}.vs-mega .box p{font-weight:700;font-size:17px;margin-bottom:8px}.vs-nav .vs-mega .box a{display:block;padding:6px 0;font-size:16px;white-space:normal}
 .vs-mega .box>div:first-child{columns:2;column-gap:28px}.vs-mega .box>div:first-child p{column-span:all}
-@media (min-width:1240px){.vs-nav{gap:20px}.vs-head .in{gap:20px}}
+
 .vs-mhelp summary{cursor:pointer;padding:13px 0;font-size:27px;line-height:1.15;letter-spacing:-.025em;font-weight:700}.vs-mhelp p{font-size:17px;font-weight:600;margin:16px 0 10px;color:var(--accent-soft)}.vs-mhelp .pl{display:flex;flex-wrap:wrap;gap:9px}
 .vs .vs-mhelp .pl a{font-size:17px;font-weight:600;letter-spacing:0;line-height:1.2;padding:12px 17px;border-radius:999px;background:var(--panel)}
 @container (max-width:900px){.vs-hp{gap:28px}.vs-hp>div{grid-template-columns:minmax(0,1fr);gap:12px}.vs-hp h3{padding:0}.vs-go2{font-size:18px;padding:14px 16px 14px 20px;gap:9px}
@@ -461,3 +461,7 @@ details[open]>summary .vs-tx .o{display:none}details[open]>summary .vs-tx .c{dis
 .vs-with{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.vs-with li:last-child{padding-left:10px;font-size:18px}
 @container (max-width:900px){.vs-with li:last-child{padding:8px 0 0;width:100%}.vs-start .vs-lots{display:none}.vs-start .vs-back{margin-bottom:-6px}}
 @container (max-width:900px){.vs-who img{width:46px;height:46px}.vs-who{gap:13px;font-size:17px}}
+/* laptop bar: four things and a button, with room between them */
+.vs-nav button{all:unset;cursor:pointer;padding:12px 0}.vs-nav button:hover,.vs-nav button[data-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}.vs-nav button:focus-visible{outline:4px solid #17687A;outline-offset:4px;border-radius:6px}
+.vs-nav button::after,.vs-mega>a::after{content:"";display:inline-block;width:7px;height:7px;margin:0 2px 3px 9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@media (min-width:1000px){.vs-nav{display:flex;gap:44px;font-size:18px}.vs-menu,.vs-sheet{display:none}.vs-head .in{padding-top:16px;padding-bottom:16px}.vs-head img{height:50px}.vs-more:not(.vs-mega) .box{padding:16px 28px}.vs-more:not(.vs-mega) .box a{padding:9px 0}}

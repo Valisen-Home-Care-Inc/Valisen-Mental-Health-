@@ -9,18 +9,22 @@ import type { HelpGroup } from "@/components/site/helpGroups";
 import { MATCHING_FORM_URL } from "@/lib/intake";
 import { CLINIC_CONTACT } from "@/lib/siteConfig";
 
+/** Laptop bar: only what someone looking for a therapist needs. Everything else sits under More. */
 const MAIN = [
   { href: "/therapists", label: "Therapists" },
   { href: "/insurance", label: "Insurance" },
+];
+const MORE = [
+  { href: "/about", label: "About" },
   { href: "/ohip-psychotherapy", label: "OHIP psychotherapy" },
   { href: "/referrals", label: "For providers" },
-  { href: "/about", label: "About" },
-];
-const RESOURCES = [
   { href: "/faq", label: "Questions" },
   { href: "/resources", label: "Articles" },
   { href: "/contact", label: "Contact us" },
 ];
+/** Phone menu: big links first, small ones after. */
+const PHONE_MAIN = [...MAIN, ...MORE.slice(1, 3), MORE[0]];
+const PHONE_SMALL = MORE.slice(3);
 
 /** /referrals has its own security policy, so links in and out of it load the page fully. */
 export function SiteLink({ href, plain, children, ...rest }: { href: string; plain?: boolean; children: ReactNode; onClick?: () => void; "aria-current"?: "page" | undefined }) {
@@ -71,7 +75,7 @@ export default function SiteHeader({
         </SiteLink>
         <nav className="vs-nav" aria-label="Main">
           <div className="vs-more vs-mega">
-            <SiteLink href="/services" plain={plain} aria-current={current("/services")}>We help with</SiteLink>
+            <SiteLink href="/services" plain={plain} aria-current={current("/services")}>What we help with</SiteLink>
             <div className="sub"><div className="box">
               {groups.map((group) => (
                 <div key={group.key}>
@@ -85,9 +89,9 @@ export default function SiteHeader({
             <SiteLink key={link.href} href={link.href} plain={plain} aria-current={current(link.href)}>{link.label}</SiteLink>
           ))}
           <div className="vs-more">
-            <SiteLink href="/faq" plain={plain} aria-current={current("/faq") ?? current("/resources") ?? current("/contact")}>Resources</SiteLink>
+            <button type="button" aria-haspopup="true" data-current={MORE.some((link) => current(link.href)) || undefined}>More</button>
             <div className="sub"><div className="box">
-              {RESOURCES.map((link) => <SiteLink key={link.href} href={link.href} plain={plain}>{link.label}</SiteLink>)}
+              {MORE.map((link) => <SiteLink key={link.href} href={link.href} plain={plain} aria-current={current(link.href)}>{link.label}</SiteLink>)}
             </div></div>
           </div>
         </nav>
@@ -101,7 +105,7 @@ export default function SiteHeader({
       {open ? (
         <nav id="site-menu" className="vs-sheet" aria-label="Menu">
           <details className="vs-mhelp">
-            <summary>We help with</summary>
+            <summary>What we help with</summary>
             {groups.map((group) => (
               <div key={group.key}>
                 <p>{group.title}</p>
@@ -109,9 +113,9 @@ export default function SiteHeader({
               </div>
             ))}
           </details>
-          {MAIN.map((link) => <SiteLink key={link.href} href={link.href} plain={plain} onClick={close} aria-current={current(link.href)}>{link.label}</SiteLink>)}
+          {PHONE_MAIN.map((link) => <SiteLink key={link.href} href={link.href} plain={plain} onClick={close} aria-current={current(link.href)}>{link.label}</SiteLink>)}
           <div className="small">
-            {RESOURCES.map((link) => <SiteLink key={link.href} href={link.href} plain={plain} onClick={close}>{link.label}</SiteLink>)}
+            {PHONE_SMALL.map((link) => <SiteLink key={link.href} href={link.href} plain={plain} onClick={close}>{link.label}</SiteLink>)}
           </div>
           <div className="vs-act">
             {book("vs-pill acc")}
