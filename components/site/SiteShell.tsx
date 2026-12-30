@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { helpGroups } from "@/components/site/helpGroups";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
 import { accentVars, siteFont } from "@/components/site/theme";
@@ -38,7 +39,7 @@ export default function SiteShell({
   return (
     <div className={`vs ${siteFont.variable} ${sticky ? "has-sticky" : ""}`} style={accentVars}>
       <a href="#main" className="vs-skip">Skip to the page</a>
-      <SiteHeader bookingHref={bookingHref} hideBooking={hideBooking} action={action} plain={plain} />
+      <SiteHeader groups={helpGroups()} bookingHref={bookingHref} hideBooking={hideBooking} action={action} plain={plain} />
       <main id="main" lang={lang} className={`vs-w ${skin ? "vs-skin" : ""} ${loud ? "vs-loud" : ""}`}>{children}</main>
       {sticky}
       <SiteFooter plain={plain} seal={seal} />

@@ -322,7 +322,261 @@ export const TOPICS: Topic[] = [
     ],
     "question": "Will you tell my parents what I say?",
     "answer": "Mostly no. There are limits if someone is in serious danger, and your therapist explains them before you start."
-  }
+  },
+  {
+    "slug": "ocd-therapy-ontario",
+    "name": "OCD",
+    "line": "I know it doesn't make sense, and I still have to check.",
+    "sounds": [
+      "I go back to check the door, the stove, the email.",
+      "A horrible thought pops up, and I'm scared it says something about me.",
+      "I ask if it's okay, feel better, then need to ask again.",
+      "It has to feel right, or I start over.",
+      "Nobody knows how much of my day this takes."
+    ],
+    "work": [
+      {
+        "title": "See the loop",
+        "body": "What sets it off, and what keeps it running."
+      },
+      {
+        "title": "Answer the doubt differently",
+        "body": "In small steps you agree on together."
+      },
+      {
+        "title": "Get your time back",
+        "body": "For the things OCD keeps pushing aside."
+      }
+    ],
+    "question": "Will you judge my thoughts?",
+    "answer": "No. Unwanted thoughts are part of OCD. You decide what to share and when."
+  },
+  {
+    "slug": "panic-attack-therapy-ontario",
+    "name": "Panic attacks",
+    "line": "I'm scared of the next one.",
+    "sounds": [
+      "My heart pounds, and I think I'm dying.",
+      "It came out of nowhere, in the middle of the grocery store.",
+      "I always sit near the door.",
+      "I stopped driving on the highway.",
+      "I keep checking my body for signs."
+    ],
+    "work": [
+      {
+        "title": "Make it less of a mystery",
+        "body": "What your body is doing, and why."
+      },
+      {
+        "title": "Ride out the wave",
+        "body": "Ways to get through it without fighting it."
+      },
+      {
+        "title": "Go back to your life",
+        "body": "Return to the places you've been avoiding, bit by bit."
+      }
+    ],
+    "question": "What if it's my heart?",
+    "answer": "Get checked first. New or severe chest pain or trouble breathing is a reason to call 911."
+  },
+  {
+    "slug": "social-anxiety-therapy-ontario",
+    "name": "Social anxiety",
+    "line": "I replay every conversation.",
+    "sounds": [
+      "I practise what to say before a simple phone call.",
+      "I cancel, feel relieved, then feel alone.",
+      "I'm sure they noticed me going red.",
+      "I never speak up in meetings.",
+      "I lie awake going over what I said."
+    ],
+    "work": [
+      {
+        "title": "Before",
+        "body": "Check the story you tell yourself about how it'll go."
+      },
+      {
+        "title": "During",
+        "body": "Put your attention on them, not on how you look."
+      },
+      {
+        "title": "After",
+        "body": "Let it be over when it's over."
+      }
+    ],
+    "question": "What if I'm too nervous to call?",
+    "answer": "Send the short form instead. You don't need to prepare anything for the call."
+  },
+  {
+    "slug": "perfectionism-therapy-ontario",
+    "name": "Perfectionism and people-pleasing",
+    "line": "Whatever I do, it's not enough.",
+    "sounds": [
+      "I said yes before I even thought about it.",
+      "I rewrite an email six times.",
+      "I can't rest until everything's done, and it's never done.",
+      "If someone's upset, I assume it's me.",
+      "I don't know what I want. I know what everyone else wants."
+    ],
+    "work": [
+      {
+        "title": "Find the rule you live by",
+        "body": "And ask who wrote it."
+      },
+      {
+        "title": "Say no, and survive the guilt",
+        "body": "Starting with something small."
+      },
+      {
+        "title": "Let good enough count",
+        "body": "So you have something left for yourself."
+      }
+    ],
+    "question": "Will I stop caring about my work?",
+    "answer": "No. You get to choose where your effort goes."
+  },
+  {
+    "slug": "addiction-counselling-ontario",
+    "name": "Addiction",
+    "line": "I said I'd stop. I didn't.",
+    "sounds": [
+      "I only do it to take the edge off. Every night.",
+      "I set a limit, then I break it.",
+      "I hide the empties.",
+      "I stopped for months, and now I'm back where I was.",
+      "I'm not sure it's a problem. I keep wondering."
+    ],
+    "work": [
+      {
+        "title": "Look at what it does for you",
+        "body": "And find something else for that job."
+      },
+      {
+        "title": "Plan for the hard moments",
+        "body": "Times, places and feelings that pull you back."
+      },
+      {
+        "title": "Get past a slip",
+        "body": "Without starting over from shame."
+      }
+    ],
+    "question": "Do I have to quit first?",
+    "answer": "No. You can come to stop, cut down, or work out what you want.",
+    "safety": "We don't offer detox. Stopping alcohol or benzodiazepines suddenly can be dangerous, so talk to a doctor first. ConnexOntario is free, day and night: 1-866-531-2600."
+  },
+  {
+    "slug": "immigrant-therapy-ontario",
+    "name": "Immigration and culture",
+    "line": "I don't fully belong anywhere.",
+    "sounds": [
+      "Everyone says I'm lucky to be here. I feel alone.",
+      "I was somebody back home.",
+      "I'm one person with my parents and another at work.",
+      "My kids don't understand where I come from.",
+      "I haven't been able to go back, and it's hard."
+    ],
+    "work": [
+      {
+        "title": "Miss what you miss",
+        "body": "Without defending your choice to leave."
+      },
+      {
+        "title": "Handle the expectations",
+        "body": "Theirs, and yours."
+      },
+      {
+        "title": "Decide what to keep",
+        "body": "From both places."
+      }
+    ],
+    "question": "Can we talk in my language?",
+    "answer": "Yes, in Arabic, Mandarin or English. You can mix them."
+  },
+  {
+    "slug": "muslim-therapy-ontario",
+    "name": "Muslim therapy",
+    "line": "I don't want to explain my faith first.",
+    "sounds": [
+      "I was told to pray more. I do. I'm still anxious.",
+      "My last therapist didn't get my family.",
+      "I can't say this to anyone in my community.",
+      "I feel guilty all the time.",
+      "I want my marriage to work, and I don't know how."
+    ],
+    "work": [
+      {
+        "title": "Start with what hurts",
+        "body": "Anxiety, grief, family or marriage."
+      },
+      {
+        "title": "Bring faith in, on your terms",
+        "body": "As much or as little as you want."
+      },
+      {
+        "title": "Leave with something practical",
+        "body": "Skills you can use between sessions."
+      }
+    ],
+    "question": "Do I have to be very religious?",
+    "answer": "No. Questions and doubts are welcome too."
+  },
+  {
+    "slug": "anger-therapy-ontario",
+    "name": "Anger",
+    "line": "I snap, and then I hate myself for it.",
+    "sounds": [
+      "I yelled at my kids again.",
+      "I go quiet for days instead of saying it.",
+      "Everything irritates me lately.",
+      "My partner says they're walking on eggshells.",
+      "My child's meltdowns are getting bigger."
+    ],
+    "work": [
+      {
+        "title": "Catch it earlier",
+        "body": "Learn the signs before you blow."
+      },
+      {
+        "title": "Find what's under it",
+        "body": "Hurt, worry, shame or being worn out."
+      },
+      {
+        "title": "Repair, and ask sooner",
+        "body": "So it doesn't build up again."
+      }
+    ],
+    "question": "Do you give certificates?",
+    "answer": "No. This is private therapy, not a court program.",
+    "safety": "If anyone is in danger right now, call 911."
+  },
+  {
+    "slug": "lgbtq-therapy-ontario",
+    "name": "LGBTQ2+",
+    "line": "I want to be myself without explaining it.",
+    "sounds": [
+      "I'm still figuring it out, and I don't want to be rushed.",
+      "My family doesn't know.",
+      "I came out, and it didn't go how I hoped.",
+      "I'm different at home than I am with friends.",
+      "I want help with anxiety, not a debate about who I am."
+    ],
+    "work": [
+      {
+        "title": "Go at your pace",
+        "body": "No label needed."
+      },
+      {
+        "title": "Think through family",
+        "body": "Who to tell, when, and whether you want to."
+      },
+      {
+        "title": "Work on the rest of life",
+        "body": "Dating, anxiety, confidence, work."
+      }
+    ],
+    "question": "What if I'm not sure?",
+    "answer": "That's fine. Nobody will push you toward an answer."
+  },
 ];
 
 export const topicFor = (slug: string) => TOPICS.find((topic) => topic.slug === slug);

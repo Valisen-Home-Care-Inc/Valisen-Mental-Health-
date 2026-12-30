@@ -5,12 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import TrackedLink from "@/components/TrackedLink";
+import type { HelpGroup } from "@/components/site/helpGroups";
 import { MATCHING_FORM_URL } from "@/lib/intake";
 import { CLINIC_CONTACT } from "@/lib/siteConfig";
 
 const MAIN = [
   { href: "/therapists", label: "Therapists" },
-  { href: "/services", label: "Services" },
   { href: "/insurance", label: "Insurance" },
   { href: "/ohip-psychotherapy", label: "OHIP psychotherapy" },
   { href: "/referrals", label: "For providers" },
@@ -32,7 +32,10 @@ export default function SiteHeader({
   hideBooking = false,
   plain = false,
   action,
+  groups = [],
 }: {
+  /** Links to every topic page. Passed in so the page text behind them stays off the client. */
+  groups?: HelpGroup[];
   bookingHref?: string;
   hideBooking?: boolean;
   plain?: boolean;
@@ -67,6 +70,17 @@ export default function SiteHeader({
           <Image src="/valisen-logo.png" alt="Valisen Mental Health, home" width={950} height={330} sizes="160px" priority />
         </SiteLink>
         <nav className="vs-nav" aria-label="Main">
+          <div className="vs-more vs-mega">
+            <SiteLink href="/services" plain={plain} aria-current={current("/services")}>We help with</SiteLink>
+            <div className="sub"><div className="box">
+              {groups.map((group) => (
+                <div key={group.key}>
+                  <p>{group.title}</p>
+                  {group.links.map((link) => <SiteLink key={link.href} href={link.href} plain={plain} aria-current={current(link.href)}>{link.label}</SiteLink>)}
+                </div>
+              ))}
+            </div></div>
+          </div>
           {MAIN.map((link) => (
             <SiteLink key={link.href} href={link.href} plain={plain} aria-current={current(link.href)}>{link.label}</SiteLink>
           ))}
@@ -86,6 +100,15 @@ export default function SiteHeader({
       </div>
       {open ? (
         <nav id="site-menu" className="vs-sheet" aria-label="Menu">
+          <details className="vs-mhelp">
+            <summary>We help with</summary>
+            {groups.map((group) => (
+              <div key={group.key}>
+                <p>{group.title}</p>
+                <div className="pl">{group.links.map((link) => <SiteLink key={link.href} href={link.href} plain={plain} onClick={close}>{link.label}</SiteLink>)}</div>
+              </div>
+            ))}
+          </details>
           {MAIN.map((link) => <SiteLink key={link.href} href={link.href} plain={plain} onClick={close} aria-current={current(link.href)}>{link.label}</SiteLink>)}
           <div className="small">
             {RESOURCES.map((link) => <SiteLink key={link.href} href={link.href} plain={plain} onClick={close}>{link.label}</SiteLink>)}

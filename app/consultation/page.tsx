@@ -929,6 +929,9 @@ export default function ConsultationPage() {
                             don&apos;t need to give your child&apos;s name here. Their age is helpful.
                           </p>
                         ) : null}
+                        <details className="vs-opt" open={Boolean(data.insurer) || undefined}>
+                          <summary>Add your insurer, best times or a note <span>(optional)</span></summary>
+                          <div className="space-y-5 pt-4">
                         <Field id="insurer" label="Who is your insurer? (optional)">
                           <select id="insurer" value={data.insurer} onChange={(event) => set("insurer", event.target.value)} className={`${inputClass} cursor-pointer appearance-none`} aria-describedby="insurer-help">
                             <option value="">Please select…</option>
@@ -946,6 +949,8 @@ export default function ConsultationPage() {
                         <Field id="additional-info" label="Anything else you'd like us to know? (optional)">
                           <textarea id="additional-info" data-google-ads-field-id="additional-info" rows={3} maxLength={1500} value={data.additionalInfo} onChange={(event) => set("additionalInfo", event.target.value)} className={inputClass} placeholder="Share only what feels useful for coordinating your consultation." />
                         </Field>
+                          </div>
+                        </details>
                         <div data-error={errors.consent ? true : undefined} className="">
                           <label className="flex cursor-pointer items-start gap-3">
                             <input type="checkbox" data-google-ads-field-id="consent" checked={data.consent} onChange={(event) => set("consent", event.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-teal" />

@@ -11,7 +11,7 @@ export default function StickyBook({ label, href = "#book", page = "sitewide", t
     const update = () => {
       const form = document.getElementById("book")?.getBoundingClientRect();
       const foot = document.querySelector(".vs-foot")?.getBoundingClientRect();
-      const blocked = (form && form.top < window.innerHeight) || (foot && foot.top < window.innerHeight);
+      const blocked = (form && form.top < window.innerHeight && form.bottom > 80) || (foot && foot.top < window.innerHeight);
       setVisible(window.scrollY > 620 && !blocked);
     };
     update();

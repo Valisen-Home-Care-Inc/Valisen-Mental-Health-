@@ -5,9 +5,10 @@ import FederalPlan from "@/components/site/FederalPlan";
 import InsurerStrips from "@/components/site/InsurerStrips";
 import InsurerToggle from "@/components/site/InsurerToggle";
 import SiteShell from "@/components/site/SiteShell";
+import StickyBook from "@/components/site/StickyBook";
 import TherapistStrip from "@/components/site/TherapistStrip";
 import { stripPeople } from "@/components/site/team";
-import { BookPill, CallPill, Closing, Hero, Questions, type Faq } from "@/components/site/ui";
+import { BookPill, CallPill, Closing, Hero, PriceNote, Questions, type Faq } from "@/components/site/ui";
 import { directBillingProviderNames, directBillingSentence, getInsurer } from "@/lib/insuranceProviders";
 import { getConsultationRequestUrl } from "@/lib/intake";
 import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
@@ -98,7 +99,7 @@ const QUESTIONS: Faq[] = FAQS.map((faq) => ({
 export default function InsurancePage() {
   const therapists = getAcceptingTherapists().filter((therapist) => therapist.jurisdictions.includes("Ontario"));
   return (
-    <SiteShell bookingHref={BOOKING_URL}>
+    <SiteShell bookingHref={BOOKING_URL} sticky={<StickyBook label="Book a free call" href={BOOKING_URL} />}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(INSURANCE_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(BREADCRUMBS) }} />
 
@@ -107,6 +108,7 @@ export default function InsurancePage() {
           <InsurerToggle bookingHref={BOOKING_URL} openLabel="Find your insurer" closeLabel="Close the list">
             <BookPill href={BOOKING_URL} look="line" placement="hero_primary" />
           </InsurerToggle>
+          <PriceNote />
         </div>
         <InsurerStrips />
         <div style={{ height: 56 }} />

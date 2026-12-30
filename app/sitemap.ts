@@ -30,6 +30,16 @@ const LATER_UPDATES: Record<string, Date> = {
   ...Object.fromEntries(ADHD_ARTICLE_SLUGS.map((slug) => [`/faq/${slug}`, COUPLES_LAUNCH])),
   ...Object.fromEntries(getLiveCouplesPages().map(({ slug }) => [`/${slug}`, COUPLES_LAUNCH])),
   "/insurance": new Date("2026-12-23T00:00:00Z"),
+  // Condition pages first published together.
+  "/ocd-therapy-ontario": new Date("2026-12-30T00:00:00Z"),
+  "/panic-attack-therapy-ontario": new Date("2026-12-30T00:00:00Z"),
+  "/social-anxiety-therapy-ontario": new Date("2026-12-30T00:00:00Z"),
+  "/perfectionism-therapy-ontario": new Date("2026-12-30T00:00:00Z"),
+  "/addiction-counselling-ontario": new Date("2026-12-30T00:00:00Z"),
+  "/immigrant-therapy-ontario": new Date("2026-12-30T00:00:00Z"),
+  "/muslim-therapy-ontario": new Date("2026-12-30T00:00:00Z"),
+  "/anger-therapy-ontario": new Date("2026-12-30T00:00:00Z"),
+  "/lgbtq-therapy-ontario": new Date("2026-12-30T00:00:00Z"),
 };
 const UPDATED_IN_SEO_UPDATE = new Set([
   "/",

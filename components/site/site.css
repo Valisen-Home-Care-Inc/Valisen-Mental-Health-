@@ -410,3 +410,33 @@ details[open]>summary .vs-tx .o{display:none}details[open]>summary .vs-tx .c{dis
 .vs-consult .card{padding:34px;border-radius:26px}.vs-consult .vs-feel li{font-size:20px}
 .vs .vs-refform :is(input:not([type=checkbox]),select,textarea){min-height:54px;font-size:18px;border-radius:16px}.vs .vs-refform legend{font-size:27px}.vs .vs-refform button{font-size:18px;padding:16px 26px}
 }
+
+/* short form beside the headline, price line, faces */
+.vs-price{margin-top:16px;font-size:17px;line-height:1.45}
+.vs-who{display:flex;align-items:center;gap:16px;font-size:18px;font-weight:600;line-height:1.35;text-decoration:none;color:inherit}.vs-who:hover span:last-child{text-decoration:underline;text-underline-offset:4px}
+.vs-who .im{display:flex;flex:none;flex-shrink:0;padding-left:12px}.vs-who img{flex:none;max-width:none;width:52px;height:52px;border-radius:50%;object-fit:cover;margin-left:-12px;border:3px solid #fff}
+.vs-card{background:#fff;color:var(--navy);border-radius:26px;padding:32px;scroll-margin-top:96px;min-width:0}
+.vs-cardh{font-size:30px;line-height:1.1;letter-spacing:-.03em;font-weight:700}.vs-cardp{margin:10px 0 20px;font-size:17px;line-height:1.45}
+.vs-opt summary{cursor:pointer;font-size:16px;font-weight:600;line-height:1.4;padding:10px 0;text-decoration:underline;text-underline-offset:4px}.vs-opt summary span{font-weight:400}
+@container (min-width:901px){.vs-start{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:start}.vs-sec.vs-start{padding-top:52px;padding-bottom:60px}.vs-only-phone{display:none!important}}
+@container (max-width:900px){.vs-start{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}.vs-sec.vs-start{padding-top:32px;padding-bottom:36px}.vs-start .vs-stack{gap:18px}.vs-card{padding:24px 18px}.vs-price{font-size:17px;margin-top:14px}}
+
+/* links to every topic page: round buttons with an arrow, so it's clear they go somewhere */
+.vs-go2{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--navy);border-radius:999px;padding:13px 18px 13px 22px;font-size:18px;font-weight:600;line-height:1.2;text-decoration:none;transition:background .15s,color .15s}
+.vs-go2 svg{width:17px;height:17px;flex-shrink:0;transition:transform .15s}.vs-go2:hover{background:var(--navy);color:#fff}.vs-go2:hover svg{transform:translateX(4px)}
+.vs-hp{display:grid;gap:34px}.vs-hp>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.4fr);gap:18px 40px;align-items:start}.vs-hp h3{padding-top:11px}.vs-hp ul{display:flex;flex-wrap:wrap;gap:12px}
+.vs-op{display:flex;gap:10px;height:430px}.vs-op>div{flex:1 1 0;min-width:146px;background:#fff;color:var(--navy);border-radius:26px;overflow:hidden;position:relative;transition:flex-grow .45s cubic-bezier(.2,.7,.2,1)}
+.vs-op>div.on{flex-grow:5.2;background:var(--navy);color:#fff}.vs-op button{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;inset:0;padding:26px 20px;font-size:23px;line-height:1.14;letter-spacing:-.03em;font-weight:700;display:flex;align-items:flex-end}
+.vs-op .on button{inset:0 0 auto 0;padding:28px 28px 0;font-size:32px}.vs-op button:focus-visible{outline:4px solid #17687A;outline-offset:-6px;border-radius:26px}
+.vs-op .in{display:none;position:absolute;inset:78px 0 0 0;padding:0 28px 28px;overflow:auto}.vs-op .on .in{display:block}.vs-op .in ul{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.vs-op .vs-go2{font-size:17px;padding:11px 15px 11px 19px}.vs-op .vs-go2:hover{background:var(--accent);color:var(--navy)}
+.vs .vs-drift .vs-strip li{height:auto;min-width:0;padding:0;background:none}.vs-drift a{display:inline-flex;align-items:center;gap:16px;background:#fff;color:var(--navy);border-radius:999px;padding:22px 28px 22px 34px;font-size:27px;font-weight:700;letter-spacing:-.025em;line-height:1.1;text-decoration:none;white-space:nowrap}.vs-drift a:hover{background:var(--navy);color:#fff}
+.vs-drift .d0,.vs-drift .d2{animation:vs-roll 70s linear infinite}.vs-drift .d1{animation:vs-roll 80s linear infinite reverse}.vs-drift:focus-within .vs-strip{animation-play-state:paused}
+.vs-head .in{position:relative}.vs-head .in>a:first-child{flex:none}
+.vs-nav .vs-mega{position:static}.vs-mega>.sub{left:var(--side,48px);right:var(--side,48px)}.vs-mega .box{display:grid;grid-template-columns:2.1fr 1.35fr .8fr 1.25fr;gap:0 36px;padding:26px 32px 30px}.vs-mega .box p{font-weight:700;font-size:17px;margin-bottom:8px}.vs-nav .vs-mega .box a{display:block;padding:6px 0;font-size:16px;white-space:normal}
+.vs-mega .box>div:first-child{columns:2;column-gap:28px}.vs-mega .box>div:first-child p{column-span:all}
+@media (min-width:1240px){.vs-nav{gap:20px}.vs-head .in{gap:20px}}
+.vs-mhelp summary{cursor:pointer;padding:13px 0;font-size:27px;line-height:1.15;letter-spacing:-.025em;font-weight:700}.vs-mhelp p{font-size:17px;font-weight:600;margin:16px 0 10px;color:var(--accent-soft)}.vs-mhelp .pl{display:flex;flex-wrap:wrap;gap:9px}
+.vs .vs-mhelp .pl a{font-size:17px;font-weight:600;letter-spacing:0;line-height:1.2;padding:12px 17px;border-radius:999px;background:var(--panel)}
+@container (max-width:900px){.vs-hp{gap:28px}.vs-hp>div{grid-template-columns:minmax(0,1fr);gap:12px}.vs-hp h3{padding:0}.vs-hp ul{gap:9px}.vs-hp .vs-go2,.vs-op .vs-go2{font-size:17px;padding:12px 14px 12px 18px;gap:8px}
+.vs-op{flex-direction:column;height:auto}.vs-op>div{flex:none}.vs-op button,.vs-op .on button{position:static;display:block;width:100%;font-size:26px;padding:20px 22px}.vs-op .on button{padding-bottom:6px}.vs-op .in{position:static;padding:0 22px 24px}
+.vs-drift a{font-size:22px;padding:18px 20px 18px 26px;gap:12px}}

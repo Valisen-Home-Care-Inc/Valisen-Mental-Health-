@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Quiz from "@/components/site/Quiz";
 import SiteShell from "@/components/site/SiteShell";
+import StickyBook from "@/components/site/StickyBook";
 import TopicPanel from "@/components/site/TopicPanel";
 import { liveTopics } from "@/components/site/topics";
-import { Arrow, BookPill, CallPill, Hero, HowToStart, InsuranceBand, PriceTable } from "@/components/site/ui";
+import { Arrow, BookPill, CallPill, Hero, HowToStart, InsuranceBand, PriceNote, PriceTable } from "@/components/site/ui";
 import { getLiveCouplesPages } from "@/lib/couplesPages";
 import { MATCHING_FORM_URL, YOUTH_REQUEST_URL } from "@/lib/intake";
 import { getLiveLanguagePages } from "@/lib/languagePages";
@@ -21,12 +22,13 @@ const YOUTH = new Set(["child-therapy-ottawa", "teen-therapy-ottawa"]);
 
 export default function ServicesPage() {
   return (
-    <SiteShell>
+    <SiteShell sticky={<StickyBook label="Book a free call" href={MATCHING_FORM_URL} />}>
       <Hero
         title="What we help with"
         size="md"
         lead="Open the one that sounds like you. If it isn't here, call us and ask."
         actions={<><BookPill look="ink" placement="hero_primary" /><CallPill /></>}
+        note={<PriceNote />}
       />
 
       <section className="vs-sec" style={{ paddingTop: 56 }} aria-label="What we help with">

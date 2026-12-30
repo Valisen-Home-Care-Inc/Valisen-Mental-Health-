@@ -7,7 +7,7 @@ import SiteShell from "@/components/site/SiteShell";
 import StickyBook from "@/components/site/StickyBook";
 import TherapistStrip from "@/components/site/TherapistStrip";
 import { siteProfile, stripPeople } from "@/components/site/team";
-import { BookPill, CallPill, Dropdowns, GoList, Hero, Questions, type Faq } from "@/components/site/ui";
+import { BookPill, CallPill, Closing, Dropdowns, Faces, GoList, Hero, PriceNote, Questions, type Faq } from "@/components/site/ui";
 import {
   COUPLES_FAQS,
   getLiveCouplesPages,
@@ -91,8 +91,12 @@ export default function CouplesPage({ page, children }: { page: CouplesPageData;
         title={page.h1}
         size="sm"
         lead={<>{page.native ? <span lang={page.native.lang} style={{ display: "block", fontSize: 30, fontWeight: 700, marginBottom: 14 }}>{page.native.text}</span> : null}{page.lead}</>}
-        actions={<><BookPill href="#book" look="ink" placement="hero_primary">Book a free 20-minute call</BookPill><CallPill /></>}
-      />
+        actions={<><BookPill href="#book" look="ink" placement="hero_primary" className="vs-only-phone">Book a free 20-minute call</BookPill><CallPill /></>}
+        note={<PriceNote>{`Then $${COUPLES_SESSIONS[0].price} a session, total for both of you.`}</PriceNote>}
+        aside={<EmbeddedConsultationForm card heading="Book your free call" intro={page.bookingIntro} privacyNote={page.bookingPrivacy} therapistSlug={onlyTherapist} />}
+      >
+        <Faces therapists={therapists} />
+      </Hero>
 
       <section id="therapists" className="vs-navy" aria-labelledby="couples-therapists">
         <div className="vs-sec vs-stack s" style={{ paddingBottom: 32 }}>
@@ -137,7 +141,9 @@ export default function CouplesPage({ page, children }: { page: CouplesPageData;
         />
       </Questions>
 
-      <EmbeddedConsultationForm heading={page.bookingHeading} intro={page.bookingIntro} privacyNote={page.bookingPrivacy} therapistSlug={onlyTherapist} />
+      <Closing title={page.bookingHeading} actions={<><BookPill href="#book" look="ink" placement="final_primary" /><CallPill /></>}>
+        20 minutes, by phone. Come together or on your own.
+      </Closing>
     </SiteShell>
   );
 }

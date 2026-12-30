@@ -3,10 +3,11 @@ import Link from "next/link";
 import FunnelPageAnalytics from "@/components/FunnelPageAnalytics";
 import Quiz from "@/components/site/Quiz";
 import SiteShell from "@/components/site/SiteShell";
+import StickyBook from "@/components/site/StickyBook";
 import TherapistStrip from "@/components/site/TherapistStrip";
 import { firstName, stripPeople } from "@/components/site/team";
 import { liveTopics } from "@/components/site/topics";
-import { BookPill, CallPill, Hero, HowToStart, InsuranceBand } from "@/components/site/ui";
+import { BookPill, CallPill, Hero, HowToStart, InsuranceBand, PriceNote } from "@/components/site/ui";
 import { MATCHING_FORM_URL } from "@/lib/intake";
 import { getLiveLanguagePages } from "@/lib/languagePages";
 import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
@@ -60,15 +61,11 @@ function Names({ people }: { people: Therapist[] }) {
 }
 
 export default function TherapistsPage() {
-  const ocd = therapists.filter((therapist) => therapist.specialties.includes("OCD"));
-  const addiction = getTherapistsByConcern(["addiction"]);
   const rows = [
     ...liveTopics().map((topic) => ({ key: topic.slug, label: <Link href={`/${topic.slug}`} style={{ textDecoration: "none" }}>{topic.name}</Link>, people: therapistsForSpecialty(getSpecialty(topic.slug)!) })),
-    { key: "ocd", label: "OCD", people: ocd },
-    { key: "addiction", label: "Addiction", people: addiction },
   ].filter((row) => row.people.length > 0);
   return (
-    <SiteShell>
+    <SiteShell sticky={<StickyBook label="Book a free call" href={MATCHING_FORM_URL} page="therapist_directory" />}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(DIRECTORY_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(BREADCRUMBS) }} />
       <FunnelPageAnalytics page="therapist_directory" />
@@ -76,6 +73,7 @@ export default function TherapistsPage() {
         title="Pick your therapist"
         lead="Every session is online, so you can see any of our therapists from Ottawa or anywhere else in Ontario. Talk to one for 20 minutes, free, before you decide."
         actions={<><BookPill href={MATCHING_FORM_URL} look="ink" page="therapist_directory" placement="hero_booking" /><CallPill page="therapist_directory" /></>}
+        note={<PriceNote />}
       />
       <section id="therapist-directory" className="vs-navy" aria-label="Our therapists" style={{ paddingTop: 56 }}>
         <TherapistStrip people={stripPeople()} page="therapist_directory" />

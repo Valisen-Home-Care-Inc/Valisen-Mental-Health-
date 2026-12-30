@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import TrackedLink from "@/components/TrackedLink";
 import type { FunnelCtaPlacement, FunnelPage } from "@/lib/analytics";
 import { MATCHING_FORM_URL } from "@/lib/intake";
 import { CLINIC_CONTACT } from "@/lib/siteConfig";
-import { COUPLES_SESSIONS, THERAPY_SESSION_PRICE_MAXIMUM, THERAPY_SESSION_PRICE_MINIMUM } from "@/lib/therapists";
+import { COUPLES_SESSIONS, THERAPY_SESSION_PRICE_MAXIMUM, THERAPY_SESSION_PRICE_MINIMUM, joinList, type Therapist } from "@/lib/therapists";
 
 export function Arrow({ down = false }: { down?: boolean }) {
   return (
@@ -56,7 +57,28 @@ export function LinkPill({ href, look = "line", children }: { href: string; look
 }
 
 /** The bright band at the top of most pages. */
-export function Hero({ title, size = "", lead, actions, children }: { title: ReactNode; size?: "" | "md" | "sm" | "xs"; lead?: ReactNode; actions?: ReactNode; children?: ReactNode }) {
+/** Price and reassurance, right beside the first booking button. */
+export function PriceNote({ children = `$${THERAPY_SESSION_PRICE_MINIMUM} to $${THERAPY_SESSION_PRICE_MAXIMUM} a session.` }: { children?: ReactNode }) {
+  return <p className="vs-price"><strong>First call free, no obligation.</strong> {children}</p>;
+}
+
+/** With `aside` (the short form), the words sit on the left and the form on the right, or right under them on a phone. */
+export function Hero({ title, size = "", lead, actions, note, aside, children }: { title: ReactNode; size?: "" | "md" | "sm" | "xs"; lead?: ReactNode; actions?: ReactNode; note?: ReactNode; aside?: ReactNode; children?: ReactNode }) {
+  if (aside) {
+    return (
+      <section className="vs-acc">
+        <div className="vs-sec vs-start">
+          <div className="vs-stack m">
+            <h1 className={`vs-h1 ${size}`}>{title}</h1>
+            {lead ? <p className="vs-lead">{lead}</p> : null}
+            <div>{actions ? <div className="vs-act">{actions}</div> : null}{note}</div>
+            {children}
+          </div>
+          {aside}
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="vs-acc">
       <div className="vs-sec hero">
@@ -64,12 +86,27 @@ export function Hero({ title, size = "", lead, actions, children }: { title: Rea
         {lead || actions ? (
           <div className="vs-hero-side">
             {lead ? <p className="vs-lead">{lead}</p> : null}
-            {actions ? <div className="vs-act">{actions}</div> : null}
+            {actions ? <div><div className="vs-act">{actions}</div>{note}</div> : null}
           </div>
         ) : null}
       </div>
       {children}
     </section>
+  );
+}
+
+/** Who's on this page, at a glance, before anyone scrolls. */
+export function Faces({ therapists }: { therapists: Therapist[] }) {
+  const names = therapists.map((therapist) => therapist.name.split(" ")[0]);
+  return (
+    <a href="#therapists" className="vs-who">
+      <span className="im" aria-hidden="true">
+        {therapists.map((therapist) => (
+          <Image key={therapist.slug} src={therapist.avatar ?? therapist.photo ?? ""} alt="" width={104} height={104} sizes="52px" />
+        ))}
+      </span>
+      <span>{names.length === 1 ? `Meet ${names[0]}` : `Meet ${joinList(names)}`}</span>
+    </a>
   );
 }
 

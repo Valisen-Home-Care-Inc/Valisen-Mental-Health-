@@ -7,7 +7,7 @@ import TherapistStrip from "@/components/site/TherapistStrip";
 import TopicPanel from "@/components/site/TopicPanel";
 import { siteProfile, stripPeople } from "@/components/site/team";
 import { liveTopics, topicFor } from "@/components/site/topics";
-import { BookPill, CallPill, GoList, Hero, InsuranceBand, Questions, type Faq } from "@/components/site/ui";
+import { BookPill, CallPill, Closing, Faces, GoList, Hero, InsuranceBand, PriceNote, Questions, type Faq } from "@/components/site/ui";
 import { getLiveCouplesPages } from "@/lib/couplesPages";
 import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import { breadcrumbSchema, jsonLd } from "@/lib/seo";
@@ -15,6 +15,7 @@ import { absoluteUrl } from "@/lib/siteConfig";
 import { therapistsForSpecialty, type SpecialtyPageData } from "@/lib/specialties";
 import {
   CONSULTATION_DURATION_MINUTES,
+  COUPLES_SESSION_PRICE,
   THERAPY_PRICE_RANGE,
   formatTherapySession,
   getVerifiedLanguages,
@@ -89,6 +90,9 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
   const topic = topicFor(specialty.slug);
   const forYouth = specialty.population === "children-6-plus" || specialty.population === "teens";
   const forCouples = specialty.concernTags.includes("couples-therapy");
+  const prices = therapists.map((therapist) => therapist.therapySessionPriceMaximum);
+  const [low, high] = [Math.min(...prices), Math.max(...prices)];
+  const fees = low === high ? `$${low}` : `$${low} to $${high}`;
   const languages = getVerifiedLanguages(therapists);
   const faqs = [
     ...(specialty.faqs ?? []),
@@ -145,10 +149,22 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
 
       <Hero
         title={specialty.headline}
-        size={specialty.headline.length > 30 ? "sm" : "md"}
+        size="sm"
         lead={specialty.subtext}
-        actions={<><BookPill href="#book" look="ink" placement="hero_primary" /><CallPill /></>}
-      />
+        actions={<><BookPill href="#book" look="ink" placement="hero_primary" className="vs-only-phone" /><CallPill /></>}
+        note={<PriceNote>{forCouples ? `Individual sessions ${fees}. Couples from $${COUPLES_SESSION_PRICE}.` : `Then ${fees} a session.`}</PriceNote>}
+        aside={
+          <EmbeddedConsultationForm
+            card
+            audience={audience}
+            heading={specialty.booking?.heading ?? "Book your free call"}
+            intro={forYouth ? "20 minutes, by phone. It's just you and us. Your child doesn't need to be there." : "20 minutes, by phone. You don't need to explain everything now."}
+            therapists={forCouples ? undefined : therapists.map(({ slug, name, languages: spoken }) => ({ slug, name, languages: spoken }))}
+          />
+        }
+      >
+        {therapists.length > 0 ? <Faces therapists={therapists} /> : null}
+      </Hero>
 
       {therapists.length > 0 ? (
         <section id="therapists" className="vs-navy" aria-labelledby="who">
@@ -224,16 +240,9 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
         </div>
       </section>
 
-      <EmbeddedConsultationForm
-        audience={audience}
-        heading={specialty.booking?.heading ?? (forYouth ? "Book your free call" : "Talk to someone, for free")}
-        intro={specialty.booking?.intro ?? (forYouth
-          ? "Tell us what you've been noticing and ask anything you like. Your child doesn't need to be on the call."
-          : forCouples
-            ? "Come with your partner or on your own. Send your details, then pick a time for your call."
-            : "Send your details, then pick a time for your call. You don't need to explain everything now.")}
-        therapists={forCouples ? undefined : therapists.map(({ slug, name, languages: spoken }) => ({ slug, name, languages: spoken }))}
-      />
+      <Closing title="Talk to someone, for free" actions={<><BookPill href="#book" look="ink" placement="final_primary" /><CallPill /></>}>
+        20 minutes, by phone. Ask anything, then decide.
+      </Closing>
     </SiteShell>
   );
 }

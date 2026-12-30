@@ -1,5 +1,6 @@
 import {
   COUPLES_PRICE_TEXT,
+  getAcceptingTherapists,
   getTherapistsByConcern,
   getTherapistsByPopulation,
   type ConcernTag,
@@ -18,7 +19,16 @@ export type SpecialtySlug =
   | "life-transitions-therapy-ottawa"
   | "child-therapy-ottawa"
   | "teen-therapy-ottawa"
-  | "adhd-therapy-ottawa";
+  | "adhd-therapy-ottawa"
+  | "ocd-therapy-ontario"
+  | "panic-attack-therapy-ontario"
+  | "social-anxiety-therapy-ontario"
+  | "perfectionism-therapy-ontario"
+  | "addiction-counselling-ontario"
+  | "immigrant-therapy-ontario"
+  | "muslim-therapy-ontario"
+  | "anger-therapy-ontario"
+  | "lgbtq-therapy-ontario";
 
 export type SpecialtyPageData = {
   slug: SpecialtySlug;
@@ -34,6 +44,11 @@ export type SpecialtyPageData = {
    * lib/therapists.ts, so the list always follows the current roster.
    */
   concernTags: readonly ConcernTag[];
+  /**
+   * Set when the clinic has named who works with this, and no tag covers it.
+   * The page lists only these people, and goes offline if none is taking clients.
+   */
+  therapistSlugs?: readonly string[];
   /**
    * Set on pages for an age group. The page then lists therapists who see that
    * group and goes offline (404, no links) if nobody does.
@@ -71,7 +86,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     title: "Anxiety Therapy in Ottawa & Online in Ontario | Valisen",
     metaDescription:
       "Online anxiety therapy in Ottawa and across Ontario for worry, panic and overthinking. See which therapists can help, their fees, and book a free consultation.",
-    headline: "Anxiety therapy in Ottawa",
+    headline: "Anxiety therapy in Ottawa and across Ontario",
     subtext:
       "Constant worry, racing thoughts and panic are hard to manage alone. Meet online with a therapist who works with anxiety, from anywhere in Ontario, starting with a free 20-minute consultation.",
     topic: "anxiety",
@@ -134,7 +149,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     title: "Depression Therapy in Ottawa & Online in Ontario | Valisen",
     metaDescription:
       "Online therapy for depression in Ottawa and across Ontario. See which therapists work with low mood and lost motivation, their fees, and how to start.",
-    headline: "Depression therapy in Ottawa",
+    headline: "Depression therapy in Ottawa and across Ontario",
     subtext:
       "When even small things feel impossible, getting help should be simple. Meet online with a therapist who works with depression, from anywhere in Ontario, starting with a free 20-minute call.",
     topic: "depression",
@@ -196,7 +211,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     title: "Trauma Therapy in Ottawa & Online in Ontario | Valisen",
     metaDescription:
       "Online trauma therapy in Ottawa and across Ontario, at a pace you control. See which therapists work with trauma and PTSD, their approaches and their fees.",
-    headline: "Trauma therapy in Ottawa",
+    headline: "Trauma therapy in Ottawa and across Ontario",
     subtext:
       "Trauma changes how the world feels. Our therapists work at your pace, online, anywhere in Ontario. A free 20-minute consultation lets you see how it feels to talk with one before you commit.",
     topic: "trauma",
@@ -258,7 +273,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     title: "Grief Counselling in Ottawa & Online in Ontario | Valisen",
     metaDescription:
       "Online grief counselling in Ottawa and across Ontario after a death, a breakup or another loss. Meet the therapists, see their fees, and book a free call.",
-    headline: "Grief counselling in Ottawa",
+    headline: "Grief counselling in Ottawa and across Ontario",
     subtext:
       "Grief doesn't follow a schedule, and you don't have to carry it by yourself. Talk with a therapist online from anywhere in Ontario, weeks or years after a loss. The first 20-minute call is free.",
     topic: "grief and loss",
@@ -331,10 +346,10 @@ export const SPECIALTIES: SpecialtyPageData[] = [
   {
     slug: "stress-therapy-ottawa",
     name: "Stress Therapy in Ottawa",
-    title: "Stress & Burnout Therapy in Ottawa & Online | Valisen",
+    title: "Stress & Burnout Therapy in Ottawa & Ontario | Valisen",
     metaDescription:
       "Online therapy for stress and burnout in Ottawa and across Ontario, with evening and weekend times. Compare therapists and fees, then book a free call.",
-    headline: "Stress and burnout therapy in Ottawa",
+    headline: "Stress and burnout therapy in Ottawa and across Ontario",
     subtext:
       "Chronic stress wears on your sleep, your body and your relationships. Meet with a therapist online, with evening and weekend times, so getting help doesn't become one more thing to fit in.",
     topic: "stress and burnout",
@@ -396,7 +411,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     title: "Self-Esteem Therapy in Ottawa & Online in Ontario | Valisen",
     metaDescription:
       "Online therapy for low self-esteem, perfectionism and people-pleasing in Ottawa and across Ontario. See who can help and book a free consultation.",
-    headline: "Self-esteem therapy in Ottawa",
+    headline: "Self-esteem therapy in Ottawa and across Ontario",
     subtext:
       "The way you talk to yourself shapes everything else. Work online with a therapist who can help you build a kinder, steadier relationship with yourself, starting with a free consultation.",
     topic: "self-esteem and self-worth",
@@ -491,10 +506,10 @@ export const SPECIALTIES: SpecialtyPageData[] = [
   {
     slug: "life-transitions-therapy-ottawa",
     name: "Life Transitions Therapy in Ottawa",
-    title: "Life Transitions Therapy in Ottawa & Online | Valisen",
+    title: "Life Transitions Therapy in Ottawa & Ontario | Valisen",
     metaDescription:
       "Online therapy for big life changes in Ottawa and across Ontario: moving, career change, parenthood, separation or retirement. Book a free consultation.",
-    headline: "Life transitions therapy in Ottawa",
+    headline: "Life transitions therapy in Ottawa and across Ontario",
     subtext:
       "Big changes, even good ones, can leave you unsteady. Talk it through online with a therapist who can help you find your footing. The first 20-minute call is free.",
     topic: "life transitions and change",
@@ -707,7 +722,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     title: "ADHD Therapy in Ottawa & Online in Ontario | Valisen",
     metaDescription:
       "Online ADHD therapy for children 6+, teens and adults in Ottawa and across Ontario. Practical help with focus, emotions and self-esteem. Book a free call.",
-    headline: "ADHD therapy in Ottawa",
+    headline: "ADHD therapy in Ottawa and across Ontario",
     subtext:
       "ADHD affects more than attention. It can touch your mood, your relationships and how you see yourself. Meet online with a therapist who works with ADHD, from anywhere in Ontario.",
     topic: "ADHD",
@@ -820,18 +835,328 @@ export const SPECIALTIES: SpecialtyPageData[] = [
       { href: "/self-esteem-therapy-ottawa", label: "Self-esteem therapy" },
     ],
   },
+  {
+    slug: "ocd-therapy-ontario",
+    name: "OCD Therapy in Ontario",
+    title: "OCD Therapy Online in Ontario | Valisen",
+    metaDescription:
+      "Online therapy for OCD, intrusive thoughts and compulsions, anywhere in Ontario. Meet the therapists who work with OCD, see their fees and book a free call.",
+    headline: "OCD therapy in Ontario",
+    subtext:
+      "Intrusive thoughts, checking, and the search for certainty can eat up a whole day. Talk online with a therapist who works with OCD, from anywhere in Ontario.",
+    topic: "OCD",
+    concernTags: [],
+    therapistSlugs: ["ryann-simpson", "meryem-ibrahim", "dayong-quan"],
+    whatItIs: ["OCD has two parts. Obsessions are unwanted thoughts, images or urges that keep coming back. Compulsions are what you do to feel better or more certain, like checking, washing, counting, asking for reassurance, or going over things in your head.", "The relief usually doesn't last, so the loop starts again. Many people with OCD know their fear doesn't quite add up, and feel stuck anyway. Having an unwanted thought doesn't mean you want it or that you'd act on it."],
+    reasons: { heading: "When people reach out", items: ["You check, wash, count or repeat things until it feels right", "You have disturbing thoughts you'd never want to act on, and you're scared of what they mean", "You ask for reassurance, feel better for a minute, then need to ask again", "You review conversations or memories in your head to be sure", "You avoid places, people or objects that set it off", "You're late, tired or behind because of rituals nobody else sees"] },
+    focus: {
+      heading: "What you can work on in sessions",
+      items: [
+        { title: "Mapping the loop", body: "Working out what triggers it, what you do next, and what that costs you." },
+        { title: "Responding differently", body: "Finding other ways to meet the doubt, in steps you and your therapist agree on." },
+        { title: "Getting your time back", body: "Deciding what you'd do with the hours OCD takes, and working toward that." },
+      ],
+    },
+    therapistIntro: "These therapists list OCD among the concerns they work with and are accepting new clients.",
+    faqs: [
+      { question: "What kind of therapy is used for OCD?", answer: "Cognitive Behavioural Therapy (CBT) with exposure and response prevention, called ERP, is a well-studied treatment for OCD. It isn't something every therapist provides. Ask on your free call which methods your therapist uses for OCD and what training they have in them." },
+      { question: "I'm embarrassed by my thoughts. Do I have to say them?", answer: "Not right away. You can start by saying the thoughts are hard to talk about. Intrusive thoughts about harm, sex or religion are common in OCD, and you choose when to share details." },
+      { question: "Do you diagnose OCD?", answer: "No. A doctor or psychologist can assess and diagnose it. You can start therapy with us before or after that." },
+    ],
+    reading: [
+      { href: "/anxiety-therapy-ottawa", label: "Anxiety therapy" },
+      { href: "/perfectionism-therapy-ontario", label: "Therapy for perfectionism" },
+      { href: "/faq/therapy-approaches", label: "Types of therapy, explained" },
+    ],
+  },
+  {
+    slug: "panic-attack-therapy-ontario",
+    name: "Panic Attack Therapy in Ontario",
+    title: "Panic Attack Therapy Online in Ontario | Valisen",
+    metaDescription:
+      "Online therapy for panic attacks and the fear of the next one, anywhere in Ontario. See which therapists work with panic, their fees, and book a free call.",
+    headline: "Therapy for panic attacks in Ontario",
+    subtext:
+      "A panic attack is frightening, and so is waiting for the next one. Talk online with a therapist who works with panic, from anywhere in Ontario.",
+    topic: "panic attacks",
+    concernTags: [],
+    therapistSlugs: ["tim-kahtava", "dayong-quan"],
+    whatItIs: ["A panic attack is a sudden rush of fear with strong body symptoms: a pounding heart, tight chest, shaking, dizziness, or feeling like you can't breathe. Many people think something is badly wrong with their body the first time.", "After that, the fear of another attack can become its own problem. You might watch your body for signs, sit near exits, or stop going places on your own. Therapy can work on both the attacks and the life you've started to plan around them."],
+    reasons: { heading: "When people reach out", items: ["You've had an attack out of nowhere and you're scared it'll happen again", "You avoid driving, transit, crowds or meetings", "You always need to know where the exit is", "You've been checked by a doctor, and you're still afraid", "You only go certain places if someone comes with you", "You wake up at night with your heart racing"] },
+    focus: {
+      heading: "What you can work on in sessions",
+      items: [
+        { title: "What panic is doing", body: "Understanding what happens in your body, so it's less of a mystery when it starts." },
+        { title: "The moment itself", body: "Practising ways to ride out a wave instead of fighting it." },
+        { title: "The places you've stopped going", body: "Going back to them gradually, at a pace you choose." },
+      ],
+    },
+    therapistIntro: "These therapists list panic attacks among the concerns they work with and are accepting new clients.",
+    faqs: [
+      { question: "How do I know it's panic and not my heart?", answer: "You can't always tell on your own. New, severe or unexplained chest pain, trouble breathing or fainting needs medical care, so call 911 or go to an emergency department. Once a doctor has ruled out other causes, therapy can help with the panic." },
+      { question: "What if I have a panic attack during a session?", answer: "Tell your therapist. They'll slow down and stay with you while it passes. You're at home, and you can stop whenever you need to." },
+      { question: "Can panic attacks happen without a reason?", answer: "Yes. They can come during stress, or when you're relaxed or even asleep. Therapy can help you look for patterns that aren't obvious yet." },
+    ],
+    reading: [
+      { href: "/anxiety-therapy-ottawa", label: "Anxiety therapy" },
+      { href: "/faq/do-i-have-anxiety", label: "Do I have anxiety?" },
+      { href: "/faq/first-therapy-session", label: "What happens in a first session" },
+    ],
+  },
+  {
+    slug: "social-anxiety-therapy-ontario",
+    name: "Social Anxiety Therapy in Ontario",
+    title: "Social Anxiety Therapy Online in Ontario | Valisen",
+    metaDescription:
+      "Online therapy for social anxiety, anywhere in Ontario. For dreading meetings, replaying conversations and cancelling plans. Start with a free phone call.",
+    headline: "Social anxiety therapy in Ontario",
+    subtext:
+      "The meeting you dread. The message you rewrite five times. Talk online with a therapist who works with anxiety and the self-doubt around it, from anywhere in Ontario.",
+    topic: "social anxiety",
+    concernTags: [],
+    therapistSlugs: ["ryann-simpson", "meryem-ibrahim"],
+    whatItIs: ["Social anxiety is more than being shy. It's a strong fear of being judged, embarrassed or found out, and it can show up in meetings, on dates, at the gym, on the phone, or when you're eating in front of people.", "It often runs in three parts: worry before, watching yourself during, and replaying everything after. Many people with social anxiety want connection. They're worn out by what it takes to get there."],
+    reasons: { heading: "When people reach out", items: ["You rehearse what you'll say, then replay it for days", "You turn down invitations and feel relieved, then lonely", "You stay quiet at work even when you know the answer", "You worry people can see you blush, sweat or shake", "You need a drink to get through social events", "Phone calls feel harder than they should"] },
+    focus: {
+      heading: "What you can work on in sessions",
+      items: [
+        { title: "Before", body: "Noticing the predictions you make about how it will go, and testing how accurate they are." },
+        { title: "During", body: "Shifting your attention from how you're coming across to the person in front of you." },
+        { title: "After", body: "Letting a conversation end when it ends, instead of reviewing it all night." },
+      ],
+    },
+    therapistIntro: "These therapists list social anxiety among the concerns they work with and are accepting new clients.",
+    faqs: [
+      { question: "What if talking to a therapist makes me anxious?", answer: "Say so at the start. You don't need to be good at talking about yourself, and you don't need to prepare. The first call is only 20 minutes." },
+      { question: "Do I have to be on camera?", answer: "Sessions are usually by video. If the camera makes it hard to begin, tell us on your free call and ask your therapist what they can do. Ryann also offers phone sessions." },
+      { question: "Is it social anxiety or am I just introverted?", answer: "Introverts often enjoy people and then need time alone. Social anxiety is driven by fear. If fear is deciding what you do, it's worth talking about." },
+    ],
+    reading: [
+      { href: "/anxiety-therapy-ottawa", label: "Anxiety therapy" },
+      { href: "/self-esteem-therapy-ottawa", label: "Self-esteem therapy" },
+      { href: "/faq/first-therapy-session", label: "What happens in a first session" },
+    ],
+  },
+  {
+    slug: "perfectionism-therapy-ontario",
+    name: "Perfectionism and People-Pleasing Therapy in Ontario",
+    title: "Perfectionism & People-Pleasing Therapy in Ontario | Valisen",
+    metaDescription:
+      "Online therapy for perfectionism and people-pleasing across Ontario. For high standards, guilt about saying no, and harsh self-criticism. Free first call.",
+    headline: "Therapy for perfectionism and people-pleasing",
+    subtext:
+      "Being the reliable one is exhausting. Talk online with a therapist who works with perfectionism, people-pleasing and self-criticism, from anywhere in Ontario.",
+    topic: "perfectionism and people-pleasing",
+    concernTags: ["perfectionism-people-pleasing"],
+    whatItIs: ["Perfectionism isn't only about neat work. It's feeling that you're only okay when you've done enough, and never quite getting there. It can look like overworking, and it can look like putting things off because you can't do them perfectly.", "People-pleasing often comes along with it. You say yes, keep the peace, and guess what everyone needs, until you're not sure what you want. Both usually started for a good reason. Therapy looks at what they cost you now."],
+    reasons: { heading: "When people reach out", items: ["You say yes, then feel stretched or resentful", "You hold yourself to standards you'd never ask of a friend", "One mistake ruins a good week", "You put things off because they have to be right", "You apologize for things that aren't your fault", "People think you have it together, and you're worn out"] },
+    focus: {
+      heading: "What you can work on in sessions",
+      items: [
+        { title: "Where the pressure comes from", body: "Looking at who taught you that you had to earn it, and whether that's still true." },
+        { title: "Saying no", body: "Practising limits in real situations, and handling the guilt that follows." },
+        { title: "Good enough", body: "Deciding on purpose where your effort goes, and where it can stop." },
+      ],
+    },
+    therapistIntro: "These therapists list perfectionism and people-pleasing among the concerns they work with and are accepting new clients.",
+    faqs: [
+      { question: "Will I lose my drive?", answer: "That's a common fear. The work isn't about caring less. It's about choosing what deserves your full effort, and not punishing yourself over the rest." },
+      { question: "Is perfectionism a diagnosis?", answer: "No. It's a pattern, and it can come with anxiety, low mood, OCD or burnout. You don't need a diagnosis to work on it." },
+      { question: "I feel guilty taking up time. Is this serious enough?", answer: "Yes. That feeling is a good place to start." },
+    ],
+    reading: [
+      { href: "/resources/five-signs-of-perfectionism", label: "Five signs of perfectionism" },
+      { href: "/self-esteem-therapy-ottawa", label: "Self-esteem therapy" },
+      { href: "/stress-therapy-ottawa", label: "Stress and burnout therapy" },
+    ],
+  },
+  {
+    slug: "addiction-counselling-ontario",
+    name: "Addiction Counselling in Ontario",
+    title: "Addiction Counselling Online in Ontario | Valisen",
+    metaDescription:
+      "Private online counselling for alcohol, drug use and the stress underneath it, anywhere in Ontario. In English or Mandarin. Start with a free phone call.",
+    headline: "Addiction counselling in Ontario",
+    subtext:
+      "You don't have to hit a low point or have a plan to quit before you talk to someone. Private online counselling in English or Mandarin, from anywhere in Ontario.",
+    topic: "addiction",
+    concernTags: ["addiction"],
+    whatItIs: ["Substance use often starts as something that works. It takes the edge off, helps you sleep, or gets you through the evening. Over time it can start to run things, and you may find yourself hiding it, bargaining with it, or needing more.", "Counselling looks at the use and at what's underneath, like stress, loneliness, low mood or things you'd rather not feel. You can come if you want to stop, cut down, or work out what you want."],
+    reasons: { heading: "When people reach out", items: ["You keep setting limits and breaking them", "You use it to sleep, relax or get through social events", "You hide how much from people close to you", "You've stopped before and gone back", "Someone you love has told you they're worried", "You're not sure it's a problem, and you keep wondering"] },
+    focus: {
+      heading: "What you can work on in sessions",
+      items: [
+        { title: "What it does for you", body: "Being honest about what you get from it, so you can find something else for that job." },
+        { title: "Urges and triggers", body: "Planning for the times, places and feelings that make it hardest." },
+        { title: "After a slip", body: "Working out what happened and what to change, without starting from shame." },
+      ],
+    },
+    therapistIntro: "These therapists list addiction among the concerns they work with and are accepting new clients.",
+    faqs: [
+      { question: "Is this a rehab or detox program?", answer: "No. It's outpatient counselling by video. We don't provide detox, medication or residential care. If you need those, your doctor or ConnexOntario (1-866-531-2600, free, day and night) can point you to them." },
+      { question: "Is it safe to stop on my own?", answer: "Not always. If you drink heavily every day, or take benzodiazepines, stopping suddenly can be dangerous. Talk to a doctor first. If someone has a seizure, is confused, or can't be woken, call 911." },
+      { question: "Will you tell my employer or family?", answer: "Your sessions are confidential, with legal limits such as serious and immediate risk of harm. Your therapist explains those limits before you start." },
+    ],
+    reading: [
+      { href: "/stress-therapy-ottawa", label: "Stress and burnout therapy" },
+      { href: "/depression-therapy-ottawa", label: "Depression therapy" },
+      { href: "/mandarin-speaking-therapists-ontario", label: "Therapy in Mandarin" },
+    ],
+  },
+  {
+    slug: "immigrant-therapy-ontario",
+    name: "Therapy for Immigrants and Newcomers in Ontario",
+    title: "Therapy for Immigrants & Newcomers in Ontario | Valisen",
+    metaDescription:
+      "Online therapy for newcomers, immigrants and people living between two cultures, anywhere in Ontario. In English, Arabic or Mandarin. Free first phone call.",
+    headline: "Therapy for immigrants and newcomers",
+    subtext:
+      "A new country can ask a lot of you, even years later. Talk online with a therapist who works with cultural adjustment, in English, Arabic or Mandarin, from anywhere in Ontario.",
+    topic: "cultural adjustment",
+    concernTags: ["cultural-adjustment"],
+    headings: { whatItIs: "Living between two cultures", therapists: "Who works with cultural adjustment" },
+    whatItIs: ["Moving countries can mean losing your language, your status, your people and your routines all at once, while everyone tells you how lucky you are. It's possible to be grateful and grieving at the same time.", "For people who grew up here, it can look different: one set of rules at home, another outside, and a feeling of not fully belonging to either. Therapy can make room for all of it, without asking you to pick a side."],
+    reasons: { heading: "When people reach out", items: ["You feel lonely here, and guilty for saying so", "Your work here doesn't match who you were back home", "You worry about family you left behind", "You and your kids are growing up in different cultures", "You're tired of explaining your background", "You feel too foreign here and too Canadian there"] },
+    focus: {
+      heading: "What you can work on in sessions",
+      items: [
+        { title: "What you left", body: "Making space for what you miss, without having to justify the move." },
+        { title: "What's expected of you", body: "Sorting out family duties, your own wishes, and where they clash." },
+        { title: "Who you're becoming", body: "Deciding what you want to keep, change or let go of." },
+      ],
+    },
+    therapistIntro: "These therapists list cultural adjustment among the concerns they work with and are accepting new clients.",
+    faqs: [
+      { question: "Can I do therapy in my own language?", answer: "We offer therapy in Mandarin and Arabic as well as English. You can switch between languages in a session. We also have a French-speaking therapist, listed on our French page." },
+      { question: "Will therapy affect my immigration status?", answer: "We can't give immigration advice, so ask a licensed consultant or lawyer about your own case. Your sessions are confidential, with legal limits your therapist explains before you start." },
+      { question: "My family doesn't believe in therapy. Is that a problem?", answer: "No. You don't need to tell anyone you're coming. Many people start for that exact reason." },
+    ],
+    reading: [
+      { href: "/arabic-speaking-therapists-ontario", label: "Therapy in Arabic" },
+      { href: "/mandarin-speaking-therapists-ontario", label: "Therapy in Mandarin" },
+      { href: "/life-transitions-therapy-ottawa", label: "Therapy for life changes" },
+    ],
+  },
+  {
+    slug: "muslim-therapy-ontario",
+    name: "Muslim Therapy in Ontario",
+    title: "Muslim Therapist Online in Ontario | Valisen",
+    metaDescription:
+      "Online therapy with a Muslim therapist, anywhere in Ontario. Faith-integrated Islamic counselling in English or Arabic, for adults and couples. Free first call.",
+    headline: "A Muslim therapist, online in Ontario",
+    subtext:
+      "Talk to someone who doesn't need your faith explained. Faith-integrated counselling in English or Arabic, for adults and couples, from anywhere in Ontario.",
+    topic: "Muslim clients",
+    concernTags: [],
+    therapistSlugs: ["meryem-ibrahim"],
+    headings: { whatItIs: "Therapy that makes room for your faith", therapists: "Who you'll talk to" },
+    whatItIs: ["You can have strong faith and still feel anxious, low or stuck. Some people have been told to pray more. Others have had a therapist who treated their religion as the problem. Neither one helps much.", "Meryem offers faith-integrated Islamic counselling alongside practical therapy such as CBT and DBT skills. You decide how much faith comes into it. Some people want it at the centre, and some only want it understood."],
+    reasons: { heading: "When people reach out", items: ["You've been told your anxiety is weak faith", "You want to talk about family pressure without your family being judged", "You're thinking about marriage, or your marriage is struggling", "You feel guilt or shame that won't lift", "Your own relationship with faith is changing", "You'd rather speak with a Muslim woman"] },
+    focus: {
+      heading: "What you can work on in sessions",
+      items: [
+        { title: "What's weighing on you", body: "Starting with the anxiety, grief, stress or conflict, in your own words." },
+        { title: "Faith, on your terms", body: "Looking at how your beliefs and values connect with what you're facing." },
+        { title: "Skills you can use", body: "Practical ways to cope, set limits and talk things through." },
+      ],
+    },
+    therapistIntro: "These therapists list Muslim clients among the concerns they work with and are accepting new clients.",
+    faqs: [
+      { question: "Do I have to be very religious?", answer: "No. You don't need to prove anything. Questions, doubts and mixed feelings are welcome." },
+      { question: "Is this religious advice?", answer: "No. It's psychotherapy, not religious rulings. For those, you'd speak with a scholar or imam you trust." },
+      { question: "What are Meryem's qualifications?", answer: "Meryem Ibrahim is a Registered Psychotherapist (Qualifying) with the College of Registered Psychotherapists of Ontario. Qualifying means she's registered and practising under clinical supervision." },
+    ],
+    reading: [
+      { href: "/arabic-speaking-therapists-ontario", label: "Therapy in Arabic" },
+      { href: "/anxiety-therapy-ottawa", label: "Anxiety therapy" },
+      { href: "/immigrant-therapy-ontario", label: "Therapy for immigrants and newcomers" },
+    ],
+  },
+  {
+    slug: "anger-therapy-ontario",
+    name: "Anger Therapy in Ontario",
+    title: "Anger Therapy Online in Ontario | Valisen",
+    metaDescription:
+      "Online therapy for anger, irritability and short temper, for children, teens and adults anywhere in Ontario. In English or Mandarin. Free first phone call.",
+    headline: "Therapy for anger in Ontario",
+    subtext:
+      "If you snap, then regret it, you can work on what happens in between. Online therapy for adults, teens and children from age 6, anywhere in Ontario.",
+    topic: "anger",
+    concernTags: [],
+    therapistSlugs: ["rachel-chen"],
+    headings: { whatItIs: "What anger can be telling you", therapists: "Who you'll talk to" },
+    whatItIs: ["Anger isn't bad. It tells you something feels unfair, scary or too much. It becomes a problem when it comes out bigger than you meant, or when you hold it in until it leaks out another way.", "Under anger there's often something harder to say, like hurt, shame, worry or exhaustion. In children, it can be the only way they have to show that something's wrong."],
+    reasons: { heading: "When people reach out", items: ["You snap at people you love, then feel awful", "Small things set you off", "You stew for days and never say why", "Your child has meltdowns that seem to come from nowhere", "Someone has told you they're walking on eggshells", "You grew up around anger and you don't want to pass it on"] },
+    focus: {
+      heading: "What you can work on in sessions",
+      items: [
+        { title: "The early signs", body: "Learning what your body does before you blow, while there's still time to choose." },
+        { title: "What's underneath", body: "Finding words for the hurt or worry that anger is covering." },
+        { title: "Repair", body: "Saying sorry in a way that works, and asking for what you need sooner." },
+      ],
+    },
+    therapistIntro: "These therapists list anger among the concerns they work with and are accepting new clients.",
+    faqs: [
+      { question: "Is this an anger management certificate or court program?", answer: "No. This is private therapy, not a court-ordered program. If you need a certificate or a specific program, check what's accepted before you book." },
+      { question: "Can my child come for anger?", answer: "Yes, from age 6. You can have the free call on your own first and explain what you've been seeing." },
+      { question: "What if I've hurt someone, or I'm afraid I might?", answer: "If anyone is in danger now, call 911. If you're worried about hurting someone, say so on the call so we can point you to the right support, which may be a specialized program." },
+    ],
+    reading: [
+      { href: "/child-therapy-ottawa", label: "Therapy for children from age 6" },
+      { href: "/relationship-counselling-ottawa", label: "Relationship counselling" },
+      { href: "/stress-therapy-ottawa", label: "Stress and burnout therapy" },
+    ],
+  },
+  {
+    slug: "lgbtq-therapy-ontario",
+    name: "LGBTQ2+ Therapy in Ontario",
+    title: "LGBTQ2+ Therapy Online in Ontario | Valisen",
+    metaDescription:
+      "A welcoming online space to explore identity, coming out, family and relationships, anywhere in Ontario. In English or Mandarin. Free first phone call.",
+    headline: "LGBTQ2+ therapy in Ontario",
+    subtext:
+      "You can come with questions, with certainty, or because of something else entirely. A welcoming online space to talk at your own pace, from anywhere in Ontario.",
+    topic: "LGBTQ2+ identity",
+    concernTags: [],
+    therapistSlugs: ["rachel-chen"],
+    headings: { whatItIs: "Room to be yourself", therapists: "Who you'll talk to" },
+    whatItIs: ["Working out who you are, or living as who you are, can bring up a lot: relief, fear, grief, joy, and a constant sense of checking whether it's safe. None of that means something is wrong with you.", "Sometimes identity is what you want to talk about. Sometimes you want help with anxiety or a breakup, with someone who won't make your identity the topic. Both are fine."],
+    reasons: { heading: "When people reach out", items: ["You're questioning, and you don't want to be rushed", "You're thinking about coming out, or it didn't go well", "You act differently with family than with friends", "Your culture or religion makes this harder to talk about", "You're tired of educating people", "Your teen has come out, and they want someone of their own to talk to"] },
+    focus: {
+      heading: "What you can work on in sessions",
+      items: [
+        { title: "Your own pace", body: "Exploring without having to pick a label or a deadline." },
+        { title: "Family and safety", body: "Thinking through who to tell, when, and what support you'd want around you." },
+        { title: "Everything else", body: "Anxiety, self-esteem, dating and work, with your whole self in the room." },
+      ],
+    },
+    therapistIntro: "These therapists list LGBTQ2+ identity among the concerns they work with and are accepting new clients.",
+    faqs: [
+      { question: "Do I need to be sure about my identity?", answer: "No. Not knowing is a good enough reason to talk. Nobody will push you toward an answer." },
+      { question: "Do you write letters for gender-affirming care?", answer: "This page is for therapy. If you need an assessment or a letter, ask on your free call before booking, so we can tell you whether we can help or who to ask instead." },
+      { question: "Will you tell my parents?", answer: "If you're a teen, your therapist explains what stays private and the limits before you start. Coming out is yours to do." },
+    ],
+    reading: [
+      { href: "/teen-therapy-ottawa", label: "Therapy for teens" },
+      { href: "/self-esteem-therapy-ottawa", label: "Self-esteem therapy" },
+      { href: "/mandarin-speaking-therapists-ontario", label: "Therapy in Mandarin" },
+    ],
+  },
 ];
 
 /** Therapists shown on a specialty page. */
 export function therapistsForSpecialty(specialty: SpecialtyPageData): Therapist[] {
+  if (specialty.therapistSlugs) {
+    return getAcceptingTherapists().filter((therapist) => specialty.therapistSlugs!.includes(therapist.slug));
+  }
   return specialty.population
     ? getTherapistsByPopulation(specialty.population)
     : getTherapistsByConcern(specialty.concernTags);
 }
 
-/** Pages for an age group are live only while someone sees that group. */
+/** These pages are live only while someone on the team can take the client. */
 export function isSpecialtyLive(specialty: SpecialtyPageData): boolean {
-  return !specialty.population || therapistsForSpecialty(specialty).length > 0;
+  return (!specialty.population && !specialty.therapistSlugs) || therapistsForSpecialty(specialty).length > 0;
 }
 
 export function getLiveSpecialties(): SpecialtyPageData[] {
