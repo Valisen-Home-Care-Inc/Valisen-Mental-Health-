@@ -4,7 +4,13 @@ import { getLiveLanguagePages } from "@/lib/languagePages";
 import { getLiveSpecialties } from "@/lib/specialties";
 
 export type HelpLink = { href: string; label: string };
-export type HelpGroup = { key: string; title: string; line: string; links: HelpLink[] };
+export type HelpGroup = { key: string; title: string; line: string; photo?: string; links: HelpLink[]; more: HelpLink[] };
+
+/** Links shown before "Show more", so no section turns into a wall of buttons. */
+const SHOWN = 8;
+
+/** Photos for the sections, in public/help. Leave one out and the section uses the site's colour. */
+const PHOTOS: Partial<Record<string, string>> = {};
 
 /** Every page about a problem, a person or a language, grouped the way a visitor would look for it. */
 const GROUPS: Array<{ key: string; title: string; line: string; topics: string[] }> = [
@@ -33,14 +39,12 @@ export function helpGroups(): HelpGroup[] {
   const live = new Set<string>(getLiveSpecialties().map((page) => page.slug));
   const placed = new Set(GROUPS.flatMap((group) => group.topics));
   const unplaced = [...live].filter((slug) => !placed.has(slug));
-  return GROUPS.map((group, index) => ({
-    key: group.key,
-    title: group.title,
-    line: group.line,
-    links: [
+  return GROUPS.map((group, index) => {
+    const links = [
       ...[...group.topics, ...(index === 0 ? unplaced : [])].filter((slug) => live.has(slug)).map((slug) => ({ href: `/${slug}`, label: topicFor(slug)?.name ?? slug })),
       ...(group.key === "partner" ? getLiveCouplesPages().map((page) => ({ href: `/${page.slug}`, label: page.linkText })) : []),
       ...(group.key === "you" ? getLiveLanguagePages().map((page) => ({ href: page.path, label: page.label })) : []),
-    ],
-  }));
+    ];
+    return { key: group.key, title: group.title, line: group.line, photo: PHOTOS[group.key], links: links.slice(0, SHOWN), more: links.slice(SHOWN) };
+  });
 }

@@ -1,9 +1,7 @@
 import Link from "next/link";
-import HelpPanels from "@/components/site/HelpPanels";
-import { helpGroups, type HelpLink } from "@/components/site/helpGroups";
+import HelpPanels, { HelpList } from "@/components/site/HelpPanels";
+import { helpGroups } from "@/components/site/helpGroups";
 import { Arrow } from "@/components/site/ui";
-
-const Pill = ({ link }: { link: HelpLink }) => <Link href={link.href} className="vs-go2">{link.label}<Arrow /></Link>;
 
 function Head() {
   return (
@@ -24,7 +22,7 @@ export function HelpPills() {
           {helpGroups().map((group) => (
             <div key={group.key}>
               <h3 className="vs-h3 s">{group.title}</h3>
-              <ul>{group.links.map((link) => <li key={link.href}><Pill link={link} /></li>)}</ul>
+              <HelpList group={group} />
             </div>
           ))}
         </div>
@@ -33,7 +31,7 @@ export function HelpPills() {
   );
 }
 
-/** Four tall panels that open like the therapist cards. */
+/** "How you feel" always open, with a photo. The other three open like the therapist cards. */
 export function HelpOpen() {
   return (
     <section className="vs-acc" aria-labelledby="help">
@@ -44,7 +42,7 @@ export function HelpOpen() {
 
 /** Big round buttons that drift past, like the insurer logos. */
 export function HelpMoving() {
-  const links = helpGroups().flatMap((group) => group.links);
+  const links = helpGroups().flatMap((group) => [...group.links, ...group.more]);
   const rows = [0, 1, 2].map((row) => links.filter((_, index) => index % 3 === row));
   return (
     <section className="vs-acc" aria-labelledby="help">

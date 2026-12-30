@@ -76,7 +76,7 @@ export default function SiteHeader({
               {groups.map((group) => (
                 <div key={group.key}>
                   <p>{group.title}</p>
-                  {group.links.map((link) => <SiteLink key={link.href} href={link.href} plain={plain} aria-current={current(link.href)}>{link.label}</SiteLink>)}
+                  {[...group.links, ...group.more].map((link) => <SiteLink key={link.href} href={link.href} plain={plain} aria-current={current(link.href)}>{link.label}</SiteLink>)}
                 </div>
               ))}
             </div></div>
@@ -105,7 +105,7 @@ export default function SiteHeader({
             {groups.map((group) => (
               <div key={group.key}>
                 <p>{group.title}</p>
-                <div className="pl">{group.links.map((link) => <SiteLink key={link.href} href={link.href} plain={plain} onClick={close}>{link.label}</SiteLink>)}</div>
+                <div className="pl">{[...group.links, ...group.more].map((link) => <SiteLink key={link.href} href={link.href} plain={plain} onClick={close}>{link.label}</SiteLink>)}</div>
               </div>
             ))}
           </details>
