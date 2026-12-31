@@ -8,6 +8,7 @@ import TopicPanel from "@/components/site/TopicPanel";
 import { goesWith } from "@/components/site/helpGroups";
 import { siteProfile, stripPeople } from "@/components/site/team";
 import { liveTopics, topicFor } from "@/components/site/topics";
+import { BookingHelp, CARE_ACCESS_FAQ, WhatToExpect } from "@/components/site/LiveCopy";
 import { Arrow, BookPill, CallPill, Closing, Faces, GoList, Hero, InsuranceBand, PriceNote, Questions, type Faq } from "@/components/site/ui";
 import { getLiveCouplesPages } from "@/lib/couplesPages";
 import { directBillingProviderNames } from "@/lib/insuranceProviders";
@@ -21,6 +22,7 @@ import {
   formatTherapySession,
   getVerifiedLanguages,
   joinList,
+  seesCouples,
   type ConcernTag,
   type Therapist,
 } from "@/lib/therapists";
@@ -140,6 +142,20 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
       : []),
     ...(specialty.details ?? []).map((detail) => ({ question: detail.heading, answer: <MoreAnswer {...detail} /> })),
   ];
+  const couples = therapists.filter(seesCouples).map((therapist) => therapist.name.split(" ")[0]);
+  reading.push(CARE_ACCESS_FAQ, {
+    question: forYouth ? "Start with a free call" : "Compare your next-step options",
+    answer: (
+      <>
+        <p>
+          {forYouth
+            ? "Tell us a little about what's been going on. You don't need to have it all figured out."
+            : "Request a consultation or call us if you would like help choosing a therapist."}
+        </p>
+        <BookingHelp />
+      </>
+    ),
+  });
   const related = liveTopics().filter((item) => item.slug !== specialty.slug);
   const audience = forYouth ? "youth" : forCouples ? "couples" : "general";
 
@@ -159,7 +175,7 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
           <EmbeddedConsultationForm
             card
             audience={audience}
-            heading={specialty.booking?.heading ?? "Book your free call"}
+            heading={specialty.booking?.heading ?? (forCouples ? "Book your free consultation" : "Book your free call")}
             intro={forYouth ? "20 minutes, by phone. It's just you and us. Your child doesn't need to be there." : "20 minutes, by phone. You don't need to explain everything now."}
             therapists={forCouples ? undefined : therapists.map(({ slug, name, languages: spoken }) => ({ slug, name, languages: spoken }))}
           />
@@ -172,9 +188,10 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
       {therapists.length > 0 ? (
         <section id="therapists" className="vs-navy" aria-labelledby="who">
           <div className="vs-sec vs-stack s" style={{ paddingBottom: 32 }}>
-            <h2 id="who" className="vs-h2">{specialty.headings?.therapists ?? `Who works with ${specialty.topic}`}</h2>
+            <h2 id="who" className="vs-h2">{specialty.headings?.therapists ?? `Therapists who work with ${specialty.topic}`}</h2>
             <p className="vs-p">
-              Taking new clients now, by video, anywhere in Ontario.
+              {specialty.therapistIntro}
+              {forCouples && couples.length > 0 ? ` ${joinList(couples)} see couples as well as individuals.` : ""}
               {languages.length > 1 ? ` Sessions are available in ${joinList(languages)}.` : ""}
             </p>
           </div>
@@ -216,24 +233,17 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
       {forCouples ? (
         <section>
           <div className="vs-sec vs-stack">
-            <h2 className="vs-h2">Coming as a couple?</h2>
+            <h2 className="vs-h2">Looking for something specific?</h2>
             <GoList half items={getLiveCouplesPages().map((page) => ({ href: `/${page.slug}`, title: page.linkText }))} />
           </div>
         </section>
       ) : null}
 
-      {specialty.steps ? (
-        <section className="vs-light">
-          <div className="vs-sec vs-stack">
-            <h2 className="vs-h2">How it works</h2>
-            <ol className="vs-stp">{specialty.steps.map((step) => <li key={step.title}><h3 className="vs-h3">{step.title}</h3><p className="vs-p">{step.body}</p></li>)}</ol>
-          </div>
-        </section>
-      ) : null}
+      <WhatToExpect steps={specialty.steps} />
 
       <InsuranceBand />
 
-      <Questions heading="Good to know" items={[...faqs, ...reading]}>
+      <Questions heading="Common questions" items={[...faqs, ...reading]}>
         {specialty.reading ? <GoList half items={specialty.reading.map((link) => ({ href: link.href, title: link.label }))} /> : null}
         {forYouth ? (
           <p className="vs-p s">
@@ -244,19 +254,22 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
         ) : null}
       </Questions>
 
-      <section className="vs-light vs-hide-phone" aria-labelledby="related">
+      <section className="vs-light" aria-labelledby="related">
         <div className="vs-sec tight vs-stack s">
-          <h2 id="related" style={{ fontSize: 22, fontWeight: 600 }}>We also help with</h2>
+          <h2 id="related" style={{ fontSize: 22, fontWeight: 600 }}>Other ways we can help</h2>
           <p className="vs-big" style={{ fontSize: "clamp(27px, 2.4cqw, 32px)" }}>
             {related.map((item, index) => (
-              <span key={item.slug}>{index === 0 ? "" : index === related.length - 1 ? " and " : ", "}<Link href={`/${item.slug}`}>{index === 0 || item.name === "ADHD" ? item.name : (item.name.charAt(0).toLowerCase() + item.name.slice(1)).replace("-", "\u2011")}</Link></span>
+              <span key={item.slug}>{index === 0 ? "" : index === related.length - 1 ? " and " : ", "}<Link href={`/${item.slug}`}>{index === 0 || /^([A-Z]{2}|Muslim)/.test(item.name) ? item.name : (item.name.charAt(0).toLowerCase() + item.name.slice(1)).replace("-", "\u2011")}</Link></span>
             ))}.
           </p>
         </div>
       </section>
 
-      <Closing title="Talk to someone, for free" actions={<><BookPill href="#book" look="ink" placement="final_primary" /><CallPill /></>}>
-        20 minutes, by phone. Ask anything, then decide.
+      <Closing title="Talk to a therapist before you decide." actions={<><BookPill href="#book" look="ink" placement="final_primary" /><CallPill /></>}>
+        {forYouth
+          ? "Send a short request and we'll arrange a time that works for you."
+          : "Send a short request and pick a time, or let our team call you. We can help you choose a therapist if you're not sure."}{" "}
+        It&apos;s a {CONSULTATION_DURATION_MINUTES}-minute phone call, at no cost. No doctor&apos;s referral needed. No detailed clinical history needed.
       </Closing>
     </SiteShell>
   );

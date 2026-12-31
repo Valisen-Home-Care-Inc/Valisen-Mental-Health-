@@ -104,6 +104,12 @@ const CHINESE_STEPS = [
   "如果感觉合适，再预约第一次正式咨询。",
 ];
 
+/** From each person's own profile in lib/therapists.ts. Add one per new clinician. */
+const NOTES: Record<string, string> = {
+  "rachel-chen": "Rachel sees children from age 6, teens, adults and couples. She trained in counselling psychology at the University of Ottawa, and her own experience is part of why she cares about supporting new and settled immigrants.",
+  "dayong-quan": "Dayong trained in both China and Canada: a master's in psychology from East China Normal University and a master's in counselling psychology from Yorkville University. He has practised meditation for more than 20 years and brings mindfulness into his work.",
+};
+
 export default function MandarinTherapyPage() {
   if (therapists.length === 0) notFound();
   const couplesLive = getLiveCouplesPages().some((page) => `/${page.slug}` === COUPLES_PATH);
@@ -134,7 +140,7 @@ export default function MandarinTherapyPage() {
       <section className="vs-navy" aria-labelledby="mandarin-therapist">
         <div className="vs-sec" style={{ paddingBottom: 32 }}><h2 id="mandarin-therapist" className="vs-h2">Who you&apos;ll talk to</h2></div>
         <TherapistStrip people={stripPeople(therapists)} />
-        <div style={{ height: 48 }} />
+        <div className="vs-sec vs-stack s" style={{ paddingTop: 28, paddingBottom: 48 }}>{therapists.map((therapist) => NOTES[therapist.slug] ? <p key={therapist.slug} className="vs-p s">{NOTES[therapist.slug]}</p> : null)}</div>
       </section>
 
       <section id="chinese" lang="zh-Hans" className="vs-light" aria-labelledby="chinese-heading">
@@ -227,7 +233,7 @@ export default function MandarinTherapyPage() {
         </p>
       </Questions>
 
-      <Closing title="Start with a free call" actions={<LanguageActions therapistSlug={onlyTherapist} bookLabel="Book a free consultation" callLabel="Call 613-707-0333" />}>
+      <Closing title="Start with a free 20-minute call" actions={<LanguageActions therapistSlug={onlyTherapist} bookLabel="Book a free consultation" callLabel="Call 613-707-0333" />}>
         20 minutes, by phone. You decide after.
       </Closing>
     </SiteShell>

@@ -19,7 +19,8 @@ export default function AboutPage() {
     <SiteShell>
       <Hero
         title={<>Making therapy <br />easier to get</>}
-        lead="Finding the right therapist in Ontario can feel complicated. We're an Ottawa clinic, and we started Valisen to make it simple."
+        sub="Making therapy actually accessible in Ottawa and Ontario"
+        lead="Valisen exists because finding the right therapist in Ontario can feel complicated. We're here to make it easier — as a clinic, we keep the process clear and help make sure your insurance does the heavy lifting."
         actions={<><BookPill look="ink" placement="hero_primary" /><CallPill /></>}
       />
       <section className="vs-sec">
@@ -35,17 +36,27 @@ export default function AboutPage() {
       </section>
       <section className="vs-light">
         <div className="vs-sec vs-stack">
-          <h2 className="vs-hb">What you can count on</h2>
+          <h2 className="vs-hb">What we hold ourselves to</h2>
           <div className="vs-tri">
-            <div className="vs-stack s" style={{ gap: 16 }}><h3 className="vs-h3">You don&apos;t need to know the system</h3><p className="vs-p">No referral, and no forms to figure out first. If you don&apos;t know where to start, we&apos;ll help you pick.</p></div>
-            <div className="vs-stack s" style={{ gap: 16 }}><h3 className="vs-h3">You can check who we are</h3><p className="vs-p">Every therapist answers to a professional college. Their title is on their page, and you can <Link href="/faq/therapist-credentials" className="vs-link">look them up yourself</Link>.</p></div>
-            <div className="vs-stack s" style={{ gap: 16 }}><h3 className="vs-h3">You&apos;ll know the next step</h3><p className="vs-p">Pick a therapist, send a short request, and we call you. We tell you the fee before you book.</p></div>
+            <div className="vs-stack s" style={{ gap: 16 }}><h3 className="vs-h3">Accessibility</h3><p className="vs-p">Therapy shouldn&apos;t be reserved for people who already know how to navigate the system. We meet you where you are.</p><p className="vs-p">No referral, and no forms to figure out first. If you don&apos;t know where to start, we&apos;ll help you pick.</p></div>
+            <div className="vs-stack s" style={{ gap: 16 }}><h3 className="vs-h3">Trust</h3><p className="vs-p">Our therapists are Registered Psychotherapists and Registered Social Workers — regulated professionals who are accountable to their college.</p><p className="vs-p"><Link href="/faq/therapist-credentials" className="vs-link">How to check a therapist&apos;s registration</Link></p></div>
+            <div className="vs-stack s" style={{ gap: 16 }}><h3 className="vs-h3">Responsiveness</h3><p className="vs-p">When you&apos;ve decided to ask for help, the next step should feel clear. Browse our therapist profiles, choose who feels right, and send a short consultation request — no referral required.</p><p className="vs-p">We tell you the fee before you book.</p></div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div className="vs-sec vs-duo ln">
+          <h2 className="vs-h2">We provide. Our therapists deliver.</h2>
+          <div className="vs-stack s">
+            <p className="vs-lead">Valisen Mental Health is an Ottawa therapy clinic. Our Registered Psychotherapists and Registered Social Workers provide virtual sessions directly to clients across Ontario.</p>
+            <p className="vs-p">Browse our therapist profiles, choose who feels right for you, and request a free consultation. Your care is provided by a regulated clinician on our team from day one.</p>
+            <p className="vs-p">That&apos;s how we keep things simple — and how we help make sure your insurance may cover your sessions the way it should.</p>
           </div>
         </div>
       </section>
       <Quiz />
-      <Closing title="Come talk to us" actions={<><BookPill look="ink" placement="final_primary" /><CallPill /></>}>
-        Your first call is 20 minutes, by phone, and costs nothing.
+      <Closing title="Book with Valisen" actions={<><BookPill look="ink" placement="final_primary" /><CallPill /></>}>
+        Request a consultation or call us if you would like help choosing a therapist. Your first call is 20 minutes, by phone, and costs nothing.
       </Closing>
     </SiteShell>
   );

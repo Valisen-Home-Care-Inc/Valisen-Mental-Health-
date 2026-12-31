@@ -8,7 +8,7 @@ import {
 
 const therapists = getActiveTherapists();
 
-const FAQS = [
+export const FAQS = [
   {
     question: "How much does therapy cost?",
     answer: `${getTherapyPriceSummary(therapists)}. The exact fee depends on the therapist and session type, and we confirm it before your first paid session.`,

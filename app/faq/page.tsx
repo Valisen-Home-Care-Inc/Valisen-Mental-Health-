@@ -288,8 +288,9 @@ export default function FAQPage() {
   return (
     <SiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }} />
-      <Hero title="Ask us anything" lead="Short answers to what people ask before they start. If yours isn't here, call us." actions={<><CallPill /><BookPill look="ink" placement="hero_primary" /></>} />
-      <section className="vs-sec" style={{ paddingBottom: 0, paddingTop: 72 }} aria-label="Topics">
+      <Hero title="Ask us anything" sub="Honest answers to the questions we hear most" lead="From understanding your symptoms to navigating insurance and booking your first session — everything you need to know, written clearly." actions={<><CallPill /><BookPill look="ink" placement="hero_primary" /></>} />
+      <section className="vs-sec" style={{ paddingBottom: 0, paddingTop: 72 }} aria-labelledby="topics">
+        <div className="vs-stack s" style={{ paddingBottom: 28 }}><h2 id="topics" className="vs-h2 s">Browse all topics</h2><p className="vs-p">Every question has its own page with a fuller answer.</p></div>
         <p className="vs-big" style={{ fontSize: "clamp(27px, 2.4cqw, 32px)" }}>
           {CATEGORIES.map((category, index) => (
             <span key={category.id}>{index === 0 ? "" : ", "}<a href={`#${category.id}`}>{category.label}</a></span>
@@ -312,7 +313,7 @@ export default function FAQPage() {
       ))}
       <div style={{ height: 76 }} />
       <Quiz />
-      <Closing title="Still not sure? Call us." actions={<><BookPill look="ink" placement="final_primary" /><CallPill /></>}>The first call is 20 minutes and free. You decide after.</Closing>
+      <Closing title="Still have questions? Let's talk." actions={<><BookPill look="ink" placement="final_primary" /><CallPill /></>}>Book a free 20-minute phone consultation. No pressure, no commitment — just a real conversation about how we can help.</Closing>
     </SiteShell>
   );
 }

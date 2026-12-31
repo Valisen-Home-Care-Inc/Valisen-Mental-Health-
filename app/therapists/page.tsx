@@ -7,7 +7,7 @@ import StickyBook from "@/components/site/StickyBook";
 import TherapistStrip from "@/components/site/TherapistStrip";
 import { firstName, stripPeople } from "@/components/site/team";
 import { liveTopics } from "@/components/site/topics";
-import { BookPill, CallPill, Hero, HowToStart, InsuranceBand, PriceNote } from "@/components/site/ui";
+import { BookPill, CallPill, Dropdowns, Hero, HowToStart, InsuranceBand, PriceNote } from "@/components/site/ui";
 import { MATCHING_FORM_URL } from "@/lib/intake";
 import { getLiveLanguagePages } from "@/lib/languagePages";
 import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
@@ -71,7 +71,8 @@ export default function TherapistsPage() {
       <FunnelPageAnalytics page="therapist_directory" />
       <Hero
         title="Pick your therapist"
-        lead="Every session is online, so you can see any of our therapists from Ottawa or anywhere else in Ontario. Talk to one for 20 minutes, free, before you decide."
+        sub="Find an online therapist in Ottawa and across Ontario."
+        lead="Every session is online, so you can see any of our therapists from home. Compare what they help with, who they see, the languages they speak and what they charge."
         actions={<><BookPill href={MATCHING_FORM_URL} look="ink" page="therapist_directory" placement="hero_booking" /><CallPill page="therapist_directory" /></>}
         note={<PriceNote />}
       />
@@ -93,9 +94,35 @@ export default function TherapistsPage() {
           </dl>
         </div>
       </section>
+      <section className="vs-light">
+        <div className="vs-sec vs-stack m">
+          <div className="vs-stack s">
+            <h2 className="vs-h2 s">Price, availability, and fit—before a profile click.</h2>
+            <p className="vs-p">Take the short quiz below if you&apos;d like a place to start. It simply brings relevant experience forward. It does not diagnose you, hide other therapists, or claim clinical certainty.</p>
+          </div>
+          <Dropdowns
+            level="h2"
+            items={[
+              { question: "Compare the practical details", answer: "Review credentials, approach, populations, language, format, jurisdiction, fee, and availability. We give official receipts for possible reimbursement." },
+              { question: "Book the therapist you selected", answer: "Send your preferred availability and our team will coordinate the free consultation with you." },
+              {
+                question: "Prefer a language other than English?",
+                answer: (
+                  <>
+                    <p>See who offers sessions in your language, or read <Link href="/faq/languages-offered" className="vs-link">how therapy works in other languages</Link>.</p>
+                    <p>{getLiveLanguagePages().map((page, index) => <span key={page.path}>{index === 0 ? "" : ", "}<Link href={page.path} className="vs-link">{page.label}</Link></span>)}</p>
+                  </>
+                ),
+              },
+            ]}
+          />
+        </div>
+      </section>
       <Quiz page="therapist_directory" />
       <InsuranceBand />
-      <HowToStart page="therapist_directory" href="/consultation?source=directory_help" />
+      <HowToStart page="therapist_directory" href="/consultation?source=directory_help" title="Still deciding between therapists?">
+        <p className="vs-p">Ask Valisen to help you choose a therapist.</p>
+      </HowToStart>
     </SiteShell>
   );
 }

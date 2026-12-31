@@ -22,6 +22,7 @@ import WebsiteConsultationCalendar from "@/components/WebsiteConsultationCalenda
 import PrivatePayAcknowledgement from "@/components/PrivatePayAcknowledgement";
 import { PRIVATE_PAY_ACKNOWLEDGEMENT_ERROR, privatePayAcknowledgementFields } from "@/lib/privatePayAcknowledgement";
 import SiteShell from "@/components/site/SiteShell";
+import { HeadingSub } from "@/components/site/ui";
 import TrackedLink from "@/components/TrackedLink";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { trackFunnelEvent } from "@/lib/analytics";
@@ -760,9 +761,9 @@ export default function ConsultationPage() {
 
       <section className="vs-acc">
         <div className="vs-sec hero" style={{ paddingBottom: 56 }}>
-          <h1 className="vs-h1 md">Book your free call</h1>
+          <h1 className="vs-h1 md">Book your free call<HeadingSub>Request Your Free Consultation</HeadingSub></h1>
           <p className="vs-lead">
-            Send your details, then pick a time for a 20-minute phone call. If you&apos;d rather not pick a time, we&apos;ll contact you within 24 hours.
+            Tell us what you need. Our team will contact you within 24 hours to help arrange your free consultation. After sending your details, you can also choose an available time right away.
           </p>
         </div>
       </section>
@@ -771,13 +772,15 @@ export default function ConsultationPage() {
         <div className="vs-sec" style={{ paddingTop: 72 }}>
           <div className="vs-consult">
             <aside>
-              <h2 className="vs-h2 s">What the call is for</h2>
+              <h2 className="vs-h2 s">What to expect</h2>
+              <p className="vs-p">A brief, pressure-free conversation to understand your needs and help you move forward.</p>
               <ul className="vs-feel">
-                <li>Ask about their approach, the fee and your insurance</li>
-                <li>See how it feels to talk to them</li>
-                <li>Decide after. There&apos;s no pressure</li>
+                <li>A free 20-minute consultation</li>
+                <li>Help choosing the therapist who best fits your needs</li>
+                <li>Clear answers about services, fees, and insurance receipts</li>
+                <li>Coordination around your preferred availability</li>
               </ul>
-              <p className="vs-p s">Rather talk to someone now? Call <a href="tel:613-707-0333" className="vs-link" style={{ whiteSpace: "nowrap" }}>613-707-0333</a></p>
+              <p className="vs-p s">Prefer to speak directly? Call our intake line: <a href="tel:613-707-0333" className="vs-link" style={{ whiteSpace: "nowrap" }}>613-707-0333</a></p>
             </aside>
 
             <div className="card">
@@ -896,9 +899,9 @@ export default function ConsultationPage() {
 
                       <div className="space-y-5">
                         <div>
-                          <h2 className="vs-h3">Your details</h2>
+                          <h2 className="vs-h3">Let&apos;s start with the essentials</h2>
                           <p className="mt-2 text-[13.5px] leading-6 text-ink-secondary">
-                            We only use this to arrange your call.
+                            We&apos;ll only use this information to respond to your consultation request.
                           </p>
                         </div>
                         <fieldset className="min-w-0 space-y-5" disabled={submitting || verifyingSubmission || contactLocked}>

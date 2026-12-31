@@ -345,7 +345,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
   {
     slug: "stress-therapy-ottawa",
     name: "Stress Therapy in Ottawa",
-    title: "Stress & Burnout Therapy in Ottawa & Ontario | Valisen",
+    title: "Stress & Burnout Therapy in Ottawa & Online | Valisen",
     metaDescription:
       "Online therapy for stress and burnout in Ottawa and across Ontario, with evening and weekend times. Compare therapists and fees, then book a free call.",
     headline: "Stress and burnout therapy in Ottawa and across Ontario",
@@ -505,7 +505,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
   {
     slug: "life-transitions-therapy-ottawa",
     name: "Life Transitions Therapy in Ottawa",
-    title: "Life Transitions Therapy in Ottawa & Ontario | Valisen",
+    title: "Life Transitions Therapy in Ottawa & Online | Valisen",
     metaDescription:
       "Online therapy for big life changes in Ottawa and across Ontario: moving, career change, parenthood, separation or retirement. Book a free consultation.",
     headline: "Life transitions therapy in Ottawa and across Ontario",

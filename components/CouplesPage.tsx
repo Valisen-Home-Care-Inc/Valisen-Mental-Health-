@@ -19,6 +19,13 @@ import { breadcrumbSchema, jsonLd } from "@/lib/seo";
 import { SITE_URL, absoluteUrl } from "@/lib/siteConfig";
 import { COUPLES_SESSIONS } from "@/lib/therapists";
 
+/** From each person's own profile in lib/therapists.ts. */
+const NOTES: Record<string, string> = {
+  "rachel-chen": "Rachel has completed Level 1 and Level 2 training in Gottman Method Couples Therapy. She works from an attachment and relational approach.",
+  "tim-kahtava": "Tim has more than 20 years of experience with individuals, couples and families. His style is practical and focused on skills you can use at home.",
+  "ryann-simpson": "Ryann helps couples look at the patterns between them and how they communicate, and aims for you to leave with something you can use.",
+};
+
 /** The couples side of each profile's listed areas of support. */
 const FOCUS: Record<string, string> = {
   "rachel-chen": "Couples, attachment, family concerns, cultural concerns",
@@ -100,8 +107,8 @@ export default function CouplesPage({ page, children }: { page: CouplesPageData;
 
       <section id="therapists" className="vs-navy" aria-labelledby="couples-therapists">
         <div className="vs-sec vs-stack s" style={{ paddingBottom: 32 }}>
-          <h2 id="couples-therapists" className="vs-h2">{onlyTherapist ? "Who you'll meet" : "Who sees couples"}</h2>
-          <p className="vs-p">{COUPLES_SESSIONS.map((session) => `$${session.price} for ${session.minutes} minutes`).join(", or ")}. That&apos;s the total for both of you. By video, anywhere in Ontario, with no referral.</p>
+          <h2 id="couples-therapists" className="vs-h2">{onlyTherapist ? "Who you'll meet" : "Therapists who see couples"}</h2>
+          <p className="vs-p">{COUPLES_SESSIONS.map((session) => `$${session.price} for ${session.minutes} minutes`).join(", or ")}. That&apos;s the total for both of you. By video, anywhere in Ontario, with no referral. Evenings and weekends available, depending on the therapist. Registered in Ontario and accepting new clients. Not sure who to pick? Book the free call and we&apos;ll help you choose.</p>
         </div>
         <TherapistStrip
           people={stripPeople(therapists, (therapist) => ({
@@ -110,7 +117,7 @@ export default function CouplesPage({ page, children }: { page: CouplesPageData;
           }))}
           service="couples"
         />
-        <div style={{ height: 48 }} />
+        <div className="vs-sec vs-stack s" style={{ paddingTop: 28, paddingBottom: 48 }}>{therapists.map((therapist) => NOTES[therapist.slug] ? <p key={therapist.slug} className="vs-p s">{NOTES[therapist.slug]}</p> : null)}</div>
       </section>
 
       <section>

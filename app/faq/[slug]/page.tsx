@@ -1522,7 +1522,7 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
         <>
           <section className="vs-navy" aria-labelledby="article-therapists">
             <div className="vs-sec vs-stack s" style={{ paddingBottom: 32 }}>
-              <h2 id="article-therapists" className="vs-h2">Who works with ADHD</h2>
+              <h2 id="article-therapists" className="vs-h2">Therapists who work with ADHD</h2>
               <p className="vs-p">Online across Ontario, with or without a diagnosis. We don&apos;t assess ADHD or prescribe medication.</p>
             </div>
             <TherapistStrip people={stripPeople(therapists)} />
@@ -1536,7 +1536,7 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
           />
         </>
       ) : (
-        <Closing title="Talk to us, for free" actions={<><BookPill look="ink" placement="final_primary" /><CallPill /></>}>20 minutes, by phone. Ask anything, then decide.</Closing>
+        <Closing title="Still have questions? Let's talk." actions={<><BookPill look="ink" placement="final_primary" /><CallPill /></>}>Book a free 20-minute phone consultation. No pressure, no commitment — just a real conversation about how we can help.</Closing>
       )}
     </SiteShell>
   );

@@ -56,21 +56,27 @@ export function LinkPill({ href, look = "line", children }: { href: string; look
   return <Link href={href} className={`vs-pill ${look}`}>{children}</Link>;
 }
 
-/** The bright band at the top of most pages. */
 /** Price and reassurance, right beside the first booking button. */
 export function PriceNote({ children = `$${THERAPY_SESSION_PRICE_MINIMUM} to $${THERAPY_SESSION_PRICE_MAXIMUM} a session.` }: { children?: ReactNode }) {
   return <p className="vs-price"><strong>First call free, no obligation.</strong> {children}</p>;
 }
 
+/** The second, smaller line of a main heading. */
+export function HeadingSub({ children }: { children: ReactNode }) {
+  return <> <span className="vs-h1sub">{children}</span></>;
+}
+
+/** The bright band at the top of most pages. */
 /** With `aside` (the short form), the words sit on the left and the form on the right, or right under them on a phone. */
-export function Hero({ title, size = "", lead, actions, note, aside, children }: { title: ReactNode; size?: "" | "md" | "sm" | "xs"; lead?: ReactNode; actions?: ReactNode; note?: ReactNode; aside?: ReactNode; children?: ReactNode }) {
+/** `sub` is a longer, plainer second line inside the same main heading. */
+export function Hero({ title, sub, size = "", lead, actions, note, aside, children }: { title: ReactNode; sub?: ReactNode; size?: "" | "md" | "sm" | "xs"; lead?: ReactNode; actions?: ReactNode; note?: ReactNode; aside?: ReactNode; children?: ReactNode }) {
   if (aside) {
     return (
       <section className="vs-acc">
         <div className="vs-sec vs-start">
           <div className="vs-stack m">
             <Link href="/services" className="vs-back">Everything we help with</Link>
-            <h1 className={`vs-h1 ${size}`}>{title}</h1>
+            <h1 className={`vs-h1 ${size}`}>{title}{sub ? <HeadingSub>{sub}</HeadingSub> : null}</h1>
             {lead ? <p className="vs-lead">{lead}</p> : null}
             <div>{actions ? <div className="vs-act">{actions}</div> : null}{note}</div>
             {children}
@@ -83,7 +89,7 @@ export function Hero({ title, size = "", lead, actions, note, aside, children }:
   return (
     <section className="vs-acc">
       <div className="vs-sec hero">
-        <h1 className={`vs-h1 ${size}`}>{title}</h1>
+        <h1 className={`vs-h1 ${size}`}>{title}{sub ? <HeadingSub>{sub}</HeadingSub> : null}</h1>
         {lead || actions ? (
           <div className="vs-hero-side">
             {lead ? <p className="vs-lead">{lead}</p> : null}
@@ -113,14 +119,19 @@ export function Faces({ therapists }: { therapists: Therapist[] }) {
 
 export type Faq = { question: string; answer: ReactNode; id?: string };
 
+/** A short run of title and text pairs inside a dropdown. */
+export function Pairs({ items }: { items: ReadonlyArray<{ title: string; body: ReactNode }> }) {
+  return <>{items.map((item) => <div key={item.title}><h3 className="vs-pt">{item.title}</h3><p>{item.body}</p></div>)}</>;
+}
+
 /** Native dropdowns, so answers work without JavaScript and search engines can read them. */
-export function Dropdowns({ items, open = "Read more", close = "Close" }: { items: Faq[]; open?: string; close?: string }) {
+export function Dropdowns({ items, open = "Read more", close = "Close", level: Title = "h3" }: { items: Faq[]; open?: string; close?: string; level?: "h2" | "h3" }) {
   return (
     <div className="vs-dd">
       {items.map((item) => (
         <details key={item.question} id={item.id}>
           <summary>
-            <h3>{item.question}</h3>
+            <Title>{item.question}</Title>
             <span className="vs-tx"><span className="o">{open}</span><span className="c">{close}</span><Arrow down /></span>
           </summary>
           <div className="bd">{typeof item.answer === "string" ? <p>{item.answer}</p> : item.answer}</div>
@@ -169,12 +180,14 @@ export function PriceTable() {
   );
 }
 
-export function HowToStart({ page = "sitewide", href }: { page?: FunnelPage; href?: string }) {
+export function HowToStart({ page = "sitewide", href, title, children }: { page?: FunnelPage; href?: string; title?: ReactNode; children?: ReactNode }) {
   return (
     <section className="vs-top">
       <div className="vs-sec vs-duo">
         <div className="vs-stack m">
           <h2 className="vs-h2">How to start</h2>
+          {title ? <h3 className="vs-h3 s">{title}</h3> : null}
+          {children}
           <div className="vs-act"><BookPill page={page} placement="final_primary" href={href} /></div>
         </div>
         <ol className="vs-steps">
@@ -187,13 +200,14 @@ export function HowToStart({ page = "sitewide", href }: { page?: FunnelPage; hre
   );
 }
 
-export function InsuranceBand() {
+export function InsuranceBand({ heading = "Covered by your work plan?", children }: { heading?: string; children?: ReactNode }) {
   return (
     <section className="vs-acc">
       <div className="vs-sec tight vs-duo">
-        <h2 className="vs-h2 s">Covered by your work plan?</h2>
+        <h2 className="vs-h2 s">{heading}</h2>
         <div className="vs-stack s">
-          <p className="vs-p">Many plans pay part or all of it. For eligible plans we bill Sun Life, Canada Life, Manulife and others for you.</p>
+          {children ? <p className="vs-p">{children}</p> : null}
+          <p className="vs-p">Many plans pay part or all of it. For eligible plans we bill Sun Life, Canada Life, Manulife and others for you. Official receipts for other extended health plans.</p>
           <div className="vs-act">
             <LinkPill href="/insurance" look="ink">Check your insurer</LinkPill>
             <BookPill look="line" />

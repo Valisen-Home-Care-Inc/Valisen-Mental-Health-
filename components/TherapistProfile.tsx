@@ -4,7 +4,8 @@ import Quiz from "@/components/site/Quiz";
 import SiteShell from "@/components/site/SiteShell";
 import StickyBook from "@/components/site/StickyBook";
 import { feeText, firstName, siteProfile } from "@/components/site/team";
-import { BookPill, CallPill } from "@/components/site/ui";
+import { BookingHelp } from "@/components/site/LiveCopy";
+import { BookPill, CallPill, HeadingSub } from "@/components/site/ui";
 import { getTherapistIntakeUrl } from "@/lib/intake";
 import { getLanguagePagesFor } from "@/lib/languagePages";
 import { COUPLES_SESSIONS, getActiveTherapists, joinList, regulatoryCollege, seesCouples, type Therapist } from "@/lib/therapists";
@@ -36,10 +37,10 @@ export default function TherapistProfile({ therapist }: { therapist: Therapist }
           <div className="tx0">
             <Link href="/therapists" className="bk0" style={{ fontSize: 17, fontWeight: 600, textUnderlineOffset: 5, textDecoration: "underline", padding: "12px 0" }}>All therapists</Link>
             <div className="vs-stack s">
-              <h1><span>{first}</span><span>{last}</span></h1>
-              <p style={{ fontSize: 21, fontWeight: 600, color: "var(--accent-soft)" }}>{profile.title}</p>
-              <p className="vs-lead" style={{ maxWidth: "23em" }}>{profile.line}</p>
-              {profile.native ? <p lang="zh" style={{ fontSize: 24, fontWeight: 600 }}>{profile.native}</p> : null}
+              <h1><span>{first}</span> <span>{last}</span><span className="vs-sr">, </span><HeadingSub>{therapist.credentials}</HeadingSub></h1>
+              <p className="vs-h3 s" style={{ color: "var(--accent-soft)", maxWidth: "23em" }}>{therapist.headline}</p>
+              <p className="vs-p" style={{ maxWidth: "30em" }}>{therapist.cardStatement}</p>
+              {profile.native && !therapist.languageSection ? <p lang="zh" style={{ fontSize: 24, fontWeight: 600 }}>{profile.native}</p> : null}
             </div>
             <div className="vs-act">{book("acc", "profile")}<CallPill page="therapist_profile" /></div>
           </div>
@@ -62,9 +63,9 @@ export default function TherapistProfile({ therapist }: { therapist: Therapist }
 
       <section>
         <div className="vs-sec vs-duo ln">
-          <h2 className="vs-h2 s">About {first}</h2>
+          <h2 className="vs-h2 s">A grounded place to begin</h2>
           <div className="vs-stack s">
-            {profile.about.map((paragraph) => <p key={paragraph} className="vs-lead">{paragraph}</p>)}
+            {therapist.intro.map((paragraph) => <p key={paragraph} className="vs-lead">{paragraph}</p>)}
             {languagePages.length > 0 ? (
               <p className="vs-p s">
                 More about{" "}
@@ -75,31 +76,55 @@ export default function TherapistProfile({ therapist }: { therapist: Therapist }
         </div>
       </section>
 
+      {therapist.languageSection ? (
+        <section className="vs-navy">
+          <div className="vs-sec vs-duo ln">
+            <div className="vs-stack s">
+              <h2 className="vs-h2 s">{therapist.languageSection.heading}</h2>
+              <p lang="zh-Hans" className="vs-h3 s" style={{ letterSpacing: 0, color: "var(--accent-soft)" }}>{therapist.languageSection.mandarinHeading}</p>
+            </div>
+            <div className="vs-stack s">{therapist.languageSection.paragraphs.map((paragraph) => <p key={paragraph} className="vs-p">{paragraph}</p>)}</div>
+          </div>
+        </section>
+      ) : null}
+
       <section className="vs-light">
         <div className="vs-sec vs-stack">
-          <h2 className="vs-h2 s">What {first} can help with</h2>
-          <div className="vs-rows">{profile.areas.map((area) => <div key={area.title} className="vs-row"><h3>{area.title}</h3><p>{area.body}</p></div>)}</div>
+          <h2 className="vs-h2 s">Therapy for {therapist.primaryConcerns}</h2>
+          <div className="vs-rows">{therapist.areasOfSupport.map((area) => <div key={area.title} className="vs-row"><h3>{area.title}</h3><p>{area.description}</p></div>)}</div>
         </div>
       </section>
 
       <section>
         <div className="vs-sec vs-stack" style={{ gap: 88 }}>
           <div className="vs-duo ln">
-            <h2 className="vs-h2 s">{profile.how}</h2>
+            <h2 className="vs-h2 s">What sessions feel like</h2>
             <div className="vs-stack s">
-              <p className="vs-lead">{profile.howBody}</p>
-              {profile.uses ? <p className="vs-p s">{first} draws on: {profile.uses}.</p> : null}
+              <p className="vs-lead"><strong>{therapist.therapyStyle.summary}</strong></p>
+              {therapist.therapyStyle.paragraphs.map((paragraph) => <p key={paragraph} className="vs-p">{paragraph}</p>)}
+              <p className="vs-p s">{first} draws on: {therapist.therapyStyle.tags.join(", ")}.</p>
             </div>
           </div>
           <div className="vs-duo ln">
-            <h2 className="vs-h2 s">Credentials</h2>
+            <h2 className="vs-h2 s">Professional background</h2>
             <dl className="vs-rows">
               <div className="vs-row c">
-                <dt>Registration</dt>
+                <dt>College</dt>
                 <dd>{COLLEGE[regulatoryCollege(therapist)]}{therapist.registration ? `, no. ${therapist.registration.number}` : ""}. <Link href="/faq/therapist-credentials" className="vs-link">Check it yourself</Link></dd>
               </div>
-              {profile.training.map((item) => <div key={item.label} className="vs-row c"><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
+              {therapist.credentialsList.map((item) => <div key={item.label} className="vs-row c"><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
             </dl>
+          </div>
+          <div className="vs-duo ln">
+            <h2 className="vs-h2 s">Session details</h2>
+            <div className="vs-stack s">
+              <dl className="vs-rows">{therapist.logistics.map((item) => <div key={item.label} className="vs-row c"><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
+              <p className="vs-p s">
+                Paying with benefits? Read <Link href="/insurance" className="vs-link">how insurance works at Valisen</Link> or{" "}
+                <Link href="/faq/therapy-cost-ottawa" className="vs-link">what therapy costs in Ottawa</Link>. You can also{" "}
+                <Link href="/faq/therapist-credentials" className="vs-link">check any therapist&apos;s registration</Link> yourself.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -108,6 +133,7 @@ export default function TherapistProfile({ therapist }: { therapist: Therapist }
         <div className="vs-sec vs-stack m">
           <h2 className="vs-hb">Talk first, for free</h2>
           <p className="vs-lead">Your first consultation is 20 minutes, by phone, and costs nothing. Ask about the approach, the fee and your insurance, then decide.</p>
+          <div className="vs-p s vs-stack s"><h3 className="vs-h3 s">Not sure if this therapist is the right fit?</h3><p>Send your consultation preferences and our team will coordinate the next step with you.</p><BookingHelp /></div>
           <div className="vs-act">{book("ink", "final_primary")}<Link href="/insurance" className="vs-pill line">Check your insurance</Link></div>
         </div>
       </section>

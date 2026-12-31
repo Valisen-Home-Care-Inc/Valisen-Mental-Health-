@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check, FileText, Minus, PhoneCall, ShieldCheck, Stethoscope, X } from "lucide-react";
 import CrisisNote from "@/components/CrisisNote";
 import SiteShell from "@/components/site/SiteShell";
+import { HeadingSub } from "@/components/site/ui";
 import OhipWaitlistForm from "@/components/ohip/OhipWaitlistForm";
 import PrivateWhileYouWait, { privateTherapyAvailability } from "@/components/ohip/PrivateWhileYouWait";
 import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
@@ -139,6 +140,7 @@ export default function OhipPsychotherapyPage() {
           <div className="reveal-up">
             <h1 className="mt-4 max-w-[680px] font-serif text-[40px] font-medium leading-[1.05] tracking-[-0.01em] text-ink md:text-[60px]">
               Therapy with a physician, covered by OHIP
+              <HeadingSub>Psychotherapy with a physician, insured by OHIP.</HeadingSub>
             </h1>
             <p className="mt-6 max-w-[600px] text-[17px] leading-8 text-ink-secondary">
               Valisen is preparing to offer physician-provided psychotherapy, which can be covered by OHIP for eligible
@@ -176,7 +178,7 @@ export default function OhipPsychotherapyPage() {
         <div className="container-v">
           <div className="max-w-[720px]">
             <h2 id="compare-heading" className="mt-3 font-serif text-[34px] font-medium leading-[1.1] text-ink md:text-[46px]">
-              Two different services
+              OHIP physician psychotherapy is not the same as private therapy.
             </h2>
             <p className="mt-4 text-[16px] leading-7 text-ink-secondary">
               Both are psychotherapy. What differs is who provides it, how it’s paid for and how you get started.
@@ -216,7 +218,7 @@ export default function OhipPsychotherapyPage() {
         <div className="container-v grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <h2 id="journey-heading" className="mt-3 font-serif text-[34px] font-medium leading-[1.1] text-ink md:text-[44px]">
-              From waitlist to first appointment
+              From waitlist to first appointment.
             </h2>
             <div className="mt-8 rounded-[20px] bg-canvas p-6">
               <p className="text-[14px] font-semibold text-ink">Joining the waitlist is not:</p>
@@ -254,7 +256,7 @@ export default function OhipPsychotherapyPage() {
         <div className="container-v grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
             <h2 id="waitlist-heading" className="mt-3 font-serif text-[34px] font-medium leading-[1.1] text-ink md:text-[44px]">
-              Join the waitlist
+              Join the OHIP psychotherapy waitlist.
             </h2>
             <p className="mt-4 text-[16px] leading-7 text-ink-secondary">
               It takes about a minute. We only ask for what we need to keep your place and reach you.
@@ -294,7 +296,7 @@ export default function OhipPsychotherapyPage() {
         <div className="container-v grid gap-12 lg:grid-cols-2">
           <div>
             <h2 id="referral-heading" className="mt-3 font-serif text-[34px] font-medium leading-[1.1] md:text-[44px]">
-              What to ask your physician
+              What to ask your physician.
             </h2>
             <p className="mt-4 max-w-[540px] text-[16px] leading-7">
               Valisen’s intake process for this pathway requires a referral from a physician. Share the instructions
@@ -340,7 +342,7 @@ export default function OhipPsychotherapyPage() {
         <div className="container-v">
           <div className="max-w-[720px]">
             <h2 id="no-physician-heading" className="mt-3 font-serif text-[34px] font-medium leading-[1.1] text-ink md:text-[44px]">
-              No family doctor? You still have options
+              No family physician? You still have options.
             </h2>
           </div>
           <div className="mt-10 grid gap-px overflow-hidden rounded-[22px] border border-black/[0.08] bg-black/[0.08] md:grid-cols-2 lg:grid-cols-4">

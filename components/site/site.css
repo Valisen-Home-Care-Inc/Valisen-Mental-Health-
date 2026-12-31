@@ -161,7 +161,7 @@
 .vs-light .vs-dd details{border-color:var(--rule)}
 .vs-dd summary{list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:24px 0;cursor:pointer;font-size:29px;line-height:1.2;letter-spacing:-.025em;font-weight:700}
 .vs-dd summary::-webkit-details-marker{display:none}
-.vs-dd summary h3{font:inherit;letter-spacing:inherit}
+.vs-dd summary :is(h2,h3){font:inherit;letter-spacing:inherit}
 .vs-tx{flex:none;min-width:190px;box-sizing:border-box;padding:15px 24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:20px;line-height:1.2;letter-spacing:0;font-weight:700;white-space:nowrap;background:var(--accent);color:var(--accent-ink);transition:transform .2s cubic-bezier(.2,.9,.3,1.4)}
 summary:hover .vs-tx{transform:scale(1.05)}
 .vs-tx .c{display:none}.vs-tx svg{transition:transform .3s}
@@ -465,3 +465,20 @@ details[open]>summary .vs-tx .o{display:none}details[open]>summary .vs-tx .c{dis
 .vs-nav button{all:unset;cursor:pointer;padding:12px 0}.vs-nav button:hover,.vs-nav button[data-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}.vs-nav button:focus-visible{outline:4px solid #17687A;outline-offset:4px;border-radius:6px}
 .vs-nav button::after,.vs-mega>a::after{content:"";display:inline-block;width:7px;height:7px;margin:0 2px 3px 9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
 @media (min-width:1000px){.vs-nav{display:flex;gap:44px;font-size:18px}.vs-menu,.vs-sheet{display:none}.vs-head .in{padding-top:16px;padding-bottom:16px}.vs-head img{height:50px}.vs-more:not(.vs-mega) .box{padding:16px 28px}.vs-more:not(.vs-mega) .box a{padding:9px 0}}
+
+/* the plainer second line of a main heading */
+.vs-h1sub{display:block;margin:.75em 0 0 .04em;font-size:clamp(23px,2.5cqw,33px);line-height:1.25;letter-spacing:-.02em;font-weight:600;max-width:30em;text-wrap:balance}
+.vs-dd .bd .vs-pt{font-weight:700;margin-bottom:4px}
+.vs-dd .bd :is(ul,ol):not(.vs-gos){display:grid;gap:10px;padding-left:1.2em;list-style:disc}.vs-dd .bd ol{list-style:decimal}
+/* menu: logo, then the four items and the booking button as one tidy group */
+@media (min-width:1000px){.vs-nav{gap:32px;margin-left:auto}.vs-head .in{gap:32px}.vs-nav button{white-space:nowrap}}
+@media (min-width:1000px) and (max-width:1120px){.vs-nav{gap:24px;font-size:17px}.vs-head .in{gap:24px}}
+.vs-stp.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+@container (max-width:900px){.vs-stp.four{grid-template-columns:minmax(0,1fr)}}
+.vs-cmp th small{display:block;font-size:16px;font-weight:500;letter-spacing:0}
+/* three open cards are narrow, so their buttons stack: leave room for both */
+@container (min-width:901px){.vs-rail.all.three{height:580px}.vs-rail.all.three .vs-person .info{height:310px}.vs-rail.all.three .vs-person>img{height:calc(100% - 310px)}}
+.vs-refform label>span{min-width:0;overflow-wrap:anywhere}
+/* small laptops: the open card is narrower and its buttons stack */
+@container (min-width:901px) and (max-width:1240px){.vs-rail:not(.one),.vs-rail.all.three{height:600px}.vs-rail.one{height:520px}.vs-rail:not(.one) .vs-person .info,.vs-rail.all.three .vs-person .info{height:340px}.vs-rail:not(.one) .vs-person.on>img,.vs-rail.all.three .vs-person>img{height:calc(100% - 340px)}}
+@container (max-width:900px){.vs-rail.one{height:740px}.vs-rail.one .vs-person>img{height:calc(100% - 396px)}.vs-rail.one .vs-person .info{height:396px}}

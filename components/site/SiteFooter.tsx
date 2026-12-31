@@ -3,6 +3,7 @@ import { SiteLink } from "@/components/site/SiteHeader";
 import { liveTopics } from "@/components/site/topics";
 import { getLiveCouplesPages } from "@/lib/couplesPages";
 import { getLiveLanguagePages } from "@/lib/languagePages";
+import { JANE_BOOKING_URL } from "@/lib/intake";
 import { CLINIC_CONTACT } from "@/lib/siteConfig";
 
 export default function SiteFooter({ plain = false, seal = true }: { plain?: boolean; seal?: boolean }) {
@@ -48,6 +49,7 @@ export default function SiteFooter({ plain = false, seal = true }: { plain?: boo
               <li><a href={CLINIC_CONTACT.emailHref}>{CLINIC_CONTACT.email}</a></li>
               <li><span>Fax {CLINIC_CONTACT.faxDisplay}</span></li>
               <li><span>Ottawa, Ontario</span></li>
+              <li><a href={JANE_BOOKING_URL} target="_blank" rel="noopener noreferrer">Already a client? Book on Jane</a></li>
             </ul>
             {seal ? <PsychologyTodaySeal /> : null}
           </div>

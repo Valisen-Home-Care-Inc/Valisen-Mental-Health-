@@ -16,17 +16,18 @@ export function privateTherapyAvailability() {
 }
 
 export default function PrivateWhileYouWait() {
-  const { accepting } = privateTherapyAvailability();
+  const { accepting, all } = privateTherapyAvailability();
   if (accepting.length === 0) return null;
   const insurers = directBillingProviderNames();
   return (
     <>
       <section className="vs-navy" aria-labelledby="private-while-waiting-heading">
         <div className="vs-sec vs-stack s" style={{ paddingBottom: 32 }}>
-          <h2 id="private-while-waiting-heading" className="vs-h2">Don&apos;t want to wait?</h2>
+          <h2 id="private-while-waiting-heading" className="vs-h2">Prefer not to wait? Start private therapy now.</h2>
           <p className="vs-p">
-            Private therapy has no waitlist. Sessions are {THERAPY_PRICE_RANGE}. OHIP doesn&apos;t cover them, but your work plan might
-            {insurers ? `, and we bill ${insurers} for eligible plans` : ""}. You keep your place on the OHIP waitlist.
+            No waitlist for private therapy. {all ? `All ${accepting.length} of our therapists are` : `${accepting.length} of our therapists ${accepting.length === 1 ? "is" : "are"}`} accepting new
+            clients. Private sessions are {THERAPY_PRICE_RANGE}, are not covered by OHIP and may be covered by your extended health benefits
+            {insurers ? `, with direct billing to ${insurers} for eligible services` : ""}. Booking private therapy doesn’t remove you from the OHIP waitlist.
           </p>
           <div className="vs-act"><BookPill /><LinkPill href="/insurance">Check your insurance</LinkPill></div>
         </div>

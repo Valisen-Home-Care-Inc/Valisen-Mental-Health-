@@ -73,6 +73,12 @@ const ARABIC_STEPS = [
   "إذا شعرتم بالارتياح، احجزوا جلستكم الأولى.",
 ];
 
+/** From each person's own profile in lib/therapists.ts. Add one per new clinician. */
+const NOTES: Record<string, string> = {
+  "salima-chehardine": "Salima has over 10 years of experience in mental health. She works in Arabic, French and English, and also supports people with PTSD and work burnout.",
+  "meryem-ibrahim": "Arabic is Meryem's first language. She has worked with immigrants and refugees, and offers faith-integrated Islamic counselling to people who ask for it.",
+};
+
 export default function ArabicTherapyPage() {
   if (therapists.length === 0) notFound();
 
@@ -102,7 +108,7 @@ export default function ArabicTherapyPage() {
       <section className="vs-navy" aria-labelledby="arabic-therapists">
         <div className="vs-sec" style={{ paddingBottom: 32 }}><h2 id="arabic-therapists" className="vs-h2">Meet the therapists</h2></div>
         <TherapistStrip people={stripPeople(therapists)} />
-        <div style={{ height: 48 }} />
+        <div className="vs-sec vs-stack s" style={{ paddingTop: 28, paddingBottom: 48 }}>{therapists.map((therapist) => NOTES[therapist.slug] ? <p key={therapist.slug} className="vs-p s">{NOTES[therapist.slug]}</p> : null)}</div>
       </section>
 
       <section id="arabic" lang="ar" dir="rtl" className="vs-light" aria-labelledby="arabic-heading">
@@ -196,7 +202,7 @@ export default function ArabicTherapyPage() {
         </p>
       </Questions>
 
-      <Closing title="Start with a free call" actions={<LanguageActions therapistSlug={onlyTherapist} bookLabel="Book a free consultation" callLabel="Call 613-707-0333" />}>
+      <Closing title="Start with a free 20-minute call" actions={<LanguageActions therapistSlug={onlyTherapist} bookLabel="Book a free consultation" callLabel="Call 613-707-0333" />}>
         20 minutes, by phone. You decide after.
       </Closing>
     </SiteShell>

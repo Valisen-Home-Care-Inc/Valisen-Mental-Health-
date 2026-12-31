@@ -114,6 +114,11 @@ const PAGE_SCHEMA = {
   inLanguage: "fr-CA",
 };
 
+/** From each person's own profile in lib/therapists.ts. Add one per new clinician. */
+const NOTES: Record<string, string> = {
+  "salima-chehardine": "Salima compte plus de 10 ans d’expérience en santé mentale. Elle s’appuie entre autres sur la thérapie cognitivo-comportementale (TCC), la thérapie d’acceptation et d’engagement (ACT) et une approche sensible aux traumatismes.",
+};
+
 export default function FrenchTherapyPage() {
   if (therapists.length === 0) notFound();
   const fees = Array.from(new Set(therapists.map(priceFr)));
@@ -145,7 +150,7 @@ export default function FrenchTherapyPage() {
       <section className="vs-navy" aria-labelledby="therapeutes">
         <div className="vs-sec" style={{ paddingBottom: 32 }}><h2 id="therapeutes" className="vs-h2">Qui offre des séances en français</h2></div>
         <TherapistStrip people={stripPeople(therapists, (therapist) => ({ fee: `${therapist.therapySessionPriceMaximum}\u00a0$`, ...DISPLAY[therapist.slug] }))} book="Consultation gratuite avec" view="Voir le profil (en anglais)" label="Nos thérapeutes" />
-        <div style={{ height: 48 }} />
+        <div className="vs-sec vs-stack s" style={{ paddingTop: 28, paddingBottom: 48 }}>{therapists.map((therapist) => NOTES[therapist.slug] ? <p key={therapist.slug} className="vs-p s">{NOTES[therapist.slug]}</p> : null)}</div>
       </section>
 
       <Say heading="Une thérapie pour l’anxiété, en français">
