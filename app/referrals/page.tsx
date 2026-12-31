@@ -82,13 +82,13 @@ export default async function ReferralsPage({ searchParams }: { searchParams: Pr
 
       <section id="referral-options" className="vs-navy" aria-labelledby="ways">
         <div className="vs-sec vs-stack" style={{ paddingBottom: 72 }}>
-          <div className="vs-act" style={{ justifyContent: "space-between", alignItems: "end", gap: "20px 72px" }}>
+          <div className="vs-act vs-ways" style={{ justifyContent: "space-between", alignItems: "end", gap: "20px 72px" }}>
             <h2 id="ways" className="vs-h2">Three ways to refer</h2>
             <p className="vs-p" style={{ maxWidth: "22em" }}>Each method reaches the same intake team. Please obtain the patient’s consent first.</p>
           </div>
           <div>
             <div className="vs-way"><h3>OceanMD eReferral</h3><div className="x"><Ocean look="acc" /><p>Recommended. Send the referral through Valisen’s secure Ocean eReferral form for registered psychotherapy. The form opens on OceanMD’s site.</p></div></div>
-            <div className="vs-way"><h3>Fax</h3><div><span className="vs-fax">{CLINIC_CONTACT.faxDisplay}</span><p style={{ marginTop: 18, fontSize: 20 }}>Include the patient’s name, phone number and reason for referral.</p></div></div>
+            <div className="vs-way"><h3>Fax</h3><div><span className="vs-fax">{CLINIC_CONTACT.faxDisplay}</span><p className="vs-faxp" style={{ marginTop: 18 }}>Include the patient’s name, phone number and reason for referral.</p></div></div>
             <div id="refer-patient">
               <details open={Boolean(therapist)}>
                 <summary className="vs-way" style={{ cursor: "pointer", listStyle: "none" }} data-referral-event="referral_cta_clicked">

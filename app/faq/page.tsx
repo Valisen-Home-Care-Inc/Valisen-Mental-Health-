@@ -291,7 +291,7 @@ export default function FAQPage() {
       <Hero title="Ask us anything" sub="Honest answers to the questions we hear most" lead="From understanding your symptoms to navigating insurance and booking your first session — everything you need to know, written clearly." actions={<><CallPill /><BookPill look="ink" placement="hero_primary" /></>} />
       <section className="vs-sec" style={{ paddingBottom: 0, paddingTop: 72 }} aria-labelledby="topics">
         <div className="vs-stack s" style={{ paddingBottom: 28 }}><h2 id="topics" className="vs-h2 s">Browse all topics</h2><p className="vs-p">Every question has its own page with a fuller answer.</p></div>
-        <p className="vs-big" style={{ fontSize: "clamp(27px, 2.4cqw, 32px)" }}>
+        <p className="vs-big vs-links">
           {CATEGORIES.map((category, index) => (
             <span key={category.id}>{index === 0 ? "" : ", "}<a href={`#${category.id}`}>{category.label}</a></span>
           ))}

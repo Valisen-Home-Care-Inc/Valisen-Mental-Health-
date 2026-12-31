@@ -28,7 +28,7 @@ export function LanguageHero({
         {native ? <p lang={native.lang} dir={native.dir} className="vs-h3" style={{ lineHeight: 1.4, letterSpacing: 0, textAlign: "left" }}>{native.text}</p> : null}
         <div className="vs-lead">{lead}</div>
         <LanguageActions bookLabel={bookLabel} callLabel={callLabel} therapistSlug={therapistSlug} />
-        {aside ? <div style={{ fontSize: 20, fontWeight: 600 }}>{aside}</div> : null}
+        {aside ? <div className="vs-asidel">{aside}</div> : null}
       </div>
     </section>
   );

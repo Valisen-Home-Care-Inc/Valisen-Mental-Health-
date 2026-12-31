@@ -154,7 +154,7 @@ export default function HomePage() {
         <InsurerStrips />
         <div className="vs-sec vs-stack m" style={{ paddingTop: 48 }}>
           <InsurerToggle row bookingHref={getConsultationRequestUrl(null, "insurance")} openLabel="Check your insurer" closeLabel="Hide insurers">
-            <p className="vs-lead" style={{ maxWidth: "30em", fontSize: 24 }}>If your plan is eligible, we send the claim and you pay only what it doesn&apos;t cover. Not on our list? You get an official receipt to claim yourself.</p>
+            <p className="vs-lead vs-lead24" style={{ maxWidth: "30em" }}>If your plan is eligible, we send the claim and you pay only what it doesn&apos;t cover. Not on our list? You get an official receipt to claim yourself.</p>
           </InsurerToggle>
         </div>
       </section>
@@ -169,7 +169,7 @@ export default function HomePage() {
               Family doctors and physicians throughout Ottawa refer their patients to Valisen. They count on us for timely access, regulated clinicians and care their patients can start
               without a waitlist.
             </p>
-            <p className="vs-p s">Referring clinicians can send referrals electronically by secure OceanMD eReferral. Referrals are also accepted by fax. Fax referrals: {CLINIC_CONTACT.faxDisplay}</p>
+            <p className="vs-p s">Referring clinicians can send referrals electronically by secure OceanMD eReferral. Referrals are also accepted by fax. Fax referrals: <span style={{ whiteSpace: "nowrap" }}>{CLINIC_CONTACT.faxDisplay}</span></p>
             {/* Plain anchor: /referrals has its own layout and security headers. */}
             <div className="vs-act"><a href="/referrals" className="vs-pill line">Information for healthcare providers</a></div>
           </div>

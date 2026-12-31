@@ -257,7 +257,7 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
       <section className="vs-light" aria-labelledby="related">
         <div className="vs-sec tight vs-stack s">
           <h2 id="related" style={{ fontSize: 22, fontWeight: 600 }}>Other ways we can help</h2>
-          <p className="vs-big" style={{ fontSize: "clamp(27px, 2.4cqw, 32px)" }}>
+          <p className="vs-big vs-links">
             {related.map((item, index) => (
               <span key={item.slug}>{index === 0 ? "" : index === related.length - 1 ? " and " : ", "}<Link href={`/${item.slug}`}>{index === 0 || /^([A-Z]{2}|Muslim)/.test(item.name) ? item.name : (item.name.charAt(0).toLowerCase() + item.name.slice(1)).replace("-", "\u2011")}</Link></span>
             ))}.
