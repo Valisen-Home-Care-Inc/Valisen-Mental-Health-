@@ -9,6 +9,7 @@ import { MATCHING_FORM_URL } from "@/lib/intake";
 import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/siteConfig";
 import { BenefitsExamples, ProviderComparison } from "@/components/CostGuide";
+import CostCheck from "@/components/site/CostCheck";
 import Quiz from "@/components/site/Quiz";
 import SiteShell from "@/components/site/SiteShell";
 import StickyBook from "@/components/site/StickyBook";
@@ -606,20 +607,20 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
   },
 
   "therapy-cost-ottawa": {
-    question: "How much does therapy cost in Ottawa?",
+    question: "How much does therapy cost in Ottawa and Ontario?",
     category: "Cost and Insurance",
     categorySlug: "cost-insurance",
-    metaTitle: "How Much Does Therapy Cost in Ottawa? | Valisen Mental Health",
+    metaTitle: "How Much Does Therapy Cost in Ottawa & Ontario? | Valisen",
     metaDescription:
-      `What psychotherapists, social workers and psychologists charge in Ottawa, Valisen's fees (${THERAPY_PRICE_RANGE_SHORT} a session), and how insurance and OHIP apply.`,
-    updatedDate: "2026-12-20",
+      `See individual therapy fees in Ottawa and online across Ontario (${THERAPY_PRICE_RANGE_SHORT} a session), compare therapists, and check how insurance and OHIP apply.`,
+    updatedDate: "2027-01-01",
     intro:
-      `Private therapy in Ottawa usually costs somewhere between $150 and $250 a session, depending mostly on whether you see a psychotherapist, a social worker or a psychologist. At Valisen, individual sessions are ${THERAPY_PRICE_RANGE}, and the first ${CONSULTATION_DURATION_MINUTES}-minute phone consultation is free.`,
+      `Private therapy in Ottawa usually costs somewhere between $150 and $250 a session, depending mostly on whether you see a psychotherapist, a social worker or a psychologist. At Valisen, individual sessions in Ottawa and online across Ontario are ${THERAPY_PRICE_RANGE}, and the first ${CONSULTATION_DURATION_MINUTES}-minute phone consultation is free.`,
     sections: [
       {
-        h2: "What each Valisen therapist charges",
+        h2: "Individual therapy fees in Ottawa and across Ontario",
         paragraphs: [
-          "These are our current fees for individual therapy. Sessions are held online, and you'll know your fee before you book a paid session.",
+          "These are our current fees for individual therapy. Sessions are online, so these fees are the same anywhere in Ontario, and you'll know your fee before you book a paid session.",
         ],
         table: "valisen-fees",
         callout:
@@ -1308,6 +1309,9 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
           "Fees vary with the therapist's profession and training, the length of the session, and the clinic. Couples sessions often cost more than individual ones, because two people are taking part and sessions can run longer.",
           "When you compare clinics, check three things: how long the session is, whether the price is for both of you, and what happens if you have to cancel late.",
         ],
+        internalLinks: [
+          { href: "/faq/therapy-cost-ottawa", label: "Looking for individual sessions? See therapy costs in Ottawa and Ontario" },
+        ],
       },
       {
         h2: "Does insurance cover couples therapy?",
@@ -1477,7 +1481,11 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
                     <p><strong>A clue it could be this:</strong> {item.clue}</p>
                   </div>
                 ))}
-                {section.table === "valisen-fees" ? <div className="vs-skin"><TherapistFeeTable /></div> : null}
+                {section.table === "valisen-fees" ? (
+                  <div className="vs-skin">
+                    <TherapistFeeTable bookingSource={slug === "therapy-cost-ottawa" ? "comparison" : undefined} />
+                  </div>
+                ) : null}
                 {section.table === "provider-comparison" ? <div className="vs-skin"><ProviderComparison /></div> : null}
                 {section.table === "benefits-examples" ? <div className="vs-skin"><BenefitsExamples /></div> : null}
                 {section.callout ? <div className="vs-call">{section.callout}</div> : null}
@@ -1499,13 +1507,17 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
 
       {page.faqs && page.faqs.length > 0 ? <Questions light items={page.faqs} heading="Other common questions" /> : null}
 
-      <Quiz />
+      {slug === "therapy-cost-ottawa" ? <CostCheck bookingHref={MATCHING_FORM_URL} /> : <Quiz />}
 
-      {related.length > 0 ? (
+      {related.length > 0 || (page.sources && page.sources.length > 0) ? (
         <section>
           <div className="vs-sec vs-stack">
-            <h2 className="vs-h2">Related questions</h2>
-            <GoList half items={related.map((item) => ({ href: `/faq/${Object.keys(FAQ_PAGES).find((key) => FAQ_PAGES[key] === item)}`, title: item.question }))} />
+            {related.length > 0 ? (
+              <>
+                <h2 className="vs-h2">Related questions</h2>
+                <GoList half items={related.map((item) => ({ href: `/faq/${Object.keys(FAQ_PAGES).find((key) => FAQ_PAGES[key] === item)}`, title: item.question }))} />
+              </>
+            ) : null}
             {page.sources && page.sources.length > 0 ? (
               <div className="vs-stack s" style={{ gap: 12 }}>
                 <h3 className="vs-h3 s">Sources</h3>

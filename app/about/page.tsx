@@ -18,8 +18,8 @@ export default function AboutPage() {
   return (
     <SiteShell>
       <Hero
-        title={<>Making therapy <br />easier to get</>}
-        sub="Making therapy actually accessible in Ottawa and Ontario"
+        title="Making therapy actually accessible in Ottawa and Ontario"
+        size="md"
         lead="Valisen exists because finding the right therapist in Ontario can feel complicated. We're here to make it easier — as a clinic, we keep the process clear and help make sure your insurance does the heavy lifting."
         actions={<><BookPill look="ink" placement="hero_primary" /><CallPill /></>}
       />

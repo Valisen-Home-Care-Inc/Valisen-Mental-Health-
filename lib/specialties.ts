@@ -73,6 +73,8 @@ export type SpecialtyPageData = {
   }>;
   /** Ends the page with the booking form instead of a link to it. */
   booking?: { audience: "adhd"; heading: string; intro: string };
+  /** Held out of search indexing and shared nav during the release freeze. */
+  searchRelease?: "deferred";
   therapistIntro: string;
   faqs?: Array<{ question: string; answer: string }>;
   reading?: Array<{ href: string; label: string }>;
@@ -85,9 +87,9 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     title: "Anxiety Therapy in Ottawa & Online in Ontario | Valisen",
     metaDescription:
       "Online anxiety therapy in Ottawa and across Ontario for worry, panic and overthinking. See which therapists can help, their fees, and book a free consultation.",
-    headline: "Anxiety therapy in Ottawa and across Ontario",
+    headline: "Anxiety therapy in Ottawa",
     subtext:
-      "Constant worry, racing thoughts and panic are hard to manage alone. Meet online with a therapist who works with anxiety, from anywhere in Ontario, starting with a free 20-minute consultation.",
+      "Constant worry, racing thoughts and panic are hard to manage alone. Meet online with an anxiety therapist in Ottawa or anywhere in Ontario, starting with a free 20-minute consultation.",
     topic: "anxiety",
     concernTags: ["anxiety"],
     whatItIs: [
@@ -124,6 +126,15 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     },
     therapistIntro:
       "These therapists list anxiety among the concerns they work with and are accepting new clients.",
+    details: [
+      {
+        heading: "Working with an anxiety therapist in Ottawa",
+        paragraphs: [
+          "Anxiety can look like racing thoughts at night, sudden panic attacks with a pounding heart, or social anxiety that makes meetings and everyday conversations exhausting. Working with an anxiety therapist in Ottawa gives you a structured space to understand the cycle and practise steadier responses between sessions.",
+          "Because every session is online, you can meet from anywhere in Ottawa or across Ontario with no referral.",
+        ],
+      },
+    ],
     faqs: [
       {
         question: "Do I need an anxiety diagnosis to start therapy?",
@@ -200,6 +211,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
       },
     ],
     reading: [
+      { href: "/anxiety-therapy-ottawa", label: "Anxiety therapy in Ottawa" },
       { href: "/faq/am-i-depressed", label: "Am I depressed? Signs to look for" },
       { href: "/faq/am-i-burnt-out", label: "Burnout or depression?" },
     ],
@@ -262,6 +274,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
       },
     ],
     reading: [
+      { href: "/anxiety-therapy-ottawa", label: "Anxiety therapy in Ottawa" },
       { href: "/faq/trauma-signs", label: "How do I know if I have trauma or PTSD?" },
       { href: "/faq/therapy-approaches", label: "CBT, DBT and EMDR explained" },
     ],
@@ -272,9 +285,9 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     title: "Grief Counselling in Ottawa & Online in Ontario | Valisen",
     metaDescription:
       "Online grief counselling in Ottawa and across Ontario after a death, a breakup or another loss. Meet the therapists, see their fees, and book a free call.",
-    headline: "Grief counselling in Ottawa and across Ontario",
+    headline: "Grief counselling in Ottawa",
     subtext:
-      "Grief doesn't follow a schedule, and you don't have to carry it by yourself. Talk with a therapist online from anywhere in Ontario, weeks or years after a loss. The first 20-minute call is free.",
+      "Grief doesn't follow a schedule, and you don't have to carry it by yourself. Talk with a therapist online from Ottawa or anywhere in Ontario, weeks or years after a loss. The first 20-minute call is free.",
     topic: "grief and loss",
     concernTags: ["grief"],
     whatItIs: [
@@ -315,6 +328,15 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     },
     therapistIntro:
       "These therapists list grief among the concerns they work with and are accepting new clients.",
+    details: [
+      {
+        heading: "Bereavement counselling after a death",
+        paragraphs: [
+          "Losing a parent, partner, child, sibling or friend can affect sleep, memory, work and relationships long after the funeral. Bereavement counselling gives you a consistent hour to speak openly without protecting the people around you from how hard it still is.",
+          "In your first sessions, you and your therapist go at your pace—looking at what has changed, what the hardest parts of the week look like, and how you want to approach anniversaries and daily routines.",
+        ],
+      },
+    ],
     faqs: [
       {
         question: "Is it too soon, or too late, to start grief counselling?",
@@ -420,7 +442,15 @@ export const SPECIALTIES: SpecialtyPageData[] = [
       "Therapy for self-esteem helps you notice those patterns, understand where they came from, and slowly build a different relationship with yourself. It's not about forced positivity. It's about clarity, self-respect, and learning to trust your own worth.",
     ],
     therapistIntro:
-      "The therapist below lists self-esteem, perfectionism and people-pleasing among the concerns they work with, and is accepting new clients.",
+      "The therapists below list self-esteem, perfectionism and people-pleasing among the concerns they work with, and are accepting new clients.",
+    details: [
+      {
+        heading: "When perfectionism and people-pleasing drive self-doubt",
+        paragraphs: [
+          "Low self-worth often shows up as holding yourself to standards you would never ask of someone else, or saying yes to keep the peace while feeling stretched thin. In therapy, you can look at where those habits came from and practise setting limits without harsh self-criticism.",
+        ],
+      },
+    ],
     reading: [
       { href: "/resources/five-signs-of-perfectionism", label: "Five signs of perfectionism" },
       { href: "/faq/why-do-i-feel-lazy", label: "Why do I feel lazy, and so far behind everyone else?" },
@@ -430,10 +460,10 @@ export const SPECIALTIES: SpecialtyPageData[] = [
   {
     slug: "relationship-counselling-ottawa",
     name: "Relationship Counselling in Ottawa",
-    title: "Relationship & Couples Counselling in Ottawa | Valisen",
+    title: "Relationship, Couples & Marriage Counselling in Ottawa | Valisen",
     metaDescription:
-      "Online relationship counselling in Ottawa and across Ontario, for couples or on your own. See which therapists work with couples and book a free call.",
-    headline: "Relationship and couples counselling in Ottawa",
+      "Online relationship, couples and marriage counselling in Ottawa and Ontario, together or on your own. See therapists, fees and book a free call.",
+    headline: "Relationship, couples and marriage counselling in Ottawa",
     subtext:
       "Come with your partner or on your own. Our therapists meet online with people across Ontario who are dealing with conflict, distance, broken trust or a big decision. The first 20-minute call is free.",
     topic: "relationship issues",
@@ -473,6 +503,16 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     },
     therapistIntro:
       "These therapists work with relationship concerns and are accepting new clients.",
+    details: [
+      {
+        heading: "Marriage counselling in Ottawa",
+        paragraphs: [
+          "If the same arguments keep coming up, you feel distant or trust has been shaken, marriage counselling can give you a structured place to talk through what is happening. Meet by video with an Ottawa-based team—you can start together or use the free 20-minute call to ask about coming on your own.",
+          "For couples looking from anywhere across the province, you can also explore our online couples therapy in Ontario page, or read more about rebuilding trust after an affair and parenting transitions together.",
+        ],
+        link: { href: "/online-couples-therapy-ontario", label: "Online couples therapy across Ontario" },
+      },
+    ],
     faqs: [
       {
         question: "Can I come without my partner?",
@@ -505,21 +545,51 @@ export const SPECIALTIES: SpecialtyPageData[] = [
   {
     slug: "life-transitions-therapy-ottawa",
     name: "Life Transitions Therapy in Ottawa",
-    title: "Life Transitions Therapy in Ottawa & Online | Valisen",
+    title: "Life Transitions Counselling & Therapy in Ottawa | Valisen",
     metaDescription:
-      "Online therapy for big life changes in Ottawa and across Ontario: moving, career change, parenthood, separation or retirement. Book a free consultation.",
-    headline: "Life transitions therapy in Ottawa and across Ontario",
+      "Online life transitions counselling and therapy in Ottawa and Ontario: career change, moving, parenthood, separation or loss. Book a free call.",
+    headline: "Life transitions counselling and therapy in Ottawa",
     subtext:
-      "Big changes, even good ones, can leave you unsteady. Talk it through online with a therapist who can help you find your footing. The first 20-minute call is free.",
+      "Big changes, even good ones, can leave you unsteady. Talk it through online with a therapist in Ottawa or anywhere in Ontario who can help you find your footing. The first 20-minute call is free.",
     topic: "life transitions and change",
     concernTags: ["life-transitions", "cultural-adjustment"],
     whatItIs: [
-      "Career changes, becoming a parent, moving cities, ending a relationship, grief, retirement: life transitions reshape who you are and how you see your future. Even transitions you chose can come with grief, anxiety, and a sense of being between two versions of yourself.",
-      "Therapy during a transition gives you a space to process the change without judgment. Your therapist helps you make sense of what you're losing, what you're gaining, and how to step into the next chapter with more steadiness and clarity.",
+      "A new job, retirement, parenthood, moving cities or countries, ending a relationship or grief can change your routines and the role you play in other people's lives. Even transitions you chose can come with grief, anxiety, and a sense of being between two versions of yourself.",
+      "Counselling during a life transition gives you space to sort out what you're losing, what you want to keep and which decisions need attention first—with online sessions for clients in Ottawa and throughout Ontario.",
     ],
+    focus: {
+      heading: "What counselling can help you work through",
+      items: [
+        {
+          title: "Name what changed",
+          body: "Untangle what shifted in your routines, identity or relationships, including cultural adjustment after a move.",
+        },
+        {
+          title: "Choose one priority",
+          body: "Separate urgent decisions from feelings that just need room, so everything doesn't feel like an emergency at once.",
+        },
+        {
+          title: "Review what feels steadier",
+          body: "Build practical next steps and boundaries for the chapter ahead, at a pace that fits your week.",
+        },
+      ],
+    },
     therapistIntro:
       "These therapists list life transitions or cultural adjustment among the concerns they work with and are accepting new clients.",
+    faqs: [
+      {
+        question: "Do I need to be in crisis to start life transitions counselling?",
+        answer:
+          "No. Many people start counselling during a career move, separation, relocation or return from leave simply to think clearly before big choices settle into habits.",
+      },
+      {
+        question: "What if the change involves grief or a major loss?",
+        answer:
+          "Transitions and grief often overlap—even around changes you wanted. You and your therapist can make room for both in the same sessions, or focus more directly on bereavement support.",
+      },
+    ],
     reading: [
+      { href: "/grief-counselling-ottawa", label: "Grief counselling in Ottawa" },
       { href: "/faq/dont-know-what-i-need", label: "What if I don't know what kind of therapy I need?" },
       { href: "/faq/how-often-therapy", label: "How often should I go to therapy?" },
     ],
@@ -839,13 +909,14 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     name: "OCD Therapy in Ontario",
     title: "OCD Therapy Online in Ontario | Valisen",
     metaDescription:
-      "Online therapy for OCD, intrusive thoughts and compulsions, anywhere in Ontario. Meet the therapists who work with OCD, see their fees and book a free call.",
+      "Online therapy for OCD, intrusive thoughts and compulsions, anywhere in Ontario. Meet the therapist who works with OCD, see her fee and book a free call.",
     headline: "OCD therapy in Ontario",
     subtext:
       "Intrusive thoughts, checking, and the search for certainty can eat up a whole day. Talk online with a therapist who works with OCD, from anywhere in Ontario.",
     topic: "OCD",
     concernTags: [],
-    therapistSlugs: ["ryann-simpson", "meryem-ibrahim", "dayong-quan"],
+    therapistSlugs: ["ryann-simpson"],
+    searchRelease: "deferred",
     whatItIs: ["OCD has two parts. Obsessions are unwanted thoughts, images or urges that keep coming back. Compulsions are what you do to feel better or more certain, like checking, washing, counting, asking for reassurance, or going over things in your head.", "The relief usually doesn't last, so the loop starts again. Many people with OCD know their fear doesn't quite add up, and feel stuck anyway. Having an unwanted thought doesn't mean you want it or that you'd act on it."],
     reasons: { heading: "When people reach out", items: ["You check, wash, count or repeat things until it feels right", "You have disturbing thoughts you'd never want to act on, and you're scared of what they mean", "You ask for reassurance, feel better for a minute, then need to ask again", "You review conversations or memories in your head to be sure", "You avoid places, people or objects that set it off", "You're late, tired or behind because of rituals nobody else sees"] },
     focus: {
@@ -856,7 +927,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
         { title: "Getting your time back", body: "Deciding what you'd do with the hours OCD takes, and working toward that." },
       ],
     },
-    therapistIntro: "These therapists list OCD among the concerns they work with and are accepting new clients.",
+    therapistIntro: "Ryann Simpson lists OCD among the concerns she works with and is accepting new clients.",
     faqs: [
       { question: "What kind of therapy is used for OCD?", answer: "Cognitive Behavioural Therapy (CBT) with exposure and response prevention, called ERP, is a well-studied treatment for OCD. It isn't something every therapist provides. Ask on your free call which methods your therapist uses for OCD and what training they have in them." },
       { question: "I'm embarrassed by my thoughts. Do I have to say them?", answer: "Not right away. You can start by saying the thoughts are hard to talk about. Intrusive thoughts about harm, sex or religion are common in OCD, and you choose when to share details." },
@@ -880,6 +951,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     topic: "panic attacks",
     concernTags: [],
     therapistSlugs: ["tim-kahtava", "dayong-quan"],
+    searchRelease: "deferred",
     whatItIs: ["A panic attack is a sudden rush of fear with strong body symptoms: a pounding heart, tight chest, shaking, dizziness, or feeling like you can't breathe. Many people think something is badly wrong with their body the first time.", "After that, the fear of another attack can become its own problem. You might watch your body for signs, sit near exits, or stop going places on your own. Therapy can work on both the attacks and the life you've started to plan around them."],
     reasons: { heading: "When people reach out", items: ["You've had an attack out of nowhere and you're scared it'll happen again", "You avoid driving, transit, crowds or meetings", "You always need to know where the exit is", "You've been checked by a doctor, and you're still afraid", "You only go certain places if someone comes with you", "You wake up at night with your heart racing"] },
     focus: {
@@ -890,7 +962,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
         { title: "The places you've stopped going", body: "Going back to them gradually, at a pace you choose." },
       ],
     },
-    therapistIntro: "These therapists list panic attacks among the concerns they work with and are accepting new clients.",
+    therapistIntro: "These therapists work with anxiety, including panic, and are accepting new clients.",
     faqs: [
       { question: "How do I know it's panic and not my heart?", answer: "You can't always tell on your own. New, severe or unexplained chest pain, trouble breathing or fainting needs medical care, so call 911 or go to an emergency department. Once a doctor has ruled out other causes, therapy can help with the panic." },
       { question: "What if I have a panic attack during a session?", answer: "Tell your therapist. They'll slow down and stay with you while it passes. You're at home, and you can stop whenever you need to." },
@@ -914,6 +986,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     topic: "social anxiety",
     concernTags: [],
     therapistSlugs: ["ryann-simpson", "meryem-ibrahim"],
+    searchRelease: "deferred",
     whatItIs: ["Social anxiety is more than being shy. It's a strong fear of being judged, embarrassed or found out, and it can show up in meetings, on dates, at the gym, on the phone, or when you're eating in front of people.", "It often runs in three parts: worry before, watching yourself during, and replaying everything after. Many people with social anxiety want connection. They're worn out by what it takes to get there."],
     reasons: { heading: "When people reach out", items: ["You rehearse what you'll say, then replay it for days", "You turn down invitations and feel relieved, then lonely", "You stay quiet at work even when you know the answer", "You worry people can see you blush, sweat or shake", "You need a drink to get through social events", "Phone calls feel harder than they should"] },
     focus: {
@@ -924,7 +997,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
         { title: "After", body: "Letting a conversation end when it ends, instead of reviewing it all night." },
       ],
     },
-    therapistIntro: "These therapists list social anxiety among the concerns they work with and are accepting new clients.",
+    therapistIntro: "These therapists work with anxiety and are accepting new clients.",
     faqs: [
       { question: "What if talking to a therapist makes me anxious?", answer: "Say so at the start. You don't need to be good at talking about yourself, and you don't need to prepare. The first call is only 20 minutes." },
       { question: "Do I have to be on camera?", answer: "Sessions are usually by video. If the camera makes it hard to begin, tell us on your free call and ask your therapist what they can do. Ryann also offers phone sessions." },
@@ -947,6 +1020,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
       "Being the reliable one is exhausting. Talk online with a therapist who works with perfectionism, people-pleasing and self-criticism, from anywhere in Ontario.",
     topic: "perfectionism and people-pleasing",
     concernTags: ["perfectionism-people-pleasing"],
+    searchRelease: "deferred",
     whatItIs: ["Perfectionism isn't only about neat work. It's feeling that you're only okay when you've done enough, and never quite getting there. It can look like overworking, and it can look like putting things off because you can't do them perfectly.", "People-pleasing often comes along with it. You say yes, keep the peace, and guess what everyone needs, until you're not sure what you want. Both usually started for a good reason. Therapy looks at what they cost you now."],
     reasons: { heading: "When people reach out", items: ["You say yes, then feel stretched or resentful", "You hold yourself to standards you'd never ask of a friend", "One mistake ruins a good week", "You put things off because they have to be right", "You apologize for things that aren't your fault", "People think you have it together, and you're worn out"] },
     focus: {
@@ -980,6 +1054,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
       "You don't have to hit a low point or have a plan to quit before you talk to someone. Private online counselling in English or Mandarin, from anywhere in Ontario.",
     topic: "addiction",
     concernTags: ["addiction"],
+    searchRelease: "deferred",
     whatItIs: ["Substance use often starts as something that works. It takes the edge off, helps you sleep, or gets you through the evening. Over time it can start to run things, and you may find yourself hiding it, bargaining with it, or needing more.", "Counselling looks at the use and at what's underneath, like stress, loneliness, low mood or things you'd rather not feel. You can come if you want to stop, cut down, or work out what you want."],
     reasons: { heading: "When people reach out", items: ["You keep setting limits and breaking them", "You use it to sleep, relax or get through social events", "You hide how much from people close to you", "You've stopped before and gone back", "Someone you love has told you they're worried", "You're not sure it's a problem, and you keep wondering"] },
     focus: {
@@ -990,7 +1065,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
         { title: "After a slip", body: "Working out what happened and what to change, without starting from shame." },
       ],
     },
-    therapistIntro: "These therapists list addiction among the concerns they work with and are accepting new clients.",
+    therapistIntro: "Dayong Quan lists addiction among the concerns he works with and is accepting new clients.",
     faqs: [
       { question: "Is this a rehab or detox program?", answer: "No. It's outpatient counselling by video. We don't provide detox, medication or residential care. If you need those, your doctor or ConnexOntario (1-866-531-2600, free, day and night) can point you to them." },
       { question: "Is it safe to stop on my own?", answer: "Not always. If you drink heavily every day, or take benzodiazepines, stopping suddenly can be dangerous. Talk to a doctor first. If someone has a seizure, is confused, or can't be woken, call 911." },
@@ -1013,6 +1088,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
       "A new country can ask a lot of you, even years later. Talk online with a therapist who works with cultural adjustment, in English, Arabic or Mandarin, from anywhere in Ontario.",
     topic: "cultural adjustment",
     concernTags: ["cultural-adjustment"],
+    searchRelease: "deferred",
     headings: { whatItIs: "Living between two cultures", therapists: "Who works with cultural adjustment" },
     whatItIs: ["Moving countries can mean losing your language, your status, your people and your routines all at once, while everyone tells you how lucky you are. It's possible to be grateful and grieving at the same time.", "For people who grew up here, it can look different: one set of rules at home, another outside, and a feeling of not fully belonging to either. Therapy can make room for all of it, without asking you to pick a side."],
     reasons: { heading: "When people reach out", items: ["You feel lonely here, and guilty for saying so", "Your work here doesn't match who you were back home", "You worry about family you left behind", "You and your kids are growing up in different cultures", "You're tired of explaining your background", "You feel too foreign here and too Canadian there"] },
@@ -1048,6 +1124,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     topic: "Muslim clients",
     concernTags: [],
     therapistSlugs: ["meryem-ibrahim"],
+    searchRelease: "deferred",
     headings: { whatItIs: "Therapy that makes room for your faith", therapists: "Who you'll talk to" },
     whatItIs: ["You can have strong faith and still feel anxious, low or stuck. Some people have been told to pray more. Others have had a therapist who treated their religion as the problem. Neither one helps much.", "Meryem offers faith-integrated Islamic counselling alongside practical therapy such as CBT and DBT skills. You decide how much faith comes into it. Some people want it at the centre, and some only want it understood."],
     reasons: { heading: "When people reach out", items: ["You've been told your anxiety is weak faith", "You want to talk about family pressure without your family being judged", "You're thinking about marriage, or your marriage is struggling", "You feel guilt or shame that won't lift", "Your own relationship with faith is changing", "You'd rather speak with a Muslim woman"] },
@@ -1059,7 +1136,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
         { title: "Skills you can use", body: "Practical ways to cope, set limits and talk things through." },
       ],
     },
-    therapistIntro: "These therapists list Muslim clients among the concerns they work with and are accepting new clients.",
+    therapistIntro: "Meryem Ibrahim offers faith-integrated Islamic counselling and is accepting new clients.",
     faqs: [
       { question: "Do I have to be very religious?", answer: "No. You don't need to prove anything. Questions, doubts and mixed feelings are welcome." },
       { question: "Is this religious advice?", answer: "No. It's psychotherapy, not religious rulings. For those, you'd speak with a scholar or imam you trust." },
@@ -1083,6 +1160,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
     topic: "anger",
     concernTags: [],
     therapistSlugs: ["rachel-chen"],
+    searchRelease: "deferred",
     headings: { whatItIs: "What anger can be telling you", therapists: "Who you'll talk to" },
     whatItIs: ["Anger isn't bad. It tells you something feels unfair, scary or too much. It becomes a problem when it comes out bigger than you meant, or when you hold it in until it leaks out another way.", "Under anger there's often something harder to say, like hurt, shame, worry or exhaustion. In children, it can be the only way they have to show that something's wrong."],
     reasons: { heading: "When people reach out", items: ["You snap at people you love, then feel awful", "Small things set you off", "You stew for days and never say why", "Your child has meltdowns that seem to come from nowhere", "Someone has told you they're walking on eggshells", "You grew up around anger and you don't want to pass it on"] },
@@ -1094,7 +1172,7 @@ export const SPECIALTIES: SpecialtyPageData[] = [
         { title: "Repair", body: "Saying sorry in a way that works, and asking for what you need sooner." },
       ],
     },
-    therapistIntro: "These therapists list anger among the concerns they work with and are accepting new clients.",
+    therapistIntro: "Rachel Chen lists anger among the concerns she works with and is accepting new clients.",
     faqs: [
       { question: "Is this an anger management certificate or court program?", answer: "No. This is private therapy, not a court-ordered program. If you need a certificate or a specific program, check what's accepted before you book." },
       { question: "Can my child come for anger?", answer: "Yes, from age 6. You can have the free call on your own first and explain what you've been seeing." },
@@ -1125,6 +1203,11 @@ export function isSpecialtyLive(specialty: SpecialtyPageData): boolean {
 
 export function getLiveSpecialties(): SpecialtyPageData[] {
   return SPECIALTIES.filter(isSpecialtyLive);
+}
+
+/** Specialties included in sitemap, shared navigation and related topic lists. */
+export function getIndexableSpecialties(): SpecialtyPageData[] {
+  return getLiveSpecialties().filter((specialty) => specialty.searchRelease !== "deferred");
 }
 
 export function getSpecialty(slug: SpecialtySlug) {

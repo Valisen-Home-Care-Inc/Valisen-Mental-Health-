@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import EmbeddedConsultationForm from "@/components/EmbeddedConsultationForm";
+import { Say } from "@/components/LanguagePageParts";
 import Quiz from "@/components/site/Quiz";
 import SiteShell from "@/components/site/SiteShell";
 import StickyBook from "@/components/site/StickyBook";
@@ -14,18 +16,27 @@ import { getLiveCouplesPages } from "@/lib/couplesPages";
 import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import { breadcrumbSchema, jsonLd } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/siteConfig";
-import { therapistsForSpecialty, type SpecialtyPageData } from "@/lib/specialties";
+import { getIndexableSpecialties, getSpecialty, isSpecialtyLive, therapistsForSpecialty, type SpecialtyPageData } from "@/lib/specialties";
 import {
   CONSULTATION_DURATION_MINUTES,
   COUPLES_SESSION_PRICE,
   THERAPY_PRICE_RANGE,
   formatTherapySession,
+  getTherapistsByLanguage,
   getVerifiedLanguages,
   joinList,
   seesCouples,
   type ConcernTag,
   type Therapist,
 } from "@/lib/therapists";
+
+const FRENCH_PAGE_LINKS: Partial<Record<string, { href: string; label: string }>> = {
+  "anxiety-therapy-ottawa": { href: "/french-speaking-therapists-ontario#anxiete", label: "Thérapie pour l’anxiété en français" },
+  "depression-therapy-ottawa": { href: "/french-speaking-therapists-ontario", label: "Thérapie pour la dépression en français" },
+  "grief-counselling-ottawa": { href: "/french-speaking-therapists-ontario", label: "Accompagnement du deuil en français" },
+  "trauma-therapy-ottawa": { href: "/french-speaking-therapists-ontario", label: "Thérapie du trauma en français" },
+  "stress-therapy-ottawa": { href: "/french-speaking-therapists-ontario", label: "Soutien pour le stress en français" },
+};
 
 /** Shown on every topic page, after that page's own questions. */
 const SHARED_FAQS = [
@@ -89,18 +100,30 @@ function MoreAnswer({ paragraphs, link, source }: { paragraphs: string[]; link?:
 }
 
 export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageData }) {
+  if (!isSpecialtyLive(specialty)) notFound();
   const therapists = therapistsForSpecialty(specialty);
   const topic = topicFor(specialty.slug);
   const together = goesWith(specialty.slug);
   const forYouth = specialty.population === "children-6-plus" || specialty.population === "teens";
   const forCouples = specialty.concernTags.includes("couples-therapy");
   const prices = therapists.map((therapist) => therapist.therapySessionPriceMaximum);
-  const [low, high] = [Math.min(...prices), Math.max(...prices)];
+  const hasPrices = prices.length > 0;
+  const [low, high] = hasPrices ? [Math.min(...prices), Math.max(...prices)] : [0, 0];
   const fees = low === high ? `$${low}` : `$${low} to $${high}`;
   const languages = getVerifiedLanguages(therapists);
+  const frenchLink = getTherapistsByLanguage("French").length > 0 ? FRENCH_PAGE_LINKS[specialty.slug] : undefined;
+  const indexableSpecialties = new Set(getIndexableSpecialties().map((item) => `/${item.slug}`));
+  const visibleReading = specialty.reading?.filter((link) => {
+    const slugMatch = /^\/([a-z-]+-(?:ottawa|ontario))$/.exec(link.href);
+    if (!slugMatch) return true;
+    if (link.href.endsWith("-therapists-ontario") || link.href.includes("couples-therapy-ontario") || link.href.includes("counselling-ontario")) {
+      return true;
+    }
+    return indexableSpecialties.has(link.href);
+  });
   const faqs = [
     ...(specialty.faqs ?? []),
-    ...SHARED_FAQS.map((faq, index) => (forYouth && index === 0 ? { ...faq, answer: costAnswer(therapists) } : faq)),
+    ...SHARED_FAQS.map((faq, index) => (forYouth && index === 0 && hasPrices ? { ...faq, answer: costAnswer(therapists) } : faq)),
   ];
   const pageSchema = {
     "@context": "https://schema.org",
@@ -123,27 +146,21 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
     { name: specialty.name, path: `/${specialty.slug}` },
   ]);
 
-  // Everything worth reading, folded up so the page stays short.
-  const reading: Faq[] = [
-    { question: specialty.headings?.whatItIs ?? `Understanding ${specialty.topic}`, answer: <MoreAnswer paragraphs={specialty.whatItIs} /> },
-    ...(specialty.reasons
-      ? [{
-          question: specialty.reasons.heading,
-          answer: (
-            <>
-              <ul style={{ listStyle: "disc", paddingLeft: "1.2em", display: "grid", gap: 10 }}>{specialty.reasons.items.map((item) => <li key={item}>{item}</li>)}</ul>
-              <p>This list isn&apos;t a diagnosis, and you don&apos;t need to match any of it to get in touch.</p>
-            </>
-          ),
-        }]
-      : []),
-    ...(specialty.focus
-      ? [{ question: specialty.focus.heading, answer: <>{specialty.focus.items.map((item) => <p key={item.title}><strong>{item.title}.</strong> {item.body}</p>)}</> }]
-      : []),
-    ...(specialty.details ?? []).map((detail) => ({ question: detail.heading, answer: <MoreAnswer {...detail} /> })),
-  ];
+  // Secondary practical details kept folded under Questions.
+  const secondaryNotes: Faq[] = [];
+  if (specialty.reasons) {
+    secondaryNotes.push({
+      question: specialty.reasons.heading,
+      answer: (
+        <>
+          <ul style={{ listStyle: "disc", paddingLeft: "1.2em", display: "grid", gap: 10 }}>{specialty.reasons.items.map((item) => <li key={item}>{item}</li>)}</ul>
+          <p>This list isn&apos;t a diagnosis, and you don&apos;t need to match any of it to get in touch.</p>
+        </>
+      ),
+    });
+  }
   const couples = therapists.filter(seesCouples).map((therapist) => therapist.name.split(" ")[0]);
-  reading.push(CARE_ACCESS_FAQ, {
+  secondaryNotes.push(CARE_ACCESS_FAQ, {
     question: forYouth ? "Start with a free call" : "Compare your next-step options",
     answer: (
       <>
@@ -157,7 +174,7 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
     ),
   });
   const related = liveTopics().filter((item) => item.slug !== specialty.slug);
-  const audience = forYouth ? "youth" : forCouples ? "couples" : "general";
+  const audience = specialty.booking?.audience ?? (forYouth ? "youth" : forCouples ? "couples" : "general");
 
   return (
     <SiteShell bookingHref="#book" sticky={<StickyBook label="Book a free call" />}>
@@ -170,13 +187,35 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
         size="sm"
         lead={specialty.subtext}
         actions={<><BookPill href="#book" look="ink" placement="hero_primary" className="vs-only-phone" /><CallPill /></>}
-        note={<PriceNote>{forCouples ? `Individual sessions ${fees}. Couples from $${COUPLES_SESSION_PRICE}.` : `Then ${fees} a session.`}</PriceNote>}
+        note={
+          hasPrices ? (
+            <PriceNote>
+              {forCouples ? `Individual sessions ${fees}. Couples from $${COUPLES_SESSION_PRICE}.` : `Then ${fees} a session.`}{" "}
+              <Link href="/faq/therapy-cost-ottawa" className="vs-link">Therapy costs in Ottawa and Ontario</Link>
+              {forCouples ? (
+                <>
+                  {" "}·{" "}
+                  <Link href="/faq/couples-therapy-cost-ontario" className="vs-link">Couples fees</Link>
+                </>
+              ) : null}
+            </PriceNote>
+          ) : (
+            <PriceNote>
+              <Link href="/faq/therapy-cost-ottawa" className="vs-link">Therapy costs in Ottawa and Ontario</Link>
+            </PriceNote>
+          )
+        }
         aside={
           <EmbeddedConsultationForm
             card
             audience={audience}
             heading={specialty.booking?.heading ?? (forCouples ? "Book your free consultation" : "Book your free call")}
-            intro={forYouth ? "20 minutes, by phone. It's just you and us. Your child doesn't need to be there." : "20 minutes, by phone. You don't need to explain everything now."}
+            intro={
+              specialty.booking?.intro ??
+              (forYouth
+                ? "20 minutes, by phone. It's just you and us. Your child doesn't need to be there."
+                : "20 minutes, by phone. You don't need to explain everything now.")
+            }
             therapists={forCouples ? undefined : therapists.map(({ slug, name, languages: spoken }) => ({ slug, name, languages: spoken }))}
           />
         }
@@ -203,9 +242,41 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
         </section>
       ) : null}
 
+      <Say heading={specialty.headings?.whatItIs ?? `Understanding ${specialty.topic}`}>
+        <MoreAnswer paragraphs={specialty.whatItIs} />
+        {frenchLink ? (
+          <p>
+            Vous préférez consulter en français?{" "}
+            <Link href={frenchLink.href} lang="fr-CA" className="vs-link">{frenchLink.label}</Link>.
+          </p>
+        ) : null}
+      </Say>
+
       {topic ? (
-        <section className="vs-sec" aria-label="Does this sound like you?"><TopicPanel topic={topic} bookingHref="#book" /></section>
+        <section className="vs-sec" aria-label="Does this sound like you?"><TopicPanel topic={topic} bookingHref="#book" headings hideWork={Boolean(specialty.focus)} /></section>
       ) : null}
+
+      {specialty.focus ? (
+        <section className="vs-light" aria-labelledby="focus-heading">
+          <div className="vs-sec vs-stack">
+            <h2 id="focus-heading" className="vs-h2">{specialty.focus.heading}</h2>
+            <div className="vs-rows">
+              {specialty.focus.items.map((item) => (
+                <div key={item.title} className="vs-row">
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {(specialty.details ?? []).map((detail) => (
+        <Say key={detail.heading} heading={detail.heading}>
+          <MoreAnswer {...detail} />
+        </Say>
+      ))}
 
       {together.length > 0 ? (
         <section className="vs-light" aria-labelledby="together">
@@ -243,8 +314,8 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
 
       <InsuranceBand />
 
-      <Questions heading="Common questions" items={[...faqs, ...reading]}>
-        {specialty.reading ? <GoList half items={specialty.reading.map((link) => ({ href: link.href, title: link.label }))} /> : null}
+      <Questions heading="Common questions" items={[...faqs, ...secondaryNotes]}>
+        {visibleReading && visibleReading.length > 0 ? <GoList half items={visibleReading.map((link) => ({ href: link.href, title: link.label }))} /> : null}
         {forYouth ? (
           <p className="vs-p s">
             <strong>If a young person needs help right now:</strong> Valisen isn&apos;t an emergency service. In Ottawa and Eastern Ontario, the Youth Services Bureau crisis line is
@@ -258,9 +329,13 @@ export default function SpecialtyPage({ specialty }: { specialty: SpecialtyPageD
         <div className="vs-sec tight vs-stack s">
           <h2 id="related" style={{ fontSize: 22, fontWeight: 600 }}>Other ways we can help</h2>
           <p className="vs-big vs-links">
-            {related.map((item, index) => (
-              <span key={item.slug}>{index === 0 ? "" : index === related.length - 1 ? " and " : ", "}<Link href={`/${item.slug}`}>{index === 0 || /^([A-Z]{2}|Muslim)/.test(item.name) ? item.name : (item.name.charAt(0).toLowerCase() + item.name.slice(1)).replace("-", "\u2011")}</Link></span>
-            ))}.
+            {related.map((item, index) => {
+              const label = getSpecialty(item.slug)?.name ?? item.name;
+              const formatted = index === 0 || /^([A-Z]{2}|Muslim)/.test(label) ? label : label.charAt(0).toLowerCase() + label.slice(1);
+              return (
+                <span key={item.slug}>{index === 0 ? "" : index === related.length - 1 ? " and " : ", "}<Link href={`/${item.slug}`}>{formatted}</Link></span>
+              );
+            })}.
           </p>
         </div>
       </section>

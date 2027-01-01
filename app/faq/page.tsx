@@ -183,7 +183,7 @@ const CATEGORIES: FAQCategory[] = [
     faqs: [
       {
         slug: "therapy-cost-ottawa",
-        question: "How much does therapy cost in Ottawa?",
+        question: "How much does therapy cost in Ottawa and Ontario?",
         shortAnswer:
           `Private therapy in Ottawa usually costs between about $150 and $250 a session, depending on the type of provider. Valisen's individual sessions are ${THERAPY_PRICE_RANGE}. Many benefits plans cover part or all of the fee, so check your plan for eligible provider types and yearly limits.`,
       },

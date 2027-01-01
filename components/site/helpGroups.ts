@@ -1,27 +1,21 @@
 import { topicFor } from "@/components/site/topics";
 import { getLiveCouplesPages } from "@/lib/couplesPages";
 import { getLiveLanguagePages } from "@/lib/languagePages";
-import { getLiveSpecialties } from "@/lib/specialties";
+import { getIndexableSpecialties, getSpecialty, type SpecialtySlug } from "@/lib/specialties";
 
-export type HelpLink = { href: string; label: string };
+export type HelpLink = { href: string; label: string; menuLabel?: string };
 export type HelpPhoto = { src: string; position: string };
 export type HelpGroup = { key: string; title: string; line: string; photo?: HelpPhoto; links: HelpLink[]; more: HelpLink[] };
 
 /** Links shown before "Show more", so no section turns into a wall of buttons. */
 const SHOWN = 8;
 
-const pexels = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
-
-/**
- * Section photos, free to use from Pexels. Being tried out: once chosen, save
- * them in public/help and point here, so visitors never load them from another site.
- * Leave one out and the section uses the site's colour.
- */
+/** Section photos self-hosted under public/help with existing crops. */
 const PHOTOS: Partial<Record<string, HelpPhoto>> = {
-  feel: { src: pexels(3967022), position: "50% 25%" },
-  partner: { src: pexels(7507124), position: "50% 42%" },
-  young: { src: pexels(8457622), position: "50% 78%" },
-  you: { src: pexels(8640250), position: "50% 40%" },
+  feel: { src: "/help/feel.jpg", position: "50% 25%" },
+  partner: { src: "/help/partner.jpg", position: "50% 42%" },
+  young: { src: "/help/young.jpg", position: "50% 78%" },
+  you: { src: "/help/you.jpg", position: "50% 40%" },
 };
 
 /** Every page about a problem, a person or a language, grouped the way a visitor would look for it. */
@@ -40,20 +34,29 @@ const GROUPS: Array<{ key: string; title: string; line: string; topics: string[]
   { key: "young", title: "Kids and teens", line: "From age 6. You can call us first.", topics: ["child-therapy-ottawa", "teen-therapy-ottawa"] },
   {
     key: "you",
-    title: "Culture, faith and language",
+    title: "Therapy in your language",
     line: "Someone who gets where you're coming from.",
     topics: ["muslim-therapy-ontario", "immigrant-therapy-ontario"],
   },
 ];
 
-/** Pages that are offline are left out, and any new topic page shows up under the first group. */
+function serviceMenuLabel(slug: string): string {
+  const name = getSpecialty(slug as SpecialtySlug)?.name;
+  return name ? name.replace(/ in Ottawa$| in Ontario$/, "") : (topicFor(slug)?.name ?? slug);
+}
+
+/** Pages that are offline or deferred are left out, and any new topic page shows up under the first group. */
 export function helpGroups(): HelpGroup[] {
-  const live = new Set<string>(getLiveSpecialties().map((page) => page.slug));
+  const live = new Set<string>(getIndexableSpecialties().map((page) => page.slug));
   const placed = new Set(GROUPS.flatMap((group) => group.topics));
   const unplaced = [...live].filter((slug) => !placed.has(slug));
   return GROUPS.map((group, index) => {
-    const links = [
-      ...[...group.topics, ...(index === 0 ? unplaced : [])].filter((slug) => live.has(slug)).map((slug) => ({ href: `/${slug}`, label: topicFor(slug)?.name ?? slug })),
+    const links: HelpLink[] = [
+      ...[...group.topics, ...(index === 0 ? unplaced : [])].filter((slug) => live.has(slug)).map((slug) => ({
+        href: `/${slug}`,
+        label: topicFor(slug)?.name ?? slug,
+        menuLabel: serviceMenuLabel(slug),
+      })),
       ...(group.key === "partner" ? getLiveCouplesPages().map((page) => ({ href: `/${page.slug}`, label: page.linkText })) : []),
       ...(group.key === "you" ? getLiveLanguagePages().map((page) => ({ href: page.path, label: page.label })) : []),
     ];
@@ -85,6 +88,6 @@ const TOGETHER: Partial<Record<string, string[]>> = {
 };
 
 export function goesWith(slug: string): HelpLink[] {
-  const live = new Set<string>(getLiveSpecialties().map((page) => page.slug));
+  const live = new Set<string>(getIndexableSpecialties().map((page) => page.slug));
   return (TOGETHER[slug] ?? []).filter((item) => live.has(item)).map((item) => ({ href: `/${item}`, label: topicFor(item)?.name ?? item }));
 }

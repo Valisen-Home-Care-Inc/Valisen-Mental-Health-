@@ -38,11 +38,11 @@ export default function SiteShell({
 }) {
   return (
     <div className={`vs ${siteFont.variable} ${sticky ? "has-sticky" : ""}`} style={accentVars}>
-      <a href="#main" className="vs-skip">Skip to the page</a>
-      <SiteHeader groups={helpGroups()} bookingHref={bookingHref} hideBooking={hideBooking} action={action} plain={plain} />
+      <a href="#main" className="vs-skip">{lang === "fr-CA" ? "Aller au contenu" : "Skip to the page"}</a>
+      <SiteHeader groups={helpGroups()} bookingHref={bookingHref} hideBooking={hideBooking} action={action} plain={plain} lang={lang} />
       <main id="main" lang={lang} className={`vs-w ${skin ? "vs-skin" : ""} ${loud ? "vs-loud" : ""}`}>{children}</main>
       {sticky}
-      <SiteFooter plain={plain} seal={seal} />
+      <SiteFooter plain={plain} seal={seal} lang={lang} />
     </div>
   );
 }

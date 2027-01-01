@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import EmbeddedConsultationForm from "@/components/EmbeddedConsultationForm";
-import { faqSchema } from "@/components/LanguagePageParts";
+import { Say, faqSchema } from "@/components/LanguagePageParts";
 import Quiz from "@/components/site/Quiz";
 import SiteShell from "@/components/site/SiteShell";
 import StickyBook from "@/components/site/StickyBook";
@@ -61,28 +62,17 @@ export default function CouplesPage({ page, children }: { page: CouplesPageData;
     })),
   };
 
-  const reading: Faq[] = [
-    ...page.sections.map((section) => ({
-      question: section.heading,
-      answer: (
-        <>
-          {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          {section.points?.map((point) => <p key={point.title}><strong>{point.title}.</strong> {point.body}</p>)}
-        </>
-      ),
-    })),
-    ...(page.research
-      ? [{
-          question: page.research.heading,
-          answer: (
-            <>
-              {page.research.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              <p style={{ fontSize: 18 }}>Source: <a href={page.research.source.href} target="_blank" rel="noopener noreferrer" className="vs-link">{page.research.source.label}</a></p>
-            </>
-          ),
-        }]
-      : []),
-  ];
+  const researchItems: Faq[] = page.research
+    ? [{
+        question: page.research.heading,
+        answer: (
+          <>
+            {page.research.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <p style={{ fontSize: 18 }}>Source: <a href={page.research.source.href} target="_blank" rel="noopener noreferrer" className="vs-link">{page.research.source.label}</a></p>
+          </>
+        ),
+      }]
+    : [];
 
   return (
     <SiteShell bookingHref="#book" sticky={<StickyBook label="Book a free call" />}>
@@ -97,10 +87,25 @@ export default function CouplesPage({ page, children }: { page: CouplesPageData;
       <Hero
         title={page.h1}
         size="sm"
+        back={{ href: COUPLES_PARENT.path, label: "Relationship and couples counselling" }}
         lead={<>{page.native ? <span lang={page.native.lang} style={{ display: "block", fontSize: 30, fontWeight: 700, marginBottom: 14 }}>{page.native.text}</span> : null}{page.lead}</>}
         actions={<><BookPill href="#book" look="ink" placement="hero_primary" className="vs-only-phone">Book a free 20-minute call</BookPill><CallPill /></>}
-        note={<PriceNote>{`Then $${COUPLES_SESSIONS[0].price} a session, total for both of you.`}</PriceNote>}
-        aside={<EmbeddedConsultationForm card heading="Book your free call" intro={page.bookingIntro} privacyNote={page.bookingPrivacy} therapistSlug={onlyTherapist} />}
+        note={
+          <PriceNote>
+            {`Then $${COUPLES_SESSIONS[0].price} a session, total for both of you.`}{" "}
+            <Link href="/faq/couples-therapy-cost-ontario" className="vs-link">Couples therapy fees</Link> ·{" "}
+            <Link href="/faq/therapy-cost-ottawa" className="vs-link">Individual therapy costs</Link>
+          </PriceNote>
+        }
+        aside={
+          <EmbeddedConsultationForm
+            card
+            heading={page.native ? <span lang={page.native.lang}>{page.bookingHeading}</span> : page.bookingHeading}
+            intro={page.bookingIntro}
+            privacyNote={page.bookingPrivacy}
+            therapistSlug={onlyTherapist}
+          />
+        }
       >
         <Faces therapists={therapists} />
       </Hero>
@@ -131,13 +136,32 @@ export default function CouplesPage({ page, children }: { page: CouplesPageData;
         </div>
       </section>
 
+      {page.sections.map((section, index) => (
+        <Say key={section.heading} heading={section.heading} light={index % 2 === 1}>
+          {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {section.points?.map((point) => (
+            <div key={point.title}>
+              <h3 className="vs-h3 s">{point.title}</h3>
+              <p>{point.body}</p>
+            </div>
+          ))}
+          {index === page.sections.length - 1 ? (
+            <p>
+              Looking for broader <Link href={COUPLES_PARENT.path} className="vs-link">couples and marriage counselling in Ottawa</Link>? Explore relationship counselling.
+            </p>
+          ) : null}
+        </Say>
+      ))}
+
       {children}
 
       <Quiz />
 
-      <section>
-        <div className="vs-sec vs-stack"><h2 className="vs-h2">Read more</h2><Dropdowns items={reading} /></div>
-      </section>
+      {researchItems.length > 0 ? (
+        <section>
+          <div className="vs-sec vs-stack"><h2 className="vs-h2">Research context</h2><Dropdowns items={researchItems} /></div>
+        </section>
+      ) : null}
 
       <SafetyNote />
 

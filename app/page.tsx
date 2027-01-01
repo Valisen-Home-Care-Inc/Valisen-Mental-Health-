@@ -11,10 +11,11 @@ import TherapistStrip from "@/components/site/TherapistStrip";
 import { stripPeople } from "@/components/site/team";
 import { CareAccessBand, DIRECT_BILLING_FAQ } from "@/components/site/LiveCopy";
 import { FAQS } from "@/components/FAQ";
-import { BookPill, CallPill, Dropdowns, HeadingSub, HowToStart, LinkPill, Pairs, PriceTable, PriceNote, Questions, type Faq } from "@/components/site/ui";
+import { BookPill, CallPill, Dropdowns, HowToStart, LinkPill, Pairs, PriceTable, PriceNote, Questions, type Faq } from "@/components/site/ui";
 import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import { MATCHING_FORM_URL, getConsultationRequestUrl } from "@/lib/intake";
 import { getLiveLanguagePages } from "@/lib/languagePages";
+import { pageMetadata } from "@/lib/seo";
 import { CLINIC_CONTACT } from "@/lib/siteConfig";
 import {
   THERAPY_PRICE_RANGE,
@@ -23,14 +24,13 @@ import {
   THERAPY_PRICE_RANGE_SHORT,
 } from "@/lib/therapists";
 
-export const metadata: Metadata = {
-  title: "Find a Therapist in Ontario | Fees & Free Consultation",
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  title: "Online Therapy in Ottawa & Ontario | Valisen Mental Health",
   description:
     `Compare registered therapists offering online sessions in Ottawa and across Ontario. See fees upfront (${THERAPY_PRICE_RANGE_SHORT}) and book a free 20-minute consultation.`,
-  alternates: {
-    canonical: "https://valisenmentalhealth.com",
-  },
-};
+  absoluteTitle: true,
+});
 
 const activeTherapists = getActiveTherapists();
 
@@ -113,7 +113,8 @@ export default function HomePage() {
 
       <section className="vs-top" id="therapist-comparison" data-home-hero>
         <div className="vs-sec hero one" style={{ paddingBottom: 32 }}>
-          <h1 className="vs-h1 home">Online therapy across Ontario<HeadingSub>Finding the right therapist shouldn&apos;t feel like another problem to solve.</HeadingSub></h1>
+          <h1 className="vs-h1 home">Online therapy in Ottawa and across Ontario</h1>
+          <p className="vs-h1sub" style={{ gridColumn: "1 / -1" }}>Finding the right therapist shouldn&apos;t feel like another problem to solve.</p>
           <p className="vs-lead">Start with what has been feeling difficult. We&apos;ll narrow the options, show you the price upfront, and help you book a free 20-minute consultation with a regulated therapist.</p>
           <div>
             <div className="vs-act">
@@ -142,9 +143,9 @@ export default function HomePage() {
       <section id="pricing" className="vs-sec vs-duo">
         <div className="vs-stack s">
           <h2 className="vs-h2">What it costs</h2>
-          <p className="vs-lead">Have benefits through work or school? You may pay much less.</p>
+          <p className="vs-lead">Have benefits through work or school? You may pay much less. We confirm your fee before your first paid session.</p>
           <div className="vs-act"><Link href="/insurance#what-you-would-pay" className="vs-pill">See what you&apos;d pay</Link></div>
-          <p className="vs-p s"><Link href="/faq/therapy-cost-ottawa" className="vs-link">What therapy costs in Ottawa</Link></p>
+          <p className="vs-p s"><Link href="/faq/therapy-cost-ottawa" className="vs-link">Therapy costs in Ottawa and Ontario</Link> · <Link href="/faq/couples-therapy-cost-ontario" className="vs-link">Couples fees</Link></p>
         </div>
         <PriceTable />
       </section>
@@ -156,10 +157,17 @@ export default function HomePage() {
           <InsurerToggle row bookingHref={getConsultationRequestUrl(null, "insurance")} openLabel="Check your insurer" closeLabel="Hide insurers">
             <p className="vs-lead vs-lead24" style={{ maxWidth: "30em" }}>If your plan is eligible, we send the claim and you pay only what it doesn&apos;t cover. Not on our list? You get an official receipt to claim yourself.</p>
           </InsurerToggle>
+          <p className="vs-p s"><Link href="/insurance#direct-billing" className="vs-link">Psychotherapy insurance and direct billing</Link></p>
         </div>
       </section>
 
       <CareAccessBand />
+      <div className="vs-light" style={{ paddingBottom: 40 }}>
+        <p className="vs-p s vs-sec" style={{ paddingTop: 0, paddingBottom: 0 }}>
+          Looking for OHIP-covered care? Private psychotherapy is not covered by OHIP, and you can{" "}
+          <Link href="/ohip-psychotherapy" className="vs-link">join the OHIP physician psychotherapy waitlist</Link>.
+        </p>
+      </div>
 
       <section className="vs-navy" aria-labelledby="physicians">
         <div className="vs-sec vs-duo">

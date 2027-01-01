@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import WebsiteConsultationCalendar from "@/components/WebsiteConsultationCalendar";
@@ -21,6 +21,7 @@ import {
   MATCHING_FORM_URL,
   YOUTH_REQUEST_URL,
   YOUTH_THERAPY,
+  getConsultationRequestUrl,
   therapistForRequest,
   type SpecificTherapistSlug,
 } from "@/lib/intake";
@@ -110,7 +111,7 @@ export default function EmbeddedConsultationForm({
   therapists = [],
   card = false,
 }: {
-  heading: string;
+  heading: ReactNode;
   intro?: string;
   /** Only the form itself, to sit beside a page's headline. */
   card?: boolean;
@@ -121,6 +122,9 @@ export default function EmbeddedConsultationForm({
   therapists?: Array<{ slug: string; name: string; languages: string[] }>;
 }) {
   const { options, fullPageUrl } = AUDIENCES[audience];
+  const fallbackUrl = therapistSlug
+    ? `${getConsultationRequestUrl(therapistSlug, "website")}${audience === "couples" ? "&service=couples" : audience === "youth" ? "&service=child-youth" : ""}`
+    : fullPageUrl;
   const [data, setData] = useState<Data>({ ...INITIAL, therapyType: options[0][0], therapist: therapistSlug ?? "flexible" });
   const [errors, setErrors] = useState<Errors>({});
   const [useFullPage, setUseFullPage] = useState(false);
@@ -287,7 +291,7 @@ export default function EmbeddedConsultationForm({
             <div>
               <h3 className="font-serif text-[26px] font-medium text-ink">Request your free call</h3>
               <p className="mt-2 text-[15px] leading-7 text-ink-secondary">The form opens on the next page and takes about two minutes.</p>
-              <Link href={fullPageUrl} className="btn-primary mt-6 min-h-[54px] w-full justify-center">
+              <Link href={fallbackUrl} className="btn-primary mt-6 min-h-[54px] w-full justify-center">
                 Book a free consultation
                 <ArrowRight size={17} className="ml-2" aria-hidden="true" />
               </Link>

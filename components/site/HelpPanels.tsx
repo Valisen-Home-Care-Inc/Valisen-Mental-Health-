@@ -27,7 +27,7 @@ function Card({ group, open, children }: { group: HelpGroup; open: boolean; chil
   return (
     <div className={`cd ${open ? "on" : ""}`}>
       <div className="ph">
-        {group.photo ? <Image src={group.photo.src} alt="" fill unoptimized style={{ objectPosition: group.photo.position }} /> : null}
+        {group.photo ? <Image src={group.photo.src} alt="" fill sizes="(max-width: 900px) 100vw, 56vw" style={{ objectPosition: group.photo.position }} /> : null}
         {children}
       </div>
       <div className="body" id={`help-${group.key}`}><p className="vs-p">{group.line}</p><HelpList group={group} />{group.key === "feel" ? <p className="lots">Lots going on at once? <a href="#quiz">Take the one-minute quiz</a></p> : null}</div>

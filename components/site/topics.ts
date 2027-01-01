@@ -1,4 +1,4 @@
-import { getLiveSpecialties, type SpecialtySlug } from "@/lib/specialties";
+import { getIndexableSpecialties, type SpecialtySlug } from "@/lib/specialties";
 
 /** Each topic in the visitor's own words. Used on Services and at the top of each topic page. */
 export type Topic = {
@@ -555,6 +555,6 @@ export const topicFor = (slug: string) => TOPICS.find((topic) => topic.slug === 
 
 /** Topics whose page is live, so a dropdown never links to a page that isn't there. */
 export function liveTopics(): Topic[] {
-  const live = new Set(getLiveSpecialties().map((page) => page.slug));
+  const live = new Set(getIndexableSpecialties().map((page) => page.slug));
   return TOPICS.filter((topic) => live.has(topic.slug));
 }

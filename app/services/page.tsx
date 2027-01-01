@@ -40,8 +40,8 @@ export default function ServicesPage() {
   return (
     <SiteShell sticky={<StickyBook label="Book a free call" href={MATCHING_FORM_URL} />}>
       <Hero
-        title="What we help with"
-        sub="Therapy that fits your life"
+        title="Therapy services in Ottawa and across Ontario"
+        sub="What we help with"
         size="md"
         lead={
           <>
@@ -63,7 +63,7 @@ export default function ServicesPage() {
           {liveTopics().map((topic, index) => (
             <details key={topic.slug} id={topic.slug} open={index === 0}>
               <summary>
-                <h3 className="tn">{topic.name}</h3>
+                <h3 className="tn">{LIVE_LINES[topic.slug]?.[0] ?? topic.name}</h3>
                 <span className="tl">{topic.line}</span>
                 <span className="vs-tx"><span className="o">Read more</span><span className="c">Close</span><Arrow down /></span>
               </summary>
@@ -79,9 +79,9 @@ export default function ServicesPage() {
           <h2 className="vs-h2">Session types</h2>
           <div className="vs-rows">
             <div className="vs-row"><h3>Individual Therapy</h3><p>One-on-one sessions with a Registered Psychotherapist or Registered Social Worker, focused on what you&apos;re working through right now.</p></div>
-            <div className="vs-row"><h3>Couples Therapy</h3><p>Sessions for two - for partners working on communication, repair, or major life transitions. By video, anywhere in Ontario. <Link href="/online-couples-therapy-ontario" className="vs-link">Learn about couples therapy</Link></p></div>
+            <div className="vs-row"><h3>Couples Therapy</h3><p>Sessions for two - for partners working on communication, repair, or major life transitions. By video, anywhere in Ontario. <Link href="/relationship-counselling-ottawa" className="vs-link">Couples and marriage counselling in Ottawa</Link> · <Link href="/online-couples-therapy-ontario" className="vs-link">Online couples therapy across Ontario</Link></p></div>
             {getTherapistsByPopulation("children-6-plus").length > 0 ? (
-              <div className="vs-row"><h3>Child and Teen Therapy</h3><p>For children from age 6 and teens, with a therapist who works with young people. The free first call is with you, the parent. <Link href="/child-therapy-ottawa" className="vs-link">Learn about child therapy</Link></p></div>
+              <div className="vs-row"><h3>Child and Teen Therapy</h3><p>For children from age 6 and teens, with a therapist who works with young people. The free first call is with you, the parent. <Link href="/child-therapy-ottawa" className="vs-link">Child therapy in Ottawa</Link> · <Link href="/teen-therapy-ottawa" className="vs-link">Teen therapy in Ottawa</Link></p></div>
             ) : null}
           </div>
         </div>
@@ -94,6 +94,10 @@ export default function ServicesPage() {
           <div className="vs-stack s">
             <h2 className="vs-h2">Sessions and prices</h2>
             <p className="vs-p s">
+              <Link href="/faq/therapy-cost-ottawa" className="vs-link">Therapy costs in Ottawa and Ontario</Link> ·{" "}
+              <Link href="/faq/couples-therapy-cost-ontario" className="vs-link">Couples therapy fees</Link>
+            </p>
+            <p className="vs-p s">
               For couples, we also have pages on{" "}
               {getLiveCouplesPages().map((page, index, all) => (
                 <span key={page.slug}>{index === 0 ? "" : index === all.length - 1 ? " and " : ", "}<Link href={`/${page.slug}`} className="vs-link">{page.linkText.charAt(0).toLowerCase() + page.linkText.slice(1)}</Link></span>
@@ -102,7 +106,7 @@ export default function ServicesPage() {
             <p className="vs-p s">
               We also work in{" "}
               {getLiveLanguagePages().map((page, index, all) => (
-                <span key={page.path}>{index === 0 ? "" : index === all.length - 1 ? " and " : ", "}<Link href={page.path} className="vs-link">{page.language}</Link></span>
+                <span key={page.path}>{index === 0 ? "" : index === all.length - 1 ? " and " : ", "}<Link href={page.path} lang={page.htmlLang} className="vs-link">{page.language}</Link></span>
               ))}.
             </p>
             <div className="vs-act"><BookPill look="navy" /></div>

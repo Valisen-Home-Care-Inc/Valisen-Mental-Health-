@@ -5,6 +5,7 @@ import Quiz from "@/components/site/Quiz";
 import SiteShell from "@/components/site/SiteShell";
 import StickyBook from "@/components/site/StickyBook";
 import TherapistStrip from "@/components/site/TherapistStrip";
+import TherapistFeeTable from "@/components/TherapistFeeTable";
 import { firstName, stripPeople } from "@/components/site/team";
 import { liveTopics } from "@/components/site/topics";
 import { BookPill, CallPill, Dropdowns, Hero, HowToStart, InsuranceBand, PriceNote } from "@/components/site/ui";
@@ -16,7 +17,7 @@ import { THERAPY_PRICE_RANGE_SHORT, getActiveTherapists, getTherapistsByConcern,
 
 export const metadata: Metadata = pageMetadata({
   path: "/therapists",
-  title: "Find an Online Therapist in Ottawa & Ontario | Valisen Mental Health",
+  title: "Find an Online Therapist in Ottawa & Ontario | Valisen",
   description:
     `Compare registered therapists by specialty, language, fee (${THERAPY_PRICE_RANGE_SHORT}) and who they see. Online sessions in Ottawa and across Ontario.`,
   absoluteTitle: true,
@@ -62,7 +63,15 @@ function Names({ people }: { people: Therapist[] }) {
 
 export default function TherapistsPage() {
   const rows = [
-    ...liveTopics().map((topic) => ({ key: topic.slug, label: <Link href={`/${topic.slug}`} style={{ textDecoration: "none" }}>{topic.name}</Link>, people: therapistsForSpecialty(getSpecialty(topic.slug)!) })),
+    ...liveTopics().map((topic) => {
+      const specialty = getSpecialty(topic.slug)!;
+      const serviceName = specialty.name.replace(/ in Ottawa$| in Ontario$/, "");
+      return {
+        key: topic.slug,
+        label: <Link href={`/${topic.slug}`} style={{ textDecoration: "none" }}>{serviceName}</Link>,
+        people: therapistsForSpecialty(specialty),
+      };
+    }),
   ].filter((row) => row.people.length > 0);
   return (
     <SiteShell sticky={<StickyBook label="Book a free call" href={MATCHING_FORM_URL} page="therapist_directory" />}>
@@ -70,11 +79,10 @@ export default function TherapistsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(BREADCRUMBS) }} />
       <FunnelPageAnalytics page="therapist_directory" />
       <Hero
-        title="Pick your therapist"
-        sub="Find an online therapist in Ottawa and across Ontario."
+        title="Find an online therapist in Ottawa and across Ontario"
         lead="Every session is online, so you can see any of our therapists from home. Compare what they help with, who they see, the languages they speak and what they charge."
         actions={<><BookPill href={MATCHING_FORM_URL} look="ink" page="therapist_directory" placement="hero_booking" /><CallPill page="therapist_directory" /></>}
-        note={<PriceNote />}
+        note={<PriceNote><Link href="/faq/therapy-cost-ottawa" className="vs-link">Therapy costs in Ottawa and Ontario</Link></PriceNote>}
       />
       <section id="therapist-directory" className="vs-navy" aria-label="Our therapists" style={{ paddingTop: 56 }}>
         <TherapistStrip people={stripPeople()} page="therapist_directory" />
@@ -94,12 +102,13 @@ export default function TherapistsPage() {
           </dl>
         </div>
       </section>
-      <section className="vs-light">
+      <section className="vs-light" aria-labelledby="compare-side-by-side">
         <div className="vs-sec vs-stack m">
           <div className="vs-stack s">
-            <h2 className="vs-h2 s">Price, availability, and fit—before a profile click.</h2>
-            <p className="vs-p">Take the short quiz below if you&apos;d like a place to start. It simply brings relevant experience forward. It does not diagnose you, hide other therapists, or claim clinical certainty.</p>
+            <h2 id="compare-side-by-side" className="vs-h2 s">Compare the team side by side</h2>
+            <p className="vs-p">Review designations, who each therapist sees, languages spoken, and current fees, or see <Link href="/faq/therapy-cost-ottawa" className="vs-link">therapy costs in Ottawa and Ontario</Link>.</p>
           </div>
+          <div className="vs-skin"><TherapistFeeTable showDetails bookingSource="comparison" /></div>
           <Dropdowns
             level="h2"
             items={[

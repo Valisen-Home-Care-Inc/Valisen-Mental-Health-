@@ -5,7 +5,7 @@ import sitemap from "@/app/sitemap";
 import { LANGUAGE_PAGES, getLiveLanguagePages } from "@/lib/languagePages";
 import { ADHD_ARTICLES, ADHD_ARTICLE_SLUGS } from "@/lib/adhdArticles";
 import { COUPLES_PAGES, getLiveCouplesPages, therapistsForCouplesPage } from "@/lib/couplesPages";
-import { SPECIALTIES, getLiveSpecialties, therapistsForSpecialty } from "@/lib/specialties";
+import { SPECIALTIES, getIndexableSpecialties, getLiveSpecialties, therapistsForSpecialty } from "@/lib/specialties";
 import {
   COUPLES_PRICE_TEXT,
   COUPLES_SESSIONS,
@@ -82,6 +82,24 @@ describe("specialty pages", () => {
       expect(specialty.metaDescription.length).toBeLessThanOrEqual(165);
     }
     expect(new Set(SPECIALTIES.map((item) => item.metaDescription)).size).toBe(SPECIALTIES.length);
+  });
+
+  it("excludes deferred specialty pages from sitemap and shared navigation while preserving 71 indexable URLs", () => {
+    const deferred = SPECIALTIES.filter((item) => item.searchRelease === "deferred");
+    expect(deferred).toHaveLength(8);
+    expect(urls).toHaveLength(71);
+    for (const item of deferred) {
+      expect(urls).not.toContain(`https://valisenmentalhealth.com/${item.slug}`);
+      const pageSource = readFileSync(join(root, "app", item.slug, "page.tsx"), "utf8");
+      expect(pageSource).toContain("noindex");
+    }
+    expect(getIndexableSpecialties().length).toBe(getLiveSpecialties().length - deferred.length);
+  });
+
+  it("keeps subtitles outside the shared Hero h1", () => {
+    const uiSource = readFileSync(join(root, "components/site/ui.tsx"), "utf8");
+    const heroFn = /export function Hero[\s\S]*?\n\}/.exec(uiSource)?.[0] ?? "";
+    expect(heroFn).not.toMatch(/<h1[^>]*>[^<]*\{title\}[^<]*HeadingSub/);
   });
 });
 

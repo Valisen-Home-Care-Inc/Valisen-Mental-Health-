@@ -22,9 +22,9 @@ const BOOKING_URL = getConsultationRequestUrl(null, "insurance");
 
 export const metadata: Metadata = pageMetadata({
   path: "/insurance",
-  title: "Insurance & Extended Benefits for Therapy in Ottawa | Valisen",
+  title: "Psychotherapy Insurance & Extended Benefits in Ottawa | Valisen",
   description:
-    `How extended health benefits cover therapy with psychotherapists and social workers, direct billing with ${DIRECT_BILLERS}, and what to ask your insurer.`,
+    "Use extended health benefits for psychotherapy in Ottawa and Ontario. Direct billing for eligible Sun Life, Canada Life and PSHCP plans, or a receipt to claim.",
   absoluteTitle: true,
 });
 
@@ -160,7 +160,7 @@ const BREADCRUMBS = breadcrumbSchema([
   { name: "Insurance and direct billing", path: "/insurance" },
 ]);
 
-const QUESTIONS: Faq[] = FAQS.map((faq) => ({
+const QUESTIONS: Faq[] = FAQS.slice(1).map((faq) => ({
   question: faq.q,
   answer: <p>{faq.a}{faq.link ? <> {faq.link.before} <Link href={faq.link.href} className="vs-link">{faq.link.label}</Link>.</> : null}</p>,
 }));
@@ -190,8 +190,7 @@ const GUIDE: Faq[] = [
     ),
   },
   {
-    id: "direct-billing",
-    question: "Insurers we bill directly",
+    question: "Complete list of insurers and exceptions",
     answer: (
       <>
         <p>We bill Sun Life through its own system and the other insurers through TELUS Health eClaims. For eligible plans, we send the claim after your session and you pay whatever your plan doesn&apos;t cover.</p>
@@ -294,7 +293,7 @@ export default function InsurancePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(INSURANCE_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(BREADCRUMBS) }} />
 
-      <Hero title="Use your insurance" sub="Using insurance for therapy in Ottawa and Ontario" size="md" lead={`Many extended health plans pay for part or all of a session with a Registered Psychotherapist or Registered Social Worker. We bill ${DIRECT_BILLERS} directly for eligible plans, so you only pay what your plan doesn't cover. For anyone else, you can claim it back with our receipt.`}>
+      <Hero title="Using insurance for therapy in Ottawa and Ontario" size="md" lead={`Many extended health plans pay for part or all of a session with a Registered Psychotherapist or Registered Social Worker. We bill ${DIRECT_BILLERS} directly for eligible plans, so you only pay what your plan doesn't cover. For anyone else, you can claim it back with our receipt.`}>
         <div className="vs-sec vs-stack m" id="find-your-insurer" style={{ paddingTop: 0, paddingBottom: 56 }}>
           <div className="vs-stack s"><h2 className="vs-h3">Find your insurance provider</h2><p className="vs-p">Choose your insurer to see whether we can bill it for you, which therapists to look at and what to do next.</p></div>
           <InsurerToggle bookingHref={BOOKING_URL} openLabel="Find your insurer" closeLabel="Close the list">
@@ -307,6 +306,30 @@ export default function InsurancePage() {
       </Hero>
 
       <CostCheck bookingHref={BOOKING_URL} />
+
+      <section className="vs-light" aria-labelledby="coverage-ottawa">
+        <div className="vs-sec vs-duo">
+          <h2 id="coverage-ottawa" className="vs-h2">{FAQS[0].q}</h2>
+          <div className="vs-stack s">
+            <p className="vs-lead">{FAQS[0].a}</p>
+            <p className="vs-p s">
+              Individual sessions are {THERAPY_PRICE_RANGE}. See{" "}
+              <Link href="/faq/therapy-cost-ottawa" className="vs-link">therapy costs in Ottawa and Ontario</Link> or{" "}
+              <a href="#pshcp" className="vs-link">Public Service Health Care Plan (PSHCP) coverage</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="direct-billing" aria-labelledby="direct-billing-heading">
+        <div className="vs-sec vs-duo">
+          <h2 id="direct-billing-heading" className="vs-h2">Insurers we bill directly</h2>
+          <div className="vs-stack s">
+            <p className="vs-lead">We bill Sun Life through its own system and other participating insurers—including Canada Life (and PSHCP), Manulife and Desjardins—through TELUS Health eClaims.</p>
+            <p className="vs-p">For eligible plans, Valisen submits the claim after your session and you pay whatever your plan doesn&apos;t cover. Eligibility depends on your specific plan and your therapist&apos;s designation (RP or RSW). <a href="#find-your-insurer" className="vs-link">Find your insurer above</a> or open the full list below.</p>
+          </div>
+        </div>
+      </section>
 
       <section id="other-insurers">
         <div className="vs-sec vs-duo">

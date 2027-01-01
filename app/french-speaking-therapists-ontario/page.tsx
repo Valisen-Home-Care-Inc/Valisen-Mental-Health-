@@ -26,7 +26,7 @@ const onlyTherapist = therapists.length === 1 ? therapists[0].slug : undefined;
 // English page on the site is a translation of it.
 export const metadata: Metadata = pageMetadata({
   path: PATH,
-  title: "Thérapeute francophone à Ottawa et en Ontario | Valisen",
+  title: "Thérapeute à Ottawa en français : anxiété, deuil | Valisen",
   description:
     "Psychothérapie en français, en ligne, à Ottawa et partout en Ontario : anxiété, dépression, deuil, trauma, épuisement. Consultation gratuite de 20 minutes.",
   absoluteTitle: true,
@@ -150,10 +150,13 @@ export default function FrenchTherapyPage() {
       <section className="vs-navy" aria-labelledby="therapeutes">
         <div className="vs-sec" style={{ paddingBottom: 32 }}><h2 id="therapeutes" className="vs-h2">Qui offre des séances en français</h2></div>
         <TherapistStrip people={stripPeople(therapists, (therapist) => ({ fee: `${therapist.therapySessionPriceMaximum}\u00a0$`, ...DISPLAY[therapist.slug] }))} book="Consultation gratuite avec" view="Voir le profil (en anglais)" label="Nos thérapeutes" />
-        <div className="vs-sec vs-stack s" style={{ paddingTop: 28, paddingBottom: 48 }}>{therapists.map((therapist) => NOTES[therapist.slug] ? <p key={therapist.slug} className="vs-p s">{NOTES[therapist.slug]}</p> : null)}</div>
+        <div className="vs-sec vs-stack s" style={{ paddingTop: 28, paddingBottom: 48 }}>
+          {therapists.map((therapist) => NOTES[therapist.slug] ? <p key={therapist.slug} className="vs-p s">{NOTES[therapist.slug]}</p> : null)}
+          <p className="vs-p s"><Link href="/therapists" lang="en" className="vs-link">Comparer tous nos thérapeutes (en anglais)</Link></p>
+        </div>
       </section>
 
-      <Say heading="Une thérapie pour l’anxiété, en français">
+      <Say id="anxiete" heading="Une thérapie pour l’anxiété, en français à Ottawa">
 <p>
                   L’anxiété peut prendre la forme d’inquiétudes qui tournent en boucle, de crises de panique, de nuits
                   blanches ou de rendez-vous qu’on repousse sans cesse. On peut avoir l’air de bien s’en sortir et
@@ -206,7 +209,8 @@ export default function FrenchTherapyPage() {
               </p>
 <p>
                 L’Assurance-santé de l’Ontario (OHIP) ne couvre pas ces séances privées.{" "}
-                <Link href="/insurance" className="vs-link">En savoir plus sur les assurances (en anglais)</Link>
+                <Link href="/insurance" lang="en" className="vs-link">En savoir plus sur les assurances (en anglais)</Link> ·{" "}
+                <Link href="/faq/therapy-cost-ottawa" lang="en" className="vs-link">Tarifs de la thérapie à Ottawa (en anglais)</Link>
               </p>
       </Say>
 

@@ -133,7 +133,7 @@ export const COUPLES_PAGES: CouplesPageData[] = [
       {
         question: "What if my partner won't come?",
         answer:
-          "You can start on your own. Individual sessions can focus on how you respond, what you need and what you want to do next. You can pick \"Individual Therapy\" on the form below.",
+          "You can start on your own. Individual sessions can focus on how you respond, what you need and what you want to do next. You can pick \"Individual Therapy\" on the consultation form.",
       },
     ],
     reading: [

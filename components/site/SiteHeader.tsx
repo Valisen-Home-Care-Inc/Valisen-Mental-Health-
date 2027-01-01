@@ -10,24 +10,24 @@ import { MATCHING_FORM_URL } from "@/lib/intake";
 import { CLINIC_CONTACT } from "@/lib/siteConfig";
 
 /** Laptop bar: only what someone looking for a therapist needs. Everything else sits under More. */
-const MAIN = [
-  { href: "/therapists", label: "Therapists" },
-  { href: "/insurance", label: "Insurance" },
+const MAIN: Array<{ href: string; label: string; fr: string }> = [
+  { href: "/therapists", label: "Therapists", fr: "Thérapeutes (en anglais)" },
+  { href: "/insurance", label: "Insurance", fr: "Assurances (en anglais)" },
 ];
-const MORE = [
-  { href: "/about", label: "About" },
-  { href: "/ohip-psychotherapy", label: "OHIP psychotherapy" },
-  { href: "/referrals", label: "For providers" },
-  { href: "/faq", label: "Questions" },
-  { href: "/resources", label: "Articles" },
-  { href: "/contact", label: "Contact us" },
+const MORE: Array<{ href: string; label: string; fr: string }> = [
+  { href: "/about", label: "About", fr: "À propos (en anglais)" },
+  { href: "/ohip-psychotherapy", label: "OHIP psychotherapy", fr: "Psychothérapie et OHIP (en anglais)" },
+  { href: "/referrals", label: "For providers", fr: "Pour les professionnels (en anglais)" },
+  { href: "/faq", label: "Questions", fr: "Questions (en anglais)" },
+  { href: "/resources", label: "Articles", fr: "Articles (en anglais)" },
+  { href: "/contact", label: "Contact us", fr: "Nous joindre (en anglais)" },
 ];
 /** Phone menu: big links first, small ones after. */
 const PHONE_MAIN = [...MAIN, ...MORE.slice(1, 3), MORE[0]];
 const PHONE_SMALL = MORE.slice(3);
 
 /** /referrals has its own security policy, so links in and out of it load the page fully. */
-export function SiteLink({ href, plain, children, ...rest }: { href: string; plain?: boolean; children: ReactNode; onClick?: () => void; "aria-current"?: "page" | undefined }) {
+export function SiteLink({ href, plain, children, ...rest }: { href: string; plain?: boolean; children: ReactNode; lang?: string; onClick?: () => void; "aria-current"?: "page" | undefined }) {
   return plain || href.startsWith("/referrals") ? <a href={href} {...rest}>{children}</a> : <Link href={href} {...rest}>{children}</Link>;
 }
 
@@ -37,15 +37,19 @@ export default function SiteHeader({
   plain = false,
   action,
   groups = [],
+  lang,
 }: {
   /** Links to every topic page. Passed in so the page text behind them stays off the client. */
   groups?: HelpGroup[];
   bookingHref?: string;
   hideBooking?: boolean;
   plain?: boolean;
+  lang?: string;
   /** Replaces the booking button, for example with "Refer a patient". */
   action?: { href: string; label: string };
 }) {
+  const isFr = lang === "fr-CA";
+  const enLang = isFr ? "en" : undefined;
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -63,7 +67,7 @@ export default function SiteHeader({
       <a href={action.href} className={className} onClick={close}>{action.label}</a>
     ) : hideBooking ? null : (
       <TrackedLink href={bookingHref} event="consultation_request_clicked" page="sitewide" placement="navigation" className={className} onClick={close}>
-        Book a free consultation
+        {isFr ? "Consultation gratuite" : "Book a free consultation"}
       </TrackedLink>
     );
 
@@ -71,55 +75,56 @@ export default function SiteHeader({
     <header className="vs-head">
       <div className="in">
         <SiteLink href="/" plain={plain}>
-          <Image src="/valisen-logo.png" alt="Valisen Mental Health, home" width={950} height={330} sizes="160px" priority />
+          <Image src="/valisen-logo.png" alt={isFr ? "Valisen Mental Health, accueil" : "Valisen Mental Health, home"} width={950} height={330} sizes="160px" priority />
         </SiteLink>
-        <nav className="vs-nav" aria-label="Main">
+        <nav className="vs-nav" aria-label={isFr ? "Navigation principale" : "Main"}>
           <div className="vs-more vs-mega">
-            <SiteLink href="/services" plain={plain} aria-current={current("/services")}>What we help with</SiteLink>
-            <div className="sub"><div className="box">
+            <SiteLink href="/services" plain={plain} aria-current={current("/services")}>{isFr ? "Nos services (en anglais)" : "What we help with"}</SiteLink>
+            <div className="sub" lang={enLang}><div className="box">
               {groups.map((group) => (
                 <div key={group.key}>
                   <p>{group.title}</p>
-                  {[...group.links, ...group.more].map((link) => <SiteLink key={link.href} href={link.href} plain={plain} aria-current={current(link.href)}>{link.label}</SiteLink>)}
+                  {[...group.links, ...group.more].map((link) => <SiteLink key={link.href} href={link.href} plain={plain} aria-current={current(link.href)}>{link.menuLabel ?? link.label}</SiteLink>)}
                 </div>
               ))}
             </div></div>
           </div>
           {MAIN.map((link) => (
-            <SiteLink key={link.href} href={link.href} plain={plain} aria-current={current(link.href)}>{link.label}</SiteLink>
+            <SiteLink key={link.href} href={link.href} plain={plain} aria-current={current(link.href)}>{isFr ? link.fr : link.label}</SiteLink>
           ))}
           <div className="vs-more">
-            <button type="button" aria-haspopup="true" data-current={MORE.some((link) => current(link.href)) || undefined}>More</button>
+            <button type="button" aria-haspopup="true" data-current={MORE.some((link) => current(link.href)) || undefined}>{isFr ? "Plus" : "More"}</button>
             <div className="sub"><div className="box">
-              {MORE.map((link) => <SiteLink key={link.href} href={link.href} plain={plain} aria-current={current(link.href)}>{link.label}</SiteLink>)}
+              {MORE.map((link) => <SiteLink key={link.href} href={link.href} plain={plain} aria-current={current(link.href)}>{isFr ? link.fr : link.label}</SiteLink>)}
             </div></div>
           </div>
         </nav>
         <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
           {book("vs-pill sm bk")}
           <button type="button" className="vs-pill sm vs-menu" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((value) => !value)}>
-            {open ? "Close" : "Menu"}
+            {open ? (isFr ? "Fermer" : "Close") : "Menu"}
           </button>
         </div>
       </div>
       {open ? (
         <nav id="site-menu" className="vs-sheet" aria-label="Menu">
           <details className="vs-mhelp">
-            <summary>What we help with</summary>
+            <summary>{isFr ? "Nos services (en anglais)" : "What we help with"}</summary>
             {groups.map((group) => (
-              <div key={group.key}>
+              <div key={group.key} lang={enLang}>
                 <p>{group.title}</p>
-                <div className="pl">{[...group.links, ...group.more].map((link) => <SiteLink key={link.href} href={link.href} plain={plain} onClick={close}>{link.label}</SiteLink>)}</div>
+                <div className="pl">{[...group.links, ...group.more].map((link) => <SiteLink key={link.href} href={link.href} plain={plain} onClick={close}>{link.menuLabel ?? link.label}</SiteLink>)}</div>
               </div>
             ))}
           </details>
-          {PHONE_MAIN.map((link) => <SiteLink key={link.href} href={link.href} plain={plain} onClick={close} aria-current={current(link.href)}>{link.label}</SiteLink>)}
+          <SiteLink href="/services" plain={plain} onClick={close} aria-current={current("/services")}>{isFr ? "Tous nos services (en anglais)" : "All therapy services"}</SiteLink>
+          {PHONE_MAIN.map((link) => <SiteLink key={link.href} href={link.href} plain={plain} onClick={close} aria-current={current(link.href)}>{isFr ? link.fr : link.label}</SiteLink>)}
           <div className="small">
-            {PHONE_SMALL.map((link) => <SiteLink key={link.href} href={link.href} plain={plain} onClick={close}>{link.label}</SiteLink>)}
+            {PHONE_SMALL.map((link) => <SiteLink key={link.href} href={link.href} plain={plain} onClick={close}>{isFr ? link.fr : link.label}</SiteLink>)}
           </div>
           <div className="vs-act">
             {book("vs-pill acc")}
-            <a href={CLINIC_CONTACT.phoneHref} className="vs-pill line">Call {CLINIC_CONTACT.phoneDisplay}</a>
+            <a href={CLINIC_CONTACT.phoneHref} className="vs-pill line">{isFr ? `Appeler le ${CLINIC_CONTACT.phoneDisplay}` : `Call ${CLINIC_CONTACT.phoneDisplay}`}</a>
           </div>
         </nav>
       ) : null}

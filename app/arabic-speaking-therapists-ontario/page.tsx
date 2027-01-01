@@ -198,7 +198,8 @@ export default function ArabicTherapyPage() {
           Individual sessions in Arabic are {feeText} for {THERAPY_SESSION_DURATION_MINUTES} minutes. Many extended
           health plans cover part or all of the fee. We can bill {directBillingProviderNames()} directly for eligible
           services, and give you an official receipt for other insurers. OHIP doesn&apos;t cover private therapy.{" "}
-          <Link href="/insurance" className="vs-link">How insurance works</Link>
+          <Link href="/insurance" className="vs-link">How insurance works</Link> ·{" "}
+          <Link href="/faq/therapy-cost-ottawa" className="vs-link">Therapy costs in Ottawa and Ontario</Link>
         </p>
       </Questions>
 

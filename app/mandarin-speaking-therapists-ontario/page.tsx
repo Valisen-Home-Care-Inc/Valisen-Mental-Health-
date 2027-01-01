@@ -229,7 +229,8 @@ export default function MandarinTherapyPage() {
       <Questions light items={FAQS} heading="Fees and common questions">
         <p className="vs-p">
           Individual sessions in Mandarin are {fees.map((fee) => `$${fee}`).join(" or ")} for {THERAPY_SESSION_DURATION_MINUTES} minutes. OHIP doesn&apos;t cover private therapy.{" "}
-          <Link href="/insurance" className="vs-link">How insurance works</Link>
+          <Link href="/insurance" className="vs-link">How insurance works</Link> ·{" "}
+          <Link href="/faq/therapy-cost-ottawa" className="vs-link">Therapy costs in Ottawa and Ontario</Link>
         </p>
       </Questions>
 

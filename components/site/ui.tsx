@@ -68,15 +68,38 @@ export function HeadingSub({ children }: { children: ReactNode }) {
 
 /** The bright band at the top of most pages. */
 /** With `aside` (the short form), the words sit on the left and the form on the right, or right under them on a phone. */
-/** `sub` is a longer, plainer second line inside the same main heading. */
-export function Hero({ title, sub, size = "", lead, actions, note, aside, children }: { title: ReactNode; sub?: ReactNode; size?: "" | "md" | "sm" | "xs"; lead?: ReactNode; actions?: ReactNode; note?: ReactNode; aside?: ReactNode; children?: ReactNode }) {
+/** `sub` is a longer, plainer subtitle rendered cleanly outside the H1. */
+export function Hero({
+  title,
+  sub,
+  size = "",
+  lead,
+  actions,
+  note,
+  aside,
+  back = { href: "/services", label: "Everything we help with" },
+  children,
+}: {
+  title: ReactNode;
+  sub?: ReactNode;
+  size?: "" | "md" | "sm" | "xs";
+  lead?: ReactNode;
+  actions?: ReactNode;
+  note?: ReactNode;
+  aside?: ReactNode;
+  back?: { href: string; label: string };
+  children?: ReactNode;
+}) {
   if (aside) {
     return (
       <section className="vs-acc">
         <div className="vs-sec vs-start">
           <div className="vs-stack m">
-            <Link href="/services" className="vs-back">Everything we help with</Link>
-            <h1 className={`vs-h1 ${size}`}>{title}{sub ? <HeadingSub>{sub}</HeadingSub> : null}</h1>
+            <Link href={back.href} className="vs-back">{back.label}</Link>
+            <div>
+              <h1 className={`vs-h1 ${size}`}>{title}</h1>
+              {sub ? <p className="vs-h1sub">{sub}</p> : null}
+            </div>
             {lead ? <p className="vs-lead">{lead}</p> : null}
             <div>{actions ? <div className="vs-act">{actions}</div> : null}{note}</div>
             {children}
@@ -89,7 +112,10 @@ export function Hero({ title, sub, size = "", lead, actions, note, aside, childr
   return (
     <section className="vs-acc">
       <div className="vs-sec hero">
-        <h1 className={`vs-h1 ${size}`}>{title}{sub ? <HeadingSub>{sub}</HeadingSub> : null}</h1>
+        <div>
+          <h1 className={`vs-h1 ${size}`}>{title}</h1>
+          {sub ? <p className="vs-h1sub">{sub}</p> : null}
+        </div>
         {lead || actions ? (
           <div className="vs-hero-side">
             {lead ? <p className="vs-lead">{lead}</p> : null}
