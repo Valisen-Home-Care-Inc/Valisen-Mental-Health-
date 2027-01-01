@@ -2,18 +2,20 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import EmbeddedConsultationForm from "@/components/EmbeddedConsultationForm";
-import FeaturedTherapists from "@/components/FeaturedTherapists";
-import NavBar from "@/components/NavBar";
-import StickyBookingBar from "@/components/StickyBookingBar";
 import { ADHD_ARTICLES } from "@/lib/adhdArticles";
 import type { FAQPageEntry } from "@/lib/faqTypes";
 import { getSpecialty, therapistsForSpecialty } from "@/lib/specialties";
-import Footer from "@/components/Footer";
-import { ChevronRight, ArrowLeft } from "lucide-react";
 import { MATCHING_FORM_URL } from "@/lib/intake";
 import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/siteConfig";
 import { BenefitsExamples, ProviderComparison } from "@/components/CostGuide";
+import CostCheck from "@/components/site/CostCheck";
+import Quiz from "@/components/site/Quiz";
+import SiteShell from "@/components/site/SiteShell";
+import StickyBook from "@/components/site/StickyBook";
+import TherapistStrip from "@/components/site/TherapistStrip";
+import { stripPeople } from "@/components/site/team";
+import { BookPill, CallPill, Closing, GoList, Questions } from "@/components/site/ui";
 import TherapistFeeTable from "@/components/TherapistFeeTable";
 import { directBillingProviderNames } from "@/lib/insuranceProviders";
 import { getLiveLanguagePages } from "@/lib/languagePages";
@@ -605,20 +607,20 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
   },
 
   "therapy-cost-ottawa": {
-    question: "How much does therapy cost in Ottawa?",
+    question: "How much does therapy cost in Ottawa and Ontario?",
     category: "Cost and Insurance",
     categorySlug: "cost-insurance",
-    metaTitle: "How Much Does Therapy Cost in Ottawa? | Valisen Mental Health",
+    metaTitle: "How Much Does Therapy Cost in Ottawa & Ontario? | Valisen",
     metaDescription:
-      `What psychotherapists, social workers and psychologists charge in Ottawa, Valisen's fees (${THERAPY_PRICE_RANGE_SHORT} a session), and how insurance and OHIP apply.`,
-    updatedDate: "2026-12-20",
+      `See individual therapy fees in Ottawa and online across Ontario (${THERAPY_PRICE_RANGE_SHORT} a session), compare therapists, and check how insurance and OHIP apply.`,
+    updatedDate: "2027-01-01",
     intro:
-      `Private therapy in Ottawa usually costs somewhere between $150 and $250 a session, depending mostly on whether you see a psychotherapist, a social worker or a psychologist. At Valisen, individual sessions are ${THERAPY_PRICE_RANGE}, and the first ${CONSULTATION_DURATION_MINUTES}-minute phone consultation is free.`,
+      `Private therapy in Ottawa usually costs somewhere between $150 and $250 a session, depending mostly on whether you see a psychotherapist, a social worker or a psychologist. At Valisen, individual sessions in Ottawa and online across Ontario are ${THERAPY_PRICE_RANGE}, and the first ${CONSULTATION_DURATION_MINUTES}-minute phone consultation is free.`,
     sections: [
       {
-        h2: "What each Valisen therapist charges",
+        h2: "Individual therapy fees in Ottawa and across Ontario",
         paragraphs: [
-          "These are our current fees for individual therapy. Sessions are held online, and you'll know your fee before you book a paid session.",
+          "These are our current fees for individual therapy. Sessions are online, so these fees are the same anywhere in Ontario, and you'll know your fee before you book a paid session.",
         ],
         table: "valisen-fees",
         callout:
@@ -1307,6 +1309,9 @@ const FAQ_PAGES: Record<string, FAQPageEntry> = {
           "Fees vary with the therapist's profession and training, the length of the session, and the clinic. Couples sessions often cost more than individual ones, because two people are taking part and sessions can run longer.",
           "When you compare clinics, check three things: how long the session is, whether the price is for both of you, and what happens if you have to cancel late.",
         ],
+        internalLinks: [
+          { href: "/faq/therapy-cost-ottawa", label: "Looking for individual sessions? See therapy costs in Ottawa and Ontario" },
+        ],
       },
       {
         h2: "Does insurance cover couples therapy?",
@@ -1425,92 +1430,26 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
   const wasUpdated = page.updatedDate > (page.publishedDate ?? PUBLISHED_DATE);
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs) }}
-      />
-      <NavBar bookingHref={page.booking ? "#book" : undefined} />
+    <SiteShell bookingHref={page.booking ? "#book" : undefined} sticky={<StickyBook label="Book a free call" href={page.booking ? "#book" : MATCHING_FORM_URL} />}>
+      {[faqSchema, articleSchema, breadcrumbs].map((schema, index) => (
+        <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
+      ))}
 
-      <main>
-        {/* ── Breadcrumb ── */}
-        <nav
-          aria-label="Breadcrumb"
-          className="border-b border-hairline bg-white px-6 py-3"
-        >
-          <ol className="container-v flex max-w-[860px] items-center gap-1.5 text-[12px] text-ink-secondary">
-            <li>
-              <Link href="/" className="hover:text-teal">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">
-              <ChevronRight size={12} />
-            </li>
-            <li>
-              <Link href="/faq" className="hover:text-teal">
-                FAQ
-              </Link>
-            </li>
-            <li aria-hidden="true">
-              <ChevronRight size={12} />
-            </li>
-            <li>
-              <Link
-                href={`/faq#${page.categorySlug}`}
-                className="hover:text-teal"
-              >
-                {CATEGORY_LABELS[page.categorySlug] ?? page.category}
-              </Link>
-            </li>
-            <li aria-hidden="true">
-              <ChevronRight size={12} />
-            </li>
-            <li className="truncate max-w-[220px] text-ink" aria-current="page">
-              {page.question}
-            </li>
-          </ol>
-        </nav>
-
-        {/* ── Article ── */}
-        <article className="bg-canvas py-16 md:py-24">
-          <div className="container-v max-w-[860px]">
-            {/* Back link */}
-            <Link
-              href="/faq"
-              className="mb-8 flex w-fit items-center gap-1.5 text-[13px] text-teal hover:text-teal-dark"
-            >
-              <ArrowLeft size={14} />
-              Back to all FAQs
-            </Link>
-
-            {/* Category tag */}
-            <span className="badge-outline-teal mb-6 inline-block text-[11px] uppercase tracking-[0.08em]">
-              {page.category}
-            </span>
-
-            {/* H1 */}
-            <h1 className="font-serif text-[34px] font-medium leading-[1.1] tracking-[-1px] text-ink md:text-[42px]">
-              {page.question}
-            </h1>
-
+      <article>
+        <header className="vs-acc">
+          <div className="vs-sec hero plain">
+            <nav aria-label="Breadcrumb" style={{ fontSize: 18, fontWeight: 600 }}>
+              <Link href="/faq" className="vs-link">Questions</Link> / <Link href={`/faq#${page.categorySlug}`} className="vs-link">{CATEGORY_LABELS[page.categorySlug] ?? page.category}</Link>
+            </nav>
+            <h1 className="vs-h1 xs">{page.question}</h1>
+            <p className="vs-lead">{page.intro}</p>
             {/* A review is only claimed when a named clinician did one. */}
-            <p className="mt-4 text-[13px] text-ink-secondary">
+            <p className="vs-note">
               {page.clinicalReview ? (
                 <>
                   Clinically reviewed by{" "}
                   {page.clinicalReview.profileHref ? (
-                    <Link href={page.clinicalReview.profileHref} className="text-teal-dark underline underline-offset-2">
-                      {page.clinicalReview.name}
-                    </Link>
+                    <Link href={page.clinicalReview.profileHref} className="vs-link">{page.clinicalReview.name}</Link>
                   ) : (
                     page.clinicalReview.name
                   )}
@@ -1522,234 +1461,95 @@ export default async function FAQEntryPage({ params }: { params: Promise<{ slug:
                 "By Valisen Mental Health. Published "
               )}
               <time dateTime={shownDate}>
-                {new Date(`${shownDate}T12:00:00Z`).toLocaleDateString("en-CA", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                  timeZone: "UTC",
-                })}
+                {new Date(`${shownDate}T12:00:00Z`).toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
               </time>
             </p>
-
-            {/* Intro */}
-            <p className="mt-8 text-[17px] leading-[1.8] text-ink md:text-[18px]">
-              {page.intro}
-            </p>
-
-            {/* Divider */}
-            <div className="my-10 h-px bg-hairline" />
-
-            {/* Sections */}
-            <div className="space-y-10">
-              {page.sections.map((section, i) => (
-                <section key={i}>
-                  {section.h2 && (
-                    <h2 className="mb-4 font-serif text-[22px] font-medium leading-[1.2] tracking-[-0.4px] text-ink md:text-[26px]">
-                      {section.h2}
-                    </h2>
-                  )}
-                  <div className="space-y-4">
-                    {section.paragraphs.map((p, j) => (
-                      <p key={j} className="text-[16px] leading-[1.85] text-ink-secondary">
-                        {p}
-                      </p>
-                    ))}
-                  </div>
-
-                  {section.points ? (
-                    <dl className={section.paragraphs.length > 0 ? "mt-6" : ""}>
-                      {section.points.map((point) => (
-                        <div key={point.title} className="border-t border-black/10 py-4 last:border-b">
-                          <dt className="text-[17px] font-semibold leading-7 text-ink">{point.title}</dt>
-                          <dd className="mt-1 text-[16px] leading-[1.75] text-ink-secondary">{point.body}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  ) : null}
-                  {section.lookalikes ? (
-                    <div className="mt-6">
-                      {section.lookalikes.map((item) => (
-                        <div key={item.name} className="border-t border-black/10 py-5 last:border-b">
-                          <h3 className="text-[17px] font-semibold leading-7 text-ink">{item.name}</h3>
-                          <dl className="mt-2 grid gap-3 text-[16px] leading-7 sm:grid-cols-2 sm:gap-8">
-                            <div>
-                              <dt className="text-[14px] text-ink-secondary">How it can look like ADHD</dt>
-                              <dd className="text-ink">{item.overlap}</dd>
-                            </div>
-                            <div>
-                              <dt className="text-[14px] text-ink-secondary">A clue it could be this</dt>
-                              <dd className="text-ink">{item.clue}</dd>
-                            </div>
-                          </dl>
-                        </div>
-                      ))}
-                    </div>
-                  ) : null}
-                  {section.table === "valisen-fees" ? (
-                    <div className="mt-6"><TherapistFeeTable /></div>
-                  ) : null}
-                  {section.table === "provider-comparison" ? <ProviderComparison /> : null}
-                  {section.table === "benefits-examples" ? <BenefitsExamples /> : null}
-
-                  {/* Callout block */}
-                  {section.callout && (
-                    <div className="mt-5 rounded-[12px] border border-teal/20 bg-teal/[0.06] px-5 py-4 text-[14px] leading-[1.7] text-teal-dark">
-                      {section.callout}
-                    </div>
-                  )}
-
-                  {/* Internal links */}
-                  {section.internalLinks && section.internalLinks.length > 0 && (
-                    <ul className="mt-5 space-y-1.5">
-                      {section.internalLinks.map((link) => (
-                        <li key={link.href}>
-                          <Link
-                            href={link.href}
-                            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-teal underline underline-offset-2 hover:text-teal-dark"
-                          >
-                            {link.label}
-                            <ChevronRight size={13} />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </section>
-              ))}
-
-              {page.faqs && page.faqs.length > 0 ? (
-                <section aria-labelledby="more-questions">
-                  <h2
-                    id="more-questions"
-                    className="mb-5 font-serif text-[22px] font-medium leading-[1.2] tracking-[-0.4px] text-ink md:text-[26px]"
-                  >
-                    Other common questions
-                  </h2>
-                  <dl className="divide-y divide-hairline border-y border-hairline">
-                    {page.faqs.map((faq) => (
-                      <div key={faq.question} className="py-5">
-                        <dt className="text-[16px] font-semibold text-ink">{faq.question}</dt>
-                        <dd className="mt-2 text-[15.5px] leading-[1.75] text-ink-secondary">{faq.answer}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-              ) : null}
-
-              {page.sources && page.sources.length > 0 ? (
-                <section aria-labelledby="sources">
-                  <h2 id="sources" className="mb-3 text-[14px] font-semibold text-ink">Sources</h2>
-                  <ul className="space-y-1.5 text-[14px]">
-                    {page.sources.map((source) => (
-                      <li key={source.href}>
-                        <a
-                          href={source.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-teal-dark underline underline-offset-2 hover:text-teal"
-                        >
-                          {source.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ) : null}
-            </div>
           </div>
-        </article>
+        </header>
 
-        {/* ── Related questions ── */}
-        {related.length > 0 && (
-          <section className="bg-white py-16">
-            <div className="container-v max-w-[860px]">
-              <h2 className="mb-8 font-serif text-[22px] font-medium tracking-[-0.4px] text-ink">
-                Related questions
-              </h2>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {related.map((r) => (
-                  <Link
-                    key={r.question}
-                    href={`/faq/${Object.keys(FAQ_PAGES).find((k) => FAQ_PAGES[k] === r)}`}
-                    className="group rounded-[14px] border border-hairline bg-[#FAFAF8] p-5 transition-all duration-200 hover:border-teal/30 hover:shadow-sm"
-                  >
-                    <span className="mb-2 block text-[11px] font-medium uppercase tracking-[0.08em] text-teal">
-                      {r.category}
-                    </span>
-                    <p className="text-[14px] font-medium leading-[1.4] text-ink group-hover:text-teal">
-                      {r.question}
-                    </p>
-                  </Link>
+        <div className="vs-sec vs-article">
+          <div className="vs-prose">
+            {page.sections.map((section, i) => (
+              <section key={i} className="vs-prose">
+                {section.h2 ? <h2>{section.h2}</h2> : null}
+                {section.paragraphs.map((paragraph, j) => <p key={j}>{paragraph}</p>)}
+                {section.points?.map((point) => <div key={point.title}><h3>{point.title}</h3><p>{point.body}</p></div>)}
+                {section.lookalikes?.map((item) => (
+                  <div key={item.name}>
+                    <h3>{item.name}</h3>
+                    <p><strong>How it can look like ADHD:</strong> {item.overlap}</p>
+                    <p><strong>A clue it could be this:</strong> {item.clue}</p>
+                  </div>
                 ))}
-              </div>
-              <div className="mt-8">
-                <Link
-                  href="/faq"
-                  className="inline-flex items-center gap-1.5 text-[14px] text-teal underline underline-offset-2 hover:text-teal-dark"
-                >
-                  <ArrowLeft size={14} />
-                  View all FAQs
-                </Link>
-              </div>
-            </div>
-          </section>
-        )}
+                {section.table === "valisen-fees" ? (
+                  <div className="vs-skin">
+                    <TherapistFeeTable bookingSource={slug === "therapy-cost-ottawa" ? "comparison" : undefined} />
+                  </div>
+                ) : null}
+                {section.table === "provider-comparison" ? <div className="vs-skin"><ProviderComparison /></div> : null}
+                {section.table === "benefits-examples" ? <div className="vs-skin"><BenefitsExamples /></div> : null}
+                {section.callout ? <div className="vs-call">{section.callout}</div> : null}
+                {section.internalLinks && section.internalLinks.length > 0 ? (
+                  <ul style={{ display: "grid", gap: 12 }}>
+                    {section.internalLinks.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}
+                  </ul>
+                ) : null}
+              </section>
+            ))}
+          </div>
+          <aside className="vs-aside">
+            <p className="vs-h3">Want to talk to someone about it?</p>
+            <p className="vs-p s">20 minutes, by phone, free. You don&apos;t need a referral.</p>
+            <BookPill href={page.booking ? "#book" : MATCHING_FORM_URL} look="ink" />
+          </aside>
+        </div>
+      </article>
 
-        {/* ── CTA ── */}
-        {page.booking ? (
-          <>
-            <section className="bg-[#E7EFE9] py-16 md:py-20" aria-labelledby="article-therapists">
-              <div className="container-v">
-                <h2 id="article-therapists" className="font-serif text-[30px] font-medium leading-[1.12] tracking-[-0.8px] text-ink md:text-[42px]">
-                  Therapists who work with ADHD
-                </h2>
-                <p className="mb-9 mt-4 max-w-[640px] text-[16px] leading-[1.75] text-ink-secondary">
-                  Online across Ontario, with or without a diagnosis. We don&apos;t assess ADHD or prescribe medication.
-                </p>
-                <FeaturedTherapists
-                  therapists={therapists}
-                  display={(therapist) => ({
-                    focus: ["ADHD", ...therapist.specialties.filter((item) => item !== "ADHD")].slice(0, 4).join(", "),
-                  })}
-                />
+      {page.faqs && page.faqs.length > 0 ? <Questions light items={page.faqs} heading="Other common questions" /> : null}
+
+      {slug === "therapy-cost-ottawa" ? <CostCheck bookingHref={MATCHING_FORM_URL} /> : <Quiz />}
+
+      {related.length > 0 || (page.sources && page.sources.length > 0) ? (
+        <section>
+          <div className="vs-sec vs-stack">
+            {related.length > 0 ? (
+              <>
+                <h2 className="vs-h2">Related questions</h2>
+                <GoList half items={related.map((item) => ({ href: `/faq/${Object.keys(FAQ_PAGES).find((key) => FAQ_PAGES[key] === item)}`, title: item.question }))} />
+              </>
+            ) : null}
+            {page.sources && page.sources.length > 0 ? (
+              <div className="vs-stack s" style={{ gap: 12 }}>
+                <h3 className="vs-h3 s">Sources</h3>
+                <ul style={{ display: "grid", gap: 8 }}>
+                  {page.sources.map((source) => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer" className="vs-link">{source.label}</a></li>)}
+                </ul>
               </div>
-            </section>
-            <EmbeddedConsultationForm
-              audience={page.booking.audience}
-              heading={page.booking.heading}
-              intro={page.booking.intro}
-              therapists={therapists.map(({ slug: id, name, languages }) => ({ slug: id, name, languages }))}
-            />
-            <StickyBookingBar label="Book a free call" />
-          </>
-        ) : (
-        <section className="bg-teal-dark py-20">
-          <div className="container-v max-w-[680px] text-center">
-            <span className="badge-outline-white mb-5">READY TO START?</span>
-            <h2 className="font-serif text-[30px] font-medium leading-[1.1] tracking-[-0.8px] text-canvas md:text-[36px]">
-              Still have questions? Let&apos;s talk.
-            </h2>
-            <p className="mx-auto mt-4 max-w-[480px] text-[15px] leading-[1.7] text-white/75">
-              Book a free 20-minute phone consultation. No pressure, no commitment — just a real
-              conversation about how we can help.
-            </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link href={MATCHING_FORM_URL} className="btn-primary">
-                Book Free Consultation
-              </Link>
-              <a
-                href="tel:613-707-0333"
-                className="text-[14px] font-medium text-white/80 hover:text-white"
-              >
-                or call 613‑707‑0333
-              </a>
-            </div>
+            ) : null}
           </div>
         </section>
-        )}
-      </main>
+      ) : null}
 
-      <Footer />
-    </>
+      {page.booking ? (
+        <>
+          <section className="vs-navy" aria-labelledby="article-therapists">
+            <div className="vs-sec vs-stack s" style={{ paddingBottom: 32 }}>
+              <h2 id="article-therapists" className="vs-h2">Therapists who work with ADHD</h2>
+              <p className="vs-p">Online across Ontario, with or without a diagnosis. We don&apos;t assess ADHD or prescribe medication.</p>
+            </div>
+            <TherapistStrip people={stripPeople(therapists)} />
+            <div style={{ height: 48 }} />
+          </section>
+          <EmbeddedConsultationForm
+            audience={page.booking.audience}
+            heading={page.booking.heading}
+            intro={page.booking.intro}
+            therapists={therapists.map(({ slug: id, name, languages }) => ({ slug: id, name, languages }))}
+          />
+        </>
+      ) : (
+        <Closing title="Still have questions? Let's talk." actions={<><BookPill look="ink" placement="final_primary" /><CallPill /></>}>Book a free 20-minute phone consultation. No pressure, no commitment — just a real conversation about how we can help.</Closing>
+      )}
+    </SiteShell>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PrivacyPolicyContent from "@/components/PrivacyPolicyContent";
-import styles from "../referrals.module.css";
+import styles from "../../referrals.module.css";
 
 export const metadata: Metadata = {
   title: { absolute: "Referral Privacy Policy | Valisen Mental Health" },

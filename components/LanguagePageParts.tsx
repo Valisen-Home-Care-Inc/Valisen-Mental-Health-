@@ -1,14 +1,7 @@
 import type { ReactNode } from "react";
-import { ArrowRight } from "lucide-react";
-import TrackedLink from "@/components/TrackedLink";
+import { BookPill } from "@/components/site/ui";
 import { MATCHING_FORM_URL, getConsultationRequestUrl } from "@/lib/intake";
 import { CLINIC_CONTACT } from "@/lib/siteConfig";
-
-export const SECTION_HEADING =
-  "font-serif text-[30px] font-medium leading-[1.12] tracking-[-0.8px] text-ink md:text-[42px]";
-export const BODY_TEXT = "text-[16px] leading-[1.75] text-ink-secondary";
-export const TEXT_LINK =
-  "font-semibold text-teal-dark underline underline-offset-2 hover:text-teal";
 
 /** Opening section shared by the Arabic, Mandarin and French pages. */
 export function LanguageHero({
@@ -29,80 +22,36 @@ export function LanguageHero({
   therapistSlug?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-[#F4F0E8] py-14 md:py-24">
-      <div
-        aria-hidden="true"
-        className="absolute -right-56 -top-56 h-[600px] w-[600px] rounded-full bg-teal/10 blur-3xl"
-      />
-      <div className="container-v relative">
-        <div className="max-w-[820px]">
-          <h1 className="font-serif text-[40px] font-medium leading-[1.05] tracking-[-1.3px] text-ink md:text-[60px]">
-            {title}
-          </h1>
-          {native ? (
-            <p
-              lang={native.lang}
-              dir={native.dir}
-              className={`mt-5 text-[22px] font-medium leading-[1.5] text-teal-dark md:text-[26px] ${native.dir === "rtl" ? "text-left" : ""}`}
-            >
-              {native.text}
-            </p>
-          ) : null}
-          <div className="mt-5 max-w-[660px] text-[17px] leading-[1.75] text-ink-secondary">{lead}</div>
-          <LanguageActions bookLabel={bookLabel} callLabel={callLabel} therapistSlug={therapistSlug} className="mt-8" />
-          {aside ? <div className="mt-5 max-w-[660px] text-[14px] leading-6 text-ink-secondary">{aside}</div> : null}
-        </div>
+    <section className="vs-acc">
+      <div className="vs-sec hero">
+        <h1 className="vs-h1 sm">{title}</h1>
+        {native ? <p lang={native.lang} dir={native.dir} className="vs-h3" style={{ lineHeight: 1.4, letterSpacing: 0, textAlign: "left" }}>{native.text}</p> : null}
+        <div className="vs-lead">{lead}</div>
+        <LanguageActions bookLabel={bookLabel} callLabel={callLabel} therapistSlug={therapistSlug} />
+        {aside ? <div className="vs-asidel">{aside}</div> : null}
       </div>
     </section>
   );
 }
 
-export function LanguageActions({
-  bookLabel,
-  callLabel,
-  className = "",
-  dark = false,
-  therapistSlug,
-}: {
-  bookLabel: string;
-  callLabel: string;
-  className?: string;
-  dark?: boolean;
-  /** Set when only one therapist offers the language, so the request names them. */
-  therapistSlug?: string;
-}) {
+export function LanguageActions({ bookLabel, callLabel, therapistSlug, look = "ink" }: { bookLabel: string; callLabel: string; look?: "ink" | "acc" | "navy"; /** Set when only one therapist offers the language, so the request names them. */ therapistSlug?: string }) {
   return (
-    <div className={`flex flex-col gap-3 sm:flex-row ${className}`}>
-      <TrackedLink
-        href={therapistSlug ? getConsultationRequestUrl(therapistSlug, "website") : MATCHING_FORM_URL}
-        event="consultation_request_clicked"
-        page="sitewide"
-        placement="hero_primary"
-        className={dark ? "btn min-h-[52px] justify-center bg-white px-7 text-center !font-semibold text-[#123F40]" : "btn-primary min-h-[52px] justify-center px-7 text-center"}
-      >
-        {bookLabel}
-        <ArrowRight size={16} className="ms-2 shrink-0 rtl:rotate-180" aria-hidden="true" />
-      </TrackedLink>
-      <a
-        href={CLINIC_CONTACT.phoneHref}
-        className={dark ? "btn min-h-[52px] justify-center whitespace-nowrap border border-white/40 px-7 text-white" : "btn-outline min-h-[52px] justify-center whitespace-nowrap bg-white/50 px-7"}
-      >
-        {callLabel}
-      </a>
+    <div className="vs-act">
+      <BookPill href={therapistSlug ? getConsultationRequestUrl(therapistSlug, "website") : MATCHING_FORM_URL} look={look} placement="hero_primary" therapistId={therapistSlug}>{bookLabel}</BookPill>
+      <a href={CLINIC_CONTACT.phoneHref} className="vs-pill line">{callLabel}</a>
     </div>
   );
 }
 
-export function QuestionList({ faqs }: { faqs: Array<{ question: string; answer: string }> }) {
+/** Two columns: a big heading, then the words. */
+export function Say({ heading, children, light = false, id }: { heading: string; children: ReactNode; light?: boolean; id?: string }) {
   return (
-    <dl className="divide-y divide-hairline border-y border-hairline">
-      {faqs.map((faq) => (
-        <div key={faq.question} className="grid gap-2 py-6 md:grid-cols-[0.8fr_1.2fr] md:gap-10">
-          <dt className="text-[17px] font-semibold leading-7 text-ink">{faq.question}</dt>
-          <dd className="text-[16px] leading-[1.75] text-ink-secondary">{faq.answer}</dd>
-        </div>
-      ))}
-    </dl>
+    <section className={light ? "vs-light" : undefined} id={id}>
+      <div className="vs-sec vs-duo">
+        <h2 className="vs-h2">{heading}</h2>
+        <div className="vs-stack s vs-words">{children}</div>
+      </div>
+    </section>
   );
 }
 

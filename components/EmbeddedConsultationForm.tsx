@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, Check } from "lucide-react";
-import PrivatePayAcknowledgement from "@/components/PrivatePayAcknowledgement";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import WebsiteConsultationCalendar from "@/components/WebsiteConsultationCalendar";
 import { trackFunnelEvent } from "@/lib/analytics";
@@ -20,12 +19,14 @@ import {
   COUPLES_REQUEST_URL,
   COUPLES_THERAPY,
   MATCHING_FORM_URL,
+  YOUTH_REQUEST_URL,
   YOUTH_THERAPY,
+  getConsultationRequestUrl,
   therapistForRequest,
   type SpecificTherapistSlug,
 } from "@/lib/intake";
 import { formatReferralPhone } from "@/lib/phoneFormatting";
-import { PRIVATE_PAY_ACKNOWLEDGEMENT_ERROR, privatePayAcknowledgementFields } from "@/lib/privatePayAcknowledgement";
+import { PRIVATE_PAY_ACKNOWLEDGEMENT, PRIVATE_PAY_ACKNOWLEDGEMENT_ERROR, privatePayAcknowledgementFields } from "@/lib/privatePayAcknowledgement";
 import { CLINIC_CONTACT } from "@/lib/siteConfig";
 
 /** Same consent wording and version as /consultation, which posts to the same endpoint. */
@@ -52,7 +53,32 @@ const AUDIENCES = {
       ["Not Sure", "Not sure yet"],
     ],
   },
+  general: {
+    fullPageUrl: MATCHING_FORM_URL,
+    options: [
+      ["Individual Therapy", "Me"],
+      [COUPLES_THERAPY, "My partner and me"],
+      [YOUTH_THERAPY, "My child or teen"],
+      ["Not Sure", "Not sure yet"],
+    ],
+  },
+  youth: {
+    fullPageUrl: YOUTH_REQUEST_URL,
+    options: [
+      [YOUTH_THERAPY, "My child or teen"],
+      ["Individual Therapy", "Me, as an adult"],
+      ["Not Sure", "Not sure yet"],
+    ],
+  },
 } as const;
+
+/** What the folded part of the form is for, on each kind of page. */
+const OPTIONAL_LABEL: Record<keyof typeof AUDIENCES, string> = {
+  couples: "Coming on your own, or want to add a note?",
+  adhd: "Booking for a child, or want to pick a therapist?",
+  general: "Coming as a couple, booking for a child, or want to pick a therapist?",
+  youth: "Booking for yourself, or want to add a note?",
+};
 
 const INITIAL = {
   fullName: "",
@@ -83,9 +109,12 @@ export default function EmbeddedConsultationForm({
   therapistSlug,
   audience = "couples",
   therapists = [],
+  card = false,
 }: {
-  heading: string;
-  intro: string;
+  heading: ReactNode;
+  intro?: string;
+  /** Only the form itself, to sit beside a page's headline. */
+  card?: boolean;
   privacyNote?: string;
   therapistSlug?: SpecificTherapistSlug;
   audience?: keyof typeof AUDIENCES;
@@ -93,6 +122,9 @@ export default function EmbeddedConsultationForm({
   therapists?: Array<{ slug: string; name: string; languages: string[] }>;
 }) {
   const { options, fullPageUrl } = AUDIENCES[audience];
+  const fallbackUrl = therapistSlug
+    ? `${getConsultationRequestUrl(therapistSlug, "website")}${audience === "couples" ? "&service=couples" : audience === "youth" ? "&service=child-youth" : ""}`
+    : fullPageUrl;
   const [data, setData] = useState<Data>({ ...INITIAL, therapyType: options[0][0], therapist: therapistSlug ?? "flexible" });
   const [errors, setErrors] = useState<Errors>({});
   const [useFullPage, setUseFullPage] = useState(false);
@@ -251,36 +283,15 @@ export default function EmbeddedConsultationForm({
     setErrors((current) => ({ ...current, turnstile: "Secure verification could not finish. Please try again." }));
   }, []);
 
-  return (
-    <section id="book" aria-labelledby="book-heading" className="scroll-mt-20 bg-[#123F40] py-16 md:py-24">
-      <div className="container-v grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div className="text-white">
-          <h2 id="book-heading" className="font-serif text-[34px] font-medium leading-[1.1] tracking-[-0.8px] md:text-[46px]">
-            {heading}
-          </h2>
-          <p className="mt-4 max-w-[460px] text-[16.5px] leading-7 text-white/80">{intro}</p>
-          <ul className="mt-7 space-y-3 text-[15.5px] leading-6 text-white/90">
-            {["20 minutes by phone, at no cost", "No doctor's referral needed", "Ask about fit, fees and insurance"].map((item) => (
-              <li key={item} className="flex items-start gap-3">
-                <Check size={18} className="mt-0.5 shrink-0 text-[#9ED0C4]" aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-[15.5px] text-white/80">
-            Rather talk first? Call{" "}
-            <a href={CLINIC_CONTACT.phoneHref} className="whitespace-nowrap font-semibold text-white underline underline-offset-4">
-              {CLINIC_CONTACT.phoneDisplay}
-            </a>
-          </p>
-        </div>
-
-        <div className="rounded-[22px] bg-white p-6 sm:p-9">
+  const box = (
+        <div id={card ? "book" : undefined} role={card ? "region" : undefined} aria-labelledby={card ? "book-heading" : undefined} className={card ? "vs-card vs-skin" : "rounded-[22px] bg-white p-6 sm:p-9"}>
+          {card && !saved ? <h2 id="book-heading" className="vs-cardh">{heading}</h2> : null}
+          {card && !saved && intro ? <p className="vs-cardp">{intro}</p> : null}
           {useFullPage ? (
             <div>
               <h3 className="font-serif text-[26px] font-medium text-ink">Request your free call</h3>
               <p className="mt-2 text-[15px] leading-7 text-ink-secondary">The form opens on the next page and takes about two minutes.</p>
-              <Link href={fullPageUrl} className="btn-primary mt-6 min-h-[54px] w-full justify-center">
+              <Link href={fallbackUrl} className="btn-primary mt-6 min-h-[54px] w-full justify-center">
                 Book a free consultation
                 <ArrowRight size={17} className="ml-2" aria-hidden="true" />
               </Link>
@@ -340,16 +351,20 @@ export default function EmbeddedConsultationForm({
                   </Field>
                 </div>
                 {privacyNote ? <p className="text-[14px] leading-6 text-ink-secondary">{privacyNote}</p> : null}
+                {data.therapyType === YOUTH_THERAPY ? (
+                  <p className="rounded-xl bg-[#edf6f1] p-4 text-[14px] leading-6 text-ink">
+                    Use your own name, phone and email. You don&apos;t need to give your child&apos;s name here. Their age is helpful.
+                  </p>
+                ) : null}
+                <details className="vs-opt">
+                  <summary>{OPTIONAL_LABEL[audience]} <span>(optional)</span></summary>
+                  <div className="space-y-5 pt-4">
                 <Field id="book-type" label="Who is coming?">
                   <select id="book-type" className="form-input cursor-pointer" value={data.therapyType} onChange={(event) => set("therapyType", event.target.value)}>
                     {options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                   </select>
                 </Field>
-                {data.therapyType === YOUTH_THERAPY ? (
-                  <p className="rounded-xl bg-[#edf6f1] p-4 text-[14px] leading-6 text-ink">
-                    Use your own name, phone and email. You don&apos;t need to give your child&apos;s name here. Their age is helpful.
-                  </p>
-                ) : therapists.length > 1 ? (
+                {data.therapyType !== YOUTH_THERAPY && therapists.length > 1 ? (
                   <Field id="book-therapist" label="Who would you like to talk to?">
                     <select id="book-therapist" className="form-input cursor-pointer" value={data.therapist} onChange={(event) => set("therapist", event.target.value)}>
                       <option value="flexible">No preference</option>
@@ -364,23 +379,26 @@ export default function EmbeddedConsultationForm({
                 <Field id="book-notes" label="Anything we should know? (optional)">
                   <textarea id="book-notes" rows={2} maxLength={1500} className="form-input" value={data.notes} onChange={(event) => set("notes", event.target.value)} placeholder="Good times to call, preferred language, or your insurer" />
                 </Field>
+                  </div>
+                </details>
                 <div>
                   <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-[1.6] text-ink-secondary">
-                    <input type="checkbox" checked={data.consent} onChange={(event) => set("consent", event.target.checked)} aria-invalid={Boolean(errors.consent)} className="mt-0.5 h-5 w-5 shrink-0 accent-teal" />
+                    <input
+                      type="checkbox"
+                      checked={data.consent && data.privatePayAck}
+                      onChange={(event) => {
+                        set("consent", event.target.checked);
+                        set("privatePayAck", event.target.checked);
+                      }}
+                      aria-invalid={Boolean(errors.consent || errors.privatePayAck)}
+                      className="mt-0.5 h-5 w-5 shrink-0 accent-teal"
+                    />
                     <span>
-                      {CONSENT_TEXT} See our{" "}
+                      {CONSENT_TEXT} {PRIVATE_PAY_ACKNOWLEDGEMENT} See our{" "}
                       <Link href="/privacy-policy" target="_blank" className="font-medium text-teal-dark underline underline-offset-2">Privacy Policy</Link>.
                     </span>
                   </label>
-                  {errors.consent ? <p role="alert" className="ml-8 mt-2 text-[13px] text-red-700">{errors.consent}</p> : null}
-                </div>
-                <div>
-                  <PrivatePayAcknowledgement
-                    checked={data.privatePayAck}
-                    onChange={(value) => set("privatePayAck", value)}
-                    className="flex cursor-pointer items-start gap-3 text-[13px] leading-[1.6] text-ink-secondary"
-                  />
-                  {errors.privatePayAck ? <p role="alert" className="ml-8 mt-2 text-[13px] text-red-700">{errors.privatePayAck}</p> : null}
+                  {errors.consent || errors.privatePayAck ? <p role="alert" className="ml-8 mt-2 text-[13px] text-red-700">Please tick this box so we can call you.</p> : null}
                 </div>
               </fieldset>
               <TurnstileWidget action="consultation_request" execution="execute" reserveSpace={false} executeKey={executeKey} resetKey={resetKey} onToken={handleToken} onError={handleError} />
@@ -390,15 +408,42 @@ export default function EmbeddedConsultationForm({
                 </p>
               ) : null}
               <button type="submit" disabled={busy} className="btn-primary mt-6 min-h-[56px] w-full justify-center text-[16px]">
-                {busy ? "Sending…" : "Continue to choose a time"}
+                {busy ? "Sending…" : "Get my free call"}
                 {busy ? null : <ArrowRight size={18} className="ml-2" aria-hidden="true" />}
               </button>
               <p className="mt-3 text-center text-[13px] leading-5 text-ink-secondary">
-                No times that work? We&apos;ll contact you within 24 hours to arrange one.
+                You can pick a time next. If you don&apos;t, we&apos;ll contact you within 24 hours.
               </p>
             </form>
           )}
         </div>
+  );
+  if (card) return box;
+
+  return (
+    <section id="book" aria-labelledby="book-heading" className="vs-book vs-skin">
+      <div className="container-v grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div>
+          <h2 id="book-heading" className="font-serif text-[34px] font-medium leading-[1.1] tracking-[-0.8px] md:text-[46px]">
+            {heading}
+          </h2>
+          <p className="mt-4 max-w-[460px] text-[16.5px] leading-7 ">{intro}</p>
+          <ul className="mt-7 space-y-3 text-[15.5px] leading-6 ">
+            {["20 minutes by phone, at no cost", "No doctor's referral needed", "Ask about fit, fees and insurance"].map((item) => (
+              <li key={item} className="flex items-start gap-3">
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-[15.5px]">
+            Rather talk first? Call{" "}
+            <a href={CLINIC_CONTACT.phoneHref} className="whitespace-nowrap font-semibold underline underline-offset-4">
+              {CLINIC_CONTACT.phoneDisplay}
+            </a>
+          </p>
+        </div>
+
+        {box}
       </div>
     </section>
   );

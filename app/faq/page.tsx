@@ -1,11 +1,7 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
-import NavBar from "@/components/NavBar";
-import Footer from "@/components/Footer";
-import { ChevronDown, ChevronRight, Brain, Compass, Heart, Users, DollarSign, Calendar } from "lucide-react";
-import { MATCHING_FORM_URL } from "@/lib/intake";
+import Quiz from "@/components/site/Quiz";
+import SiteShell from "@/components/site/SiteShell";
+import { BookPill, CallPill, Closing, Dropdowns, Hero } from "@/components/site/ui";
 import { COUPLES_PRICE_TEXT, THERAPY_PRICE_RANGE, getVerifiedLanguages, joinList } from "@/lib/therapists";
 
 // --- Types -------------------------------------------------------------------
@@ -19,7 +15,6 @@ type FAQItem = {
 type FAQCategory = {
   id: string;
   label: string;
-  icon: React.ReactNode;
   description: string;
   faqs: FAQItem[];
 };
@@ -30,7 +25,6 @@ const CATEGORIES: FAQCategory[] = [
   {
     id: "mental-health-signs",
     label: "Mental Health Signs",
-    icon: <Brain size={18} />,
     description: "Understanding your symptoms and what they might mean",
     faqs: [
       {
@@ -80,7 +74,6 @@ const CATEGORIES: FAQCategory[] = [
   {
     id: "finding-a-therapist",
     label: "Finding a Therapist",
-    icon: <Users size={18} />,
     description: "How to choose a therapist who is right for you",
     faqs: [
       {
@@ -112,7 +105,6 @@ const CATEGORIES: FAQCategory[] = [
   {
     id: "adhd-focus",
     label: "ADHD and Focus",
-    icon: <Compass size={18} />,
     description: "Trouble starting, focusing, coping and keeping up",
     faqs: [
       {
@@ -156,7 +148,6 @@ const CATEGORIES: FAQCategory[] = [
   {
     id: "relationships",
     label: "Relationships",
-    icon: <Heart size={18} />,
     description: "Arguments, trust, and getting help as a couple",
     faqs: [
       {
@@ -188,12 +179,11 @@ const CATEGORIES: FAQCategory[] = [
   {
     id: "cost-insurance",
     label: "Cost and Insurance",
-    icon: <DollarSign size={18} />,
     description: "Understanding fees, coverage, and what your benefits include",
     faqs: [
       {
         slug: "therapy-cost-ottawa",
-        question: "How much does therapy cost in Ottawa?",
+        question: "How much does therapy cost in Ottawa and Ontario?",
         shortAnswer:
           `Private therapy in Ottawa usually costs between about $150 and $250 a session, depending on the type of provider. Valisen's individual sessions are ${THERAPY_PRICE_RANGE}. Many benefits plans cover part or all of the fee, so check your plan for eligible provider types and yearly limits.`,
       },
@@ -220,7 +210,6 @@ const CATEGORIES: FAQCategory[] = [
   {
     id: "sessions",
     label: "About Sessions",
-    icon: <Calendar size={18} />,
     description: "What therapy sessions look like and how the process works",
     faqs: [
       {
@@ -246,7 +235,6 @@ const CATEGORIES: FAQCategory[] = [
   {
     id: "about-valisen",
     label: "About Valisen",
-    icon: <Heart size={18} />,
     description: "How our clinic works and what makes us different",
     faqs: [
       {
@@ -297,209 +285,35 @@ const FAQ_SCHEMA = {
 // --- Component ---------------------------------------------------------------
 
 export default function FAQPage() {
-  const [activeCategory, setActiveCategory] = useState<string>(CATEGORIES[0].id);
-  const [openSlug, setOpenSlug] = useState<string | null>(null);
-
-  const current = CATEGORIES.find((c) => c.id === activeCategory)!;
-
-  function toggle(slug: string) {
-    setOpenSlug((prev) => (prev === slug ? null : slug));
-  }
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
-      />
-      <NavBar />
-
-      {/* -- Hero -- */}
-      <section className="relative overflow-hidden bg-canvas py-24 md:py-32">
-        <div
-          className="pointer-events-none absolute -right-60 -top-40 h-[600px] w-[600px] rounded-full bg-teal/[0.07] blur-[130px]"
-          aria-hidden="true"
-        />
-        <div className="container-v relative z-10 max-w-[760px] text-center">
-          <span className="badge-outline-teal mb-6">FREQUENTLY ASKED QUESTIONS</span>
-          <h1 className="font-serif text-[42px] font-medium leading-[1.05] tracking-[-1.5px] text-ink md:text-v3xl">
-            Honest answers to the{" "}
-            <span className="italic text-teal">questions we hear most</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-[560px] text-vbase leading-[1.7] text-ink-secondary">
-            From understanding your symptoms to navigating insurance and booking your first session
-            — everything you need to know, written clearly.
-          </p>
-        </div>
+    <SiteShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }} />
+      <Hero title="Ask us anything" sub="Honest answers to the questions we hear most" lead="From understanding your symptoms to navigating insurance and booking your first session — everything you need to know, written clearly." actions={<><CallPill /><BookPill look="ink" placement="hero_primary" /></>} />
+      <section className="vs-sec" style={{ paddingBottom: 0, paddingTop: 72 }} aria-labelledby="topics">
+        <div className="vs-stack s" style={{ paddingBottom: 28 }}><h2 id="topics" className="vs-h2 s">Browse all topics</h2><p className="vs-p">Every question has its own page with a fuller answer.</p></div>
+        <p className="vs-big vs-links">
+          {CATEGORIES.map((category, index) => (
+            <span key={category.id}>{index === 0 ? "" : ", "}<a href={`#${category.id}`}>{category.label}</a></span>
+          ))}
+        </p>
       </section>
-
-      {/* -- Category tabs + accordion -- */}
-      <section className="bg-white pb-32 pt-0">
-        <div className="container-v max-w-[900px]">
-          {/* Category nav */}
-          <div className="mb-8 flex flex-wrap gap-2 border-b border-hairline pb-6">
-            {CATEGORIES.map((cat) => {
-              const active = cat.id === activeCategory;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => {
-                    setActiveCategory(cat.id);
-                    setOpenSlug(null);
-                  }}
-                  className={`flex items-center gap-1.5 rounded-pill px-4 py-2 text-[13px] font-medium transition-all duration-200 ${
-                    active
-                      ? "bg-teal text-white shadow-sm"
-                      : "border border-black/10 bg-[#FAFAF8] text-ink-secondary hover:border-teal/30 hover:text-teal"
-                  }`}
-                >
-                  {cat.icon}
-                  {cat.label}
-                </button>
-              );
-            })}
+      {CATEGORIES.map((category) => (
+        <section key={category.id} id={category.id}>
+          <div className="vs-sec vs-stack m" style={{ paddingBottom: 0 }}>
+            <div className="vs-stack s" style={{ gap: 12 }}><h2 className="vs-h2 s">{category.label}</h2><p className="vs-p">{category.description}</p></div>
+            <Dropdowns
+              items={category.faqs.map((faq) => ({
+                id: faq.slug,
+                question: faq.question,
+                answer: <><p>{faq.shortAnswer}</p><p><Link href={`/faq/${faq.slug}`} className="vs-link">Read the full answer<span className="vs-sr">: {faq.question}</span></Link></p></>,
+              }))}
+            />
           </div>
-
-          {/* Category headline */}
-          <div className="mb-6">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal/10 text-teal">
-                {current.icon}
-              </span>
-              <h2 className="font-serif text-[24px] font-medium tracking-[-0.5px] text-ink">
-                {current.label}
-              </h2>
-            </div>
-            <p className="mt-2 text-[13px] text-ink-secondary">{current.description}</p>
-          </div>
-
-          {/* Accordion */}
-          <div className="space-y-3">
-            {current.faqs.map((faq) => {
-              const isOpen = openSlug === faq.slug;
-              return (
-                <div
-                  key={faq.slug}
-                  id={faq.slug}
-                  className={`rounded-[16px] border transition-all duration-200 ${
-                    isOpen
-                      ? "border-teal/40 bg-white shadow-md"
-                      : "border-hairline bg-[#FAFAF8] hover:border-teal/20"
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggle(faq.slug)}
-                    aria-expanded={isOpen}
-                    className="flex w-full items-start justify-between gap-5 px-6 py-5 text-left"
-                  >
-                    <h3
-                      className={`font-serif text-[17px] font-medium leading-[1.35] transition-colors ${
-                        isOpen ? "text-teal" : "text-ink"
-                      }`}
-                    >
-                      {faq.question}
-                    </h3>
-                    <span
-                      className={`mt-0.5 shrink-0 text-teal transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                      aria-hidden="true"
-                    >
-                      <ChevronDown size={20} />
-                    </span>
-                  </button>
-
-                  {isOpen && (
-                    <div className="px-6 pb-6">
-                      <p className="text-[15px] leading-[1.8] text-ink-secondary">
-                        {faq.shortAnswer}
-                      </p>
-                      <Link
-                        href={`/faq/${faq.slug}`}
-                        className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-teal underline underline-offset-2 hover:text-teal-dark"
-                      >
-                        Read the full answer
-                      </Link>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* -- In-depth articles -- */}
-      <section className="bg-canvas py-16">
-        <div className="container-v max-w-[900px]">
-          <div className="mb-8">
-            <span className="badge-outline-teal mb-3 inline-block text-[11px] uppercase tracking-[0.08em]">IN-DEPTH GUIDES</span>
-            <h2 className="font-serif text-[26px] font-medium tracking-[-0.5px] text-ink">
-              Browse all topics
-            </h2>
-            <p className="mt-2 text-[13px] text-ink-secondary">
-              Every question has its own page with a fuller answer.
-            </p>
-          </div>
-          <div className="space-y-8">
-            {CATEGORIES.map((cat) => (
-              <div key={cat.id} id={cat.id} className="scroll-mt-24">
-                <div className="mb-3 flex items-center gap-2">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal/10 text-teal">
-                    {cat.icon}
-                  </span>
-                  <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
-                    {cat.label}
-                  </h3>
-                </div>
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {cat.faqs.map((faq) => (
-                    <Link
-                      key={faq.slug}
-                      href={`/faq/${faq.slug}`}
-                      className="group flex items-start justify-between gap-3 rounded-[12px] border border-hairline bg-white px-4 py-3.5 text-left transition-all hover:border-teal/30 hover:shadow-sm"
-                    >
-                      <span className="text-[13px] font-medium leading-[1.45] text-ink group-hover:text-teal">
-                        {faq.question}
-                      </span>
-                      <ChevronRight size={14} className="mt-0.5 shrink-0 text-ink-secondary group-hover:text-teal" />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* -- CTA strip -- */}
-      <section className="bg-teal-dark py-20">
-        <div className="container-v max-w-[700px] text-center">
-          <span className="badge-outline-white mb-5">READY TO START?</span>
-          <h2 className="font-serif text-[32px] font-medium leading-[1.1] tracking-[-0.8px] text-canvas md:text-[38px]">
-            Still have questions? Let&apos;s talk.
-          </h2>
-          <p className="mx-auto mt-4 max-w-[500px] text-[15px] leading-[1.7] text-white/75">
-            Book a free 20-minute phone consultation. No pressure, no commitment — just a real
-            conversation about how we can help.
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href={MATCHING_FORM_URL} className="btn-primary">
-              Book Free Consultation
-            </Link>
-            <a
-              href="tel:613-707-0333"
-              className="text-[14px] font-medium text-white/80 hover:text-white"
-            >
-              or call 613-707-0333
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </>
+        </section>
+      ))}
+      <div style={{ height: 76 }} />
+      <Quiz />
+      <Closing title="Still have questions? Let's talk." actions={<><BookPill look="ink" placement="final_primary" /><CallPill /></>}>Book a free 20-minute phone consultation. No pressure, no commitment — just a real conversation about how we can help.</Closing>
+    </SiteShell>
   );
 }

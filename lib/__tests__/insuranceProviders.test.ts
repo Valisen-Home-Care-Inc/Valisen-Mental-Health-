@@ -34,9 +34,12 @@ describe("insurer configuration", () => {
   it("matches the TELUS chart exceptions and never lists GreenShield or Medavie as TELUS insurers", () => {
     expect(getInsurer("people-corporation").platformDesignations).toEqual(["RSW"]);
     expect(getInsurer("uv-insurance").platformDesignations).toEqual(["RP"]);
+    expect(getInsurer("manion").platformDesignations).toEqual(["RP"]);
+    // TELUS doesn't list these two for therapy in Ontario.
+    expect(INSURERS.map((insurer) => insurer.displayName).filter((name) => /quikcard|pbas|drawbridge/i.test(name))).toEqual([]);
     expect(idsWith("unsupported")).toEqual(["rwam", "mdm"]);
     expect(idsWith("receipt")).toEqual(["greenshield", "medavie-blue-cross"]);
-    expect(INSURERS.filter((insurer) => insurer.platform === "telus-eclaims")).toHaveLength(38);
+    expect(INSURERS.filter((insurer) => insurer.platform === "telus-eclaims")).toHaveLength(36);
     expect(getInsurer("sun-life").platform).toBe("sun-life-connect");
   });
 
@@ -47,7 +50,7 @@ describe("insurer configuration", () => {
       expect(insurer.status === "active", insurer.id).toBe(expected);
       if (expected) expect(insurer.activeDesignations, insurer.id).toEqual(insurer.platformDesignations);
     }
-    expect(telus.filter((insurer) => insurer.status === "active")).toHaveLength(35);
+    expect(telus.filter((insurer) => insurer.status === "active")).toHaveLength(33);
     expect(insurerAnswer(getInsurer("manulife")).claim).toMatch(/^Yes/);
     expect(idsWith("pending")).toEqual(["gpm"]);
     expect(directBillingProviderNames()).toBe("Sun Life, Canada Life, Manulife and other insurers");
@@ -60,6 +63,12 @@ describe("insurer configuration", () => {
       expect(answer.claim, insurer.id).toContain("receipt");
       expect(insurer.verifiedAt, insurer.id).toBeNull();
     }
+  });
+
+  it("says so when an insurer pays the patient instead of the clinic", () => {
+    const paysPatient = INSURERS.filter((insurer) => insurer.paysPatient);
+    expect(paysPatient.map((insurer) => insurer.id)).toEqual(["ccwu", "liuna-183", "liuna-506"]);
+    for (const insurer of paysPatient) expect(insurerAnswer(insurer).claim, insurer.id).toContain("pays you, not us");
   });
 
   it("activates an insurer from one entry, without including RP (Qualifying)", () => {

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatTherapySession, getActiveTherapists } from "@/lib/therapists";
-import styles from "../../referrals.module.css";
+import styles from "../../../referrals.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
 function clinician(slug: string) {

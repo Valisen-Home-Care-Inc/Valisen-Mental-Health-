@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowDownToLine, ArrowUpRight, Check, ExternalLink, FileText, Phone, Printer, Stethoscope } from "lucide-react";
-import ReferralForm from "@/components/ReferralForm";
 import ReferralAnalytics from "@/components/ReferralAnalytics";
+import ReferralForm from "@/components/ReferralForm";
+import SiteShell from "@/components/site/SiteShell";
+import TherapistStrip from "@/components/site/TherapistStrip";
+import { stripPeople } from "@/components/site/team";
 import { directBillingProviderNames, directBillingShortLabel } from "@/lib/insuranceProviders";
-import { getActiveTherapists, getVerifiedLanguages } from "@/lib/therapists";
+import { Arrow, Closing, Dropdowns, HeadingSub, Pairs, Questions, type Faq } from "@/components/site/ui";
 import { REFERRAL_GUIDE_URL, REFERRAL_REASONS } from "@/lib/referrals";
 import { CLINIC_CONTACT, OCEAN_PSYCHOTHERAPY_EREFERRAL_URL } from "@/lib/siteConfig";
-import styles from "./referrals.module.css";
+import { COUPLES_SESSIONS, THERAPY_SESSION_PRICE_MAXIMUM, THERAPY_SESSION_PRICE_MINIMUM, getActiveTherapists, getVerifiedLanguages } from "@/lib/therapists";
 
 export const dynamic = "force-dynamic";
 const title = "Refer a Patient | OceanMD eReferral & Fax | Valisen Mental Health";
@@ -31,6 +31,12 @@ const steps = [
   ["Patient selects a clinician", "The patient can review suitable clinicians and discuss next steps before an appointment is arranged."],
   ["Care begins", "Once an appointment is confirmed, the patient begins virtual care with their selected clinician."],
 ];
+const COMPARE = [
+  { label: "Provided by", private: "Registered Psychotherapists and Registered Social Workers", ohip: "A physician" },
+  { label: "Funding", private: `Private fee; not covered by OHIP. ${directBillingShortLabel()} for eligible services; receipts for other insurers.`, ohip: "Can be insured by OHIP for eligible patients. Eligibility is confirmed at intake." },
+  { label: "Access", private: "No waitlist. Clinicians are accepting new clients.", ohip: "Appointments not yet available; patients can join the waitlist." },
+  { label: "How to refer", private: "OceanMD eReferral, fax or the online form", ohip: `Fax ${CLINIC_CONTACT.faxDisplay}, marked “OHIP physician psychotherapy.” Please don’t use the OceanMD form above for this pathway.` },
+];
 const faqs = [
   ["Does a patient need a physician referral?", "No. Patients can contact Valisen directly or request a consultation. Healthcare professionals can also submit a referral with the patient’s consent."],
   ["Do you accept patients from anywhere in Ontario?", "Valisen offers virtual therapy across Ontario. Patients should have a private place for their appointment; the clinician will confirm location and suitability for virtual care."],
@@ -43,127 +49,161 @@ const faqs = [
   ["What happens after I submit a referral?", "After the form confirms receipt, our team reviews the referral and contacts the patient using their preferred method. Patients can explore therapist fit and scheduling. Clinical information is not automatically shared back with the referring provider."],
 ];
 
-function OceanButton({ className = styles.oceanButton }: { className?: string }) {
-  return <a className={className} href={OCEAN_PSYCHOTHERAPY_EREFERRAL_URL} target="_blank" rel="noopener noreferrer" data-referral-event="referral_cta_clicked">Refer via OceanMD<ExternalLink size={16} aria-hidden="true" /><span className={styles.srOnly}> (opens the secure OceanMD form in a new tab)</span></a>;
-}
+const FAQS: Faq[] = [
+  ...faqs.map(([question, answer]) => ({ question, answer })),
+  { question: "What will my patient pay?", answer: `$${THERAPY_SESSION_PRICE_MINIMUM} to $${THERAPY_SESSION_PRICE_MAXIMUM} for 50 minutes, or $${COUPLES_SESSIONS[0].price} for a couple. Many work plans cover part or all of it, and we bill many insurers directly when the plan is eligible.` },
+];
 
-function ReferralButton({ children = "Refer a Patient" }: { children?: React.ReactNode }) {
-  return <a className={styles.button} href="#refer-patient" data-referral-event="referral_cta_clicked">{children}<span aria-hidden="true">→</span></a>;
+function Ocean({ look }: { look: "acc" | "ink" }) {
+  return (
+    <a className={`vs-pill ${look}`} href={OCEAN_PSYCHOTHERAPY_EREFERRAL_URL} target="_blank" rel="noopener noreferrer" data-referral-event="referral_cta_clicked">
+      <span>Refer through OceanMD<span className="vs-sr"> (opens in a new tab)</span></span><Arrow />
+    </a>
+  );
+}
+function Call() {
+  return <a className="vs-pill line" href={CLINIC_CONTACT.phoneHref} data-referral-event="referral_phone_clicked">Call {CLINIC_CONTACT.phoneDisplay}</a>;
 }
 
 export default async function ReferralsPage({ searchParams }: { searchParams: Promise<{ therapist?: string }> }) {
   const { therapist } = await searchParams;
   const clinicians = getActiveTherapists();
-  const languages = getVerifiedLanguages(clinicians);
-  return <>
-    <a href="#referrals-main" className={styles.skipLink}>Skip to referral information</a>
-    <ReferralAnalytics />
-    <main id="referrals-main">
-      <section className={styles.hero}>
-        <div className={`container-v ${styles.heroGrid}`}>
-          <div>
-            <p className={styles.eyebrow}>Ontario healthcare referral resource</p>
-            <h1>Refer Your Patients to <em>Accessible Mental Health Care</em></h1>
-            <p className={styles.lead}>Trusted by family doctors and physicians across Ottawa, Valisen Mental Health connects patients throughout Ontario with registered clinicians for secure virtual psychotherapy, including evening and weekend appointments.</p>
-            <div className={styles.actions}><OceanButton /><a className={styles.secondaryButton} href="#referral-options">Fax &amp; other options <ArrowUpRight size={16} aria-hidden="true" /></a></div>
-            <p className={styles.trust}>Secure eReferral <span>·</span> Fax {CLINIC_CONTACT.faxDisplay} <span>·</span> No waitlist for private psychotherapy</p>
+  return (
+    <SiteShell plain seal={false} action={{ href: "#referral-options", label: "Refer a patient" }}>
+      <ReferralAnalytics />
+      <section className="vs-acc">
+        <div className="vs-sec hero">
+          <h1 className="vs-h1">Refer a patient<HeadingSub>Refer Your Patients to Accessible Mental Health Care</HeadingSub></h1>
+          <div className="vs-hero-side"><p className="vs-lead">Trusted by family doctors and physicians across Ottawa, Valisen Mental Health connects patients throughout Ontario with registered clinicians for secure virtual psychotherapy, including evening and weekend appointments.</p>
+          <div className="vs-act"><Ocean look="ink" /><Call /></div>
+          <p className="vs-price"><strong>Secure eReferral.</strong> Fax <span style={{ whiteSpace: "nowrap" }}>{CLINIC_CONTACT.faxDisplay}</span>. No waitlist for private psychotherapy.</p></div>
+        </div>
+      </section>
+
+      <section id="referral-options" className="vs-navy" aria-labelledby="ways">
+        <div className="vs-sec vs-stack" style={{ paddingBottom: 72 }}>
+          <div className="vs-act vs-ways" style={{ justifyContent: "space-between", alignItems: "end", gap: "20px 72px" }}>
+            <h2 id="ways" className="vs-h2">Three ways to refer</h2>
+            <p className="vs-p" style={{ maxWidth: "22em" }}>Each method reaches the same intake team. Please obtain the patient’s consent first.</p>
           </div>
-          <aside className={styles.infoPanel} aria-label="Referral information">
-            <div className={styles.panelHeader}><span className={styles.eyebrow}>At a glance</span><span className={styles.documentMark} aria-hidden="true">VMH / ON</span></div>
-            <h2>Referral Information</h2>
-            <dl><div><dt>Care setting</dt><dd>Outpatient virtual psychotherapy</dd></div><div><dt>Patients</dt><dd>Adults &amp; couples in Ontario</dd></div><div><dt>Languages</dt><dd>{languages.join(" · ")}</dd></div><div><dt>Appointments</dt><dd>Secure video; telephone options by clinician</dd></div></dl>
-            <div className={styles.availability}><span aria-hidden="true" />{clinicians.filter(t => t.acceptingNewClients).length} clinicians accepting new clients</div>
-            <p className={styles.hint}>Availability varies by clinician. Contact our team for current appointment times.</p>
-          </aside>
+          <div>
+            <div className="vs-way"><h3>OceanMD eReferral</h3><div className="x"><Ocean look="acc" /><p>Recommended. Send the referral through Valisen’s secure Ocean eReferral form for registered psychotherapy. The form opens on OceanMD’s site.</p></div></div>
+            <div className="vs-way"><h3>Fax</h3><div><span className="vs-fax">{CLINIC_CONTACT.faxDisplay}</span><p className="vs-faxp" style={{ marginTop: 18 }}>Include the patient’s name, phone number and reason for referral.</p></div></div>
+            <div id="refer-patient">
+              <details open={Boolean(therapist)}>
+                <summary className="vs-way" style={{ cursor: "pointer", listStyle: "none" }} data-referral-event="referral_cta_clicked">
+                  <h3>Online referral form</h3>
+                  <span className="x"><span className="vs-pill line"><span className="o">Open the form</span><span className="c">Close the form</span></span><span>Share the patient’s contact details and a general reason for referral.</span></span>
+                </summary>
+                <div className="vs-formbox vs-refform"><ReferralForm initialTherapist={therapist} enabled={true} /></div>
+              </details>
+            </div>
+          </div>
+          <p className="vs-note">OceanMD is a product of CognisantMD. Valisen uses Ocean to receive eReferrals; this does not imply endorsement by CognisantMD.</p>
         </div>
       </section>
 
-      <section id="referral-options" className={`container-v ${styles.section}`} aria-labelledby="referral-options-heading">
-        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Referral methods</p><h2 id="referral-options-heading">Three ways to refer</h2></div><p>Each method reaches the same intake team. Please obtain the patient’s consent first.</p></div>
-        <div className={styles.methods}>
-          <article className={styles.methodPrimary}>
-            <p className={styles.methodTag}>Recommended</p>
-            <h3>OceanMD eReferral</h3>
-            <p>Send the referral through Valisen’s secure Ocean eReferral form for registered psychotherapy. The form opens on OceanMD’s site.</p>
-            <OceanButton />
-          </article>
-          <article className={styles.method}>
-            <Printer size={22} strokeWidth={1.5} aria-hidden="true" />
-            <h3>Fax</h3>
-            <p>Fax the referral and any relevant notes to:</p>
-            <p className={styles.faxNumber}>{CLINIC_CONTACT.faxDisplay}</p>
-            <p className={styles.hint}>Include the patient’s name, phone number and reason for referral.</p>
-          </article>
-          <article className={styles.method}>
-            <FileText size={22} strokeWidth={1.5} aria-hidden="true" />
-            <h3>Online referral form</h3>
-            <p>Prefer a short web form? Share the patient’s contact details and a general reason for referral.</p>
-            <a className={styles.textLink} href="#refer-patient">Open the form <span aria-hidden="true">↓</span></a>
-          </article>
+      <section>
+        <div className="vs-sec vs-stack">
+          <h2 className="vs-h2">How Referrals Work</h2>
+          <ol className="vs-stp four">{steps.map(([heading, body]) => <li key={heading}><h3 className="vs-h3 s">{heading}</h3><p className="vs-p s">{body}</p></li>)}</ol>
         </div>
-        <p className={styles.legalNote}>OceanMD is a product of CognisantMD. Valisen uses Ocean to receive eReferrals; this does not imply endorsement by CognisantMD.</p>
       </section>
 
-      <section className={styles.pathwaySection} aria-labelledby="pathway-heading"><div className={`container-v ${styles.section}`}>
-        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Choosing the right pathway</p><h2 id="pathway-heading">Private psychotherapy and OHIP physician psychotherapy</h2></div><p>Two separate services with different referral routes.</p></div>
-        <div className={styles.pathways}>
-          <article>
-            <h3>Private psychotherapy <span>Available now</span></h3>
-            <dl>
-              <div><dt>Provided by</dt><dd>Registered Psychotherapists and Registered Social Workers</dd></div>
-              <div><dt>Funding</dt><dd>Private fee; not covered by OHIP. {directBillingShortLabel()} for eligible services; receipts for other insurers.</dd></div>
-              <div><dt>Access</dt><dd>No waitlist. Clinicians are accepting new clients.</dd></div>
-              <div><dt>How to refer</dt><dd>OceanMD eReferral, fax or the online form</dd></div>
-            </dl>
-          </article>
-          <article>
-            <h3><Stethoscope size={18} aria-hidden="true" /> OHIP physician psychotherapy <span className={styles.pending}>Waitlist</span></h3>
-            <dl>
-              <div><dt>Provided by</dt><dd>A physician</dd></div>
-              <div><dt>Funding</dt><dd>Can be insured by OHIP for eligible patients. Eligibility is confirmed at intake.</dd></div>
-              <div><dt>Access</dt><dd>Appointments not yet available; patients can join the waitlist.</dd></div>
-              <div><dt>How to refer</dt><dd>Fax {CLINIC_CONTACT.faxDisplay}, marked “OHIP physician psychotherapy.” Please don’t use the OceanMD form above for this pathway.</dd></div>
-            </dl>
-            <a className={styles.textLink} href="/ohip-psychotherapy">Patient waitlist &amp; referral instructions <span aria-hidden="true">↗</span></a>
-          </article>
+      <section className="vs-acc">
+        <div className="vs-sec tight vs-stack s">
+          <h2 style={{ fontSize: 22, fontWeight: 600 }}>Who You Can Refer</h2>
+          <p className="vs-big">Children from 6, teens, adults and couples, with anxiety, depression, OCD, trauma, grief, burnout, ADHD, or a relationship in trouble.</p>
+          <p className="vs-p" style={{ marginTop: 12, fontWeight: 500 }}><strong>Outpatient care only.</strong> Valisen Mental Health is not an emergency or crisis service. Patients requiring immediate emergency intervention should be directed to appropriate emergency or crisis resources.</p>
         </div>
-      </div></section>
-
-      <section className={styles.quickBand} aria-label="Referral essentials"><div className={`container-v ${styles.quickGrid}`}>
-        <div><strong>Current availability</strong><p>Clinicians accepting new clients.</p></div><div><strong>Virtual across Ontario</strong><p>Care from a private space.</p></div><div><strong>Multiple languages</strong><p>{languages.join(", ")}.</p></div><div><strong>{directBillingShortLabel()}</strong><p>Eligible services; coverage varies by plan.</p></div>
-      </div></section>
-
-      <section className={`container-v ${styles.section} ${styles.supportGrid}`}>
-        <div><p className={styles.eyebrow}>Appropriate referrals</p><h2>Who You Can Refer</h2><p>Adults and couples seeking outpatient virtual mental-health care. We welcome referrals from family physicians, clinics, hospital teams, social workers, nurses and community providers.</p><Link href="#referral-therapists" className={styles.textLink}>Explore our clinical team <span aria-hidden="true">↗</span></Link></div>
-        <div><ul className={styles.concerns}>{REFERRAL_REASONS.map(reason => <li key={reason}><Check size={15} aria-hidden="true" />{reason}</li>)}</ul><p className={styles.notice}><strong>Outpatient care only.</strong> Valisen Mental Health is not an emergency or crisis service. Patients requiring immediate emergency intervention should be directed to appropriate emergency or crisis resources.</p></div>
       </section>
 
-      <section className={styles.benefitSection}><div className={`container-v ${styles.section}`}>
-        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>For your practice</p><h2>A Simple Referral Option<br className={styles.desktopBreak} /> for Your Patients</h2></div><p>A clear pathway from your recommendation to a conversation about care.</p></div>
-        <div className={styles.benefits}>{benefits.map(([heading, body], i) => <article key={heading}><span className={styles.number}>0{i + 1}</span><h3>{heading}</h3><p>{body}</p></article>)}</div>
-      </div></section>
-
-      <section id="referral-therapists" className={`container-v ${styles.section}`}>
-        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Our clinical team</p><h2>Meet Our Therapists</h2></div><p>Review credentials, language options and areas of support before making a referral.</p></div>
-        <div className={styles.clinicians}>{clinicians.map(t => <article key={t.slug} className={styles.clinician}>
-          <div className={styles.clinicianTop}>{t.photo && <Image src={t.photo} alt={t.name} width={90} height={108} sizes="90px" style={{ objectPosition: t.photoPosition || "center 25%" }} />}<div><h3>{t.name}</h3><p>{t.credentials}</p>{t.registration && <p>{t.registration.college} #{t.registration.number}</p>}</div></div>
-          <div className={styles.clinicianBody}><p className={styles.clinicianStatus}><span aria-hidden="true" />{t.acceptingNewClients ? "Accepting new clients" : "Contact for availability"}</p><dl><div><dt>Languages</dt><dd>{t.languages.join(" · ")}</dd></div><div><dt>Areas of support</dt><dd>{t.specialties.slice(0, 3).join(" · ")}</dd></div></dl><Link className={styles.profileLink} href={`/referrals/therapists/${t.slug}`} data-referral-event="therapist_profile_clicked_from_referrals" aria-label={`View profile: ${t.name}`}>View Profile <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
-        </article>)}</div>
-        <div className={styles.rosterFooter}><p>Accepting new clients does not guarantee an immediate appointment. Confirm timing with our team.</p><Link className={styles.textLink} href="#referral-therapists">View All Therapists <span aria-hidden="true">↗</span></Link></div>
+      <section id="referral-therapists" className="vs-navy">
+        <div className="vs-sec" style={{ paddingBottom: 32 }}><h2 className="vs-hb">Meet Our Therapists</h2><p className="vs-p" style={{ marginTop: 20 }}>Review credentials, language options and areas of support before making a referral. Accepting new clients does not guarantee an immediate appointment. Confirm timing with our team.</p></div>
+        <TherapistStrip
+          people={stripPeople(clinicians, (person) => ({
+            languages: `${person.registration ? `${person.registration.college} ${person.registration.number}. ` : ""}${person.languages.join(", ")}`,
+            href: `/referrals/therapists/${person.slug}`,
+          }))}
+          action={{ word: "Refer to", hrefPrefix: "/referrals?therapist=", hrefSuffix: "#refer-patient" }}
+        />
+        <div style={{ height: 48 }} />
       </section>
 
-      <section className={styles.processSection}><div className={`container-v ${styles.section}`}><p className={styles.eyebrow}>From referral to care</p><h2>How Referrals Work</h2><ol className={styles.steps}>{steps.map(([heading, body], i) => <li key={heading}><span className={styles.stepNumber}>0{i + 1}</span><h3>{heading}</h3><p>{body}</p></li>)}</ol></div></section>
-
-      <section id="refer-patient" className={`container-v ${styles.section} ${styles.referralLayout}`}>
-        <div className={styles.referralIntro}><p className={styles.eyebrow}>Healthcare provider referral</p><h2>Refer a Patient</h2><p>A straightforward first step towards finding suitable care. Please obtain the patient’s consent before sharing their information.</p><div className={styles.beforeSubmit}><h3>Before you submit</h3><ul><li>The patient is seeking outpatient care.</li><li>The patient is aware Valisen may contact them.</li><li>Contact details and preferences are accurate.</li></ul></div><p className={styles.hint}>Need help with a referral? <a href="#referral-contact">Contact our team</a>.</p></div>
-        <div><ReferralForm initialTherapist={therapist} enabled={true} /><div id="referral-contact" className={styles.contact}><h3>Prefer another referral method?</h3><p>Use OceanMD eReferral, fax <strong>{CLINIC_CONTACT.faxDisplay}</strong>, or call our team.</p><a className={styles.contactPhone} href={CLINIC_CONTACT.phoneHref} data-referral-event="referral_phone_clicked"><Phone size={17} aria-hidden="true" />{CLINIC_CONTACT.phoneDisplay}</a><a href="mailto:info@valisenmentalhealth.com">info@valisenmentalhealth.com</a><p className={styles.hint}>Email is for general enquiries. Please do not include patient details or clinical information in ordinary email.</p></div></div>
+      <section className="vs-light">
+        <div className="vs-sec vs-stack">
+          <h2 className="vs-h2">Private psychotherapy and OHIP physician psychotherapy</h2>
+          <p className="vs-p">Two separate services with different referral routes.</p>
+          <table className="vs-tab vs-cmp">
+            <thead><tr><td style={{ width: "24%" }} /><th scope="col">Private psychotherapy<small>Available now</small></th><th scope="col">OHIP physician psychotherapy<small>Waitlist</small></th></tr></thead>
+            <tbody>{COMPARE.map((row) => <tr key={row.label}><th scope="row">{row.label}</th><td data-l="Private psychotherapy">{row.private}</td><td data-l="OHIP physician psychotherapy">{row.ohip}</td></tr>)}</tbody>
+          </table>
+          <p className="vs-p s"><a className="vs-link" href="/ohip-psychotherapy">Patient waitlist and referral instructions</a></p>
+        </div>
       </section>
 
-      <section className={styles.resourcesSection}><div className={`container-v ${styles.resources}`}><div><p className={styles.eyebrow}>For your referral toolkit</p><h2>Referral Resources</h2><p>Keep Valisen’s information close at hand.</p></div><div className={styles.resourceCard}><FileText size={30} strokeWidth={1.25} aria-hidden="true" /><div><h3>Valisen Mental Health<br />Therapist Referral Guide</h3><p>A concise overview of our clinicians, services, languages, and referral information for healthcare providers.</p><a className={styles.textLink} href={REFERRAL_GUIDE_URL} download data-referral-event="referral_guide_downloaded">Download Referral Guide <ArrowDownToLine size={16} aria-hidden="true" /></a></div></div></div></section>
+      <section aria-labelledby="simple-referral">
+        <div className="vs-sec vs-stack">
+          <div className="vs-stack s"><h2 id="simple-referral" className="vs-h2">A Simple Referral Option for Your Patients</h2><p className="vs-p">A clear pathway from your recommendation to a conversation about care.</p></div>
+          <Dropdowns
+            items={[
+              ...benefits.map(([question, answer]) => ({ question, answer })),
+              {
+                question: "Referral Information",
+                answer: (
+                  <Pairs
+                    items={[
+                      { title: "Care setting", body: "Outpatient virtual psychotherapy" },
+                      { title: "Patients", body: "Children from 6, teens, adults and couples in Ontario" },
+                      { title: "Languages", body: getVerifiedLanguages(clinicians).join(", ") },
+                      { title: "Appointments", body: "Secure video; telephone options by clinician" },
+                      { title: "Current availability", body: `${clinicians.filter((item) => item.acceptingNewClients).length} clinicians accepting new clients. Availability varies by clinician. Contact our team for current appointment times.` },
+                      { title: "Reasons for referral", body: `${REFERRAL_REASONS.join(", ")}.` },
+                      { title: "Who refers", body: "We welcome referrals from family physicians, clinics, hospital teams, social workers, nurses and community providers." },
+                    ]}
+                  />
+                ),
+              },
+              {
+                question: "Before you submit",
+                answer: (
+                  <>
+                    <p>A straightforward first step towards finding suitable care. Please obtain the patient’s consent before sharing their information.</p>
+                    <ul><li>The patient is seeking outpatient care.</li><li>The patient is aware Valisen may contact them.</li><li>Contact details and preferences are accurate.</li></ul>
+                  </>
+                ),
+              },
+              {
+                question: "Prefer another referral method?",
+                answer: (
+                  <>
+                    <p>Use OceanMD eReferral, fax <strong>{CLINIC_CONTACT.faxDisplay}</strong>, or call our team.</p>
+                    <p>Email is for general enquiries. Please do not include patient details or clinical information in ordinary email.</p>
+                  </>
+                ),
+              },
+              {
+                question: "Referral Resources",
+                answer: (
+                  <>
+                    <h3 className="vs-pt">Valisen Mental Health Therapist Referral Guide</h3>
+                    <p>A concise overview of our clinicians, services, languages, and referral information for healthcare providers.</p>
+                    <p><a className="vs-link" href={REFERRAL_GUIDE_URL} download data-referral-event="referral_guide_downloaded">Download Referral Guide</a></p>
+                  </>
+                ),
+              },
+            ]}
+          />
+        </div>
+      </section>
 
-      <section className={`container-v ${styles.section} ${styles.faqLayout}`}><div><p className={styles.eyebrow}>Provider questions</p><h2>A Few Helpful Details</h2><a className={styles.textLink} href="#referral-contact">Contact Our Referral Team <span aria-hidden="true">↗</span></a></div><div className={styles.faq}>{faqs.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
+      <Questions light heading="A Few Helpful Details" items={FAQS} />
 
-      <section className={styles.finalCta}><div className="container-v"><p className={styles.eyebrow}>A next step for your patient</p><h2>Have a Patient Who May<br className={styles.desktopBreak} /> Benefit From Therapy?</h2><p>Send a secure eReferral or fax {CLINIC_CONTACT.faxDisplay}. Our team will contact the patient to discuss fit and availability.</p><div className={styles.actions}><OceanButton className={styles.oceanButtonLight} /><ReferralButton>Use the online form</ReferralButton></div></div></section>
-    </main>
-  </>;
+      <div id="referral-contact">
+        <Closing title="Have a Patient Who May Benefit From Therapy?" actions={<><Ocean look="ink" /><Call /></>}>
+          Send a secure eReferral or fax {CLINIC_CONTACT.faxDisplay}. Our team will contact the patient to discuss fit and availability. For general questions, email <a className="vs-link" href={CLINIC_CONTACT.emailHref}>{CLINIC_CONTACT.email}</a>, without patient details. You can also <a className="vs-link" href={REFERRAL_GUIDE_URL} download data-referral-event="referral_guide_downloaded">download our referral guide</a>.
+        </Closing>
+      </div>
+    </SiteShell>
+  );
 }

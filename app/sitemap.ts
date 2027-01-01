@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { ADHD_ARTICLE_SLUGS } from "@/lib/adhdArticles";
 import { getLiveCouplesPages } from "@/lib/couplesPages";
 import { getLiveLanguagePages } from "@/lib/languagePages";
-import { getLiveSpecialties } from "@/lib/specialties";
+import { getIndexableSpecialties } from "@/lib/specialties";
 import { getActiveTherapists } from "@/lib/therapists";
 
 import { SITE_URL as BASE_URL } from "@/lib/siteConfig";
@@ -16,20 +16,27 @@ const CONTENT_UPDATED = new Date("2026-12-05T00:00:00Z");
 const SEO_UPDATE = new Date("2026-12-20T00:00:00Z");
 /** Couples and ADHD pages and articles, first published together. */
 const COUPLES_LAUNCH = new Date("2026-12-25T00:00:00Z");
+const REFINED_UPDATE = new Date("2027-01-01T00:00:00Z");
 /** Later single-page updates. */
 const LATER_UPDATES: Record<string, Date> = {
-  "/relationship-counselling-ottawa": COUPLES_LAUNCH,
+  "/": REFINED_UPDATE,
+  "/relationship-counselling-ottawa": REFINED_UPDATE,
+  "/life-transitions-therapy-ottawa": REFINED_UPDATE,
+  "/anxiety-therapy-ottawa": REFINED_UPDATE,
+  "/grief-counselling-ottawa": REFINED_UPDATE,
+  "/faq/therapy-cost-ottawa": REFINED_UPDATE,
+  "/faq/couples-therapy-cost-ontario": REFINED_UPDATE,
   "/mandarin-speaking-therapists-ontario": COUPLES_LAUNCH,
-  "/services": COUPLES_LAUNCH,
+  "/services": REFINED_UPDATE,
+  "/therapists": REFINED_UPDATE,
   "/faq": COUPLES_LAUNCH,
   "/faq/same-fight-over-and-over": COUPLES_LAUNCH,
   "/faq/partner-wont-go-to-couples-therapy": COUPLES_LAUNCH,
   "/faq/after-discovering-an-affair": COUPLES_LAUNCH,
-  "/faq/couples-therapy-cost-ontario": COUPLES_LAUNCH,
   "/adhd-therapy-ottawa": COUPLES_LAUNCH,
   ...Object.fromEntries(ADHD_ARTICLE_SLUGS.map((slug) => [`/faq/${slug}`, COUPLES_LAUNCH])),
   ...Object.fromEntries(getLiveCouplesPages().map(({ slug }) => [`/${slug}`, COUPLES_LAUNCH])),
-  "/insurance": new Date("2026-12-23T00:00:00Z"),
+  "/insurance": REFINED_UPDATE,
 };
 const UPDATED_IN_SEO_UPDATE = new Set([
   "/",
@@ -143,7 +150,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...STATIC_PAGES.map(entry),
     ...getLiveLanguagePages().map((page) => entry([page.path, "monthly", 0.9])),
-    ...getLiveSpecialties().map(({ slug }) => entry([`/${slug}`, "monthly", 0.9])),
+    ...getIndexableSpecialties().map(({ slug }) => entry([`/${slug}`, "monthly", 0.9])),
     ...getLiveCouplesPages().map(({ slug }) => entry([`/${slug}`, "monthly", 0.9])),
     ...FAQ_SLUGS.map((slug) => entry([`/faq/${slug}`, "monthly", 0.7])),
     ...getActiveTherapists().map((therapist) =>
